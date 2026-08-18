@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}Identificación del paciente - PIRE{% endblock %}
+{% block title %}{{ 'Editar paciente' if modo_edicion else 'Identificación del paciente' }} - PIRE{% endblock %}
 
 {% block content %}
 <div class="mb-4">
-    <h2><i class="bi bi-person-vcard"></i> Identificación del paciente</h2>
+    <h2><i class="bi bi-person-vcard"></i> {{ 'Editar paciente' if modo_edicion else 'Identificación del paciente' }}</h2>
     <p class="text-muted">Los campos marcados con * son obligatorios</p>
 </div>
 
@@ -295,7 +295,7 @@
             <i class="bi bi-x-circle"></i> Cancelar
         </a>
         <button type="submit" class="btn btn-primary btn-lg px-5">
-            <i class="bi bi-check-circle"></i> Guardar paciente
+            <i class="bi bi-check-circle"></i> {{ 'Actualizar paciente' if modo_edicion else 'Guardar paciente' }}
         </button>
     </div>
 </form>
