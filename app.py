@@ -152,6 +152,11 @@ def login():
             session.permanent = True
 
             flash(f'Bienvenido {username}', 'success')
+            # Si el usuario llego aqui desde /oauth/authorize (una app
+            # SMART pidiendo autorizacion), retomar ese flujo en vez de
+            # mandarlo a su pantalla de inicio habitual.
+            if session.get('pending_smart_authorize'):
+                return redirect(url_for('smart.authorize_consent'))
             return redirect(url_for(ROLE_HOME.get(user['rol'], 'index')))
         else:
             flash('Usuario o contraseña incorrectos', 'danger')

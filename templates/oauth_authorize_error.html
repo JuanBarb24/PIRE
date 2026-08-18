@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Solicitud de autorizacion invalida{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Solicitud de autorizacion invalida</h4>
+            </div>
+            <div class="card-body">
+                <p>{{ error }}</p>
+                <p class="text-muted small">
+                    Por seguridad, PIRE no redirige a ninguna URL hasta validar que la aplicacion y su
+                    redirect_uri esten registrados — si esto no era lo esperado, contacte al administrador
+                    del sistema que le compartio el enlace.
+                </p>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

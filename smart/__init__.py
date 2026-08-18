@@ -1,29 +1,42 @@
 """
-SMART on FHIR (Backend Services) blueprint.
+SMART on FHIR blueprint: Backend Services (system-to-system) and
+Standalone Launch (Authorization Code + PKCE, for third-party apps
+acting on behalf of an already-authenticated PIRE staff member).
 
 Adds, on top of the existing session/RBAC security model:
   - GET  /.well-known/smart-configuration  (discovery document)
   - GET  /.well-known/jwks.json            (PIRE's public signing key)
-  - POST /oauth/token                      (client_credentials + JWT
-                                             assertion token endpoint)
+  - POST /oauth/token                      (dispatches on grant_type:
+                                             client_credentials or
+                                             authorization_code)
+  - GET  /oauth/authorize                  (Standalone Launch entry
+                                             point — validates the
+                                             request, then requires
+                                             login + consent)
+  - GET/POST /oauth/authorize/consent      (the consent screen itself)
   - GET  /fhir-api/<resource_type>         (scope-protected, read-only
   - GET  /fhir-api/<resource_type>/<id>     proxy in front of Blaze)
-  - /admin/oauth-clients                   (Super Admin only: register/
-                                             list/deactivate integration
-                                             clients)
+  - /admin/oauth-clients                   (Super Admin: Backend
+                                             Services clients)
+  - /admin/launch-clients                  (Super Admin: Standalone
+                                             Launch clients)
 
 This does not replace the existing human-facing login (session cookies,
-RBAC decorators) — it adds a second, separate authentication path for
-*system-to-system* access, matching how SMART Backend Services is meant
-to sit alongside, not instead of, a platform's normal user auth.
+RBAC decorators) — Standalone Launch explicitly reuses it: the consent
+screen only appears to an already-authenticated PIRE user, and the
+scopes it can grant are capped by that user's own RBAC permissions.
 """
 import requests
 from flask import Blueprint, request, jsonify, render_template, redirect, url_for, flash, session
 
 from auth.decorators import login_required, require_role
 from auth.oauth_client_manager import OAuthClientManager, SUPPORTED_SCOPES
+from auth.oauth_launch_manager import OAuthLaunchManager, SUPPORTED_LAUNCH_SCOPES
 from auth.oauth_keys import get_jwks
-from auth.oauth_server import issue_token, validate_access_token, OAuthError
+from auth.oauth_server import (
+    issue_token, issue_authorization_code, issue_token_from_auth_code,
+    validate_access_token, OAuthError,
+)
 from auth.audit_manager import AuditManager
 from config.settings import FHIR_BASE_URL
 
@@ -38,6 +51,20 @@ PROXY_RESOURCE_TYPES = {
     'FamilyMemberHistory', 'MedicationStatement', 'RelatedPerson', 'RiskAssessment',
 }
 
+# Human-readable labels for the consent screen — shown instead of the
+# raw scope string so a clinician approving access understands what
+# they are authorizing without needing to know SMART's scope syntax.
+SCOPE_LABELS = {
+    'user/Patient.read': 'Ver informacion de pacientes',
+    'user/Observation.read': 'Ver observaciones clinicas (signos vitales, mediciones)',
+    'user/Practitioner.read': 'Ver informacion de profesionales de salud',
+    'user/Condition.read': 'Ver condiciones/diagnosticos',
+    'user/FamilyMemberHistory.read': 'Ver antecedentes familiares',
+    'user/MedicationStatement.read': 'Ver medicamentos registrados',
+    'user/RelatedPerson.read': 'Ver contactos relacionados del paciente',
+    'user/RiskAssessment.read': 'Ver evaluaciones de riesgo',
+}
+
 
 # -----------------------------------------------------------------------
 # DISCOVERY
@@ -48,13 +75,18 @@ def smart_configuration():
     return jsonify({
         'issuer': base,
         'jwks_uri': f'{base}/.well-known/jwks.json',
+        'authorization_endpoint': f'{base}/oauth/authorize',
         'token_endpoint': f'{base}/oauth/token',
-        'token_endpoint_auth_methods_supported': ['private_key_jwt'],
+        'token_endpoint_auth_methods_supported': ['private_key_jwt', 'none'],
         'token_endpoint_auth_signing_alg_values_supported': ['RS384', 'RS256'],
-        'grant_types_supported': ['client_credentials'],
-        'scopes_supported': SUPPORTED_SCOPES,
+        'grant_types_supported': ['client_credentials', 'authorization_code'],
+        'response_types_supported': ['code'],
+        'code_challenge_methods_supported': ['S256'],
+        'scopes_supported': sorted(set(SUPPORTED_SCOPES) | set(SUPPORTED_LAUNCH_SCOPES)),
         'capabilities': [
-            'client-confidential-asymmetric',
+            'client-confidential-asymmetric',  # Backend Services
+            'client-public',                   # Standalone Launch (PKCE, no secret)
+            'launch-standalone',
             'permission-v2',
         ],
         'fhir_resources_supported': sorted(PROXY_RESOURCE_TYPES),
@@ -67,21 +99,38 @@ def jwks():
 
 
 # -----------------------------------------------------------------------
-# TOKEN ENDPOINT
+# TOKEN ENDPOINT (both grant types)
 # -----------------------------------------------------------------------
 @smart_bp.route('/oauth/token', methods=['POST'])
 def token_endpoint():
     base = request.url_root.rstrip('/')
-    token_endpoint_url = f'{base}/oauth/token'
+    grant_type = request.form.get('grant_type', '')
+
     try:
-        result = issue_token(
-            issuer_base_url=base,
-            token_endpoint_url=token_endpoint_url,
-            grant_type=request.form.get('grant_type', ''),
-            client_assertion_type=request.form.get('client_assertion_type', ''),
-            client_assertion=request.form.get('client_assertion', ''),
-            scope=request.form.get('scope', ''),
-        )
+        if grant_type == 'client_credentials':
+            result = issue_token(
+                issuer_base_url=base,
+                token_endpoint_url=f'{base}/oauth/token',
+                grant_type=grant_type,
+                client_assertion_type=request.form.get('client_assertion_type', ''),
+                client_assertion=request.form.get('client_assertion', ''),
+                scope=request.form.get('scope', ''),
+            )
+            audit_action = 'OAUTH_TOKEN_ISSUED'
+            audit_username = '(system client)'
+        elif grant_type == 'authorization_code':
+            result = issue_token_from_auth_code(
+                issuer_base_url=base,
+                code=request.form.get('code', ''),
+                redirect_uri=request.form.get('redirect_uri', ''),
+                client_id=request.form.get('client_id', ''),
+                code_verifier=request.form.get('code_verifier', ''),
+            )
+            audit_action = 'OAUTH_LAUNCH_TOKEN_ISSUED'
+            audit_username = '(standalone launch)'
+        else:
+            raise OAuthError('unsupported_grant_type',
+                              'grant_type debe ser client_credentials o authorization_code.')
     except OAuthError as e:
         audit_manager.log_action(
             user_id='', username='(system client)', action='OAUTH_TOKEN_DENIED',
@@ -91,7 +140,7 @@ def token_endpoint():
         return jsonify({'error': e.error, 'error_description': e.description}), e.status
 
     audit_manager.log_action(
-        user_id='', username='(system client)', action='OAUTH_TOKEN_ISSUED',
+        user_id='', username=audit_username, action=audit_action,
         resource_type='OAuthToken', details=f"scope={result['scope']}",
         ip_address=request.remote_addr, success=True,
     )
@@ -102,11 +151,108 @@ def token_endpoint():
 
 
 # -----------------------------------------------------------------------
+# STANDALONE LAUNCH: /oauth/authorize + consent screen
+# -----------------------------------------------------------------------
+REQUIRED_AUTHORIZE_PARAMS = ['response_type', 'client_id', 'redirect_uri', 'code_challenge', 'code_challenge_method']
+
+
+@smart_bp.route('/oauth/authorize', methods=['GET'])
+def authorize():
+    params = {k: request.args.get(k, '') for k in
+              ['response_type', 'client_id', 'redirect_uri', 'scope', 'state',
+               'code_challenge', 'code_challenge_method', 'aud']}
+
+    missing = [k for k in REQUIRED_AUTHORIZE_PARAMS if not params[k]]
+    if missing:
+        return render_template('oauth_authorize_error.html',
+                                error=f"Faltan parametros obligatorios: {', '.join(missing)}"), 400
+    if params['response_type'] != 'code':
+        return render_template('oauth_authorize_error.html',
+                                error="response_type debe ser 'code'."), 400
+
+    # redirect_uri is validated against the client's registered allowlist
+    # here, BEFORE ever redirecting anywhere — an unvalidated redirect_uri
+    # must never be used to send the browser anywhere, or this becomes an
+    # open redirector.
+    launch_manager = OAuthLaunchManager()
+    client = launch_manager.get_client(params['client_id'])
+    if not client or not client['active']:
+        return render_template('oauth_authorize_error.html', error="Cliente desconocido o inactivo."), 400
+    if params['redirect_uri'] not in client['redirect_uris'].split():
+        return render_template('oauth_authorize_error.html',
+                                error="redirect_uri no registrado para este cliente."), 400
+    if params['code_challenge_method'] != 'S256':
+        return render_template('oauth_authorize_error.html',
+                                error="code_challenge_method debe ser S256 (PKCE)."), 400
+
+    session['pending_smart_authorize'] = params
+    if 'user_id' not in session:
+        flash('Inicie sesion para autorizar el acceso solicitado.', 'info')
+        return redirect(url_for('login'))
+    return redirect(url_for('smart.authorize_consent'))
+
+
+@smart_bp.route('/oauth/authorize/consent', methods=['GET', 'POST'])
+@login_required
+def authorize_consent():
+    params = session.get('pending_smart_authorize')
+    if not params:
+        return render_template('oauth_authorize_error.html',
+                                error="No hay una solicitud de autorizacion pendiente."), 400
+
+    launch_manager = OAuthLaunchManager()
+    client = launch_manager.get_client(params['client_id'])
+    if not client or not client['active']:
+        session.pop('pending_smart_authorize', None)
+        return render_template('oauth_authorize_error.html', error="Cliente desconocido o inactivo."), 400
+
+    requested = set((params['scope'] or '').split()) or set(client['allowed_scopes'].split())
+    displayable_scopes = [SCOPE_LABELS.get(s, s) for s in sorted(requested & set(client['allowed_scopes'].split()))]
+
+    if request.method == 'POST':
+        session.pop('pending_smart_authorize', None)
+        decision = request.form.get('decision')
+        if decision != 'allow':
+            audit_manager.log_action(
+                user_id=session.get('user_id', ''), username=session.get('username', ''),
+                action='OAUTH_LAUNCH_DENIED', resource_type='OAuthLaunchClient',
+                resource_id=params['client_id'], ip_address=request.remote_addr, success=False,
+            )
+            separator = '&' if '?' in params['redirect_uri'] else '?'
+            return redirect(f"{params['redirect_uri']}{separator}error=access_denied&state={params['state']}")
+
+        try:
+            code = issue_authorization_code(
+                client_id=params['client_id'], redirect_uri=params['redirect_uri'],
+                scope=params['scope'], code_challenge=params['code_challenge'],
+                code_challenge_method=params['code_challenge_method'],
+                user_id=session['user_id'], username=session['username'], role=session['role'],
+            )
+        except OAuthError as e:
+            return render_template('oauth_authorize_error.html', error=e.description), 400
+
+        audit_manager.log_action(
+            user_id=session.get('user_id', ''), username=session.get('username', ''),
+            action='OAUTH_LAUNCH_AUTHORIZED', resource_type='OAuthLaunchClient',
+            resource_id=params['client_id'], ip_address=request.remote_addr, success=True,
+        )
+        separator = '&' if '?' in params['redirect_uri'] else '?'
+        return redirect(f"{params['redirect_uri']}{separator}code={code}&state={params['state']}")
+
+    return render_template(
+        'oauth_authorize_consent.html',
+        client_name=client['client_name'], scopes=displayable_scopes,
+    )
+
+
+# -----------------------------------------------------------------------
 # READ-ONLY FHIR PROXY (bearer-token protected)
 # -----------------------------------------------------------------------
 def _require_bearer_scope(resource_type: str):
     """Returns (claims, None) on success, or (None, (json, status)) to
-    return immediately if the request is not authorized."""
+    return immediately if the request is not authorized. Works for
+    tokens from EITHER grant type: both carry a space-separated 'scope'
+    claim, just with a 'system/' or 'user/' prefix depending on origin."""
     auth_header = request.headers.get('Authorization', '')
     if not auth_header.startswith('Bearer '):
         return None, (jsonify({'error': 'invalid_token', 'error_description': 'Falta encabezado Authorization: Bearer <token>'}), 401)
@@ -116,14 +262,23 @@ def _require_bearer_scope(resource_type: str):
     except OAuthError as e:
         return None, (jsonify({'error': e.error, 'error_description': e.description}), e.status)
 
-    required_scope = f'system/{resource_type}.read'
     granted = set(claims.get('scope', '').split())
-    if required_scope not in granted:
+    if f'system/{resource_type}.read' not in granted and f'user/{resource_type}.read' not in granted:
         return None, (jsonify({
             'error': 'insufficient_scope',
-            'error_description': f'Se requiere el scope {required_scope}',
+            'error_description': f'Se requiere el scope system/{resource_type}.read o user/{resource_type}.read',
         }), 403)
     return claims, None
+
+
+def _proxy_client_label(claims):
+    """OAUTH_FHIR_* audit rows are attributed to the client (Backend
+    Services) or to 'username via client' (Standalone Launch), so the
+    audit trail shows the human on whose behalf the app is acting, not
+    just the app itself."""
+    if claims.get('username'):
+        return f"{claims.get('username')} via client:{claims.get('client_id', claims.get('sub'))}"
+    return f"client:{claims.get('sub')}"
 
 
 @smart_bp.route('/fhir-api/<resource_type>', methods=['GET'])
@@ -142,7 +297,7 @@ def fhir_proxy_search(resource_type):
         return jsonify({'error': 'server_error', 'error_description': 'No se pudo contactar al servidor FHIR.'}), 502
 
     audit_manager.log_action(
-        user_id='', username=f"client:{claims.get('sub')}", action='OAUTH_FHIR_SEARCH',
+        user_id='', username=_proxy_client_label(claims), action='OAUTH_FHIR_SEARCH',
         resource_type=resource_type, resource_id='', ip_address=request.remote_addr,
         success=upstream.ok,
     )
@@ -164,7 +319,7 @@ def fhir_proxy_read(resource_type, resource_id):
         return jsonify({'error': 'server_error', 'error_description': 'No se pudo contactar al servidor FHIR.'}), 502
 
     audit_manager.log_action(
-        user_id='', username=f"client:{claims.get('sub')}", action='OAUTH_FHIR_READ',
+        user_id='', username=_proxy_client_label(claims), action='OAUTH_FHIR_READ',
         resource_type=resource_type, resource_id=resource_id, ip_address=request.remote_addr,
         success=upstream.ok,
     )
@@ -172,7 +327,7 @@ def fhir_proxy_read(resource_type, resource_id):
 
 
 # -----------------------------------------------------------------------
-# ADMIN: register / list / deactivate integration clients
+# ADMIN: Backend Services clients
 # -----------------------------------------------------------------------
 @smart_bp.route('/admin/oauth-clients', methods=['GET'])
 @login_required
@@ -229,3 +384,64 @@ def desactivar_oauth_client(client_id):
     )
     flash('Cliente desactivado.', 'success')
     return redirect(url_for('smart.listar_oauth_clients'))
+
+
+# -----------------------------------------------------------------------
+# ADMIN: Standalone Launch clients
+# -----------------------------------------------------------------------
+@smart_bp.route('/admin/launch-clients', methods=['GET'])
+@login_required
+@require_role('super_admin')
+def listar_launch_clients():
+    manager = OAuthLaunchManager()
+    clients = manager.list_clients()
+    return render_template('launch_clients/listar.html', clients=clients)
+
+
+@smart_bp.route('/admin/launch-clients/crear', methods=['GET', 'POST'])
+@login_required
+@require_role('super_admin')
+def crear_launch_client():
+    if request.method == 'POST':
+        client_name = request.form.get('client_name', '').strip()
+        redirect_uris_raw = request.form.get('redirect_uris', '').strip()
+        allowed_scopes = request.form.getlist('scopes')
+        redirect_uris = [u.strip() for u in redirect_uris_raw.splitlines() if u.strip()]
+
+        if not client_name or not redirect_uris or not allowed_scopes:
+            flash('Debe indicar nombre, al menos un redirect_uri y al menos un scope.', 'danger')
+            return render_template('launch_clients/crear.html', supported_scopes=SUPPORTED_LAUNCH_SCOPES)
+
+        try:
+            manager = OAuthLaunchManager()
+            client_id = manager.register_client(
+                client_name, redirect_uris, allowed_scopes,
+                created_by=session.get('username', 'desconocido'),
+            )
+            audit_manager.log_action(
+                user_id=session.get('user_id', ''), username=session.get('username', ''),
+                action='CREATE_OAUTH_LAUNCH_CLIENT', resource_type='OAuthLaunchClient', resource_id=client_id,
+                details=f"scopes={' '.join(allowed_scopes)}", ip_address=request.remote_addr, success=True,
+            )
+            flash(f'Cliente registrado. client_id: {client_id}', 'success')
+            return redirect(url_for('smart.listar_launch_clients'))
+        except ValueError as ve:
+            flash(str(ve), 'danger')
+            return render_template('launch_clients/crear.html', supported_scopes=SUPPORTED_LAUNCH_SCOPES)
+
+    return render_template('launch_clients/crear.html', supported_scopes=SUPPORTED_LAUNCH_SCOPES)
+
+
+@smart_bp.route('/admin/launch-clients/<client_id>/desactivar', methods=['POST'])
+@login_required
+@require_role('super_admin')
+def desactivar_launch_client(client_id):
+    manager = OAuthLaunchManager()
+    manager.set_active(client_id, False)
+    audit_manager.log_action(
+        user_id=session.get('user_id', ''), username=session.get('username', ''),
+        action='DEACTIVATE_OAUTH_LAUNCH_CLIENT', resource_type='OAuthLaunchClient', resource_id=client_id,
+        ip_address=request.remote_addr, success=True,
+    )
+    flash('Cliente desactivado.', 'success')
+    return redirect(url_for('smart.listar_launch_clients'))

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Autorizar aplicacion{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-shield-lock"></i> Solicitud de autorizacion</h4>
+            </div>
+            <div class="card-body">
+                <p>
+                    La aplicacion <strong>{{ client_name }}</strong> solicita actuar en su nombre
+                    (<strong>{{ session.get('full_name', session.get('username')) }}</strong>,
+                    rol <span class="badge bg-secondary">{{ session.get('role') }}</span>) con acceso a:
+                </p>
+
+                {% if scopes %}
+                <ul class="list-group mb-3">
+                    {% for s in scopes %}
+                    <li class="list-group-item"><i class="bi bi-check-circle text-success"></i> {{ s }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="alert alert-warning">
+                    Ninguno de los accesos solicitados esta autorizado para su rol actual.
+                </div>
+                {% endif %}
+
+                <div class="alert alert-secondary small">
+                    <i class="bi bi-info-circle"></i> Este acceso vence automaticamente en 15 minutos.
+                    Puede revisar y revocar aplicaciones autorizadas contactando al administrador del sistema.
+                </div>
+
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" name="decision" value="deny" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> No autorizar
+                        </button>
+                        <button type="submit" name="decision" value="allow" class="btn btn-primary" {% if not scopes %}disabled{% endif %}>
+                            <i class="bi bi-check-circle"></i> Autorizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

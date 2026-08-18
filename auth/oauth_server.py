@@ -12,16 +12,26 @@ POST. Using authlib.jose directly keeps that flow explicit and easy to
 audit line by line, which matters for a clinical data authorization
 path.
 """
+import base64
+import hashlib
 import time
 import uuid
 from authlib.jose import jwt, JoseError
 from .oauth_keys import load_signing_key, SIGNING_KEY_ID
 from .oauth_client_manager import OAuthClientManager
+from .oauth_launch_manager import OAuthLaunchManager, SCOPE_RESOURCE_TO_RBAC
+from .auth_service import AuthService
 
 ACCESS_TOKEN_TTL_SECONDS = 300  # 5 minutes — short-lived by design; the
 # client is expected to request a fresh token (a cheap, local operation
 # for it) rather than PIRE issuing long-lived bearer tokens for a
 # system-to-system integration.
+
+LAUNCH_ACCESS_TOKEN_TTL_SECONDS = 900  # 15 minutes — a human is behind
+# this one (Standalone Launch), so it is longer-lived than the machine
+# tokens above, but still short: there is no refresh token in this
+# first iteration (see module docstring below), so the user re-consents
+# through the browser when it expires rather than a background renewal.
 
 CLIENT_ASSERTION_TYPE = 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'
 
@@ -118,19 +128,7 @@ def issue_token(issuer_base_url: str, token_endpoint_url: str, grant_type: str,
     denied = requested - allowed
     granted_scope_str = ' '.join(sorted(granted))
 
-    now = int(time.time())
-    access_token_claims = {
-        'iss': issuer_base_url,
-        'sub': client_id,
-        'aud': issuer_base_url + '/fhir-api',
-        'scope': granted_scope_str,
-        'iat': now,
-        'exp': now + ACCESS_TOKEN_TTL_SECONDS,
-        'jti': str(uuid.uuid4()),
-    }
-    signing_key = load_signing_key()
-    header = {'alg': 'RS256', 'kid': SIGNING_KEY_ID}
-    access_token = jwt.encode(header, access_token_claims, signing_key).decode('ascii')
+    access_token = _mint_access_token(issuer_base_url, client_id, granted_scope_str, ttl_seconds=ACCESS_TOKEN_TTL_SECONDS)
 
     response = {
         'access_token': access_token,
@@ -143,6 +141,133 @@ def issue_token(issuer_base_url: str, token_endpoint_url: str, grant_type: str,
         # instead of silently narrowing their request.
         response['scope_denied'] = ' '.join(sorted(denied))
     return response
+
+
+def _mint_access_token(issuer_base_url: str, sub: str, scope: str, ttl_seconds: int,
+                        extra_claims: dict = None) -> str:
+    """Builds and signs the access token JWT PIRE issues for either
+    grant type. Kept in one place so both paths mint tokens the exact
+    same way — the FHIR proxy that later validates them doesn't need to
+    know or care which grant produced a given token."""
+    now = int(time.time())
+    claims = {
+        'iss': issuer_base_url,
+        'sub': sub,
+        'aud': issuer_base_url + '/fhir-api',
+        'scope': scope,
+        'iat': now,
+        'exp': now + ttl_seconds,
+        'jti': str(uuid.uuid4()),
+    }
+    if extra_claims:
+        claims.update(extra_claims)
+    signing_key = load_signing_key()
+    header = {'alg': 'RS256', 'kid': SIGNING_KEY_ID}
+    return jwt.encode(header, claims, signing_key).decode('ascii')
+
+
+# =========================================================================
+# STANDALONE LAUNCH: Authorization Code + PKCE (RFC 6749 §4.1, RFC 7636)
+# -----------------------------------------------------------------------
+# For third-party apps acting on behalf of an already-authenticated PIRE
+# staff member (medico/enfermero/auditor/psicologo/super_admin), not for
+# patients — PIRE has no patient accounts yet (see Roadmap Fase 3,
+# accesibilidad multicanal). No refresh_token is issued in this first
+# iteration: when the 15-minute access token expires, the app repeats
+# the browser redirect and the user re-consents. Adding silent renewal
+# via a refresh token is a reasonable next step, not included here to
+# keep this iteration's surface area (and its security review) bounded.
+# =========================================================================
+
+def verify_pkce(code_verifier: str, code_challenge: str) -> bool:
+    """S256 only (per SMART v2 — 'plain' is intentionally not accepted:
+    a JS-injectable app could leak an unhashed verifier far more easily
+    than the derived challenge)."""
+    if not code_verifier:
+        return False
+    digest = hashlib.sha256(code_verifier.encode('ascii')).digest()
+    computed = base64.urlsafe_b64encode(digest).rstrip(b'=').decode('ascii')
+    return computed == code_challenge
+
+
+def resolve_granted_launch_scope(role: str, requested_scope: str, client_allowed_scopes: str) -> str:
+    """Intersects what the app asked for with what the client is
+    registered to receive, then filters further by what the logged-in
+    user's OWN role is actually allowed to do — a launch client cannot
+    grant an app more than the consenting user already has. Resource
+    types outside the existing RBAC matrix (Practitioner, Condition,
+    etc. — see SCOPE_RESOURCE_TO_RBAC) are allowed for any authenticated
+    staff role, matching how they are already visible in the normal UI
+    to anyone who can read Patient records."""
+    from .oauth_launch_manager import SUPPORTED_LAUNCH_SCOPES
+    auth_service = AuthService()
+
+    requested = set((requested_scope or '').split())
+    allowed_by_client = set(client_allowed_scopes.split())
+    candidate = (requested & allowed_by_client) if requested else allowed_by_client
+
+    granted = []
+    for scope in candidate:
+        if scope not in SUPPORTED_LAUNCH_SCOPES:
+            continue
+        resource_type = scope.split('/', 1)[1].split('.', 1)[0]
+        rbac_resource = SCOPE_RESOURCE_TO_RBAC.get(resource_type)
+        if rbac_resource is None:
+            granted.append(scope)  # not individually gated in RBAC today
+        elif auth_service.has_permission(role, rbac_resource, 'read'):
+            granted.append(scope)
+    return ' '.join(sorted(granted))
+
+
+def issue_authorization_code(client_id: str, redirect_uri: str, scope: str,
+                              code_challenge: str, code_challenge_method: str,
+                              user_id: str, username: str, role: str) -> str:
+    if code_challenge_method != 'S256':
+        raise OAuthError('invalid_request', 'code_challenge_method debe ser S256.')
+    if not code_challenge:
+        raise OAuthError('invalid_request', 'Falta code_challenge (PKCE es obligatorio).')
+
+    launch_manager = OAuthLaunchManager()
+    client = launch_manager.get_client(client_id)
+    if not client or not client['active']:
+        raise OAuthError('invalid_client', 'Cliente desconocido o inactivo.')
+    if redirect_uri not in client['redirect_uris'].split():
+        raise OAuthError('invalid_request', 'redirect_uri no registrado para este cliente.')
+
+    granted_scope = resolve_granted_launch_scope(role, scope, client['allowed_scopes'])
+    if not granted_scope:
+        raise OAuthError('invalid_scope', 'Ningun scope solicitado esta autorizado para este cliente y este usuario.')
+
+    return launch_manager.create_code(
+        client_id=client_id, user_id=user_id, username=username, role=role,
+        redirect_uri=redirect_uri, scope=granted_scope, code_challenge=code_challenge,
+    )
+
+
+def issue_token_from_auth_code(issuer_base_url: str, code: str, redirect_uri: str,
+                                client_id: str, code_verifier: str) -> dict:
+    launch_manager = OAuthLaunchManager()
+    row = launch_manager.consume_code(code)
+    if not row:
+        raise OAuthError('invalid_grant', 'Codigo invalido, expirado, o ya usado.')
+
+    if row['client_id'] != client_id:
+        raise OAuthError('invalid_grant', 'El codigo no fue emitido para este client_id.')
+    if row['redirect_uri'] != redirect_uri:
+        raise OAuthError('invalid_grant', 'redirect_uri no coincide con el usado al autorizar.')
+    if not verify_pkce(code_verifier, row['code_challenge']):
+        raise OAuthError('invalid_grant', 'code_verifier no corresponde al code_challenge original.')
+
+    access_token = _mint_access_token(
+        issuer_base_url, row['user_id'], row['scope'], ttl_seconds=LAUNCH_ACCESS_TOKEN_TTL_SECONDS,
+        extra_claims={'username': row['username'], 'role': row['role'], 'client_id': client_id},
+    )
+    return {
+        'access_token': access_token,
+        'token_type': 'bearer',
+        'expires_in': LAUNCH_ACCESS_TOKEN_TTL_SECONDS,
+        'scope': row['scope'],
+    }
 
 
 def validate_access_token(bearer_token: str) -> dict:
