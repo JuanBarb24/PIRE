@@ -1,0 +1,166 @@
+{# Formulario del anexo Certificado de proceso terapéutico, incluido desde
+   detalle.html dentro de un <div class="collapse">. Recibe el mismo
+   contexto que arma consulta_detalle() en routes.py: paciente, patient_id,
+   consulta, certificado, numero_sesion_preview, fecha_inicio_proceso,
+   edad_actual.
+
+   Solo se puede diligenciar una vez por consulta: si 'certificado' ya
+   existe, se muestra de solo lectura (sin formulario ni firma nueva) — ver
+   nota en routes.py:certificado_proceso_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Descripción general <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <p class="mb-3">
+        {{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}
+        identificado(a) con {{ paciente.tipo_documento or 'documento' }} número {{ paciente.numero_documento or 'No disponible' }},
+        lleva un proceso por psicología desde la fecha
+        {{ fecha_inicio_proceso.strftime('%Y-%m-%d') if fecha_inicio_proceso and fecha_inicio_proceso is not string else (fecha_inicio_proceso or 'no registrada') }}
+        en el Centro de Atención Psicológica de la Institución Universitaria Colegios de Colombia (Colegio de Psicología).
+    </p>
+    <p class="mb-0">
+        A la fecha se han tenido <strong>{{ certificado.numero_sesion if certificado else numero_sesion_preview }}</strong> sesiones
+        <span class="text-muted small">(número de veces que se ha diligenciado este certificado para el paciente)</span>.
+    </p>
+
+    <h6 class="fw-bold text-muted text-uppercase small mt-3 mb-2">Identificación del usuario</h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if certificado %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Durante el proceso de evaluación se ha identificado...', certificado.hallazgos, ancho_completo=True) }}
+        {{ r.campo('Antecedentes', certificado.antecedentes, ancho_completo=True) }}
+        {{ r.campo('Descripción de la problemática', certificado.descripcion_problematica, ancho_completo=True) }}
+        {{ r.campo('Estado actual del caso y justificación de tratamiento', certificado.estado_actual, ancho_completo=True) }}
+        {{ r.campo('Estrategias y resultados de evaluación', certificado.estrategias_resultados, ancho_completo=True) }}
+        {{ r.campo('Conclusiones', certificado.conclusiones, ancho_completo=True) }}
+        {{ r.campo('Recomendaciones y/o sugerencias', certificado.recomendaciones, ancho_completo=True) }}
+        {{ r.campo('Documento expedido a solicitud de', certificado.solicitado_por, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+    {% if certificado.firma_imagen %}
+    <img src="{{ certificado.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ certificado.firmado_por_nombre }}</strong> ({{ certificado.firmado_por_documento }}) el {{ certificado.firmado_en.strftime('%Y-%m-%d %H:%M') if certificado.firmado_en is not string else certificado.firmado_en[:16].replace('T', ' ') }}.</p>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.certificado_proceso_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="hallazgos">Durante el proceso de evaluación se ha identificado...
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Resumen breve de lo identificado en el proceso de evaluación del paciente hasta el momento; sirve de introducción al certificado."></i>
+        </label>
+        <textarea class="form-control" id="hallazgos" name="hallazgos" rows="2" placeholder="Describa los hallazgos identificados durante el proceso">{{ certificado.hallazgos if certificado else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-3">Aspectos del proceso</h6>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="antecedentes">Antecedentes
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="Antecedentes relevantes del paciente relacionados con el motivo del proceso terapéutico."></i>
+            </label>
+            <textarea class="form-control" id="antecedentes" name="antecedentes" rows="3">{{ certificado.antecedentes if certificado else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="descripcion_problematica">Descripción de la problemática
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="Descripción de la problemática que motivó el proceso, tal como se ha entendido durante la atención."></i>
+            </label>
+            <textarea class="form-control" id="descripcion_problematica" name="descripcion_problematica" rows="3">{{ certificado.descripcion_problematica if certificado else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="estado_actual">Estado actual del caso y justificación de tratamiento
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="Cómo se encuentra el caso actualmente y por qué se justifica continuar o iniciar el tratamiento."></i>
+            </label>
+            <textarea class="form-control" id="estado_actual" name="estado_actual" rows="3">{{ certificado.estado_actual if certificado else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="estrategias_resultados">Estrategias y resultados de evaluación
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="Estrategias de evaluación utilizadas y los resultados obtenidos con ellas."></i>
+            </label>
+            <textarea class="form-control" id="estrategias_resultados" name="estrategias_resultados" rows="3">{{ certificado.estrategias_resultados if certificado else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="conclusiones">Conclusiones
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="Conclusiones del profesional a partir del proceso realizado hasta la fecha."></i>
+            </label>
+            <textarea class="form-control" id="conclusiones" name="conclusiones" rows="3">{{ certificado.conclusiones if certificado else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label fw-semibold" for="recomendaciones">Recomendaciones y/o sugerencias
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="Recomendaciones y/o sugerencias para el paciente derivadas del proceso."></i>
+            </label>
+            <textarea class="form-control" id="recomendaciones" name="recomendaciones" rows="3">{{ certificado.recomendaciones if certificado else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="solicitado_por">Documento expedido a solicitud de
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Persona o entidad que solicitó este certificado (por ejemplo, el propio paciente, una EPS, un colegio, etc.)."></i>
+        </label>
+        <input type="text" class="form-control" id="solicitado_por" name="solicitado_por" placeholder="Ej. la propia paciente, EPS X, etc."
+               value="{{ certificado.solicitado_por if certificado else '' }}">
+        <p class="text-muted small mb-0 mt-2">El documento no es válido para un informe pericial y tiene una vigencia de treinta (30) días.</p>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_certificado" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_certificado" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_certificado">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar y firmar
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_certificado', 'firma_imagen_input_certificado', 'firma_limpiar_btn_certificado');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}

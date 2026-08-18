@@ -1,0 +1,42 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Auditoría - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-file-earmark-text"></i> Auditoría de pacientes</h1>
+        <p class="psico-subtitle">Consulte el historial de cambios, registros y eliminaciones realizados sobre un paciente</p>
+    </div>
+</div>
+
+<div class="psico-card">
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-4">
+            <label for="numero_documento" class="form-label fw-bold">Número de documento del paciente</label>
+            <input type="text" class="form-control form-control-lg" id="numero_documento" name="numero_documento"
+                   value="{{ numero_documento }}" placeholder="Ingrese el número de documento" required autofocus>
+            <div class="form-text mt-2">
+                <i class="bi bi-info-circle"></i> Se mostrará el historial completo de auditoría de ese paciente: quién realizó cada acción, cuándo y qué se registró.
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-circle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+            <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-search"></i> Buscar
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

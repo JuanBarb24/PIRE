@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+
+{% block title %}Fill T800 Observation{% endblock %}
+
+{% block content %}
+<style>
+    .measurement-info-box {
+        margin-bottom: 1.5rem;
+    }
+
+    .measurement-info-box .alert {
+        margin-bottom: 0;
+        line-height: 1.5;
+    }
+
+    .notes-block {
+        margin-bottom: 0.5rem;
+    }
+
+    .notes-block textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .capture-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .capture-box {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.75rem;
+        padding: 1rem;
+    }
+
+    .capture-box small {
+        display: block;
+        color: #6c757d;
+        margin-bottom: 0.35rem;
+    }
+
+    .capture-value {
+        font-weight: 600;
+        word-break: break-word;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="mb-5 text-center">⌚ Create Observation – Step 2: T800 Data Entry</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card mb-5 border-success shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Validated Information</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <p class="mb-2 text-muted small">ID</p>
+                    <p class="fs-5 fw-bold mb-0">{{ data.patient_documento }}</p>
+                </div>
+                <div class="col-md-5">
+                    <p class="mb-2 text-muted small">FULL NAME</p>
+                    <p class="fs-5 fw-bold mb-0">{{ data.patient_nombre }}</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="mb-2 text-muted small">DEVICE</p>
+                    <p class="fs-5 fw-bold mb-0">⌚ {{ data.dispositivo }}</p>
+                </div>
+            </div>
+
+            <hr class="my-3">
+
+            <p class="mb-2 text-muted small">MEASUREMENT TYPE</p>
+            <p class="fs-5 fw-bold mb-0">
+                {% if data.tipo_medicion == 'combined_vitals' %}
+                    Combined Vitals
+                {% elif data.tipo_medicion == 'ecg_session' %}
+                    ECG Session
+                {% elif data.tipo_medicion == 'running_manual' %}
+                    Running Summary (Manual)
+                {% else %}
+                    {{ data.tipo_medicion }}
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <form method="POST" id="formT800Observation">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="create_observation">
+        <input type="hidden" name="captureMode" id="captureMode" value="">
+
+        {% if data.tipo_medicion != 'running_manual' %}
+        <div class="card mb-5 shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Live Capture</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info mb-4">
+                    PIRE realizará la captura BLE directamente desde este navegador si el dispositivo y el navegador son compatibles.
+                </div>
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-8">
+                        <div class="d-flex gap-3 flex-wrap">
+                            <button type="button" class="btn btn-primary btn-lg" id="connectButton" disabled>
+                                Start Live Capture
+                            </button>
+                            <button type="button" class="btn btn-outline-danger btn-lg" id="disconnectButton" disabled>
+                                Stop Capture
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="capture-meta">
+                    <div class="capture-box">
+                        <small>Device type</small>
+                        <div class="capture-value" id="deviceType">Detecting...</div>
+                    </div>
+
+                    <div class="capture-box">
+                        <small>Capture mode</small>
+                        <div class="capture-value" id="captureModeLabel">Detecting...</div>
+                    </div>
+
+                    <div class="capture-box">
+                        <small>Status</small>
+                        <div class="capture-value" id="connectionStatus">
+                            Checking compatibility...
+                        </div>
+                    </div>
+
+                    <div class="capture-box">
+                        <small>Last packet</small>
+                        <div class="capture-value">
+                            <code id="lastPacket">-</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-4 mb-0">
+                    Los valores capturados desde el T800 se cargarán automáticamente en este formulario. La observación solo debe guardarse cuando los datos estén completos.
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card mb-5 shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Manual Entry</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info mb-0">
+                    This measurement type is entered manually from the running session summary shown by the device.
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mb-5 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Complementary Information</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <label for="metodo" class="form-label fw-bold">
+                        Measurement Method <span class="text-danger">*</span>
+                    </label>
+                    <select class="form-select form-select-lg" id="metodo" name="metodo" required>
+                        <option value="">-- Select a method --</option>
+                        <option value="Spot measurement">⏱️ Spot measurement</option>
+                        <option value="Manual running summary">🏃 Manual running summary</option>
+                        <option value="Bluetooth wearable measurement">⌚ Bluetooth wearable measurement</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="sitiomedicion" class="form-label fw-bold">
+                        Measurement Site <span class="text-danger">*</span>
+                    </label>
+                    <select class="form-select form-select-lg" id="sitiomedicion" name="sitiomedicion" required>
+                        <option value="">-- Select a site --</option>
+                        <option value="Left wrist">👈 Left wrist</option>
+                        <option value="Right wrist">👉 Right wrist</option>
+                    </select>
+                </div>
+
+                <div class="mb-4 notes-block">
+                    <label for="notas" class="form-label fw-bold">
+                        Additional Notes <span class="text-danger">*</span>
+                    </label>
+                    <textarea
+                        class="form-control"
+                        id="notas"
+                        name="notas"
+                        rows="4"
+                        placeholder="Additional notes about the measurement..."
+                        required
+                    ></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-5 shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Measurement Values</h5>
+            </div>
+            <div class="card-body p-4">
+                {% if data.tipo_medicion == 'combined_vitals' %}
+                <div class="row g-3">
+                    <div class="col-12 measurement-info-box">
+                        <div class="alert alert-info">
+                            Enter the four values captured from the device for the combined measurement: heart rate, oxygen saturation, systolic pressure, and diastolic pressure.
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="hr_bpm" class="form-label fw-bold">
+                            Heart Rate (bpm) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="hr_bpm" name="hr_bpm" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="spo2_percent" class="form-label fw-bold">
+                            Oxygen Saturation (%) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="spo2_percent" name="spo2_percent" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="bp_systolic_mmhg" class="form-label fw-bold">
+                            Systolic BP (mmHg) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="bp_systolic_mmhg" name="bp_systolic_mmhg" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="bp_diastolic_mmhg" class="form-label fw-bold">
+                            Diastolic BP (mmHg) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="bp_diastolic_mmhg" name="bp_diastolic_mmhg" required>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.tipo_medicion == 'ecg_session' %}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="ecg_hr_bpm" class="form-label fw-bold">
+                            ECG Heart Rate (bpm) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="ecg_hr_bpm" name="ecg_hr_bpm" required>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data.tipo_medicion == 'running_manual' %}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="running_time" class="form-label fw-bold">
+                            Running Time (minutes) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" step="0.01" class="form-control form-control-lg" id="running_time" name="running_time" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="avg_hr_bpm" class="form-label fw-bold">
+                            Average Heart Rate (bpm) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="avg_hr_bpm" name="avg_hr_bpm" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="hr_range" class="form-label fw-bold">Heart Rate Range</label>
+                        <input type="text" class="form-control form-control-lg" id="hr_range" name="hr_range" placeholder="e.g. 92-148 bpm">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="calories_kcal" class="form-label fw-bold">
+                            Calories (kcal) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" step="0.01" class="form-control form-control-lg" id="calories_kcal" name="calories_kcal" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="distance_km" class="form-label fw-bold">
+                            Distance (km) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" step="0.01" class="form-control form-control-lg" id="distance_km" name="distance_km" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="steps_total" class="form-label fw-bold">
+                            Steps <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control form-control-lg" id="steps_total" name="steps_total" required>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+                    <a href="{{ url_for('seleccionar_observacion') }}" class="btn btn-outline-secondary btn-lg px-4">
+                        Back to Selection
+                    </a>
+                    <button type="submit" class="btn btn-success btn-lg px-5">
+                        Save Observation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/t800_device_mode.js') }}"></script>
+<script src="{{ url_for('static', filename='js/t800_capture.js') }}"></script>
+{% endblock %}

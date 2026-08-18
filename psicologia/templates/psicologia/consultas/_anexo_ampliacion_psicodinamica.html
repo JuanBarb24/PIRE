@@ -1,0 +1,332 @@
+{# Formulario del anexo Ampliación desde la teoría psicodinámica, incluido
+   desde detalle.html dentro de un <div class="collapse">. Recibe el mismo
+   contexto que arma consulta_detalle() en routes.py: paciente, patient_id,
+   consulta, ampliacion_psicodinamica, edad_actual.
+
+   A diferencia de los demás anexos, este NO pertenece al formato oficial
+   de la historia clínica ni requiere firma del profesional — es opcional,
+   a criterio del profesional supervisor (ver ANEXOS_DISPONIBLES).
+
+   Igual que el resto, solo se puede diligenciar una vez por consulta: si
+   'ampliacion_psicodinamica' ya existe, se muestra de solo lectura — ver
+   nota en routes.py:ampliacion_psicodinamica_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="alert alert-secondary">
+    <i class="bi bi-info-circle"></i>
+    Este anexo <strong>no es obligatorio</strong> ni pertenece al formato oficial de la
+    historia clínica del Colegio de Psicología. Se ofrece como cuerpo adicional, a
+    criterio del profesional supervisor, para profundizar la lectura psicodinámica
+    contemporánea del caso (teoría del apego, mecanismos de defensa, mentalización,
+    organización del carácter y psicología del self) — sin recurrir a categorías del
+    modelo estructural clásico ni a la técnica interpretativa del psicoanálisis
+    freudiano. Puede diligenciarse o dejarse en blanco sin afectar el resto de la
+    historia clínica.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if ampliacion_psicodinamica %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+{% set tipo_apego_labels = {'seguro': 'Seguro', 'ansioso_ambivalente': 'Ansioso-ambivalente', 'evitativo': 'Evitativo', 'desorganizado': 'Desorganizado'} %}
+{% set funcion_reflexiva_labels = {'alto': 'Alto', 'moderado': 'Moderado', 'bajo': 'Bajo', 'ausente': 'Ausente'} %}
+{% set organizacion_caracter_labels = {'obsesivo': 'Obsesivo', 'historico': 'Histérico', 'narcisista': 'Narcisista', 'limite': 'Límite', 'esquizoide': 'Esquizoide', 'dependiente': 'Dependiente', 'depresivo': 'Depresivo', 'otro': 'Otro'} %}
+{% set encuadre_labels = {'apoyo': 'Terapia psicodinámica de apoyo', 'breve': 'Terapia psicodinámica breve'} %}
+{% set mecanismos_labels = {'escision': 'Escisión', 'idealizacion': 'Idealización', 'devaluacion': 'Devaluación', 'identificacion_proyectiva': 'Identificación proyectiva', 'negacion': 'Negación', 'represion': 'Represión', 'aislamiento_afectivo': 'Aislamiento afectivo', 'anulacion': 'Anulación', 'formacion_reactiva': 'Formación reactiva', 'desplazamiento': 'Desplazamiento', 'racionalizacion': 'Racionalización', 'sublimacion': 'Sublimación', 'humor': 'Humor', 'proyeccion': 'Proyección', 'anticipacion': 'Anticipación'} %}
+{% set mecanismos_seleccionados = (ampliacion_psicodinamica.mecanismos_defensa or '').split(',') | select | list %}
+
+<h2 class="psico-section-title">1. Vínculos tempranos, apego y escena familiar</h2>
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Calidad del vínculo con la figura de crianza principal', ampliacion_psicodinamica.vinculo_apego_calidad, ancho_completo=True) }}
+        {{ r.campo('Tipo de apego que se infiere', tipo_apego_labels.get(ampliacion_psicodinamica.tipo_apego, ampliacion_psicodinamica.tipo_apego), ancho_completo=True) }}
+        {{ r.campo('Evidencia que lo sustenta', ampliacion_psicodinamica.tipo_apego_evidencia, ancho_completo=True) }}
+        {{ r.campo('Separaciones, pérdidas o rupturas tempranas significativas', ampliacion_psicodinamica.separaciones_perdidas_tempranas, ancho_completo=True) }}
+        {{ r.campo('Lugar entre hermanos y rivalidad/alianza fraterna', ampliacion_psicodinamica.escena_familiar_hermanos, ancho_completo=True) }}
+        {{ r.campo('Mitos, secretos o guiones familiares relevantes', ampliacion_psicodinamica.escena_familiar_mitos, ancho_completo=True) }}
+        {{ r.campo('Patrones transgeneracionales', ampliacion_psicodinamica.escena_familiar_patrones_transgeneracionales, ancho_completo=True) }}
+    </div>
+</div>
+
+<h2 class="psico-section-title">2. Duelos y pérdidas significativas</h2>
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Pérdidas significativas a lo largo de la vida', ampliacion_psicodinamica.duelos_perdidas_significativas, ancho_completo=True) }}
+        {{ r.campo('Grado de elaboración y manifestaciones de duelo no resuelto', ampliacion_psicodinamica.duelos_elaboracion, ancho_completo=True) }}
+    </div>
+</div>
+
+{% set mecanismos_texto = [] %}
+{% for cod in mecanismos_seleccionados %}
+{% set _ = mecanismos_texto.append(mecanismos_labels.get(cod, cod)) %}
+{% endfor %}
+<h2 class="psico-section-title">3. Mecanismos de defensa</h2>
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Seleccionados', mecanismos_texto | join(', '), ancho_completo=True) }}
+        {{ r.campo('Observaciones', ampliacion_psicodinamica.mecanismos_defensa_observaciones, ancho_completo=True) }}
+    </div>
+</div>
+
+<h2 class="psico-section-title">4. Mentalización y función reflexiva</h2>
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Capacidad para reconocer y nombrar sus propios estados emocionales', ampliacion_psicodinamica.mentalizacion_reconocer_propios, ancho_completo=True) }}
+        {{ r.campo('Capacidad para atribuir estados mentales a los demás', ampliacion_psicodinamica.mentalizacion_atribuir_demas, ancho_completo=True) }}
+        {{ r.campo('Nivel global de función reflexiva estimado', funcion_reflexiva_labels.get(ampliacion_psicodinamica.funcion_reflexiva_nivel, ampliacion_psicodinamica.funcion_reflexiva_nivel), ancho_completo=True) }}
+        {{ r.campo('Justificación clínica', ampliacion_psicodinamica.funcion_reflexiva_justificacion, ancho_completo=True) }}
+    </div>
+</div>
+
+<h2 class="psico-section-title">5. Organización del carácter</h2>
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Hipótesis de organización caracterológica predominante', organizacion_caracter_labels.get(ampliacion_psicodinamica.organizacion_caracter, ampliacion_psicodinamica.organizacion_caracter) ~ (' — ' ~ ampliacion_psicodinamica.organizacion_caracter_otro_texto if ampliacion_psicodinamica.organizacion_caracter == 'otro' and ampliacion_psicodinamica.organizacion_caracter_otro_texto else ''), ancho_completo=True) }}
+        {{ r.campo('Evidencia que sustenta la hipótesis', ampliacion_psicodinamica.organizacion_caracter_evidencia, ancho_completo=True) }}
+    </div>
+</div>
+
+<h2 class="psico-section-title">6. Regulación del self y la autoestima</h2>
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Estabilidad de la autoestima ante la crítica o el fracaso', ampliacion_psicodinamica.self_estabilidad_autoestima, ancho_completo=True) }}
+        {{ r.campo('Necesidad de reconocimiento o admiración externa', ampliacion_psicodinamica.self_necesidad_reconocimiento, ancho_completo=True) }}
+        {{ r.campo('Autorregulación emocional ante la frustración narcisista', ampliacion_psicodinamica.self_autorregulacion_emocional, ancho_completo=True) }}
+    </div>
+</div>
+
+<h2 class="psico-section-title">7. Tipos de resistencia y encuadre terapéutico propuesto</h2>
+<div class="psico-card mb-5">
+    <div class="psico-dato-grid">
+        {{ r.campo('Ello (satisfacción del instinto)', ampliacion_psicodinamica.resistencia_ello_satisfaccion, ancho_completo=True) }}
+        {{ r.campo('Yo (ganancias secundarias de enfermedad)', ampliacion_psicodinamica.resistencia_yo_ganancias, ancho_completo=True) }}
+        {{ r.campo('Ello (necesidad de autocastigo y culpa)', ampliacion_psicodinamica.resistencia_ello_autocastigo, ancho_completo=True) }}
+        {{ r.campo('Encuadre propuesto', encuadre_labels.get(ampliacion_psicodinamica.encuadre_propuesto, ampliacion_psicodinamica.encuadre_propuesto), ancho_completo=True) }}
+        {{ r.campo('Frecuencia propuesta', ampliacion_psicodinamica.frecuencia_propuesta, ancho_completo=True) }}
+        {{ r.campo('Duración estimada del proceso', ampliacion_psicodinamica.duracion_estimada, ancho_completo=True) }}
+    </div>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.ampliacion_psicodinamica_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <h2 class="psico-section-title">1. Vínculos tempranos, apego y escena familiar</h2>
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold small text-uppercase mb-2">1.1 Vínculo primario y apego</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="vinculo_apego_calidad">Calidad del vínculo con la figura de crianza principal durante la primera infancia</label>
+            <textarea class="form-control" id="vinculo_apego_calidad" name="vinculo_apego_calidad" rows="2">{{ ampliacion_psicodinamica.vinculo_apego_calidad if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold d-block">Tipo de apego que se infiere</label>
+            <div class="row g-2">
+                {% for cod, etiqueta in [('seguro', 'Seguro'), ('ansioso_ambivalente', 'Ansioso-ambivalente'), ('evitativo', 'Evitativo'), ('desorganizado', 'Desorganizado')] %}
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tipo_apego" id="tipo_apego_{{ cod }}" value="{{ cod }}"
+                               {% if ampliacion_psicodinamica and ampliacion_psicodinamica.tipo_apego == cod %}checked{% endif %}>
+                        <label class="form-check-label" for="tipo_apego_{{ cod }}">{{ etiqueta }}</label>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="mt-2">
+                <label class="form-label small mb-1" for="tipo_apego_evidencia">Evidencia que lo sustenta</label>
+                <textarea class="form-control" id="tipo_apego_evidencia" name="tipo_apego_evidencia" rows="2">{{ ampliacion_psicodinamica.tipo_apego_evidencia if ampliacion_psicodinamica else '' }}</textarea>
+            </div>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="separaciones_perdidas_tempranas">Separaciones, pérdidas o rupturas tempranas significativas</label>
+            <textarea class="form-control" id="separaciones_perdidas_tempranas" name="separaciones_perdidas_tempranas" rows="2">{{ ampliacion_psicodinamica.separaciones_perdidas_tempranas if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold small text-uppercase mb-2">1.2 Escena familiar</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="escena_familiar_hermanos">Lugar ocupado entre los hermanos y calidad de la rivalidad o alianza fraterna</label>
+            <textarea class="form-control" id="escena_familiar_hermanos" name="escena_familiar_hermanos" rows="2">{{ ampliacion_psicodinamica.escena_familiar_hermanos if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="escena_familiar_mitos">Mitos, secretos o guiones familiares relevantes</label>
+            <textarea class="form-control" id="escena_familiar_mitos" name="escena_familiar_mitos" rows="2">{{ ampliacion_psicodinamica.escena_familiar_mitos if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="escena_familiar_patrones_transgeneracionales">Patrones transgeneracionales que parezcan repetirse en la historia familiar</label>
+            <textarea class="form-control" id="escena_familiar_patrones_transgeneracionales" name="escena_familiar_patrones_transgeneracionales" rows="2">{{ ampliacion_psicodinamica.escena_familiar_patrones_transgeneracionales if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <h2 class="psico-section-title">2. Duelos y pérdidas significativas</h2>
+    <div class="psico-card mb-4">
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="duelos_perdidas_significativas">Pérdidas significativas a lo largo de la vida (personas, vínculos, roles, capacidades)</label>
+            <textarea class="form-control" id="duelos_perdidas_significativas" name="duelos_perdidas_significativas" rows="2">{{ ampliacion_psicodinamica.duelos_perdidas_significativas if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="duelos_elaboracion">Grado de elaboración alcanzado frente a cada pérdida y manifestaciones actuales del duelo no resuelto, si las hay</label>
+            <textarea class="form-control" id="duelos_elaboracion" name="duelos_elaboracion" rows="2">{{ ampliacion_psicodinamica.duelos_elaboracion if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <h2 class="psico-section-title">3. Mecanismos de defensa</h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Jerarquía tomada de la línea de Anna Freud a Vaillant; complementa el eje de estructura del OPD-2. Puede marcar los que apliquen.</p>
+        <div class="row g-2 mb-3">
+            {% for cod, etiqueta in [
+                ('escision', 'Escisión'), ('idealizacion', 'Idealización'), ('devaluacion', 'Devaluación'),
+                ('identificacion_proyectiva', 'Identificación proyectiva'), ('negacion', 'Negación'),
+                ('represion', 'Represión'), ('aislamiento_afectivo', 'Aislamiento afectivo'), ('anulacion', 'Anulación'),
+                ('formacion_reactiva', 'Formación reactiva'), ('desplazamiento', 'Desplazamiento'), ('racionalizacion', 'Racionalización'),
+                ('sublimacion', 'Sublimación'), ('humor', 'Humor'), ('proyeccion', 'Proyección'), ('anticipacion', 'Anticipación'),
+            ] %}
+            <div class="col-md-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="mecanismos_defensa" id="mecanismo_{{ cod }}" value="{{ cod }}"
+                           {% if ampliacion_psicodinamica and cod in (ampliacion_psicodinamica.mecanismos_defensa or '').split(',') %}checked{% endif %}>
+                    <label class="form-check-label" for="mecanismo_{{ cod }}">{{ etiqueta }}</label>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="mecanismos_defensa_observaciones">Observaciones</label>
+            <textarea class="form-control" id="mecanismos_defensa_observaciones" name="mecanismos_defensa_observaciones" rows="2">{{ ampliacion_psicodinamica.mecanismos_defensa_observaciones if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <h2 class="psico-section-title">4. Mentalización y función reflexiva</h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Capacidad del consultante para pensar sus propios estados mentales y los de los demás en términos de creencias, deseos e intenciones (línea de Fonagy).</p>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="mentalizacion_reconocer_propios">Capacidad para reconocer y nombrar sus propios estados emocionales</label>
+            <textarea class="form-control" id="mentalizacion_reconocer_propios" name="mentalizacion_reconocer_propios" rows="2">{{ ampliacion_psicodinamica.mentalizacion_reconocer_propios if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="mentalizacion_atribuir_demas">Capacidad para atribuir estados mentales a los demás y para considerar perspectivas distintas a la propia</label>
+            <textarea class="form-control" id="mentalizacion_atribuir_demas" name="mentalizacion_atribuir_demas" rows="2">{{ ampliacion_psicodinamica.mentalizacion_atribuir_demas if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold d-block">Nivel global de función reflexiva estimado</label>
+            <div class="row g-2">
+                {% for cod, etiqueta in [('alto', 'Alto'), ('moderado', 'Moderado'), ('bajo', 'Bajo'), ('ausente', 'Ausente')] %}
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="funcion_reflexiva_nivel" id="funcion_reflexiva_{{ cod }}" value="{{ cod }}"
+                               {% if ampliacion_psicodinamica and ampliacion_psicodinamica.funcion_reflexiva_nivel == cod %}checked{% endif %}>
+                        <label class="form-check-label" for="funcion_reflexiva_{{ cod }}">{{ etiqueta }}</label>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small mb-1" for="funcion_reflexiva_justificacion">Justificación clínica</label>
+            <textarea class="form-control" id="funcion_reflexiva_justificacion" name="funcion_reflexiva_justificacion" rows="2">{{ ampliacion_psicodinamica.funcion_reflexiva_justificacion if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <h2 class="psico-section-title">5. Organización del carácter</h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Hipótesis de trabajo sobre la organización caracterológica predominante, siguiendo la sistematización de McWilliams; no constituye una etiqueta diagnóstica cerrada.</p>
+        <div class="row g-2 mb-2">
+            {% for cod, etiqueta in [
+                ('obsesivo', 'Obsesivo'), ('historico', 'Histérico'), ('narcisista', 'Narcisista'), ('limite', 'Límite'),
+                ('esquizoide', 'Esquizoide'), ('dependiente', 'Dependiente'), ('depresivo', 'Depresivo'), ('otro', 'Otro'),
+            ] %}
+            <div class="col-md-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="organizacion_caracter" id="organizacion_caracter_{{ cod }}" value="{{ cod }}"
+                           {% if ampliacion_psicodinamica and ampliacion_psicodinamica.organizacion_caracter == cod %}checked{% endif %}>
+                    <label class="form-check-label" for="organizacion_caracter_{{ cod }}">{{ etiqueta }}</label>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label small mb-1" for="organizacion_caracter_otro_texto">Si eligió "Otro", especifique</label>
+            <input type="text" class="form-control" id="organizacion_caracter_otro_texto" name="organizacion_caracter_otro_texto"
+                   value="{{ ampliacion_psicodinamica.organizacion_caracter_otro_texto if ampliacion_psicodinamica else '' }}">
+        </div>
+        <div class="mb-0">
+            <label class="form-label small mb-1" for="organizacion_caracter_evidencia">Evidencia que sustenta la hipótesis</label>
+            <textarea class="form-control" id="organizacion_caracter_evidencia" name="organizacion_caracter_evidencia" rows="2">{{ ampliacion_psicodinamica.organizacion_caracter_evidencia if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <h2 class="psico-section-title">6. Regulación del self y la autoestima</h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Componente tomado de la psicología del self (línea de Kohut); describe la estabilidad del self y la regulación narcisista sin recurrir al modelo estructural clásico (superyó/ideal del yo).</p>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="self_estabilidad_autoestima">Estabilidad de la autoestima ante la crítica o el fracaso</label>
+            <textarea class="form-control" id="self_estabilidad_autoestima" name="self_estabilidad_autoestima" rows="2">{{ ampliacion_psicodinamica.self_estabilidad_autoestima if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="self_necesidad_reconocimiento">Necesidad de reconocimiento o admiración externa y su intensidad</label>
+            <textarea class="form-control" id="self_necesidad_reconocimiento" name="self_necesidad_reconocimiento" rows="2">{{ ampliacion_psicodinamica.self_necesidad_reconocimiento if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="self_autorregulacion_emocional">Capacidad de autorregulación emocional ante la frustración narcisista</label>
+            <textarea class="form-control" id="self_autorregulacion_emocional" name="self_autorregulacion_emocional" rows="2">{{ ampliacion_psicodinamica.self_autorregulacion_emocional if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+    </div>
+
+    <h2 class="psico-section-title">7. Tipos de resistencia y encuadre terapéutico propuesto</h2>
+    <div class="psico-card mb-5">
+        <h6 class="fw-bold small text-uppercase mb-2">Tipos de resistencia</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="resistencia_ello_satisfaccion">Ello (satisfacción del instinto)</label>
+            <textarea class="form-control" id="resistencia_ello_satisfaccion" name="resistencia_ello_satisfaccion" rows="2">{{ ampliacion_psicodinamica.resistencia_ello_satisfaccion if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="resistencia_yo_ganancias">Yo (ganancias secundarias de enfermedad)</label>
+            <textarea class="form-control" id="resistencia_yo_ganancias" name="resistencia_yo_ganancias" rows="2">{{ ampliacion_psicodinamica.resistencia_yo_ganancias if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="resistencia_ello_autocastigo">Ello (necesidad de autocastigo y culpa)</label>
+            <textarea class="form-control" id="resistencia_ello_autocastigo" name="resistencia_ello_autocastigo" rows="2">{{ ampliacion_psicodinamica.resistencia_ello_autocastigo if ampliacion_psicodinamica else '' }}</textarea>
+        </div>
+
+        <h6 class="fw-bold small text-uppercase mb-2 mt-4">Encuadre propuesto</h6>
+        <div class="row g-2 mb-3">
+            {% for cod, etiqueta in [('apoyo', 'Terapia psicodinámica de apoyo'), ('breve', 'Terapia psicodinámica breve')] %}
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="encuadre_propuesto" id="encuadre_{{ cod }}" value="{{ cod }}"
+                           {% if ampliacion_psicodinamica and ampliacion_psicodinamica.encuadre_propuesto == cod %}checked{% endif %}>
+                    <label class="form-check-label" for="encuadre_{{ cod }}">{{ etiqueta }}</label>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label small mb-1" for="frecuencia_propuesta">Frecuencia propuesta</label>
+                <input type="text" class="form-control" id="frecuencia_propuesta" name="frecuencia_propuesta"
+                       value="{{ ampliacion_psicodinamica.frecuencia_propuesta if ampliacion_psicodinamica else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small mb-1" for="duracion_estimada">Duración estimada del proceso</label>
+                <input type="text" class="form-control" id="duracion_estimada" name="duracion_estimada"
+                       value="{{ ampliacion_psicodinamica.duracion_estimada if ampliacion_psicodinamica else '' }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar
+        </button>
+    </div>
+</form>
+{% endif %}

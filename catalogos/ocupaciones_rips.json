@@ -1,0 +1,1562 @@
+[
+  {
+    "codigo_ciuo": "1110",
+    "ocupacion": "Miembros del poder ejecutivo y de los cuerpos legislativos"
+  },
+  {
+    "codigo_ciuo": "1120",
+    "ocupacion": "Personal directivo de la administración pública"
+  },
+  {
+    "codigo_ciuo": "1130",
+    "ocupacion": "Jefes de pequeñas poblaciones"
+  },
+  {
+    "codigo_ciuo": "1141",
+    "ocupacion": "Dirigentes y administradores de partidos políticos"
+  },
+  {
+    "codigo_ciuo": "1142",
+    "ocupacion": "Dirigentes y administradores de organizaciones de empleadores, de trabajadores y de otras de interés socioeconómico"
+  },
+  {
+    "codigo_ciuo": "1143",
+    "ocupacion": "Dirigentes y administradores de organizaciones humanitarias y de otras organizaciones especializadas"
+  },
+  {
+    "codigo_ciuo": "1210",
+    "ocupacion": "Directores generales y gerentes generales de empresa"
+  },
+  {
+    "codigo_ciuo": "1221",
+    "ocupacion": "Directores de departamentos de producción y operaciones, agricultura, caza, silvicultura y pesca"
+  },
+  {
+    "codigo_ciuo": "1222",
+    "ocupacion": "Directores de departamentos de producción y operaciones, industrias manufactureras"
+  },
+  {
+    "codigo_ciuo": "1223",
+    "ocupacion": "Directores de departamentos de producción y operaciones, construcción y obras públicas"
+  },
+  {
+    "codigo_ciuo": "1224",
+    "ocupacion": "Directores de departamentos de producción y operaciones, comercio mayorista y minorista"
+  },
+  {
+    "codigo_ciuo": "1225",
+    "ocupacion": "Directores de departamentos de producción y operaciones, restauración y hostelería"
+  },
+  {
+    "codigo_ciuo": "1226",
+    "ocupacion": "Directores de departamentos de producción y operaciones, transporte, almacenamiento y comunicaciones"
+  },
+  {
+    "codigo_ciuo": "1227",
+    "ocupacion": "Directores de departamentos de producción y operaciones, empresas de intermediación y servicios a empresas"
+  },
+  {
+    "codigo_ciuo": "1228",
+    "ocupacion": "Directores de departamentos de producción y operaciones, servicios de cuidados personales, limpieza y servicios similares"
+  },
+  {
+    "codigo_ciuo": "1229",
+    "ocupacion": "Directores de departamentos de producción y operaciones, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "1231",
+    "ocupacion": "Directores de departamentos financieros y administrativos"
+  },
+  {
+    "codigo_ciuo": "1232",
+    "ocupacion": "Directores de departamentos de personal y de relaciones laborales"
+  },
+  {
+    "codigo_ciuo": "1233",
+    "ocupacion": "Directores de departamentos de ventas y comercialización"
+  },
+  {
+    "codigo_ciuo": "1234",
+    "ocupacion": "Directores de departamentos de publicidad y de relaciones públicas"
+  },
+  {
+    "codigo_ciuo": "1235",
+    "ocupacion": "Directores de departamentos de abastecimiento y distribución"
+  },
+  {
+    "codigo_ciuo": "1236",
+    "ocupacion": "Directores de departamentos de servicios de informática"
+  },
+  {
+    "codigo_ciuo": "1237",
+    "ocupacion": "Directores de departamentos de investigaciones y desarrollo"
+  },
+  {
+    "codigo_ciuo": "1239",
+    "ocupacion": "Otros directores de departamentos, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "1311",
+    "ocupacion": "Gerentes de empresas de agricultura, caza, silvicultura y pesca"
+  },
+  {
+    "codigo_ciuo": "1312",
+    "ocupacion": "Gerentes de industrias manufactureras"
+  },
+  {
+    "codigo_ciuo": "1313",
+    "ocupacion": "Gerentes de empresas de construcción y obras públicas"
+  },
+  {
+    "codigo_ciuo": "1314",
+    "ocupacion": "Gerentes de comercios mayoristas y minoristas"
+  },
+  {
+    "codigo_ciuo": "1315",
+    "ocupacion": "Gerentes de empresas de restauración y hostelería"
+  },
+  {
+    "codigo_ciuo": "1316",
+    "ocupacion": "Gerentes de empresas de transporte, almacenamiento y comunicaciones"
+  },
+  {
+    "codigo_ciuo": "1317",
+    "ocupacion": "Gerentes de empresas de intermediación y servicios a empresas"
+  },
+  {
+    "codigo_ciuo": "1318",
+    "ocupacion": "Gerentes de empresas de servicios de cuidados Personales, limpieza y servicios similares"
+  },
+  {
+    "codigo_ciuo": "1319",
+    "ocupacion": "Gerentes de empresas, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2111",
+    "ocupacion": "Físicos y astrónomos"
+  },
+  {
+    "codigo_ciuo": "2112",
+    "ocupacion": "Meteorólogos"
+  },
+  {
+    "codigo_ciuo": "2113",
+    "ocupacion": "Químicos"
+  },
+  {
+    "codigo_ciuo": "2114",
+    "ocupacion": "Geólogos y geofísicos"
+  },
+  {
+    "codigo_ciuo": "2121",
+    "ocupacion": "Matemáticos y afines"
+  },
+  {
+    "codigo_ciuo": "2122",
+    "ocupacion": "Estadísticos"
+  },
+  {
+    "codigo_ciuo": "2131",
+    "ocupacion": "Creadores y analistas de sistemas informáticos"
+  },
+  {
+    "codigo_ciuo": "2132",
+    "ocupacion": "Programadores informáticos"
+  },
+  {
+    "codigo_ciuo": "2139",
+    "ocupacion": "Profesionales de la informática, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2141",
+    "ocupacion": "Arquitectos, urbanistas e ingenieros de transito"
+  },
+  {
+    "codigo_ciuo": "2142",
+    "ocupacion": "Ingenieros civiles"
+  },
+  {
+    "codigo_ciuo": "2143",
+    "ocupacion": "Ingenieros electricistas"
+  },
+  {
+    "codigo_ciuo": "2144",
+    "ocupacion": "Ingenieros electricistas y de telecomunicaciones"
+  },
+  {
+    "codigo_ciuo": "2145",
+    "ocupacion": "Ingenieros mecánicos"
+  },
+  {
+    "codigo_ciuo": "2146",
+    "ocupacion": "Ingenieros químicos"
+  },
+  {
+    "codigo_ciuo": "2147",
+    "ocupacion": "Ingenieros de minas y metalúrgicos y afines"
+  },
+  {
+    "codigo_ciuo": "2148",
+    "ocupacion": "Cartógrafos y agrimensores"
+  },
+  {
+    "codigo_ciuo": "2149",
+    "ocupacion": "Arquitectos, ingenieros y afines, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2211",
+    "ocupacion": "Biólogos, botánicos, zoólogos y afines"
+  },
+  {
+    "codigo_ciuo": "2212",
+    "ocupacion": "Farmacéuticos, patólogos y afines"
+  },
+  {
+    "codigo_ciuo": "2213",
+    "ocupacion": "Agrónomos y afines"
+  },
+  {
+    "codigo_ciuo": "2221",
+    "ocupacion": "Médicos"
+  },
+  {
+    "codigo_ciuo": "2222",
+    "ocupacion": "Odontólogos"
+  },
+  {
+    "codigo_ciuo": "2223",
+    "ocupacion": "Veterinarios"
+  },
+  {
+    "codigo_ciuo": "2224",
+    "ocupacion": "Farmacéuticos"
+  },
+  {
+    "codigo_ciuo": "2229",
+    "ocupacion": "Médicos y profesionales afines (excepto el personal de enfermería y partera), no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2230",
+    "ocupacion": "Personal de enfermería y partera de nivel superior"
+  },
+  {
+    "codigo_ciuo": "2310",
+    "ocupacion": "Profesores de universidades y otros establecimientos de la enseñanza superior"
+  },
+  {
+    "codigo_ciuo": "2320",
+    "ocupacion": "Profesores de la enseñanza secundaria"
+  },
+  {
+    "codigo_ciuo": "2331",
+    "ocupacion": "Maestros de nivel superior de la enseñanza primaria"
+  },
+  {
+    "codigo_ciuo": "2332",
+    "ocupacion": "Maestros de nivel superior de la enseñanza preescolar"
+  },
+  {
+    "codigo_ciuo": "2340",
+    "ocupacion": "Maestros e instructores de nivel superior de la enseñanza especial"
+  },
+  {
+    "codigo_ciuo": "2351",
+    "ocupacion": "Especialistas en métodos pedagógicos y material didáctico"
+  },
+  {
+    "codigo_ciuo": "2352",
+    "ocupacion": "Inspectores de la enseñanza"
+  },
+  {
+    "codigo_ciuo": "2359",
+    "ocupacion": "Otros profesionales de la enseñanza, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2411",
+    "ocupacion": "Contadores"
+  },
+  {
+    "codigo_ciuo": "2412",
+    "ocupacion": "Especialistas en políticas y servicios de personal y afines"
+  },
+  {
+    "codigo_ciuo": "2419",
+    "ocupacion": "Especialistas en organización y administración de empresas y afines, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2421",
+    "ocupacion": "Abogados"
+  },
+  {
+    "codigo_ciuo": "2422",
+    "ocupacion": "Jueces"
+  },
+  {
+    "codigo_ciuo": "2429",
+    "ocupacion": "Profesionales del derecho, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "2431",
+    "ocupacion": "Archiveros y conservadores de museos"
+  },
+  {
+    "codigo_ciuo": "2432",
+    "ocupacion": "Bibliotecarios, documentalistas y afines"
+  },
+  {
+    "codigo_ciuo": "2441",
+    "ocupacion": "Economistas"
+  },
+  {
+    "codigo_ciuo": "2442",
+    "ocupacion": "Sociólogos, antropólogos y afines"
+  },
+  {
+    "codigo_ciuo": "2443",
+    "ocupacion": "Filósofos, historiadores y especialistas en ciencias políticas"
+  },
+  {
+    "codigo_ciuo": "2444",
+    "ocupacion": "Filólogos, traductores e interpretes"
+  },
+  {
+    "codigo_ciuo": "2445",
+    "ocupacion": "Psicólogos"
+  },
+  {
+    "codigo_ciuo": "2446",
+    "ocupacion": "Profesionales del trabajo social"
+  },
+  {
+    "codigo_ciuo": "2451",
+    "ocupacion": "Autores, periodistas y otros escritores"
+  },
+  {
+    "codigo_ciuo": "2452",
+    "ocupacion": "Escultores, pintores y afines"
+  },
+  {
+    "codigo_ciuo": "2453",
+    "ocupacion": "Compositores, músicos y cantantes"
+  },
+  {
+    "codigo_ciuo": "2454",
+    "ocupacion": "Coreógrafos y bailarines"
+  },
+  {
+    "codigo_ciuo": "2455",
+    "ocupacion": "Actores y directores de cine, radio, teatro, televisión y afines"
+  },
+  {
+    "codigo_ciuo": "2460",
+    "ocupacion": "Sacerdotes de distintas religiones"
+  },
+  {
+    "codigo_ciuo": "3111",
+    "ocupacion": "Técnicos en ciencias físicas y químicas"
+  },
+  {
+    "codigo_ciuo": "3112",
+    "ocupacion": "Técnicos en ingeniería civil"
+  },
+  {
+    "codigo_ciuo": "3113",
+    "ocupacion": "Electrotécnicos"
+  },
+  {
+    "codigo_ciuo": "3114",
+    "ocupacion": "Técnicos en electrónica y telecomunicaciones"
+  },
+  {
+    "codigo_ciuo": "3115",
+    "ocupacion": "Técnicos en mecánica y construcción mecánica"
+  },
+  {
+    "codigo_ciuo": "3116",
+    "ocupacion": "Técnicos en química industrial"
+  },
+  {
+    "codigo_ciuo": "3117",
+    "ocupacion": "Técnicos en ingeniería de minas y metalurgia"
+  },
+  {
+    "codigo_ciuo": "3118",
+    "ocupacion": "Delineantes y dibujantes técnicos"
+  },
+  {
+    "codigo_ciuo": "3119",
+    "ocupacion": "Técnicos en ciencias físicas y químicas y en ingeniería, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "3121",
+    "ocupacion": "Técnicos en programación informática"
+  },
+  {
+    "codigo_ciuo": "3122",
+    "ocupacion": "Técnicos en control de equipos informáticos"
+  },
+  {
+    "codigo_ciuo": "3123",
+    "ocupacion": "Técnicos en control de robots industriales"
+  },
+  {
+    "codigo_ciuo": "3131",
+    "ocupacion": "Fotógrafos y operadores de equipos de grabación de imagen y sonido"
+  },
+  {
+    "codigo_ciuo": "3132",
+    "ocupacion": "Operadores de equipos de radiodifusión, televisión y telecomunicaciones"
+  },
+  {
+    "codigo_ciuo": "3133",
+    "ocupacion": "Operadores de aparatos de diagnostico y tratamiento médicos"
+  },
+  {
+    "codigo_ciuo": "3139",
+    "ocupacion": "Operadores de equipos ópticos y electrónicos, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "3141",
+    "ocupacion": "Oficiales maquinistas"
+  },
+  {
+    "codigo_ciuo": "3142",
+    "ocupacion": "Capitanes, oficiales de cubierta y prácticos"
+  },
+  {
+    "codigo_ciuo": "3143",
+    "ocupacion": "Pilotos de aviación y afines"
+  },
+  {
+    "codigo_ciuo": "3144",
+    "ocupacion": "Controladores de trafico aireo"
+  },
+  {
+    "codigo_ciuo": "3145",
+    "ocupacion": "Técnicos en seguridad aeronáutica"
+  },
+  {
+    "codigo_ciuo": "3151",
+    "ocupacion": "Inspectores de edificios y de prevención e investigación de incendios"
+  },
+  {
+    "codigo_ciuo": "3152",
+    "ocupacion": "Inspectores de seguridad y salud y control de calidad"
+  },
+  {
+    "codigo_ciuo": "3211",
+    "ocupacion": "Técnicos en ciencias biológicas y afines"
+  },
+  {
+    "codigo_ciuo": "3212",
+    "ocupacion": "Técnicos en agronomía, zootecnia y silvicultura"
+  },
+  {
+    "codigo_ciuo": "3213",
+    "ocupacion": "Consejeros agrícolas y forestales"
+  },
+  {
+    "codigo_ciuo": "3221",
+    "ocupacion": "Practicantes y asistentes médicos"
+  },
+  {
+    "codigo_ciuo": "3222",
+    "ocupacion": "Higienistas y otro personal sanitario"
+  },
+  {
+    "codigo_ciuo": "3223",
+    "ocupacion": "Técnicos en dietética y nutrición"
+  },
+  {
+    "codigo_ciuo": "3224",
+    "ocupacion": "Técnicos en optometría y ópticos"
+  },
+  {
+    "codigo_ciuo": "3225",
+    "ocupacion": "Dentistas auxiliares y ayudantes de odontología"
+  },
+  {
+    "codigo_ciuo": "3226",
+    "ocupacion": "Fisioterapeutas y afines"
+  },
+  {
+    "codigo_ciuo": "3227",
+    "ocupacion": "Técnicos y asistentes veterinarios"
+  },
+  {
+    "codigo_ciuo": "3228",
+    "ocupacion": "Técnicos y asistentes farmacéuticos"
+  },
+  {
+    "codigo_ciuo": "3229",
+    "ocupacion": "Profesionales de nivel medio de la medicina moderna y la salud (excepto el personal de enfermería y partera), no clasif"
+  },
+  {
+    "codigo_ciuo": "3231",
+    "ocupacion": "Personal de enfermería de nivel medio"
+  },
+  {
+    "codigo_ciuo": "3232",
+    "ocupacion": "Personal de partera de nivel medio"
+  },
+  {
+    "codigo_ciuo": "3241",
+    "ocupacion": "Practicantes de la medicina tradicional"
+  },
+  {
+    "codigo_ciuo": "3242",
+    "ocupacion": "Curanderos"
+  },
+  {
+    "codigo_ciuo": "3310",
+    "ocupacion": "Maestros de nivel medio de la enseñanza primaria"
+  },
+  {
+    "codigo_ciuo": "3320",
+    "ocupacion": "Maestros de nivel medio de la enseñanza preescolar"
+  },
+  {
+    "codigo_ciuo": "3330",
+    "ocupacion": "Maestros de nivel medio de la enseñanza especial"
+  },
+  {
+    "codigo_ciuo": "3340",
+    "ocupacion": "Otros maestros e instructores de nivel medio"
+  },
+  {
+    "codigo_ciuo": "3411",
+    "ocupacion": "Agentes de bolsa, cambio y otros servicios financieros"
+  },
+  {
+    "codigo_ciuo": "3412",
+    "ocupacion": "Agentes de seguros"
+  },
+  {
+    "codigo_ciuo": "3413",
+    "ocupacion": "Agentes inmobiliarios"
+  },
+  {
+    "codigo_ciuo": "3414",
+    "ocupacion": "Agentes de viajes"
+  },
+  {
+    "codigo_ciuo": "3415",
+    "ocupacion": "Representantes comerciales y técnicos de ventas"
+  },
+  {
+    "codigo_ciuo": "3416",
+    "ocupacion": "Compradores"
+  },
+  {
+    "codigo_ciuo": "3417",
+    "ocupacion": "Tasadores y subastadores"
+  },
+  {
+    "codigo_ciuo": "3419",
+    "ocupacion": "Profesionales de nivel medio en operaciones financieras y comerciales, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "3421",
+    "ocupacion": "Agentes de compras y consignatarios"
+  },
+  {
+    "codigo_ciuo": "3422",
+    "ocupacion": "Declarantes o gestores de aduana"
+  },
+  {
+    "codigo_ciuo": "3423",
+    "ocupacion": "Agentes públicos y privados de colocación y contratistas de mano de obra"
+  },
+  {
+    "codigo_ciuo": "3429",
+    "ocupacion": "Agentes comerciales y corredores, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "3431",
+    "ocupacion": "Profesionales de nivel medio de servicios administrativos y afines"
+  },
+  {
+    "codigo_ciuo": "3432",
+    "ocupacion": "Profesionales de nivel medio del derecho y servicios legales o afines"
+  },
+  {
+    "codigo_ciuo": "3433",
+    "ocupacion": "Tenedores de libros"
+  },
+  {
+    "codigo_ciuo": "3434",
+    "ocupacion": "Profesionales de nivel medio de servicios estadísticos, matemáticos y afines"
+  },
+  {
+    "codigo_ciuo": "3439",
+    "ocupacion": "Profesionales de nivel medio de servicios de administración, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "3441",
+    "ocupacion": "Agentes de aduana e inspectores de fronteras"
+  },
+  {
+    "codigo_ciuo": "3442",
+    "ocupacion": "Funcionarios del fisco"
+  },
+  {
+    "codigo_ciuo": "3443",
+    "ocupacion": "Funcionarios de servicios de seguridad social"
+  },
+  {
+    "codigo_ciuo": "3444",
+    "ocupacion": "Funcionarios de servicios de expedición de licencias y permisos"
+  },
+  {
+    "codigo_ciuo": "3449",
+    "ocupacion": "Agentes de las administraciones públicas de aduanas, impuestos y afines, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "3450",
+    "ocupacion": "Inspectores de policía y detectives"
+  },
+  {
+    "codigo_ciuo": "3460",
+    "ocupacion": "Trabajadores y asistentes sociales de nivel medio"
+  },
+  {
+    "codigo_ciuo": "3471",
+    "ocupacion": "Decoradores y diseñadores"
+  },
+  {
+    "codigo_ciuo": "3472",
+    "ocupacion": "Locutores de radio y televisión y afines"
+  },
+  {
+    "codigo_ciuo": "3473",
+    "ocupacion": "Músicos, cantantes y bailarines callejeros, de cabaret y afines"
+  },
+  {
+    "codigo_ciuo": "3474",
+    "ocupacion": "Payasos, prestidigitadores, acróbatas y afines"
+  },
+  {
+    "codigo_ciuo": "3475",
+    "ocupacion": "Atletas, deportistas y afines"
+  },
+  {
+    "codigo_ciuo": "3480",
+    "ocupacion": "Auxiliares laicos de los cultos"
+  },
+  {
+    "codigo_ciuo": "4111",
+    "ocupacion": "Taquígrafos y mecanógrafos"
+  },
+  {
+    "codigo_ciuo": "4112",
+    "ocupacion": "Operadores de maquinas de tratamiento de textos y afines"
+  },
+  {
+    "codigo_ciuo": "4113",
+    "ocupacion": "Operadores de entrada de datos"
+  },
+  {
+    "codigo_ciuo": "4114",
+    "ocupacion": "Operadores de calculadoras"
+  },
+  {
+    "codigo_ciuo": "4115",
+    "ocupacion": "Secretarios"
+  },
+  {
+    "codigo_ciuo": "4121",
+    "ocupacion": "Empleados de contabilidad y calculo de costos"
+  },
+  {
+    "codigo_ciuo": "4122",
+    "ocupacion": "Empleados de servicios estadísticos y financieros"
+  },
+  {
+    "codigo_ciuo": "4131",
+    "ocupacion": "Empleados de control de abastecimientos inventario"
+  },
+  {
+    "codigo_ciuo": "4132",
+    "ocupacion": "Empleados de servicios de apoyo a la producción"
+  },
+  {
+    "codigo_ciuo": "4133",
+    "ocupacion": "Empleados de servicios de transporte"
+  },
+  {
+    "codigo_ciuo": "4141",
+    "ocupacion": "Empleados de bibliotecas y archivos"
+  },
+  {
+    "codigo_ciuo": "4142",
+    "ocupacion": "Empleados de servicios de correos"
+  },
+  {
+    "codigo_ciuo": "4143",
+    "ocupacion": "Codificadores de datos, correctores de pruebas de imprenta y afines"
+  },
+  {
+    "codigo_ciuo": "4144",
+    "ocupacion": "Escribientes públicos y afines"
+  },
+  {
+    "codigo_ciuo": "4190",
+    "ocupacion": "Otros oficinistas"
+  },
+  {
+    "codigo_ciuo": "4211",
+    "ocupacion": "Cajeros y expendedores de billetes"
+  },
+  {
+    "codigo_ciuo": "4212",
+    "ocupacion": "Pagadores y cobradores de ventanilla y taquilleros"
+  },
+  {
+    "codigo_ciuo": "4213",
+    "ocupacion": "Receptores de apuestas y afines"
+  },
+  {
+    "codigo_ciuo": "4214",
+    "ocupacion": "Prestamistas"
+  },
+  {
+    "codigo_ciuo": "4215",
+    "ocupacion": "Cobradores y afines"
+  },
+  {
+    "codigo_ciuo": "4221",
+    "ocupacion": "Empleados de agencias de viajes"
+  },
+  {
+    "codigo_ciuo": "4222",
+    "ocupacion": "Recepcionistas y empleados de informaciones"
+  },
+  {
+    "codigo_ciuo": "4223",
+    "ocupacion": "Telefonistas"
+  },
+  {
+    "codigo_ciuo": "5111",
+    "ocupacion": "Camareros y azafatas"
+  },
+  {
+    "codigo_ciuo": "5112",
+    "ocupacion": "Revisores, guardas y cobradores de los transportes públicos"
+  },
+  {
+    "codigo_ciuo": "5113",
+    "ocupacion": "Guías"
+  },
+  {
+    "codigo_ciuo": "5121",
+    "ocupacion": "Ecsnomos, mayordomos y afines"
+  },
+  {
+    "codigo_ciuo": "5122",
+    "ocupacion": "Cocineros"
+  },
+  {
+    "codigo_ciuo": "5123",
+    "ocupacion": "Camareros y taberneros"
+  },
+  {
+    "codigo_ciuo": "5131",
+    "ocupacion": "Niñeras y celadoras infantiles"
+  },
+  {
+    "codigo_ciuo": "5132",
+    "ocupacion": "Ayudantes de enfermería en instituciones"
+  },
+  {
+    "codigo_ciuo": "5133",
+    "ocupacion": "Ayudantes de enfermería a domicilio"
+  },
+  {
+    "codigo_ciuo": "5139",
+    "ocupacion": "Trabajadores de los cuidados personales y afines, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "5141",
+    "ocupacion": "Peluqueros, especialistas en tratamientos de belleza y afines"
+  },
+  {
+    "codigo_ciuo": "5142",
+    "ocupacion": "Acompañantes y ayudas de cámara"
+  },
+  {
+    "codigo_ciuo": "5143",
+    "ocupacion": "Personal de pompas fúnebres y embalsamadores"
+  },
+  {
+    "codigo_ciuo": "5149",
+    "ocupacion": "Otros trabajadores de servicios personales a particulares. no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "5151",
+    "ocupacion": "Astrólogos y afines"
+  },
+  {
+    "codigo_ciuo": "5152",
+    "ocupacion": "Adivinadores, quirománticos y afines"
+  },
+  {
+    "codigo_ciuo": "5161",
+    "ocupacion": "Bomberos"
+  },
+  {
+    "codigo_ciuo": "5162",
+    "ocupacion": "Policías"
+  },
+  {
+    "codigo_ciuo": "5163",
+    "ocupacion": "Guardianes de prisión"
+  },
+  {
+    "codigo_ciuo": "5169",
+    "ocupacion": "Personal de los servicios de protección y seguridad, no clasificado bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "5210",
+    "ocupacion": "Modelos de modas, arte y publicidad"
+  },
+  {
+    "codigo_ciuo": "5220",
+    "ocupacion": "Vendedores y demostradores de tiendas y almacenes"
+  },
+  {
+    "codigo_ciuo": "5230",
+    "ocupacion": "Vendedores de quioscos y de puestos de mercado"
+  },
+  {
+    "codigo_ciuo": "6111",
+    "ocupacion": "Agricultores y trabajadores calificados de cultivos extensivos"
+  },
+  {
+    "codigo_ciuo": "6112",
+    "ocupacion": "Agricultores y trabajadores calificados de plantaciones de arboles y arbustos"
+  },
+  {
+    "codigo_ciuo": "6113",
+    "ocupacion": "Agricultores y trabajadores calificados de huertas, invernaderos, viveros y jardines"
+  },
+  {
+    "codigo_ciuo": "6114",
+    "ocupacion": "Agricultores y trabajadores calificados de cultivos mixtos"
+  },
+  {
+    "codigo_ciuo": "6121",
+    "ocupacion": "Criadores de ganado y otros animales domésticos, productores de leche y sus derivados"
+  },
+  {
+    "codigo_ciuo": "6122",
+    "ocupacion": "Avicultores y trabajadores calificados de la avicultura"
+  },
+  {
+    "codigo_ciuo": "6123",
+    "ocupacion": "Apicultores y sericicultores y trabajadores calificados de la apicultura y la sericicultura"
+  },
+  {
+    "codigo_ciuo": "6124",
+    "ocupacion": "Criadores y trabajadores calificados de la cría de animales domésticos diversos"
+  },
+  {
+    "codigo_ciuo": "6129",
+    "ocupacion": "Criadores y trabajadores pecuarios calificados de la cría de animales para el mercado y afines, no clasificados bajo otra"
+  },
+  {
+    "codigo_ciuo": "6130",
+    "ocupacion": "Productores y trabajadores agropecuarios calificados cuya producción se destina al mercado"
+  },
+  {
+    "codigo_ciuo": "6141",
+    "ocupacion": "Taladores y otros trabajadores forestales"
+  },
+  {
+    "codigo_ciuo": "6142",
+    "ocupacion": "Carboneros de carbón vegetal y afines"
+  },
+  {
+    "codigo_ciuo": "6151",
+    "ocupacion": "Criadores de especies acuáticas"
+  },
+  {
+    "codigo_ciuo": "6152",
+    "ocupacion": "Pescadores de agua dulce y en aguas costeras"
+  },
+  {
+    "codigo_ciuo": "6153",
+    "ocupacion": "Pescadores de alta mar"
+  },
+  {
+    "codigo_ciuo": "6154",
+    "ocupacion": "Cazadores y tramperos"
+  },
+  {
+    "codigo_ciuo": "6210",
+    "ocupacion": "Trabajadores agropecuarios y pesqueros de subsistencia"
+  },
+  {
+    "codigo_ciuo": "7111",
+    "ocupacion": "Mineros y canteros"
+  },
+  {
+    "codigo_ciuo": "7112",
+    "ocupacion": "Pegadores"
+  },
+  {
+    "codigo_ciuo": "7113",
+    "ocupacion": "Tronzadores, labrantes y grabadores de piedra"
+  },
+  {
+    "codigo_ciuo": "7121",
+    "ocupacion": "Constructores con técnicas y materiales tradicionales"
+  },
+  {
+    "codigo_ciuo": "7122",
+    "ocupacion": "Albañiles y mamposteros"
+  },
+  {
+    "codigo_ciuo": "7123",
+    "ocupacion": "Operarios en cemento armado, enfoscadores y afines"
+  },
+  {
+    "codigo_ciuo": "7124",
+    "ocupacion": "Carpinteros de armar y de blanco"
+  },
+  {
+    "codigo_ciuo": "7129",
+    "ocupacion": "Oficiales y operarios de la construcción (obra gruesa) y afines, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "7131",
+    "ocupacion": "Techadores"
+  },
+  {
+    "codigo_ciuo": "7132",
+    "ocupacion": "Parqueteros y colocadores de suelos"
+  },
+  {
+    "codigo_ciuo": "7133",
+    "ocupacion": "Revocadores"
+  },
+  {
+    "codigo_ciuo": "7134",
+    "ocupacion": "Instaladores de material aislante y de insonorización"
+  },
+  {
+    "codigo_ciuo": "7135",
+    "ocupacion": "Cristaleros"
+  },
+  {
+    "codigo_ciuo": "7136",
+    "ocupacion": "Fontaneros e instaladores de tuberías"
+  },
+  {
+    "codigo_ciuo": "7137",
+    "ocupacion": "Electricistas de obras y afines"
+  },
+  {
+    "codigo_ciuo": "7141",
+    "ocupacion": "Pintores y empapeladores"
+  },
+  {
+    "codigo_ciuo": "7142",
+    "ocupacion": "Barnizadores y afines"
+  },
+  {
+    "codigo_ciuo": "7143",
+    "ocupacion": "Limpiadores de fachadas y deshollinadores"
+  },
+  {
+    "codigo_ciuo": "7211",
+    "ocupacion": "Moldeadores y macheros"
+  },
+  {
+    "codigo_ciuo": "7212",
+    "ocupacion": "Soldadores y oxicortadores"
+  },
+  {
+    "codigo_ciuo": "7213",
+    "ocupacion": "Chapistas y caldereros"
+  },
+  {
+    "codigo_ciuo": "7214",
+    "ocupacion": "Montadores de estructuras metálicas"
+  },
+  {
+    "codigo_ciuo": "7215",
+    "ocupacion": "Aparejadores y empalmadores de cables"
+  },
+  {
+    "codigo_ciuo": "7216",
+    "ocupacion": "Buzos"
+  },
+  {
+    "codigo_ciuo": "7221",
+    "ocupacion": "Herreros y forjadores"
+  },
+  {
+    "codigo_ciuo": "7222",
+    "ocupacion": "Herramentistas y afines"
+  },
+  {
+    "codigo_ciuo": "7223",
+    "ocupacion": "Reguladores y reguladores-operadores de maquinas herramientas"
+  },
+  {
+    "codigo_ciuo": "7224",
+    "ocupacion": "Pulidores de metales y afiladores de herramientas"
+  },
+  {
+    "codigo_ciuo": "7231",
+    "ocupacion": "Mecánicos y ajustadores de vehículos de motor"
+  },
+  {
+    "codigo_ciuo": "7232",
+    "ocupacion": "Mecánicos y ajustadores de motores de avión"
+  },
+  {
+    "codigo_ciuo": "7233",
+    "ocupacion": "Mecánicos y ajustadores de maquinas agrícolas e industriales"
+  },
+  {
+    "codigo_ciuo": "7241",
+    "ocupacion": "Mecánicos y ajustadores electricistas"
+  },
+  {
+    "codigo_ciuo": "7242",
+    "ocupacion": "Ajustadores electricistas"
+  },
+  {
+    "codigo_ciuo": "7243",
+    "ocupacion": "Mecánicos y reparadores de aparatos electrónicos"
+  },
+  {
+    "codigo_ciuo": "7244",
+    "ocupacion": "Instaladores y reparadores de telégrafos y teléfonos"
+  },
+  {
+    "codigo_ciuo": "7245",
+    "ocupacion": "Instaladores y reparadores de líneas eléctricas"
+  },
+  {
+    "codigo_ciuo": "7311",
+    "ocupacion": "Mecánicos y reparadores de instrumentos de precisión"
+  },
+  {
+    "codigo_ciuo": "7312",
+    "ocupacion": "Constructores y afinadores de instrumentos musicales"
+  },
+  {
+    "codigo_ciuo": "7313",
+    "ocupacion": "Joyeros, orfebres y plateros"
+  },
+  {
+    "codigo_ciuo": "7321",
+    "ocupacion": "Alfareros y afines (barro, arcilla y abrasivos)"
+  },
+  {
+    "codigo_ciuo": "7322",
+    "ocupacion": "Sopladores, modeladores, laminadores, cortadores y pulidores de vidrio"
+  },
+  {
+    "codigo_ciuo": "7323",
+    "ocupacion": "Grabadores de vidrio"
+  },
+  {
+    "codigo_ciuo": "7324",
+    "ocupacion": "Pintores decoradores de vidrio, cerámica y otros materiales"
+  },
+  {
+    "codigo_ciuo": "7331",
+    "ocupacion": "Artesanos de la madera y materiales similares"
+  },
+  {
+    "codigo_ciuo": "7332",
+    "ocupacion": "Artesanos de los tejidos, el cuero y materiales similares"
+  },
+  {
+    "codigo_ciuo": "7341",
+    "ocupacion": "Cajistas, tipógrafos y afines"
+  },
+  {
+    "codigo_ciuo": "7342",
+    "ocupacion": "Estereotipistas y galvanotipistas"
+  },
+  {
+    "codigo_ciuo": "7343",
+    "ocupacion": "Grabadores de imprenta y fotograbadores"
+  },
+  {
+    "codigo_ciuo": "7344",
+    "ocupacion": "Operarios de la fotografía y afines"
+  },
+  {
+    "codigo_ciuo": "7345",
+    "ocupacion": "Encuadernadores y afines"
+  },
+  {
+    "codigo_ciuo": "7346",
+    "ocupacion": "Impresores de serigrafía y estampadores a la plancha y en textiles"
+  },
+  {
+    "codigo_ciuo": "7411",
+    "ocupacion": "Carniceros, pescaderos y afines"
+  },
+  {
+    "codigo_ciuo": "7412",
+    "ocupacion": "Panaderos, pasteleros y confiteros"
+  },
+  {
+    "codigo_ciuo": "7413",
+    "ocupacion": "Operarios de la elaboración de productos lácteos"
+  },
+  {
+    "codigo_ciuo": "7414",
+    "ocupacion": "Operarios de la conservación de frutas. legumbres, verduras y afines"
+  },
+  {
+    "codigo_ciuo": "7415",
+    "ocupacion": "Catadores y clasificadores de alimentos y bebidas"
+  },
+  {
+    "codigo_ciuo": "7416",
+    "ocupacion": "Preparadores y elaboradores de tabaco y sus productos"
+  },
+  {
+    "codigo_ciuo": "7421",
+    "ocupacion": "Operarios del tratamiento de la madera"
+  },
+  {
+    "codigo_ciuo": "7422",
+    "ocupacion": "Ebanistas y afines"
+  },
+  {
+    "codigo_ciuo": "7423",
+    "ocupacion": "Reguladores y reguladores-operadores de maquinas de labrar madera"
+  },
+  {
+    "codigo_ciuo": "7424",
+    "ocupacion": "Cesteros, bruceros y afines"
+  },
+  {
+    "codigo_ciuo": "7431",
+    "ocupacion": "Preparadores de fibras"
+  },
+  {
+    "codigo_ciuo": "7432",
+    "ocupacion": "Tejedores con telares o de tejidos de punto afines"
+  },
+  {
+    "codigo_ciuo": "7433",
+    "ocupacion": "Sastres, modistos y sombrereros"
+  },
+  {
+    "codigo_ciuo": "7434",
+    "ocupacion": "Peleteros y afines"
+  },
+  {
+    "codigo_ciuo": "7435",
+    "ocupacion": "Patronistas y cortadores de tela, cuero y afine"
+  },
+  {
+    "codigo_ciuo": "7436",
+    "ocupacion": "Costureros, bordadores y afines"
+  },
+  {
+    "codigo_ciuo": "7437",
+    "ocupacion": "Tapiceros, colchoneros y afines"
+  },
+  {
+    "codigo_ciuo": "7441",
+    "ocupacion": "Apelambradores, pellejeros y curtidores"
+  },
+  {
+    "codigo_ciuo": "7442",
+    "ocupacion": "Zapateros y afines"
+  },
+  {
+    "codigo_ciuo": "8111",
+    "ocupacion": "Operadores de instalaciones mineras"
+  },
+  {
+    "codigo_ciuo": "8112",
+    "ocupacion": "Operadores de instalaciones de procesamiento de minerales y rocas"
+  },
+  {
+    "codigo_ciuo": "8113",
+    "ocupacion": "Perforadores y sondistas de pozos y afines"
+  },
+  {
+    "codigo_ciuo": "8121",
+    "ocupacion": "Operadores de hornos de minerales y de hornos de primera fusión de metales"
+  },
+  {
+    "codigo_ciuo": "8122",
+    "ocupacion": "Operadores de hornos de segunda fusión, maquinas de colar y moldear metales y trenes de laminación"
+  },
+  {
+    "codigo_ciuo": "8123",
+    "ocupacion": "Operadores de instalaciones de tratamiento térmico de metales"
+  },
+  {
+    "codigo_ciuo": "8124",
+    "ocupacion": "Operadores de maquinas trefiladoras y estiradoras de metales"
+  },
+  {
+    "codigo_ciuo": "8131",
+    "ocupacion": "Operadores de hornos de vidriería y cerámica y operadores de maquinas afines"
+  },
+  {
+    "codigo_ciuo": "8139",
+    "ocupacion": "Operadores de instalaciones de vidriería, cerámica y afines, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "8141",
+    "ocupacion": "Operadores de instalaciones de procesamiento de la madera"
+  },
+  {
+    "codigo_ciuo": "8142",
+    "ocupacion": "Operadores de instalaciones para la preparación de pasta para papel"
+  },
+  {
+    "codigo_ciuo": "8143",
+    "ocupacion": "Operadores de instalaciones para la fabricación de papel"
+  },
+  {
+    "codigo_ciuo": "8151",
+    "ocupacion": "Operadores de instalaciones quebrantadoras, trituradoras y mezcladoras de sustancias químicas"
+  },
+  {
+    "codigo_ciuo": "8152",
+    "ocupacion": "Operadores de instalaciones de tratamiento químico térmico"
+  },
+  {
+    "codigo_ciuo": "8153",
+    "ocupacion": "Operadores de equipos de filtración y separación de sustancias químicas"
+  },
+  {
+    "codigo_ciuo": "8154",
+    "ocupacion": "Operadores de equipos de destilación y de reacción química (excepto petróleo y gas natural)"
+  },
+  {
+    "codigo_ciuo": "8155",
+    "ocupacion": "Operadores de instalaciones de refinación de petróleo y gas natural"
+  },
+  {
+    "codigo_ciuo": "8159",
+    "ocupacion": "Operadores de instalaciones de tratamientos químicos. no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "8161",
+    "ocupacion": "Operadores de instalaciones de producción de energía"
+  },
+  {
+    "codigo_ciuo": "8162",
+    "ocupacion": "Operadores de maquinas de vapor y calderas"
+  },
+  {
+    "codigo_ciuo": "8163",
+    "ocupacion": "Operadores de incineradores, instalaciones de tratamiento de agua y afines"
+  },
+  {
+    "codigo_ciuo": "8171",
+    "ocupacion": "Operadores de cadenas de montaje automatizadas"
+  },
+  {
+    "codigo_ciuo": "8172",
+    "ocupacion": "Operadores de robots industriales"
+  },
+  {
+    "codigo_ciuo": "8211",
+    "ocupacion": "Operadores de maquinas herramientas"
+  },
+  {
+    "codigo_ciuo": "8212",
+    "ocupacion": "Operadores de maquinas para fabricar cemento y otros productos minerales"
+  },
+  {
+    "codigo_ciuo": "8221",
+    "ocupacion": "Operadores de maquinas para fabricar productos farmacéuticos y cosméticos"
+  },
+  {
+    "codigo_ciuo": "8222",
+    "ocupacion": "Operadores de maquinas para fabricar municiones y explosivos"
+  },
+  {
+    "codigo_ciuo": "8223",
+    "ocupacion": "Operadores de maquinas pulidoras, galvanizadoras y recubridoras de metales"
+  },
+  {
+    "codigo_ciuo": "8224",
+    "ocupacion": "Operadores de maquinas para fabricar accesorios fotográficos"
+  },
+  {
+    "codigo_ciuo": "8229",
+    "ocupacion": "Operadores de maquinas para fabricar productos químicos, no clasificados bajo otros epígrafes"
+  },
+  {
+    "codigo_ciuo": "8231",
+    "ocupacion": "Operadores de maquinas para fabricar productos de caucho"
+  },
+  {
+    "codigo_ciuo": "8232",
+    "ocupacion": "Operadores de maquinas para fabricar productos de material plástico"
+  },
+  {
+    "codigo_ciuo": "8240",
+    "ocupacion": "Operadores de maquinas para fabricar productos de madera"
+  },
+  {
+    "codigo_ciuo": "8251",
+    "ocupacion": "Operadores de maquinas de imprenta"
+  },
+  {
+    "codigo_ciuo": "8252",
+    "ocupacion": "Operadores de maquinas de encuadernación"
+  },
+  {
+    "codigo_ciuo": "8253",
+    "ocupacion": "Operadores de maquinas para fabricar productos de papel"
+  },
+  {
+    "codigo_ciuo": "8261",
+    "ocupacion": "Operadores de maquinas de preparación de fibras, hilado y devanado"
+  },
+  {
+    "codigo_ciuo": "8262",
+    "ocupacion": "Operadores de telares y otras maquinas tejedoras"
+  },
+  {
+    "codigo_ciuo": "8263",
+    "ocupacion": "Operadores de maquinas para coser"
+  },
+  {
+    "codigo_ciuo": "8264",
+    "ocupacion": "Operadores de maquinas de blanqueo, tejido y tintura"
+  },
+  {
+    "codigo_ciuo": "8265",
+    "ocupacion": "Operadores de maquinas de tratamiento de pieles y cueros"
+  },
+  {
+    "codigo_ciuo": "8266",
+    "ocupacion": "Operadores de maquinas para la fabricación de calzado y afines"
+  },
+  {
+    "codigo_ciuo": "8269",
+    "ocupacion": "Operadores de maquinas para fabricar productos textiles y artículos de piel y cuero, no clasificados bajo otros epígrafe"
+  },
+  {
+    "codigo_ciuo": "8271",
+    "ocupacion": "Operadores de maquinas para elaborar carne, pescado y mariscos"
+  },
+  {
+    "codigo_ciuo": "8272",
+    "ocupacion": "Operadores de maquinas para elaborar productos lácteos"
+  },
+  {
+    "codigo_ciuo": "8273",
+    "ocupacion": "Operadores de maquinas para moler cereales y especias"
+  },
+  {
+    "codigo_ciuo": "8274",
+    "ocupacion": "Operadores de maquinas para elaborar cereales, productos de panadería y repostería y artículos de chocolate"
+  },
+  {
+    "codigo_ciuo": "8275",
+    "ocupacion": "Operadores de maquinas para elaborar frutos húmedos y secos y hortalizas"
+  },
+  {
+    "codigo_ciuo": "8276",
+    "ocupacion": "Operadores de maquinas para fabricar azúcares"
+  },
+  {
+    "codigo_ciuo": "8277",
+    "ocupacion": "Operadores de maquinas para elaborar ti, café y cacao"
+  },
+  {
+    "codigo_ciuo": "8278",
+    "ocupacion": "Operadores de maquinas para elaborar cerveza, vinos y otras bebidas"
+  },
+  {
+    "codigo_ciuo": "8279",
+    "ocupacion": "Operadores de maquinas para elaborar productos del tabaco"
+  },
+  {
+    "codigo_ciuo": "8281",
+    "ocupacion": "Montadores de mecanismos y elementos mecánicos de maquinas"
+  },
+  {
+    "codigo_ciuo": "8282",
+    "ocupacion": "Montadores de equipos eléctricos"
+  },
+  {
+    "codigo_ciuo": "8283",
+    "ocupacion": "Montadores de equipos electrónicos"
+  },
+  {
+    "codigo_ciuo": "8284",
+    "ocupacion": "Montadores de productos metálicos, de caucho y de material plástico"
+  },
+  {
+    "codigo_ciuo": "8285",
+    "ocupacion": "Montadores de productos de madera y de materiales afines"
+  },
+  {
+    "codigo_ciuo": "8286",
+    "ocupacion": "Montadores de productos de cartón, textiles y materiales afines"
+  },
+  {
+    "codigo_ciuo": "8290",
+    "ocupacion": "Otros operadores de maquinas y montadores"
+  },
+  {
+    "codigo_ciuo": "8311",
+    "ocupacion": "Maquinistas de locomotoras"
+  },
+  {
+    "codigo_ciuo": "8312",
+    "ocupacion": "Guardafrenos, guardagujas y agentes de maniobras"
+  },
+  {
+    "codigo_ciuo": "8321",
+    "ocupacion": "Conductores de motocicletas"
+  },
+  {
+    "codigo_ciuo": "8322",
+    "ocupacion": "Conductores de automóviles, taxis y camionetas"
+  },
+  {
+    "codigo_ciuo": "8323",
+    "ocupacion": "Conductores de autobuses y tranvías"
+  },
+  {
+    "codigo_ciuo": "8324",
+    "ocupacion": "Conductores de camiones pesados"
+  },
+  {
+    "codigo_ciuo": "8331",
+    "ocupacion": "Operadores de maquinaria agrícola y forestal motorizada"
+  },
+  {
+    "codigo_ciuo": "8332",
+    "ocupacion": "Operadores de maquinas de movimiento de tierras y afines"
+  },
+  {
+    "codigo_ciuo": "8333",
+    "ocupacion": "Operadores de grúas, de aparatos elevadores y afines"
+  },
+  {
+    "codigo_ciuo": "8334",
+    "ocupacion": "Operadores de carretillas elevadoras"
+  },
+  {
+    "codigo_ciuo": "8340",
+    "ocupacion": "Marineros de cubierta y afines"
+  },
+  {
+    "codigo_ciuo": "9111",
+    "ocupacion": "Vendedores ambulantes de productos comestibles"
+  },
+  {
+    "codigo_ciuo": "9112",
+    "ocupacion": "Vendedores ambulantes de productos no comestibles"
+  },
+  {
+    "codigo_ciuo": "9113",
+    "ocupacion": "Vendedores a domicilio y por teléfono"
+  },
+  {
+    "codigo_ciuo": "9120",
+    "ocupacion": "Limpiabotas y otros trabajadores callejeros"
+  },
+  {
+    "codigo_ciuo": "9131",
+    "ocupacion": "Personal doméstico"
+  },
+  {
+    "codigo_ciuo": "9132",
+    "ocupacion": "Limpiadores de oficinas, hoteles y otros establecimientos"
+  },
+  {
+    "codigo_ciuo": "9133",
+    "ocupacion": "Lavanderos y planchadores manuales"
+  },
+  {
+    "codigo_ciuo": "9141",
+    "ocupacion": "Conserjes"
+  },
+  {
+    "codigo_ciuo": "9142",
+    "ocupacion": "Lavadores de vehículos, ventanas y afines"
+  },
+  {
+    "codigo_ciuo": "9151",
+    "ocupacion": "Mensajeros, porteadores y repartidores"
+  },
+  {
+    "codigo_ciuo": "9152",
+    "ocupacion": "Porteros y guardianes y afines"
+  },
+  {
+    "codigo_ciuo": "9153",
+    "ocupacion": "Recolectores de dinero en aparatos de venta automática, lectores de medidores y afines"
+  },
+  {
+    "codigo_ciuo": "9161",
+    "ocupacion": "Recolectores de basura"
+  },
+  {
+    "codigo_ciuo": "9162",
+    "ocupacion": "Barrenderos y afines"
+  },
+  {
+    "codigo_ciuo": "9211",
+    "ocupacion": "Mozos de labranza y peones agropecuarios"
+  },
+  {
+    "codigo_ciuo": "9212",
+    "ocupacion": "Peones forestales"
+  },
+  {
+    "codigo_ciuo": "9213",
+    "ocupacion": "Peones de la pesca, la caza y la trampa"
+  },
+  {
+    "codigo_ciuo": "9311",
+    "ocupacion": "Peones de minas y canteras"
+  },
+  {
+    "codigo_ciuo": "9312",
+    "ocupacion": "Peones de obras públicas y mantenimiento: carreteras, presas y obras similares"
+  },
+  {
+    "codigo_ciuo": "9313",
+    "ocupacion": "Peones de la construcción de edificios"
+  },
+  {
+    "codigo_ciuo": "9321",
+    "ocupacion": "Peones de montaje"
+  },
+  {
+    "codigo_ciuo": "9322",
+    "ocupacion": "Embaladores manuales y otros peones de la industria manufacturera"
+  },
+  {
+    "codigo_ciuo": "9331",
+    "ocupacion": "Conductores de vehículos accionados a pedal o a brazo"
+  },
+  {
+    "codigo_ciuo": "9332",
+    "ocupacion": "Conductores de vehículos y maquinas de tracción animal"
+  },
+  {
+    "codigo_ciuo": "9333",
+    "ocupacion": "Peones de carga"
+  },
+  {
+    "codigo_ciuo": null,
+    "ocupacion": "OTRO"
+  }
+]

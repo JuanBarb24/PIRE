@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold"><i class="bi bi-file-medical"></i> Observation Details</h2>
+</div>
+
+<div class="card shadow-sm border-primary mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-person"></i> Patient Information</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Name:</strong> {{ patient.name[0].given[0] }} {{ patient.name[0].family }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>ID:</strong> {{ patient.identifier[0].value }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-clipboard-data"></i>
+            {% if observation.code and observation.code.coding %}
+                {{ observation.code.coding[0].display }}
+            {% elif observation.code and observation.code.text %}
+                {{ observation.code.text }}
+            {% else %}
+                Observation
+            {% endif %}
+        </h5>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">CODE</p>
+                <p class="fs-6 fw-bold">
+                    {% if observation.code and observation.code.coding %}
+                        {{ observation.code.coding[0].code }}
+                    {% elif observation.code and observation.code.text %}
+                        {{ observation.code.text }}
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">STATUS</p>
+                <p class="fs-6 fw-bold">{{ observation.status or 'Not available' }}</p>
+            </div>
+
+            {% if observation.effectiveDateTime %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">EFFECTIVE DATE/TIME</p>
+                <p class="fs-6">{{ observation.effectiveDateTime }}</p>
+            </div>
+            {% endif %}
+
+            {% if observation.effectivePeriod %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">START</p>
+                <p class="fs-6">{{ observation.effectivePeriod.start }}</p>
+            </div>
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">END</p>
+                <p class="fs-6">{{ observation.effectivePeriod.end }}</p>
+            </div>
+            {% endif %}
+
+            {% if observation.issued %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">ISSUED</p>
+                <p class="fs-6">{{ observation.issued }}</p>
+            </div>
+            {% endif %}
+
+            {% if observation.device %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">DEVICE</p>
+                <p class="fs-6">{{ observation.device.display }}</p>
+            </div>
+            {% endif %}
+
+            {% if observation.interpretation %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">INTERPRETATION</p>
+                <p>
+                    <span class="badge
+                        {% if observation.interpretation[0].coding and observation.interpretation[0].coding[0].code == 'N' %}bg-success
+                        {% elif observation.interpretation[0].coding and observation.interpretation[0].coding[0].code in ['L', 'H'] %}bg-warning text-dark
+                        {% elif observation.interpretation[0].coding and observation.interpretation[0].coding[0].code == 'HH' %}bg-danger
+                        {% else %}bg-secondary{% endif %} fs-6">
+                        {% if observation.interpretation[0].coding %}
+                            [{{ observation.interpretation[0].coding[0].code }}] {{ observation.interpretation[0].coding[0].display }}
+                        {% elif observation.interpretation[0].text %}
+                            {{ observation.interpretation[0].text }}
+                        {% else %}
+                            Available
+                        {% endif %}
+                    </span>
+                </p>
+            </div>
+            {% endif %}
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-graph-up"></i> Measurement Data</h6>
+
+        {% if observation.valueSampledData %}
+        <div class="row g-3">
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Interval</p>
+                <p>{{ observation.valueSampledData.interval }} {{ observation.valueSampledData.intervalUnit }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Minimum Value</p>
+                <p>{{ observation.valueSampledData.lowerLimit }} {{ observation.valueSampledData.origin.unit }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Maximum Value</p>
+                <p>{{ observation.valueSampledData.upperLimit }} {{ observation.valueSampledData.origin.unit }}</p>
+            </div>
+            {% if observation.valueSampledData.data %}
+            <div class="col-12">
+                <p class="text-muted small mb-1">Sampled Data</p>
+                <div class="border rounded p-3 bg-light" style="white-space: pre-wrap; word-break: break-word;">
+                    {{ observation.valueSampledData.data }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if observation.valueQuantity %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">VALUE</p>
+                <p class="fs-5 fw-bold">
+                    {{ observation.valueQuantity.value }} {{ observation.valueQuantity.unit }}
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if observation.component %}
+        <div class="row g-3">
+            {% for comp in observation.component %}
+            <div class="col-md-6">
+                <div class="border rounded p-3 h-100 bg-light">
+                    <p class="text-muted small mb-1">
+                        {% if comp.code and comp.code.coding %}
+                            {{ comp.code.coding[0].display }}
+                        {% elif comp.code and comp.code.text %}
+                            {{ comp.code.text }}
+                        {% else %}
+                            Component
+                        {% endif %}
+                    </p>
+
+                    {% if comp.valueQuantity %}
+                        <p class="fs-6 fw-bold mb-0">
+                            {{ comp.valueQuantity.value }} {{ comp.valueQuantity.unit }}
+                        </p>
+                    {% elif comp.valueString %}
+                        <p class="fs-6 fw-bold mb-0">{{ comp.valueString }}</p>
+                    {% elif comp.valueCodeableConcept %}
+                        <p class="fs-6 fw-bold mb-0">
+                            {{ comp.valueCodeableConcept.text }}
+                        </p>
+                    {% else %}
+                        <p class="fs-6 mb-0 text-muted">No value available</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if not observation.valueSampledData and not observation.valueQuantity and not observation.component %}
+        <div class="alert alert-secondary mb-0">
+            No structured measurement data is available for this observation.
+        </div>
+        {% endif %}
+
+        {% if observation.method or observation.bodySite %}
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-gear"></i> Additional Information</h6>
+        <div class="row g-3">
+            {% if observation.method %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Method</p>
+                <p>{{ observation.method.text }}</p>
+            </div>
+            {% endif %}
+
+            {% if observation.bodySite %}
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Measurement Site</p>
+                <p>{{ observation.bodySite.text }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if observation.note %}
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-chat-left-text"></i> Notes</h6>
+        <p>{{ observation.note[0].text }}</p>
+        {% endif %}
+
+        {% if observation.interpretation and observation.interpretation[0].text %}
+        <hr class="my-4">
+        <div class="alert alert-info">
+            <h6 class="fw-bold"><i class="bi bi-info-circle"></i> Clinical Interpretation</h6>
+            <p class="mb-0">{{ observation.interpretation[0].text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-lg">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+{% endblock %}

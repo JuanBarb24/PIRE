@@ -1,0 +1,3284 @@
+[
+  {
+    "codigo": "317",
+    "descripcion": "Discapacidad intelectual (trastorno del desarrollo intelectual) - Leve",
+    "codigo_cie10": "F70",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "318.0",
+    "descripcion": "Discapacidad intelectual (trastorno del desarrollo intelectual) - Moderado",
+    "codigo_cie10": "F71",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "318.1",
+    "descripcion": "Discapacidad intelectual (trastorno del desarrollo intelectual) - Grave",
+    "codigo_cie10": "F72",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "318.2",
+    "descripcion": "Discapacidad intelectual (trastorno del desarrollo intelectual) - Profundo",
+    "codigo_cie10": "F73",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.8",
+    "descripcion": "Retraso global del desarrollo",
+    "codigo_cie10": "F88",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "319",
+    "descripcion": "Discapacidad intelectual (trastorno del desarrollo intelectual) no especificada",
+    "codigo_cie10": "F79",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.32",
+    "descripcion": "Trastorno del lenguaje",
+    "codigo_cie10": "F80.2",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.39",
+    "descripcion": "Trastorno fonológico",
+    "codigo_cie10": "F80.0",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.35",
+    "descripcion": "Trastorno de fluidez de inicio en la infancia (tartamudeo)",
+    "codigo_cie10": "F80.81",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.0",
+    "descripcion": "Trastorno de la fluidez de inicio en el adulto",
+    "codigo_cie10": "F98.5",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.39",
+    "descripcion": "Trastorno de la comunicación social (pragmático)",
+    "codigo_cie10": "F80.89",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.9",
+    "descripcion": "Trastorno de la comunicación no especificado",
+    "codigo_cie10": "F80.9",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "299.00",
+    "descripcion": "Trastorno del espectro autista",
+    "codigo_cie10": "F84.0",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "314.01",
+    "descripcion": "Trastorno por déficit de atención/hiperactividad - Presentación combinada",
+    "codigo_cie10": "F90.2",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "314.00",
+    "descripcion": "Trastorno por déficit de atención/hiperactividad - Presentación predominante con falta de atención",
+    "codigo_cie10": "F90.0",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "314.01",
+    "descripcion": "Trastorno por déficit de atención/hiperactividad - Presentación predominante hiperactiva/impulsiva",
+    "codigo_cie10": "F90.1",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "314.01",
+    "descripcion": "Otro trastorno por déficit de atención/hiperactividad especificado",
+    "codigo_cie10": "F90.8",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "314.01",
+    "descripcion": "Trastorno por déficit de atención/hiperactividad no especificado",
+    "codigo_cie10": "F90.9",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.00",
+    "descripcion": "Trastorno específico del aprendizaje - Con dificultades en la lectura",
+    "codigo_cie10": "F81.0",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.2",
+    "descripcion": "Trastorno específico del aprendizaje - Con dificultad en la expresión escrita",
+    "codigo_cie10": "F81.81",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.1",
+    "descripcion": "Trastorno específico del aprendizaje - Con dificultad matemática",
+    "codigo_cie10": "F81.2",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.4",
+    "descripcion": "Trastorno del desarrollo de la coordinación",
+    "codigo_cie10": "F82",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.3",
+    "descripcion": "Trastorno de movimientos estereotipados",
+    "codigo_cie10": "F98.4",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.23",
+    "descripcion": "Trastorno de Tourette",
+    "codigo_cie10": "F95.2",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.22",
+    "descripcion": "Trastorno de tics motores o vocales persistente (crónico)",
+    "codigo_cie10": "F95.1",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.21",
+    "descripcion": "Trastorno de tics transitorio",
+    "codigo_cie10": "F95.0",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.20",
+    "descripcion": "Otro trastorno de tics especificado",
+    "codigo_cie10": "F95.8",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "307.20",
+    "descripcion": "Trastorno de tics no especificado",
+    "codigo_cie10": "F95.9",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.8",
+    "descripcion": "Otro trastorno del neurodesarrollo especificado",
+    "codigo_cie10": "F88",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "315.9",
+    "descripcion": "Trastorno del neurodesarrollo no especificado",
+    "codigo_cie10": "F89",
+    "capitulo": "Trastornos del neurodesarrollo"
+  },
+  {
+    "codigo": "301.22",
+    "descripcion": "Trastorno esquizotípico (de la personalidad)",
+    "codigo_cie10": "F21",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "297.1",
+    "descripcion": "Trastorno delirante",
+    "codigo_cie10": "F22",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "298.8",
+    "descripcion": "Trastorno psicótico breve",
+    "codigo_cie10": "F23",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "295.40",
+    "descripcion": "Trastorno esquizofreniforme",
+    "codigo_cie10": "F20.81",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "295.90",
+    "descripcion": "Esquizofrenia",
+    "codigo_cie10": "F20.9",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "295.70",
+    "descripcion": "Trastorno esquizoafectivo - Tipo bipolar",
+    "codigo_cie10": "F25.0",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "295.70",
+    "descripcion": "Trastorno esquizoafectivo - Tipo depresivo",
+    "codigo_cie10": "F25.1",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "293.81",
+    "descripcion": "Trastorno psicótico debido a otra afección médica - Con delirios",
+    "codigo_cie10": "F06.2",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "293.82",
+    "descripcion": "Trastorno psicótico debido a otra afección médica - Con alucinaciones",
+    "codigo_cie10": "F06.0",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "293.89",
+    "descripcion": "Catatonía asociada a otro trastorno mental (especificador de catatonía)",
+    "codigo_cie10": "F06.1",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "293.89",
+    "descripcion": "Trastorno catatónico debido a otra afección médica",
+    "codigo_cie10": "F06.1",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "293.89",
+    "descripcion": "Catatonía no especificada",
+    "codigo_cie10": "F06.1",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "298.8",
+    "descripcion": "Otro trastorno del espectro de la esquizofrenia especificado y otro trastorno psicótico",
+    "codigo_cie10": "F28",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "298.9",
+    "descripcion": "Trastorno del espectro de la esquizofrenia no especificado y otro trastorno psicótico",
+    "codigo_cie10": "F29",
+    "capitulo": "Espectro de la esquizofrenia y otros trastornos psicóticos"
+  },
+  {
+    "codigo": "296.41",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - Leve",
+    "codigo_cie10": "F31.11",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.42",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - Moderado",
+    "codigo_cie10": "F31.12",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.43",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - Grave",
+    "codigo_cie10": "F31.13",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.44",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - Con características psicóticas",
+    "codigo_cie10": "F31.2",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.45",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - En remisión parcial",
+    "codigo_cie10": "F31.73",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.46",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - En remisión total",
+    "codigo_cie10": "F31.74",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.40",
+    "descripcion": "Trastorno bipolar I - Episodio maníaco actual o más reciente - No especificado",
+    "codigo_cie10": "F31.9",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.40",
+    "descripcion": "Trastorno bipolar I - Episodio hipomaníaco actual o más reciente",
+    "codigo_cie10": "F31.0",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.45",
+    "descripcion": "Trastorno bipolar I - Episodio hipomaníaco actual o más reciente - En remisión parcial",
+    "codigo_cie10": "F31.71",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.46",
+    "descripcion": "Trastorno bipolar I - Episodio hipomaníaco actual o más reciente - En remisión total",
+    "codigo_cie10": "F31.72",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.40",
+    "descripcion": "Trastorno bipolar I - Episodio hipomaníaco actual o más reciente - No especificado",
+    "codigo_cie10": "F31.9",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.51",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - Leve",
+    "codigo_cie10": "F31.31",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.52",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - Moderado",
+    "codigo_cie10": "F31.32",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.53",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - Grave",
+    "codigo_cie10": "F31.4",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.54",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - Con características psicóticas",
+    "codigo_cie10": "F31.5",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.55",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - En remisión parcial",
+    "codigo_cie10": "F31.75",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.56",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - En remisión total",
+    "codigo_cie10": "F31.76",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.50",
+    "descripcion": "Trastorno bipolar I - Episodio depresivo actual o más reciente - No especificado",
+    "codigo_cie10": "F31.9",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.7",
+    "descripcion": "Trastorno bipolar I - Episodio no especificado actual o más reciente",
+    "codigo_cie10": "F31.9",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.89",
+    "descripcion": "Trastorno bipolar II",
+    "codigo_cie10": "F31.81",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "301.13",
+    "descripcion": "Trastorno ciclotímico",
+    "codigo_cie10": "F34.0",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "293.83",
+    "descripcion": "Trastorno bipolar y trastorno relacionado debido a otra afección médica - Con características maníacas",
+    "codigo_cie10": "F06.33",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "293.83",
+    "descripcion": "Trastorno bipolar y trastorno relacionado debido a otra afección médica - Con episodio de tipo maníaco o hipomaníaco",
+    "codigo_cie10": "F06.33",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "293.83",
+    "descripcion": "Trastorno bipolar y trastorno relacionado debido a otra afección médica - Con características mixtas",
+    "codigo_cie10": "F06.34",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.89",
+    "descripcion": "Otro trastorno bipolar y trastorno relacionado especificado",
+    "codigo_cie10": "F31.89",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.80",
+    "descripcion": "Trastorno bipolar y trastorno relacionado no especificado",
+    "codigo_cie10": "F31.9",
+    "capitulo": "Trastorno bipolar y trastornos relacionados"
+  },
+  {
+    "codigo": "296.99",
+    "descripcion": "Trastorno de desregulación disruptiva del estado de ánimo",
+    "codigo_cie10": "F34.8",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.21",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - Leve",
+    "codigo_cie10": "F32.0",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.22",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - Moderado",
+    "codigo_cie10": "F32.1",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.23",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - Grave",
+    "codigo_cie10": "F32.2",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.24",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - Con características psicóticas",
+    "codigo_cie10": "F32.3",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.25",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - En remisión parcial",
+    "codigo_cie10": "F32.4",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.26",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - En remisión total",
+    "codigo_cie10": "F32.5",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.20",
+    "descripcion": "Trastorno de depresión mayor - Episodio único - No especificado",
+    "codigo_cie10": "F32.9",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.31",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - Leve",
+    "codigo_cie10": "F33.0",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.32",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - Moderado",
+    "codigo_cie10": "F33.1",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.33",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - Grave",
+    "codigo_cie10": "F33.2",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.34",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - Con características psicóticas",
+    "codigo_cie10": "F33.3",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.35",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - En remisión parcial",
+    "codigo_cie10": "F33.41",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.36",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - En remisión total",
+    "codigo_cie10": "F33.42",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "296.30",
+    "descripcion": "Trastorno de depresión mayor - Episodio recurrente - No especificado",
+    "codigo_cie10": "F33.9",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "300.4",
+    "descripcion": "Trastorno depresivo persistente (distimia)",
+    "codigo_cie10": "F34.1",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "625.4",
+    "descripcion": "Trastorno disfórico premenstrual",
+    "codigo_cie10": "N94.3",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "293.83",
+    "descripcion": "Trastorno depresivo debido a otra afección médica - Con características depresivas",
+    "codigo_cie10": "F06.31",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "293.83",
+    "descripcion": "Trastorno depresivo debido a otra afección médica - Con episodio del tipo de depresión mayor",
+    "codigo_cie10": "F06.32",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "293.83",
+    "descripcion": "Trastorno depresivo debido a otra afección médica - Con características mixtas",
+    "codigo_cie10": "F06.34",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "311",
+    "descripcion": "Otro trastorno depresivo especificado",
+    "codigo_cie10": "F32.8",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "311",
+    "descripcion": "Otro trastorno depresivo no especificado",
+    "codigo_cie10": "F32.9",
+    "capitulo": "Trastornos depresivos"
+  },
+  {
+    "codigo": "309.21",
+    "descripcion": "Trastorno de ansiedad por separación",
+    "codigo_cie10": "F93.0",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "313.23",
+    "descripcion": "Mutismo selectivo",
+    "codigo_cie10": "F94.0",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Animal",
+    "codigo_cie10": "F40.218",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Entorno natural",
+    "codigo_cie10": "F40.228",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Sangre-inyección-herida - Miedo a la sangre",
+    "codigo_cie10": "F40.230",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Sangre-inyección-herida - Miedo a las inyecciones y transfusiones",
+    "codigo_cie10": "F40.231",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Sangre-inyección-herida - Miedo a otra atención médica",
+    "codigo_cie10": "F40.232",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Sangre-inyección-herida - Miedo a una lesión",
+    "codigo_cie10": "F40.233",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Situacional",
+    "codigo_cie10": "F40.248",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.29",
+    "descripcion": "Fobia específica - Otra",
+    "codigo_cie10": "F40.298",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.23",
+    "descripcion": "Trastorno de ansiedad social (fobia social)",
+    "codigo_cie10": "F40.10",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.01",
+    "descripcion": "Trastorno de pánico",
+    "codigo_cie10": "F41.0",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.22",
+    "descripcion": "Agorafobia",
+    "codigo_cie10": "F40.00",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.02",
+    "descripcion": "Trastorno de ansiedad generalizada",
+    "codigo_cie10": "F41.1",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "293.84",
+    "descripcion": "Trastorno de ansiedad debido a otra afección médica",
+    "codigo_cie10": "F06.4",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.09",
+    "descripcion": "Otro trastorno de ansiedad especificado",
+    "codigo_cie10": "F41.8",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.00",
+    "descripcion": "Otro trastorno de ansiedad no especificado",
+    "codigo_cie10": "F41.9",
+    "capitulo": "Trastornos de ansiedad"
+  },
+  {
+    "codigo": "300.3",
+    "descripcion": "Trastorno obsesivo-compulsivo",
+    "codigo_cie10": "F42",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "300.7",
+    "descripcion": "Trastorno dismórfico corporal",
+    "codigo_cie10": "F45.22",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "300.3",
+    "descripcion": "Trastorno de acumulación",
+    "codigo_cie10": "F42",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "312.39",
+    "descripcion": "Tricotilomanía (trastorno de arrancarse el cabello)",
+    "codigo_cie10": "F63.3",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "698.4",
+    "descripcion": "Trastorno de excoriación (rascarse la piel)",
+    "codigo_cie10": "L98.1",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "294.8",
+    "descripcion": "Trastorno obsesivo-compulsivo y trastornos relacionados debidos a otra afección médica",
+    "codigo_cie10": "F06.8",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "300.3",
+    "descripcion": "Otros trastornos obsesivo-compulsivos y trastornos relacionados especificados",
+    "codigo_cie10": "F42",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "300.3",
+    "descripcion": "Trastorno obsesivo-compulsivo y trastornos relacionados no especificados",
+    "codigo_cie10": "F42",
+    "capitulo": "Trastorno obsesivo-compulsivo y trastornos relacionados"
+  },
+  {
+    "codigo": "313.89",
+    "descripcion": "Trastorno de apego reactivo",
+    "codigo_cie10": "F94.1",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "313.89",
+    "descripcion": "Trastorno de relación social desinhibido",
+    "codigo_cie10": "F94.2",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.81",
+    "descripcion": "Trastorno de estrés postraumático (incluye el trastorno de estrés postraumático en niños menores de 6 años)",
+    "codigo_cie10": "F43.10",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "308.3",
+    "descripcion": "Trastorno de estrés agudo",
+    "codigo_cie10": "F43.0",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.0",
+    "descripcion": "Trastornos de adaptación - Con estado de ánimo deprimido",
+    "codigo_cie10": "F43.21",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.24",
+    "descripcion": "Trastornos de adaptación - Con ansiedad",
+    "codigo_cie10": "F43.22",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.28",
+    "descripcion": "Trastornos de adaptación - Con ansiedad mixta y estado de ánimo deprimido",
+    "codigo_cie10": "F43.23",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.3",
+    "descripcion": "Trastornos de adaptación - Con alteración de la conducta",
+    "codigo_cie10": "F43.24",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.4",
+    "descripcion": "Trastornos de adaptación - Con alteración mixta de las emociones y la conducta",
+    "codigo_cie10": "F43.25",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.9",
+    "descripcion": "Trastornos de adaptación - Sin especificar",
+    "codigo_cie10": "F43.20",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.89",
+    "descripcion": "Otro trastorno relacionado con traumas y factores de estrés especificado",
+    "codigo_cie10": "F43.8",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "309.9",
+    "descripcion": "Trastorno relacionado con traumas y factores de estrés no especificado",
+    "codigo_cie10": "F43.9",
+    "capitulo": "Trastornos relacionados con traumas y factores de estrés"
+  },
+  {
+    "codigo": "300.14",
+    "descripcion": "Trastorno de identidad disociativo",
+    "codigo_cie10": "F44.81",
+    "capitulo": "Trastornos disociativos"
+  },
+  {
+    "codigo": "300.12",
+    "descripcion": "Amnesia disociativa",
+    "codigo_cie10": "F44.0",
+    "capitulo": "Trastornos disociativos"
+  },
+  {
+    "codigo": "300.13",
+    "descripcion": "Amnesia disociativa - Con fuga disociativa",
+    "codigo_cie10": "F44.1",
+    "capitulo": "Trastornos disociativos"
+  },
+  {
+    "codigo": "300.6",
+    "descripcion": "Trastorno de despersonalización/desrealización",
+    "codigo_cie10": "F48.1",
+    "capitulo": "Trastornos disociativos"
+  },
+  {
+    "codigo": "300.15",
+    "descripcion": "Otro trastorno disociativo especificado",
+    "codigo_cie10": "F44.89",
+    "capitulo": "Trastornos disociativos"
+  },
+  {
+    "codigo": "300.15",
+    "descripcion": "Trastorno disociativo no especificado",
+    "codigo_cie10": "F44.9",
+    "capitulo": "Trastornos disociativos"
+  },
+  {
+    "codigo": "300.82",
+    "descripcion": "Trastorno de síntomas somáticos",
+    "codigo_cie10": "F45.1",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.7",
+    "descripcion": "Trastorno de ansiedad por enfermedad",
+    "codigo_cie10": "F45.21",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con debilidad o parálisis",
+    "codigo_cie10": "F44.4",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con movimiento anómalo",
+    "codigo_cie10": "F44.4",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con síntomas de la deglución",
+    "codigo_cie10": "F44.4",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con síntomas del habla",
+    "codigo_cie10": "F44.4",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con ataques o convulsiones",
+    "codigo_cie10": "F44.5",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con anestesia o pérdida sensitiva",
+    "codigo_cie10": "F44.6",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con síntoma sensitivo especial",
+    "codigo_cie10": "F44.6",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.11",
+    "descripcion": "Trastorno de conversión (trastorno de síntomas neurológicos funcionales) - Con síntomas mixtos",
+    "codigo_cie10": "F44.7",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "316",
+    "descripcion": "Factores psicológicos que influyen en otras afecciones médicas",
+    "codigo_cie10": "F54",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.19",
+    "descripcion": "Trastorno facticio (incluye trastorno facticio aplicado a uno mismo, trastorno facticio aplicado a otro)",
+    "codigo_cie10": "F68.10",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.89",
+    "descripcion": "Otro trastorno de síntomas somáticos y trastornos relacionados especificado",
+    "codigo_cie10": "F45.8",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "300.82",
+    "descripcion": "Trastorno de síntomas somáticos y trastornos relacionados no especificado",
+    "codigo_cie10": "F45.9",
+    "capitulo": "Trastornos de síntomas somáticos y trastornos relacionados"
+  },
+  {
+    "codigo": "F98.3",
+    "descripcion": "Pica - En niños",
+    "codigo_cie10": "F98.3",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "F50.8",
+    "descripcion": "Pica - En adultos",
+    "codigo_cie10": "F50.8",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.53",
+    "descripcion": "Trastorno de rumiación",
+    "codigo_cie10": "F98.21",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.59",
+    "descripcion": "Trastorno de evitación/restricción de la ingesta de alimentos",
+    "codigo_cie10": "F50.8",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "F50.01",
+    "descripcion": "Anorexia nerviosa - Tipo restrictivo",
+    "codigo_cie10": "F50.01",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "F50.02",
+    "descripcion": "Anorexia nerviosa - Tipo con atracones/purgas",
+    "codigo_cie10": "F50.02",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.51",
+    "descripcion": "Bulimia nerviosa",
+    "codigo_cie10": "F50.2",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.51",
+    "descripcion": "Trastorno de atracones",
+    "codigo_cie10": "F50.8",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.59",
+    "descripcion": "Otro trastorno de la conducta alimentaria o de la ingesta de alimentos especificado",
+    "codigo_cie10": "F50.8",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.50",
+    "descripcion": "Trastorno de la conducta alimentaria o de la ingesta de alimentos no especificado",
+    "codigo_cie10": "F50.9",
+    "capitulo": "Trastornos de la conducta alimentaria y de la ingesta de alimentos"
+  },
+  {
+    "codigo": "307.6",
+    "descripcion": "Enuresis",
+    "codigo_cie10": "F98.0",
+    "capitulo": "Trastornos de la excreción"
+  },
+  {
+    "codigo": "307.7",
+    "descripcion": "Encopresis",
+    "codigo_cie10": "F98.1",
+    "capitulo": "Trastornos de la excreción"
+  },
+  {
+    "codigo": "788.39",
+    "descripcion": "Otro trastorno de la excreción especificado - Con síntomas urinarios",
+    "codigo_cie10": "N39.498",
+    "capitulo": "Trastornos de la excreción"
+  },
+  {
+    "codigo": "787.60",
+    "descripcion": "Otro trastorno de la excreción especificado - Con síntomas fecales",
+    "codigo_cie10": "R15.9",
+    "capitulo": "Trastornos de la excreción"
+  },
+  {
+    "codigo": "788.30",
+    "descripcion": "Trastorno de la excreción no especificado - Con síntomas urinarios",
+    "codigo_cie10": "R32",
+    "capitulo": "Trastornos de la excreción"
+  },
+  {
+    "codigo": "787.60",
+    "descripcion": "Trastorno de la excreción no especificado - Con síntomas fecales",
+    "codigo_cie10": "R15.9",
+    "capitulo": "Trastornos de la excreción"
+  },
+  {
+    "codigo": "307.42",
+    "descripcion": "Trastorno de insomnio",
+    "codigo_cie10": "F51.01",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.44",
+    "descripcion": "Trastorno por hipersomnia",
+    "codigo_cie10": "F51.11",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "347.00",
+    "descripcion": "Narcolepsia - Sin cataplejía pero con deficiencia de hipocretina",
+    "codigo_cie10": "G47.419",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "347.01",
+    "descripcion": "Narcolepsia - Con cataplejía pero sin deficiencia de hipocretina",
+    "codigo_cie10": "G47.411",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "347.00",
+    "descripcion": "Narcolepsia - Ataxia cerebelosa autosómica dominante, sordera y narcolepsia",
+    "codigo_cie10": "G47.419",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "347.00",
+    "descripcion": "Narcolepsia - Autosómica dominante, obesidad y diabetes de tipo 2",
+    "codigo_cie10": "G47.419",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "347.10",
+    "descripcion": "Narcolepsia secundaria a otra afección médica",
+    "codigo_cie10": "G47.429",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "327.23",
+    "descripcion": "Apnea e hipopnea obstructiva del sueño",
+    "codigo_cie10": "G47.33",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "327.21",
+    "descripcion": "Apnea central del sueño idiopática",
+    "codigo_cie10": "G47.31",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "786.04",
+    "descripcion": "Respiración de Cheyne-Stokes",
+    "codigo_cie10": "R06.3",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.57",
+    "descripcion": "Apnea central del sueño con consumo concurrente de opiáceos",
+    "codigo_cie10": "G47.37",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "327.24",
+    "descripcion": "Hipoventilación relacionada con el sueño - Hipoventilación idiopática",
+    "codigo_cie10": "G47.34",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "327.25",
+    "descripcion": "Hipoventilación relacionada con el sueño - Hipoventilación alveolar central congénita",
+    "codigo_cie10": "G47.35",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "327.26",
+    "descripcion": "Hipoventilación relacionada con el sueño - Hipoventilación concurrente relacionada con el sueño",
+    "codigo_cie10": "G47.36",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.45",
+    "descripcion": "Trastorno del ritmo circadiano de sueño-vigilia - Tipo de fase de sueño retrasada",
+    "codigo_cie10": "G47.21",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.45",
+    "descripcion": "Trastorno del ritmo circadiano de sueño-vigilia - Tipo de fases de sueño avanzadas",
+    "codigo_cie10": "G47.22",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.45",
+    "descripcion": "Trastorno del ritmo circadiano de sueño-vigilia - Tipo de sueño-vigilia irregular",
+    "codigo_cie10": "G47.23",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.45",
+    "descripcion": "Trastorno del ritmo circadiano de sueño-vigilia - Tipo de sueño-vigilia no ajustado a las 24 horas",
+    "codigo_cie10": "G47.24",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.45",
+    "descripcion": "Trastorno del ritmo circadiano de sueño-vigilia - Tipo asociado a turnos laborales",
+    "codigo_cie10": "G47.26",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.45",
+    "descripcion": "Trastorno del ritmo circadiano de sueño-vigilia - Tipo no especificado",
+    "codigo_cie10": "G47.20",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.46",
+    "descripcion": "Trastornos del despertar del sueño no REM - Tipo con sonambulismo",
+    "codigo_cie10": "F51.3",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.46",
+    "descripcion": "Trastornos del despertar del sueño no REM - Tipo con terrores nocturnos",
+    "codigo_cie10": "F51.4",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "307.47",
+    "descripcion": "Trastorno de pesadillas",
+    "codigo_cie10": "F51.5",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "327.42",
+    "descripcion": "Trastorno del comportamiento del sueño REM",
+    "codigo_cie10": "G47.52",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "333.94",
+    "descripcion": "Síndrome de las piernas inquietas",
+    "codigo_cie10": "G25.81",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.52",
+    "descripcion": "Otro trastorno de insomnio especificado",
+    "codigo_cie10": "G47.09",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.52",
+    "descripcion": "Trastorno de insomnio no especificado",
+    "codigo_cie10": "G47.00",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.54",
+    "descripcion": "Otro trastorno de hipersomnia especificado",
+    "codigo_cie10": "G47.19",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.54",
+    "descripcion": "Trastorno de hipersomnia no especificado",
+    "codigo_cie10": "G47.10",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.59",
+    "descripcion": "Otro trastorno del sueño-vigilia especificado",
+    "codigo_cie10": "G47.8",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "780.59",
+    "descripcion": "Trastorno del sueño-vigilia no especificado",
+    "codigo_cie10": "G47.9",
+    "capitulo": "Trastornos del sueño-vigilia"
+  },
+  {
+    "codigo": "302.74",
+    "descripcion": "Eyaculación retardada",
+    "codigo_cie10": "F52.32",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.72",
+    "descripcion": "Trastorno eréctil",
+    "codigo_cie10": "F52.21",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.73",
+    "descripcion": "Trastorno orgásmico femenino",
+    "codigo_cie10": "F52.31",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.72",
+    "descripcion": "Trastorno del interés/excitación sexual femenino",
+    "codigo_cie10": "F52.22",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.76",
+    "descripcion": "Trastorno de dolor génito-pélvico/penetración",
+    "codigo_cie10": "F52.6",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.71",
+    "descripcion": "Trastorno de deseo sexual hipoactivo en el varón",
+    "codigo_cie10": "F52.0",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.75",
+    "descripcion": "Eyaculación prematura (precoz)",
+    "codigo_cie10": "F52.4",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.79",
+    "descripcion": "Otra disfunción sexual especificada",
+    "codigo_cie10": "F52.8",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.70",
+    "descripcion": "Disfunción sexual no especificada",
+    "codigo_cie10": "F52.9",
+    "capitulo": "Disfunciones sexuales"
+  },
+  {
+    "codigo": "302.6",
+    "descripcion": "Disforia de género en niños",
+    "codigo_cie10": "F64.2",
+    "capitulo": "Disforia de género"
+  },
+  {
+    "codigo": "302.85",
+    "descripcion": "Disforia de género en adolescentes y adultos",
+    "codigo_cie10": "F64.1",
+    "capitulo": "Disforia de género"
+  },
+  {
+    "codigo": "302.6",
+    "descripcion": "Otra disforia de género especificada",
+    "codigo_cie10": "F64.8",
+    "capitulo": "Disforia de género"
+  },
+  {
+    "codigo": "302.6",
+    "descripcion": "Disforia de género no especificada",
+    "codigo_cie10": "F64.9",
+    "capitulo": "Disforia de género"
+  },
+  {
+    "codigo": "313.81",
+    "descripcion": "Trastorno negativista desafiante",
+    "codigo_cie10": "F91.3",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.34",
+    "descripcion": "Trastorno explosivo intermitente",
+    "codigo_cie10": "F63.81",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.81",
+    "descripcion": "Trastorno de la conducta - Tipo de inicio infantil",
+    "codigo_cie10": "F91.1",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.82",
+    "descripcion": "Trastorno de la conducta - Tipo de inicio adolescente",
+    "codigo_cie10": "F91.2",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.89",
+    "descripcion": "Trastorno de la conducta - Tipo de inicio no especificado",
+    "codigo_cie10": "F91.9",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "301.7",
+    "descripcion": "Trastorno de la personalidad antisocial",
+    "codigo_cie10": "F60.2",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.33",
+    "descripcion": "Piromanía",
+    "codigo_cie10": "F63.1",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.32",
+    "descripcion": "Cleptomanía",
+    "codigo_cie10": "F63.2",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.89",
+    "descripcion": "Otro trastorno disruptivo, del control de los impulsos y de la conducta especificado",
+    "codigo_cie10": "F91.8",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "312.9",
+    "descripcion": "Trastorno disruptivo, del control de los impulsos y de la conducta no especificado",
+    "codigo_cie10": "F91.9",
+    "capitulo": "Trastornos disruptivos, del control de los impulsos y de la conducta"
+  },
+  {
+    "codigo": "305.00",
+    "descripcion": "Trastorno por consumo de alcohol - Leve",
+    "codigo_cie10": "F10.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "303.90",
+    "descripcion": "Trastorno por consumo de alcohol - Moderado",
+    "codigo_cie10": "F10.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "303.90",
+    "descripcion": "Trastorno por consumo de alcohol - Grave",
+    "codigo_cie10": "F10.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "303.00",
+    "descripcion": "Intoxicación por alcohol - Con trastorno por consumo, leve",
+    "codigo_cie10": "F10.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "303.00",
+    "descripcion": "Intoxicación por alcohol - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F10.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "303.00",
+    "descripcion": "Intoxicación por alcohol - Sin trastorno por consumo",
+    "codigo_cie10": "F10.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "291.81",
+    "descripcion": "Abstinencia de alcohol - Sin alteraciones de la percepción",
+    "codigo_cie10": "F10.239",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "291.81",
+    "descripcion": "Abstinencia de alcohol - Con alteraciones de la percepción",
+    "codigo_cie10": "F10.232",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "291.9",
+    "descripcion": "Trastorno relacionado con el alcohol no especificado",
+    "codigo_cie10": "F10.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.90",
+    "descripcion": "Intoxicación por cafeína",
+    "codigo_cie10": "F15.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de cafeína",
+    "codigo_cie10": "F15.93",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con la cafeína no especificado",
+    "codigo_cie10": "F15.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.20",
+    "descripcion": "Trastorno por consumo de cannabis - Leve",
+    "codigo_cie10": "F12.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.30",
+    "descripcion": "Trastorno por consumo de cannabis - Moderado",
+    "codigo_cie10": "F12.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.30",
+    "descripcion": "Trastorno por consumo de cannabis - Grave",
+    "codigo_cie10": "F12.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por cannabis - Sin alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F12.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por cannabis - Sin alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F12.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por cannabis - Sin alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F12.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por cannabis - Con alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F12.122",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por cannabis - Con alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F12.222",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por cannabis - Con alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F12.922",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de cannabis",
+    "codigo_cie10": "F12.288",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con el cannabis no especificado",
+    "codigo_cie10": "F12.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.90",
+    "descripcion": "Trastorno por consumo de fenciclidina - Leve",
+    "codigo_cie10": "F16.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.60",
+    "descripcion": "Trastorno por consumo de fenciclidina - Moderado",
+    "codigo_cie10": "F16.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.60",
+    "descripcion": "Trastorno por consumo de fenciclidina - Grave",
+    "codigo_cie10": "F16.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.30",
+    "descripcion": "Trastorno por consumo de otros alucinógenos - Leve",
+    "codigo_cie10": "F16.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.50",
+    "descripcion": "Trastorno por consumo de otros alucinógenos - Moderado",
+    "codigo_cie10": "F16.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.50",
+    "descripcion": "Trastorno por consumo de otros alucinógenos - Grave",
+    "codigo_cie10": "F16.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por fenciclidina - Con trastorno por consumo, leve",
+    "codigo_cie10": "F16.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por fenciclidina - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F16.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por fenciclidina - Sin trastorno por consumo",
+    "codigo_cie10": "F16.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por otros alucinógenos - Con trastorno por consumo, leve",
+    "codigo_cie10": "F16.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por otros alucinógenos - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F16.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por otros alucinógenos - Sin trastorno por consumo",
+    "codigo_cie10": "F16.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Trastorno perceptivo persistente por alucinógenos",
+    "codigo_cie10": "F16.983",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con la fenciclidina no especificado",
+    "codigo_cie10": "F16.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con los alucinógenos no especificado",
+    "codigo_cie10": "F16.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.90",
+    "descripcion": "Trastorno por consumo de inhalantes - Leve",
+    "codigo_cie10": "F18.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.60",
+    "descripcion": "Trastorno por consumo de inhalantes - Moderado",
+    "codigo_cie10": "F18.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.60",
+    "descripcion": "Trastorno por consumo de inhalantes - Grave",
+    "codigo_cie10": "F18.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por inhalantes - Con trastorno por consumo, leve",
+    "codigo_cie10": "F18.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por inhalantes - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F18.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por inhalantes - Sin trastorno por consumo",
+    "codigo_cie10": "F18.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con inhalantes no especificado",
+    "codigo_cie10": "F18.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.50",
+    "descripcion": "Trastorno por consumo de opiáceos - Leve",
+    "codigo_cie10": "F11.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.00",
+    "descripcion": "Trastorno por consumo de opiáceos - Moderado",
+    "codigo_cie10": "F11.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.00",
+    "descripcion": "Trastorno por consumo de opiáceos - Grave",
+    "codigo_cie10": "F11.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por opiáceos - Sin alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F11.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por opiáceos - Sin alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F11.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por opiáceos - Sin alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F11.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por opiáceos - Con alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F11.122",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por opiáceos - Con alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F11.222",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por opiáceos - Con alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F11.922",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de opiáceos",
+    "codigo_cie10": "F11.23",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con opiáceos no especificado",
+    "codigo_cie10": "F11.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.40",
+    "descripcion": "Trastorno por consumo de sedantes, hipnóticos o ansiolíticos - Leve",
+    "codigo_cie10": "F13.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.10",
+    "descripcion": "Trastorno por consumo de sedantes, hipnóticos o ansiolíticos - Moderado",
+    "codigo_cie10": "F13.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.10",
+    "descripcion": "Trastorno por consumo de sedantes, hipnóticos o ansiolíticos - Grave",
+    "codigo_cie10": "F13.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por sedantes, hipnóticos o ansiolíticos - Con trastorno por consumo, leve",
+    "codigo_cie10": "F13.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por sedantes, hipnóticos o ansiolíticos - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F13.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por sedantes, hipnóticos o ansiolíticos - Sin trastorno por consumo",
+    "codigo_cie10": "F13.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de sedantes, hipnóticos o ansiolíticos - Sin alteraciones de la percepción",
+    "codigo_cie10": "F13.239",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de sedantes, hipnóticos o ansiolíticos - Con alteraciones de la percepción",
+    "codigo_cie10": "F13.232",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con los sedantes, hipnóticos o ansiolíticos no especificado",
+    "codigo_cie10": "F13.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.70",
+    "descripcion": "Trastorno por consumo de estimulantes - Leve - Sustancia anfetamínica",
+    "codigo_cie10": "F15.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.60",
+    "descripcion": "Trastorno por consumo de estimulantes - Leve - Cocaína",
+    "codigo_cie10": "F14.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.70",
+    "descripcion": "Trastorno por consumo de estimulantes - Leve - Otro estimulante o un estimulante no especificado",
+    "codigo_cie10": "F15.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.40",
+    "descripcion": "Trastorno por consumo de estimulantes - Moderado - Sustancia anfetamínica",
+    "codigo_cie10": "F15.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.20",
+    "descripcion": "Trastorno por consumo de estimulantes - Moderado - Cocaína",
+    "codigo_cie10": "F14.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.40",
+    "descripcion": "Trastorno por consumo de estimulantes - Moderado - Otro estimulante o un estimulante no especificado",
+    "codigo_cie10": "F15.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.40",
+    "descripcion": "Trastorno por consumo de estimulantes - Grave - Sustancia anfetamínica",
+    "codigo_cie10": "F15.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.20",
+    "descripcion": "Trastorno por consumo de estimulantes - Grave - Cocaína",
+    "codigo_cie10": "F14.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.40",
+    "descripcion": "Trastorno por consumo de estimulantes - Grave - Otro estimulante o un estimulante no especificado",
+    "codigo_cie10": "F15.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Anfetamina u otro estimulante, sin alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F15.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Anfetamina u otro estimulante, sin alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F15.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Anfetamina u otro estimulante, sin alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F15.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Cocaína, sin alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F14.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Cocaína, sin alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F14.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Cocaína, sin alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F14.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Anfetamina u otro estimulante, con alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F15.122",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Anfetamina u otro estimulante, con alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F15.222",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Anfetamina u otro estimulante, con alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F15.922",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Cocaína, con alteraciones de la percepción - Con trastorno por consumo, leve",
+    "codigo_cie10": "F14.122",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Cocaína, con alteraciones de la percepción - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F14.222",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por estimulantes - Cocaína, con alteraciones de la percepción - Sin trastorno por consumo",
+    "codigo_cie10": "F14.922",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de estimulantes - Anfetamina u otro estimulante",
+    "codigo_cie10": "F15.23",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de estimulantes - Cocaína",
+    "codigo_cie10": "F14.23",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con estimulantes no especificado - Anfetamina u otro estimulante",
+    "codigo_cie10": "F15.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con estimulantes no especificado - Cocaína",
+    "codigo_cie10": "F14.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.1",
+    "descripcion": "Trastorno por consumo de tabaco - Leve",
+    "codigo_cie10": "Z72.0",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.1",
+    "descripcion": "Trastorno por consumo de tabaco - Moderado",
+    "codigo_cie10": "F17.200",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.1",
+    "descripcion": "Trastorno por consumo de tabaco - Grave",
+    "codigo_cie10": "F17.200",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de tabaco",
+    "codigo_cie10": "F17.203",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con el tabaco no especificado",
+    "codigo_cie10": "F17.209",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "305.90",
+    "descripcion": "Trastorno por consumo de otras sustancias (o sustancias desconocidas) - Leve",
+    "codigo_cie10": "F19.10",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.90",
+    "descripcion": "Trastorno por consumo de otras sustancias (o sustancias desconocidas) - Moderado",
+    "codigo_cie10": "F19.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "304.90",
+    "descripcion": "Trastorno por consumo de otras sustancias (o sustancias desconocidas) - Grave",
+    "codigo_cie10": "F19.20",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por otras sustancias (o sustancias desconocidas) - Con trastorno por consumo, leve",
+    "codigo_cie10": "F19.129",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por otras sustancias (o sustancias desconocidas) - Con trastorno por consumo, moderado o grave",
+    "codigo_cie10": "F19.229",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.89",
+    "descripcion": "Intoxicación por otras sustancias (o sustancias desconocidas) - Sin trastorno por consumo",
+    "codigo_cie10": "F19.929",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.0",
+    "descripcion": "Abstinencia de otras sustancias (o sustancias desconocidas)",
+    "codigo_cie10": "F19.239",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.9",
+    "descripcion": "Trastorno relacionado con otras sustancias (o sustancias desconocidas) no especificado",
+    "codigo_cie10": "F19.99",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "312.31",
+    "descripcion": "Juego patológico",
+    "codigo_cie10": "F63.0",
+    "capitulo": "Trastornos relacionados con sustancias y trastornos adictivos"
+  },
+  {
+    "codigo": "292.81",
+    "descripcion": "Delirium inducido por medicamentos",
+    "codigo_cie10": null,
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "293.0",
+    "descripcion": "Delirium debido a otra afección médica",
+    "codigo_cie10": "F05",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "293.0",
+    "descripcion": "Delirium debido a etiologías múltiples",
+    "codigo_cie10": "F05",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "780.09",
+    "descripcion": "Otro delirium especificado",
+    "codigo_cie10": "R41.0",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "780.09",
+    "descripcion": "Delirium no especificado",
+    "codigo_cie10": "R41.0",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor probable debido a la enfermedad de Alzheimer - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor probable debido a la enfermedad de Alzheimer - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a la enfermedad de Alzheimer posible - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a la enfermedad de Alzheimer posible - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a la enfermedad de Alzheimer",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor probable debido a la degeneración del lóbulo frontotemporal - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor probable debido a la degeneración del lóbulo frontotemporal - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a una degeneración del lóbulo frontotemporal posible - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a una degeneración del lóbulo frontotemporal posible - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a una degeneración del lóbulo frontotemporal",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor probable con cuerpos de Lewy - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor probable con cuerpos de Lewy - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor con cuerpos de Lewy posible - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor con cuerpos de Lewy posible - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve con cuerpos de Lewy",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "290.40",
+    "descripcion": "Trastorno neurocognitivo vascular mayor probable - Con alteración del comportamiento",
+    "codigo_cie10": "F01.51",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "290.40",
+    "descripcion": "Trastorno neurocognitivo vascular mayor probable - Sin alteración del comportamiento",
+    "codigo_cie10": "F01.50",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo vascular mayor posible - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo vascular mayor posible - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo vascular leve",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a un traumatismo cerebral - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a un traumatismo cerebral - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a un traumatismo cerebral",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a infección por VIH - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a infección por VIH - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a infección por VIH",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a enfermedad por priones - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a enfermedad por priones - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a enfermedad por priones",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor probablemente debido a la enfermedad de Parkinson - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor probablemente debido a la enfermedad de Parkinson - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor posiblemente debido a la enfermedad de Parkinson - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor posiblemente debido a la enfermedad de Parkinson - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a la enfermedad de Parkinson",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a la enfermedad de Huntington - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a la enfermedad de Huntington - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a la enfermedad de Huntington",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a otra afección médica - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a otra afección médica - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a otra afección médica",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.11",
+    "descripcion": "Trastorno neurocognitivo mayor debido a etiologías múltiples - Con alteración del comportamiento",
+    "codigo_cie10": "F02.81",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "294.10",
+    "descripcion": "Trastorno neurocognitivo mayor debido a etiologías múltiples - Sin alteración del comportamiento",
+    "codigo_cie10": "F02.80",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "331.83",
+    "descripcion": "Trastorno neurocognitivo leve debido a etiologías múltiples",
+    "codigo_cie10": "G31.84",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "799.59",
+    "descripcion": "Trastorno neurocognitivo no especificado",
+    "codigo_cie10": "R41.9",
+    "capitulo": "Trastornos neurocognitivos"
+  },
+  {
+    "codigo": "301.0",
+    "descripcion": "Trastorno de la personalidad paranoide",
+    "codigo_cie10": "F60.0",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.20",
+    "descripcion": "Trastorno de la personalidad esquizoide",
+    "codigo_cie10": "F60.1",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.22",
+    "descripcion": "Trastorno de la personalidad esquizotípica",
+    "codigo_cie10": "F21",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.7",
+    "descripcion": "Trastorno de la personalidad antisocial",
+    "codigo_cie10": "F60.2",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.83",
+    "descripcion": "Trastorno de la personalidad límite",
+    "codigo_cie10": "F60.3",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.50",
+    "descripcion": "Trastorno de la personalidad histriónica",
+    "codigo_cie10": "F60.4",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.81",
+    "descripcion": "Trastorno de la personalidad narcisista",
+    "codigo_cie10": "F60.81",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.82",
+    "descripcion": "Trastorno de la personalidad evitativa",
+    "codigo_cie10": "F60.6",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.6",
+    "descripcion": "Trastorno de la personalidad dependiente",
+    "codigo_cie10": "F60.7",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.4",
+    "descripcion": "Trastorno de la personalidad obsesivo-compulsiva",
+    "codigo_cie10": "F60.5",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "310.1",
+    "descripcion": "Cambio de la personalidad debido a otra afección médica",
+    "codigo_cie10": "F07.0",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.89",
+    "descripcion": "Otro trastorno de la personalidad especificado",
+    "codigo_cie10": "F60.89",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "301.9",
+    "descripcion": "Trastorno de la personalidad no especificado",
+    "codigo_cie10": "F60.9",
+    "capitulo": "Trastornos de la personalidad"
+  },
+  {
+    "codigo": "302.82",
+    "descripcion": "Trastorno de voyeurismo",
+    "codigo_cie10": "F65.3",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.4",
+    "descripcion": "Trastorno de exhibicionismo",
+    "codigo_cie10": "F65.2",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.89",
+    "descripcion": "Trastorno de frotteurismo",
+    "codigo_cie10": "F65.81",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.83",
+    "descripcion": "Trastorno de masoquismo sexual",
+    "codigo_cie10": "F65.51",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.84",
+    "descripcion": "Trastorno de sadismo sexual",
+    "codigo_cie10": "F65.52",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.2",
+    "descripcion": "Trastorno de pedofilia",
+    "codigo_cie10": "F65.4",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.81",
+    "descripcion": "Trastorno de fetichismo",
+    "codigo_cie10": "F65.0",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.3",
+    "descripcion": "Trastorno de travestismo",
+    "codigo_cie10": "F65.1",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.89",
+    "descripcion": "Otro trastorno parafílico especificado",
+    "codigo_cie10": "F65.89",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "302.9",
+    "descripcion": "Trastorno parafílico no especificado",
+    "codigo_cie10": "F65.9",
+    "capitulo": "Trastornos parafílicos"
+  },
+  {
+    "codigo": "294.8",
+    "descripcion": "Otro trastorno mental especificado debido a otra afección médica",
+    "codigo_cie10": "F06.8",
+    "capitulo": "Otros trastornos mentales"
+  },
+  {
+    "codigo": "294.9",
+    "descripcion": "Trastorno mental no especificado debido a otra afección médica",
+    "codigo_cie10": "F09",
+    "capitulo": "Otros trastornos mentales"
+  },
+  {
+    "codigo": "300.9",
+    "descripcion": "Otro trastorno mental especificado",
+    "codigo_cie10": "F99",
+    "capitulo": "Otros trastornos mentales"
+  },
+  {
+    "codigo": "300.9",
+    "descripcion": "Trastorno mental no especificado",
+    "codigo_cie10": "F99",
+    "capitulo": "Otros trastornos mentales"
+  },
+  {
+    "codigo": "332.1",
+    "descripcion": "Parkinsonismo inducido por neurolépticos",
+    "codigo_cie10": "G21.11",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "332.1",
+    "descripcion": "Parkinsonismo inducido por otros medicamentos",
+    "codigo_cie10": "G21.19",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.92",
+    "descripcion": "Síndrome neuroléptico maligno",
+    "codigo_cie10": "G21.0",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.72",
+    "descripcion": "Distonía aguda inducida por medicamentos",
+    "codigo_cie10": "G24.02",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.99",
+    "descripcion": "Acatisia aguda inducida por medicamentos",
+    "codigo_cie10": "G25.71",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.85",
+    "descripcion": "Discinesia tardía",
+    "codigo_cie10": "G24.01",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.72",
+    "descripcion": "Distonía tardía",
+    "codigo_cie10": "G24.09",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.99",
+    "descripcion": "Acatisia tardía",
+    "codigo_cie10": "G25.71",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.1",
+    "descripcion": "Temblor postural inducido por medicamentos",
+    "codigo_cie10": "G25.1",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "333.99",
+    "descripcion": "Otro trastorno motor inducido por medicamentos",
+    "codigo_cie10": "G25.79",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "995.29",
+    "descripcion": "Síndrome de suspensión de antidepresivos - Hallazgo inicial",
+    "codigo_cie10": "T43.205A",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "995.29",
+    "descripcion": "Síndrome de suspensión de antidepresivos - Hallazgo ulterior",
+    "codigo_cie10": "T43.205D",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "995.29",
+    "descripcion": "Síndrome de suspensión de antidepresivos - Secuelas",
+    "codigo_cie10": "T43.205S",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "995.20",
+    "descripcion": "Otro efecto adverso de medicamentos - Hallazgo inicial",
+    "codigo_cie10": "T50.905A",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "995.20",
+    "descripcion": "Otro efecto adverso de medicamentos - Hallazgo ulterior",
+    "codigo_cie10": "T50.905D",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "995.20",
+    "descripcion": "Otro efecto adverso de medicamentos - Secuelas",
+    "codigo_cie10": "T50.905S",
+    "capitulo": "Trastornos motores inducidos por medicamentos y otros efectos adversos de los medicamentos"
+  },
+  {
+    "codigo": "V61.20",
+    "descripcion": "Problema de relación entre padres e hijos",
+    "codigo_cie10": "Z62.820",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.8",
+    "descripcion": "Problema de relación con los hermanos",
+    "codigo_cie10": "Z62.891",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.8",
+    "descripcion": "Educación lejos de los padres",
+    "codigo_cie10": "Z62.29",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.29",
+    "descripcion": "Niño afectado por una relación parental conflictiva",
+    "codigo_cie10": "Z62.898",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.10",
+    "descripcion": "Relación conflictiva con el cónyuge o la pareja",
+    "codigo_cie10": "Z63.0",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.03",
+    "descripcion": "Ruptura familiar por separación o divorcio",
+    "codigo_cie10": "Z63.5",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.8",
+    "descripcion": "Nivel elevado de emoción expresada en la familia",
+    "codigo_cie10": "Z63.8",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.82",
+    "descripcion": "Duelo no complicado",
+    "codigo_cie10": "Z63.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.54",
+    "descripcion": "Maltrato físico infantil, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.12XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.54",
+    "descripcion": "Maltrato físico infantil, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.12XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.54",
+    "descripcion": "Maltrato físico infantil, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.12XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.54",
+    "descripcion": "Maltrato físico infantil, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.12XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de maltrato infantil por parte de los padres",
+    "codigo_cie10": "Z69.010",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de maltrato infantil no parental",
+    "codigo_cie10": "Z69.020",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.41",
+    "descripcion": "Historia personal (antecedentes) de maltrato físico infantil",
+    "codigo_cie10": "Z62.810",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.22",
+    "descripcion": "Visita de salud mental para el autor de maltrato infantil parental",
+    "codigo_cie10": "Z69.011",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.83",
+    "descripcion": "Visita de salud mental para el autor de maltrato infantil no parental",
+    "codigo_cie10": "Z69.021",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.53",
+    "descripcion": "Abuso sexual infantil, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.22XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.53",
+    "descripcion": "Abuso sexual infantil, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.22XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.53",
+    "descripcion": "Abuso sexual infantil, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.22XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.53",
+    "descripcion": "Abuso sexual infantil, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.22XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de abuso sexual infantil por parte de los padres",
+    "codigo_cie10": "Z69.010",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de abuso sexual infantil no parental",
+    "codigo_cie10": "Z69.020",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.41",
+    "descripcion": "Historia personal (antecedentes) de abuso sexual infantil",
+    "codigo_cie10": "Z62.810",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.22",
+    "descripcion": "Visita de salud mental para el autor de abuso sexual infantil parental",
+    "codigo_cie10": "Z69.011",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.83",
+    "descripcion": "Visita de salud mental para el autor de abuso sexual infantil no parental",
+    "codigo_cie10": "Z69.021",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.52",
+    "descripcion": "Negligencia infantil, confirmada - Hallazgo inicial",
+    "codigo_cie10": "T74.02XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.52",
+    "descripcion": "Negligencia infantil, confirmada - Hallazgo ulterior",
+    "codigo_cie10": "T74.02XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.52",
+    "descripcion": "Negligencia infantil, sospechada - Hallazgo inicial",
+    "codigo_cie10": "T76.02XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.52",
+    "descripcion": "Negligencia infantil, sospechada - Hallazgo ulterior",
+    "codigo_cie10": "T76.02XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de negligencia infantil parental",
+    "codigo_cie10": "Z69.010",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de negligencia infantil no parental",
+    "codigo_cie10": "Z69.020",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.42",
+    "descripcion": "Historia personal (antecedentes) de negligencia infantil",
+    "codigo_cie10": "Z62.812",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.22",
+    "descripcion": "Visita de salud mental para el autor de negligencia infantil parental",
+    "codigo_cie10": "Z69.011",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.83",
+    "descripcion": "Visita de salud mental para el autor de negligencia infantil no parental",
+    "codigo_cie10": "Z69.021",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.51",
+    "descripcion": "Maltrato psicológico infantil, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.32XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.51",
+    "descripcion": "Maltrato psicológico infantil, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.32XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.51",
+    "descripcion": "Maltrato psicológico infantil, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.32XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.51",
+    "descripcion": "Maltrato psicológico infantil, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.32XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de maltrato psicológico infantil por parte de los padres",
+    "codigo_cie10": "Z69.010",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.21",
+    "descripcion": "Visita de salud mental para la víctima de maltrato psicológico infantil no parental",
+    "codigo_cie10": "Z69.020",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.42",
+    "descripcion": "Historia personal (antecedentes) de maltrato psicológico infantil",
+    "codigo_cie10": "Z62.811",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.22",
+    "descripcion": "Visita de salud mental para el autor de maltrato psicológico infantil parental",
+    "codigo_cie10": "Z69.011",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.83",
+    "descripcion": "Visita de salud mental para el autor de maltrato psicológico infantil no parental",
+    "codigo_cie10": "Z69.021",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Violencia física por parte del cónyuge o la pareja, confirmada - Hallazgo inicial",
+    "codigo_cie10": "T74.11XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Violencia física por parte del cónyuge o la pareja, confirmada - Hallazgo ulterior",
+    "codigo_cie10": "T74.11XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Violencia física por parte del cónyuge o la pareja, sospechada - Hallazgo inicial",
+    "codigo_cie10": "T76.11XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Violencia física por parte del cónyuge o la pareja, sospechada - Hallazgo ulterior",
+    "codigo_cie10": "T76.11XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.11",
+    "descripcion": "Visita de salud mental para la víctima de violencia física por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.11",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.41",
+    "descripcion": "Historia personal (antecedentes) de violencia física por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z91.410",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.12",
+    "descripcion": "Visita de salud mental para el autor de violencia física hacia el cónyuge o la pareja",
+    "codigo_cie10": "Z69.12",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Violencia sexual por parte del cónyuge o la pareja, confirmada - Hallazgo inicial",
+    "codigo_cie10": "T74.21XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Violencia sexual por parte del cónyuge o la pareja, confirmada - Hallazgo ulterior",
+    "codigo_cie10": "T74.21XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Violencia sexual por parte del cónyuge o la pareja, sospechada - Hallazgo inicial",
+    "codigo_cie10": "T76.21XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Violencia sexual por parte del cónyuge o la pareja, sospechada - Hallazgo ulterior",
+    "codigo_cie10": "T76.21XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.11",
+    "descripcion": "Visita de salud mental para la víctima de violencia sexual por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.81",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.41",
+    "descripcion": "Historia personal (antecedentes) de violencia sexual por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z91.410",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.12",
+    "descripcion": "Visita de salud mental para el autor de violencia sexual por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.12",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.85",
+    "descripcion": "Negligencia por parte del cónyuge o la pareja, confirmada - Hallazgo inicial",
+    "codigo_cie10": "T74.01XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.85",
+    "descripcion": "Negligencia por parte del cónyuge o la pareja, confirmada - Hallazgo ulterior",
+    "codigo_cie10": "T74.01XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.85",
+    "descripcion": "Negligencia por parte del cónyuge o la pareja, sospechada - Hallazgo inicial",
+    "codigo_cie10": "T76.01XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.85",
+    "descripcion": "Negligencia por parte del cónyuge o la pareja, sospechada - Hallazgo ulterior",
+    "codigo_cie10": "T76.01XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.11",
+    "descripcion": "Visita de salud mental para la víctima de negligencia por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.11",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.42",
+    "descripcion": "Historia personal (antecedentes) de negligencia por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z91.412",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.12",
+    "descripcion": "Visita de salud mental para el autor de negligencia por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.12",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico por parte del cónyuge o la pareja, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.31XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico por parte del cónyuge o la pareja, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.31XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico por parte del cónyuge o la pareja, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.31XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico por parte del cónyuge o la pareja, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.31XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.11",
+    "descripcion": "Visita de salud mental para la víctima de maltrato psicológico por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.11",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.42",
+    "descripcion": "Historia personal (antecedentes) de maltrato psicológico por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z91.411",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.12",
+    "descripcion": "Visita de salud mental para el autor de maltrato psicológico por parte del cónyuge o la pareja",
+    "codigo_cie10": "Z69.12",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Maltrato físico del adulto por parte de una persona distinta del cónyuge o la pareja, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.11XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Maltrato físico del adulto por parte de una persona distinta del cónyuge o la pareja, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.11XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Maltrato físico del adulto por parte de una persona distinta del cónyuge o la pareja, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.11XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.81",
+    "descripcion": "Maltrato físico del adulto por parte de una persona distinta del cónyuge o la pareja, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.11XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Abuso sexual del adulto por parte de una persona distinta del cónyuge o la pareja, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.21XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Abuso sexual del adulto por parte de una persona distinta del cónyuge o la pareja, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.21XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Abuso sexual del adulto por parte de una persona distinta del cónyuge o la pareja, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.21XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.83",
+    "descripcion": "Abuso sexual del adulto por parte de una persona distinta del cónyuge o la pareja, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.21XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico del adulto por parte de una persona distinta del cónyuge o la pareja, confirmado - Hallazgo inicial",
+    "codigo_cie10": "T74.31XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico del adulto por parte de una persona distinta del cónyuge o la pareja, confirmado - Hallazgo ulterior",
+    "codigo_cie10": "T74.31XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico del adulto por parte de una persona distinta del cónyuge o la pareja, sospechado - Hallazgo inicial",
+    "codigo_cie10": "T76.31XA",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "995.82",
+    "descripcion": "Maltrato psicológico del adulto por parte de una persona distinta del cónyuge o la pareja, sospechado - Hallazgo ulterior",
+    "codigo_cie10": "T76.31XD",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V65.49",
+    "descripcion": "Visita de salud mental para la víctima de maltrato o abuso del adulto por parte de una persona distinta del cónyuge",
+    "codigo_cie10": "Z69.81",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.83",
+    "descripcion": "Visita de salud mental para el autor de maltrato o abuso del adulto por parte de una persona distinta del cónyuge",
+    "codigo_cie10": "Z69.82",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.3",
+    "descripcion": "Problema académico o educativo",
+    "codigo_cie10": "Z55.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.21",
+    "descripcion": "Problema relacionado con el estado actual de despliegue militar",
+    "codigo_cie10": "Z56.82",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.29",
+    "descripcion": "Otro problema relacionado con el empleo",
+    "codigo_cie10": "Z56.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.0",
+    "descripcion": "Personas sin hogar",
+    "codigo_cie10": "Z59.0",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.1",
+    "descripcion": "Alojamiento inadecuado",
+    "codigo_cie10": "Z59.1",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.89",
+    "descripcion": "Discordia con un vecino, inquilino o arrendador",
+    "codigo_cie10": "Z59.2",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.6",
+    "descripcion": "Problema relacionado con la vida en una residencia institucional",
+    "codigo_cie10": "Z59.3",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.2",
+    "descripcion": "Falta de alimentos adecuados o de agua potable",
+    "codigo_cie10": "Z59.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.2",
+    "descripcion": "Pobreza extrema",
+    "codigo_cie10": "Z59.5",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.2",
+    "descripcion": "Ingresos bajos",
+    "codigo_cie10": "Z59.6",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.2",
+    "descripcion": "Seguro social o asistencia pública insuficiente",
+    "codigo_cie10": "Z59.7",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.9",
+    "descripcion": "Problema de vivienda o económico no especificado",
+    "codigo_cie10": "Z59.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Problema de fase de la vida",
+    "codigo_cie10": "Z60.0",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V60.3",
+    "descripcion": "Problema relacionado con vivir solo",
+    "codigo_cie10": "Z60.2",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.4",
+    "descripcion": "Dificultad de aculturación",
+    "codigo_cie10": "Z60.3",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.4",
+    "descripcion": "Exclusión o rechazo social",
+    "codigo_cie10": "Z60.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.4",
+    "descripcion": "Blanco (percibido) de discriminación adversa o persecución",
+    "codigo_cie10": "Z60.5",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.9",
+    "descripcion": "Problema relacionado con el entorno social no especificado",
+    "codigo_cie10": "Z60.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Víctima de delincuencia",
+    "codigo_cie10": "Z65.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.5",
+    "descripcion": "Sentencia civil o penal sin encarcelamiento",
+    "codigo_cie10": "Z65.0",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.5",
+    "descripcion": "Encarcelamiento u otra reclusión",
+    "codigo_cie10": "Z65.1",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.5",
+    "descripcion": "Problemas relacionados con la excarcelación",
+    "codigo_cie10": "Z65.2",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.5",
+    "descripcion": "Problemas relacionados con otras circunstancias legales",
+    "codigo_cie10": "Z65.3",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V65.49",
+    "descripcion": "Asesoramiento sexual",
+    "codigo_cie10": "Z70.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V65.40",
+    "descripcion": "Otro asesoramiento o consulta",
+    "codigo_cie10": "Z71.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Problema religioso o espiritual",
+    "codigo_cie10": "Z65.8",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.7",
+    "descripcion": "Problemas relacionados con embarazo no deseado",
+    "codigo_cie10": "Z64.0",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V61.5",
+    "descripcion": "Problemas relacionados con multiparidad",
+    "codigo_cie10": "Z64.1",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Discordia con el proveedor de servicios sociales, incluido perito, gestor de casos o asistente social",
+    "codigo_cie10": "Z64.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Víctima de terrorismo o tortura",
+    "codigo_cie10": "Z65.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.22",
+    "descripcion": "Exposición a catástrofe, guerra u otras hostilidades",
+    "codigo_cie10": "Z65.5",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Otro problema relacionado con circunstancias psicosociales",
+    "codigo_cie10": "Z65.8",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.9",
+    "descripcion": "Problema no especificado relacionado con circunstancias psicosociales no especificadas",
+    "codigo_cie10": "Z65.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.49",
+    "descripcion": "Otra historia personal de trauma psicológico",
+    "codigo_cie10": "Z91.49",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.59",
+    "descripcion": "Historia personal de autolesión",
+    "codigo_cie10": "Z91.5",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.22",
+    "descripcion": "Historia personal de despliegue militar",
+    "codigo_cie10": "Z91.82",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V69.9",
+    "descripcion": "Problema relacionado con el estilo de vida",
+    "codigo_cie10": "Z72.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V71.01",
+    "descripcion": "Comportamiento antisocial del adulto",
+    "codigo_cie10": "Z72.811",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V71.02",
+    "descripcion": "Comportamiento antisocial infantil o adolescente",
+    "codigo_cie10": "Z72.810",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V63.9",
+    "descripcion": "No disponibilidad o acceso a centros de asistencia sanitaria",
+    "codigo_cie10": "Z75.3",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V63.8",
+    "descripcion": "No disponibilidad o acceso a otros centros de ayuda",
+    "codigo_cie10": "Z75.4",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V15.81",
+    "descripcion": "Incumplimiento de tratamiento médico",
+    "codigo_cie10": "Z91.19",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "278.00",
+    "descripcion": "Sobrepeso u obesidad",
+    "codigo_cie10": "E66.9",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V65.2",
+    "descripcion": "Simulación",
+    "codigo_cie10": "Z76.5",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V40.31",
+    "descripcion": "Vagabundeo asociado a un trastorno mental",
+    "codigo_cie10": "Z91.83",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  },
+  {
+    "codigo": "V62.89",
+    "descripcion": "Funcionamiento intelectual límite",
+    "codigo_cie10": "R41.83",
+    "capitulo": "Otros problemas que pueden ser objeto de atención clínica"
+  }
+]

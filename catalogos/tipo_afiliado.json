@@ -1,0 +1,30 @@
+[
+  {
+    "codigo": "C",
+    "tipo_afiliado": "Cotizante"
+  },
+  {
+    "codigo": "B",
+    "tipo_afiliado": "Beneficiario"
+  },
+  {
+    "codigo": "A",
+    "tipo_afiliado": "Adicional"
+  },
+  {
+    "codigo": "F",
+    "tipo_afiliado": "Cabeza de familia"
+  },
+  {
+    "codigo": "O",
+    "tipo_afiliado": "Otro miembro del núcleo familiar"
+  },
+  {
+    "codigo": "S",
+    "tipo_afiliado": "Asegurado (plan voluntario/prepagada)"
+  },
+  {
+    "codigo": null,
+    "tipo_afiliado": "OTRO"
+  }
+]

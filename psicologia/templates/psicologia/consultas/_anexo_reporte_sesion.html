@@ -1,0 +1,202 @@
+{# Formulario del anexo Reporte de sesión / evolución clínica, incluido
+   desde detalle.html dentro de un <div class="collapse">. Recibe el mismo
+   contexto que arma consulta_detalle() en routes.py: paciente, patient_id,
+   consulta, certificado, numero_sesion_preview, reporte_sesion, edad_actual.
+
+   Solo se puede diligenciar una vez por consulta: si 'reporte_sesion' ya
+   existe, se muestra de solo lectura — ver nota en
+   routes.py:reporte_sesion_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mt-3 mb-2">Datos del servicio <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Número de sesión</span><strong>{{ reporte_sesion.numero_sesion if reporte_sesion else numero_sesion_preview }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de sesión</span><strong>{{ consulta.fecha_consulta.strftime('%Y-%m-%d') if consulta.fecha_consulta is not string else consulta.fecha_consulta[:10] }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Hora de sesión</span><strong>{{ consulta.fecha_consulta.strftime('%H:%M') if consulta.fecha_consulta is not string else consulta.fecha_consulta[11:16] }}</strong></div>
+    </div>
+    <p class="text-muted small mb-0 mt-2">El número de sesión coincide con el del Certificado de proceso terapéutico de esta misma consulta; la fecha y hora son las de la propia consulta.</p>
+</div>
+
+{% if reporte_sesion %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+{% set estado_proceso_labels = {'evaluacion': 'Evaluación', 'intervencion': 'Intervención', 'otro': 'Otro'} %}
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Objetivos generales del tratamiento', reporte_sesion.objetivos_generales_tratamiento, ancho_completo=True) }}
+        {{ r.campo('Estado del proceso', estado_proceso_labels.get(reporte_sesion.estado_proceso, reporte_sesion.estado_proceso) ~ (' — ' ~ reporte_sesion.estado_proceso_cual if reporte_sesion.estado_proceso == 'otro' and reporte_sesion.estado_proceso_cual else ''), ancho_completo=True) }}
+        {{ r.campo('Código CUPS', reporte_sesion.codigo_cups, ancho_completo=True) }}
+        {{ r.campo('Objetivo de la sesión', reporte_sesion.objetivo_sesion, ancho_completo=True) }}
+        {{ r.campo('Procedimiento de evaluación o intervención realizados', reporte_sesion.procedimiento_realizado, ancho_completo=True) }}
+        {{ r.campo('Desarrollo de sesión', reporte_sesion.desarrollo_sesion, ancho_completo=True) }}
+        {{ r.campo('Evolución del caso', reporte_sesion.evolucion_caso, ancho_completo=True) }}
+        {{ r.campo('Compromisos o tareas asignadas', reporte_sesion.compromisos_tareas, ancho_completo=True) }}
+        {{ r.campo('Otras observaciones', reporte_sesion.otras_observaciones, ancho_completo=True) }}
+        {{ r.campo('Responsable de la atención', reporte_sesion.responsable_atencion, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+    {% if reporte_sesion.firma_imagen %}
+    <img src="{{ reporte_sesion.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ reporte_sesion.firmado_por_nombre }}</strong> ({{ reporte_sesion.firmado_por_documento }}) el {{ reporte_sesion.firmado_en.strftime('%Y-%m-%d %H:%M') if reporte_sesion.firmado_en is not string else reporte_sesion.firmado_en[:16].replace('T', ' ') }}.</p>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.reporte_sesion_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="objetivos_generales_tratamiento">Objetivos generales del tratamiento
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Objetivos generales que guían todo el proceso terapéutico del paciente, no solo esta sesión puntual."></i>
+        </label>
+        <textarea class="form-control" id="objetivos_generales_tratamiento" name="objetivos_generales_tratamiento" rows="3">{{ reporte_sesion.objetivos_generales_tratamiento if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold d-block">Estado del proceso
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="En qué etapa se encuentra el proceso terapéutico en esta sesión: evaluación (recolectando información), intervención (aplicando el tratamiento) u otra."></i>
+        </label>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="estado_proceso" id="estado_proceso_evaluacion" value="evaluacion"
+                   {% if reporte_sesion and reporte_sesion.estado_proceso == 'evaluacion' %}checked{% endif %}>
+            <label class="form-check-label" for="estado_proceso_evaluacion">Evaluación</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="estado_proceso" id="estado_proceso_intervencion" value="intervencion"
+                   {% if reporte_sesion and reporte_sesion.estado_proceso == 'intervencion' %}checked{% endif %}>
+            <label class="form-check-label" for="estado_proceso_intervencion">Intervención</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="estado_proceso" id="estado_proceso_otro" value="otro"
+                   {% if reporte_sesion and reporte_sesion.estado_proceso == 'otro' %}checked{% endif %}>
+            <label class="form-check-label" for="estado_proceso_otro">Otro</label>
+        </div>
+        <div class="mt-2">
+            <label class="form-label small mb-1" for="estado_proceso_cual">¿Cuál? <span class="text-muted">(si eligió "Otro")</span></label>
+            <input type="text" class="form-control" id="estado_proceso_cual" name="estado_proceso_cual"
+                   value="{{ reporte_sesion.estado_proceso_cual if reporte_sesion else '' }}">
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="codigo_cups">Código CUPS
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Código de la Clasificación Única de Procedimientos en Salud (CUPS) correspondiente al procedimiento realizado en esta sesión."></i>
+        </label>
+        <input type="text" class="form-control" id="codigo_cups" name="codigo_cups"
+               value="{{ reporte_sesion.codigo_cups if reporte_sesion else '' }}">
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="objetivo_sesion">Objetivo de la sesión
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Qué se buscaba lograr específicamente en esta sesión, a diferencia de los objetivos generales del tratamiento completo."></i>
+        </label>
+        <textarea class="form-control" id="objetivo_sesion" name="objetivo_sesion" rows="3">{{ reporte_sesion.objetivo_sesion if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="procedimiento_realizado">Procedimiento de evaluación o intervención realizados
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Técnica, prueba o procedimiento concreto que se aplicó al paciente durante esta sesión."></i>
+        </label>
+        <textarea class="form-control" id="procedimiento_realizado" name="procedimiento_realizado" rows="3">{{ reporte_sesion.procedimiento_realizado if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="desarrollo_sesion">Desarrollo de sesión
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Descripción de lo ocurrido durante la sesión: temas tratados, actitud del paciente y observaciones relevantes del encuentro."></i>
+        </label>
+        <textarea class="form-control" id="desarrollo_sesion" name="desarrollo_sesion" rows="3">{{ reporte_sesion.desarrollo_sesion if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="evolucion_caso">Evolución del caso
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Cómo ha avanzado el caso del paciente en comparación con sesiones anteriores: mejoras, retrocesos o cambios relevantes."></i>
+        </label>
+        <textarea class="form-control" id="evolucion_caso" name="evolucion_caso" rows="3">{{ reporte_sesion.evolucion_caso if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="compromisos_tareas">Compromisos o tareas asignadas
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Tareas o compromisos que el paciente debe realizar antes de la próxima sesión."></i>
+        </label>
+        <textarea class="form-control" id="compromisos_tareas" name="compromisos_tareas" rows="3">{{ reporte_sesion.compromisos_tareas if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="otras_observaciones">Otras observaciones
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Cualquier otra información relevante de la sesión que no encaje en los campos anteriores."></i>
+        </label>
+        <textarea class="form-control" id="otras_observaciones" name="otras_observaciones" rows="3">{{ reporte_sesion.otras_observaciones if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="responsable_atencion">Responsable de la atención
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Nombre y rol de quien atendió la sesión: estudiante en formación o profesional supervisor."></i>
+        </label>
+        <p class="text-muted small mb-1">Nombre y rol de quien atendió la sesión (estudiante en formación o profesional supervisor) — por ahora se diligencia a mano; cuando se implementen esos roles en el sistema, este campo se completará solo.</p>
+        <textarea class="form-control" id="responsable_atencion" name="responsable_atencion" rows="2">{{ reporte_sesion.responsable_atencion if reporte_sesion else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_reporte" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_reporte" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_reporte">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar y firmar
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_reporte', 'firma_imagen_input_reporte', 'firma_limpiar_btn_reporte');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}

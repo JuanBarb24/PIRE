@@ -1,0 +1,31 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Psicología - PIRE{% endblock %}
+
+{% block psico_content %}
+<div class="psico-hero">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_blanco.png') }}" alt="Colegio de Psicología UNICOC" class="psico-hero-logo">
+    <div>
+        <h1 class="psico-hero-title">Bienvenido/a, {{ session.get('username', 'Usuario') }}</h1>
+        <p class="psico-hero-subtitle">Historia clínica digital del Colegio de Psicología — gestione pacientes, consultas y anexos desde un solo lugar.</p>
+    </div>
+</div>
+
+<div class="psico-actions-grid">
+    <a href="{{ url_for('psicologia.crear_paciente') }}" class="psico-action-card">
+        <div class="psico-action-icon"><i class="bi bi-person-plus"></i></div>
+        <h3>Identificar nuevo paciente</h3>
+        <p>Registre los datos de identificación completos para iniciar la historia clínica de un paciente.</p>
+    </a>
+    <a href="{{ url_for('psicologia.listar_pacientes') }}" class="psico-action-card">
+        <div class="psico-action-icon"><i class="bi bi-people"></i></div>
+        <h3>Ver pacientes</h3>
+        <p>Busque un paciente por su número de documento y acceda a su ficha e historia clínica.</p>
+    </a>
+    <a href="{{ url_for('psicologia.listar_pacientes', modo='consulta') }}" class="psico-action-card">
+        <div class="psico-action-icon"><i class="bi bi-calendar2-heart"></i></div>
+        <h3>Consulta</h3>
+        <p>Busque un paciente para registrar o revisar sus consultas y los anexos de cada sesión.</p>
+    </a>
+</div>
+{% endblock %}

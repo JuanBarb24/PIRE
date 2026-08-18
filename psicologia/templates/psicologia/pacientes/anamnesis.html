@@ -1,0 +1,116 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Anamnesis - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-file-earmark-text"></i> Anamnesis</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+{% if solo_lectura %}
+{% if vista.tiene_anamnesis %}
+{% call r.resumen_contenedor(True, patient_id) %}
+<div class="psico-dato-grid">
+    {% for campo in vista.campos %}
+    {{ r.campo(campo.display, campo.texto, ancho_completo=True) }}
+    {% endfor %}
+</div>
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_anamnesis %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAnamnesis') %}
+<div class="psico-dato-grid">
+    {% for campo in vista.campos %}
+    {{ r.campo(campo.display, campo.texto, ancho_completo=True) }}
+    {% endfor %}
+</div>
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formAnamnesis') }}
+{% endif %}
+
+<form method="POST" id="formAnamnesis" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <!-- 1. Anamnesis psicológica -->
+    <h2 class="psico-section-title">1. Anamnesis psicológica
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Historia clínica narrativa del paciente: cómo y cuándo empezó la problemática, antecedentes relevantes y el contexto que ayuda a entender el caso en su conjunto."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Recopilación de principales datos biográficos y clínicos del usuario para entender el origen y evolución de su motivo de consulta.</p>
+        <textarea class="form-control" name="anamnesis_psicologica" rows="6">{{ data.get('anamnesis_psicologica', '') }}</textarea>
+    </div>
+
+    <!-- 2. Motivo de consulta -->
+    <h2 class="psico-section-title">2. Motivo de consulta
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Por qué el paciente busca ayuda, en sus propias palabras. Se recomienda registrarlo de forma textual y entre comillas, tal como lo expresa el paciente."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Información textual y entre comillas de la problemática.</p>
+        <textarea class="form-control" name="motivo_consulta" rows="4">{{ data.get('motivo_consulta', '') }}</textarea>
+    </div>
+
+    <!-- 3. Área de ajuste -->
+    <h2 class="psico-section-title">3. Área de ajuste
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Cómo está funcionando el paciente en cada área de su vida (familiar, laboral/económica/escolar, intrapersonal, de pareja, espiritual, social, hábitos y proyectos de vida) — ayuda a identificar fortalezas y dificultades específicas en cada una. Todas las subsecciones son opcionales."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Descripción área familiar, área laboral/económica/escolar, área intrapersonal, área de pareja/sexual, área espiritual, área social, hábitos de vida, proyectos y expectativas de vida. Todas las secciones son opcionales.</p>
+        {% for codigo, etiqueta in area_ajuste_campos %}
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="{{ codigo }}">{{ etiqueta }}</label>
+            <textarea class="form-control" id="{{ codigo }}" name="{{ codigo }}" rows="2">{{ data.get(codigo, '') }}</textarea>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- 4. Preguntas complementarias -->
+    <h2 class="psico-section-title">4. Preguntas complementarias
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Preguntas guía para profundizar en cómo y desde cuándo se presentan las dificultades, cómo han afectado la vida del paciente, qué ha intentado hacer al respecto y qué espera obtener del proceso terapéutico."></i>
+    </h2>
+    <div class="psico-card mb-5">
+        {% for codigo, etiqueta in preguntas_complementarias_campos %}
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="{{ codigo }}">{{ etiqueta }}</label>
+            <textarea class="form-control" id="{{ codigo }}" name="{{ codigo }}" rows="2">{{ data.get(codigo, '') }}</textarea>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar anamnesis
+        </button>
+    </div>
+</form>
+{% endif %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

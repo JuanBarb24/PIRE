@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold"><i class="bi bi-person-plus"></i> Create Patient</h2>
+    <p class="text-muted">Step {{ step }} of 3</p>
+</div>
+
+<!-- Progress bar -->
+<div class="d-flex justify-content-center mb-5">
+    <div class="d-flex align-items-center bg-light p-3 rounded-pill shadow-sm">
+        <div class="badge {% if step == 1 %}bg-primary{% else %}bg-secondary{% endif %} rounded-pill px-4 py-2 me-2">
+            <i class="bi bi-1-circle"></i> Required Information
+        </div>
+        <i class="bi bi-arrow-right mx-2"></i>
+        <div class="badge {% if step == 2 %}bg-primary{% else %}bg-secondary{% endif %} rounded-pill px-4 py-2 me-2">
+            <i class="bi bi-2-circle"></i> Contact
+        </div>
+        <i class="bi bi-arrow-right mx-2"></i>
+        <div class="badge {% if step == 3 %}bg-primary{% else %}bg-secondary{% endif %} rounded-pill px-4 py-2">
+            <i class="bi bi-3-circle"></i> Additional
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+            {% if step == 1 %}<i class="bi bi-person-badge"></i> Required Information
+            {% elif step == 2 %}<i class="bi bi-telephone"></i> Contact Information
+            {% else %}<i class="bi bi-info-circle"></i> Additional Information
+            {% endif %}
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if step == 1 %}
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label for="tipo_documento" class="form-label fw-bold">Document Type <span class="text-danger">*</span></label>
+                    <select class="form-select form-select-lg" id="tipo_documento" name="tipo_documento" required>
+                        {% for tipo in tipos_documento %}
+                        <option value="{{ tipo }}" {% if data.tipo_documento == tipo %}selected{% endif %}>{{ tipo }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="numero_documento" class="form-label fw-bold">Document Number <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control form-control-lg" id="numero_documento" name="numero_documento" value="{{ data.numero_documento or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="primer_nombre" class="form-label fw-bold">First Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control form-control-lg" id="primer_nombre" name="primer_nombre" value="{{ data.primer_nombre or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="segundo_nombre" class="form-label fw-bold">Middle Name</label>
+                    <input type="text" class="form-control form-control-lg" id="segundo_nombre" name="segundo_nombre" value="{{ data.segundo_nombre or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="primer_apellido" class="form-label fw-bold">Last Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control form-control-lg" id="primer_apellido" name="primer_apellido" value="{{ data.primer_apellido or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="segundo_apellido" class="form-label fw-bold">Second Last Name</label>
+                    <input type="text" class="form-control form-control-lg" id="segundo_apellido" name="segundo_apellido" value="{{ data.segundo_apellido or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="gender" class="form-label fw-bold">Gender <span class="text-danger">*</span></label>
+                    <select class="form-select form-select-lg" id="gender" name="gender" required>
+                        <option value="male" {% if data.gender == 'male' %}selected{% endif %}>Male</option>
+                        <option value="female" {% if data.gender == 'female' %}selected{% endif %}>Female</option>
+                        <option value="other" {% if data.gender == 'other' %}selected{% endif %}>Other</option>
+                        <option value="unknown" {% if data.gender == 'unknown' %}selected{% endif %}>Unknown</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="fecha_nacimiento" class="form-label fw-bold">Date of Birth <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control form-control-lg" id="fecha_nacimiento" name="fecha_nacimiento" value="{{ data.fecha_nacimiento or '' }}" required>
+                </div>
+            </div>
+            
+            {% elif step == 2 %}
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label for="telefono" class="form-label fw-bold">Phone</label>
+                    <input type="tel" class="form-control form-control-lg" id="telefono" name="telefono" value="{{ data.telefono or '' }}" placeholder="3001234567">
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label fw-bold">Email</label>
+                    <input type="email" class="form-control form-control-lg" id="email" name="email" value="{{ data.email or '' }}" placeholder="patient@email.com">
+                </div>
+                <div class="col-md-12">
+                    <label for="direccion" class="form-label fw-bold">Address</label>
+                    <input type="text" class="form-control form-control-lg" id="direccion" name="direccion" value="{{ data.direccion or '' }}" placeholder="123 Main St #45-67">
+                </div>
+                <div class="col-md-6">
+                    <label for="ciudad" class="form-label fw-bold">City</label>
+                    <input type="text" class="form-control form-control-lg" id="ciudad" name="ciudad" value="{{ data.ciudad or '' }}" placeholder="Bogotá">
+                </div>
+                <div class="col-md-6">
+                    <label for="departamento" class="form-label fw-bold">State / Province</label>
+                    <input type="text" class="form-control form-control-lg" id="departamento" name="departamento" value="{{ data.departamento or '' }}" placeholder="Cundinamarca">
+                </div>
+            </div>
+            
+            {% elif step == 3 %}
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label for="estado_civil" class="form-label fw-bold">Marital Status</label>
+                    <select class="form-select form-select-lg" id="estado_civil" name="estado_civil">
+                        <option value="">Select...</option>
+                        <option value="S" {% if data.estado_civil == 'S' %}selected{% endif %}>Single</option>
+                        <option value="M" {% if data.estado_civil == 'M' %}selected{% endif %}>Married</option>
+                        <option value="D" {% if data.estado_civil == 'D' %}selected{% endif %}>Divorced</option>
+                        <option value="W" {% if data.estado_civil == 'W' %}selected{% endif %}>Widowed</option>
+                        <option value="U" {% if data.estado_civil == 'U' %}selected{% endif %}>Common-law</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="ocupacion" class="form-label fw-bold">Occupation</label>
+                    <input type="text" class="form-control form-control-lg" id="ocupacion" name="ocupacion" value="{{ data.ocupacion or '' }}" placeholder="Engineer, Student, etc.">
+                </div>
+                <div class="col-md-6">
+                    <label for="contacto_emergencia" class="form-label fw-bold">Emergency Contact</label>
+                    <input type="text" class="form-control form-control-lg" id="contacto_emergencia" name="contacto_emergencia" value="{{ data.contacto_emergencia or '' }}" placeholder="Contact name">
+                </div>
+                <div class="col-md-6">
+                    <label for="telefono_emergencia" class="form-label fw-bold">Emergency Phone</label>
+                    <input type="tel" class="form-control form-control-lg" id="telefono_emergencia" name="telefono_emergencia" value="{{ data.telefono_emergencia or '' }}" placeholder="Contact phone">
+                </div>
+            </div>
+            {% endif %}
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <button type="submit" name="action" value="save_patient" class="btn btn-success btn-lg px-5" 
+                        onclick="return confirm('Do you confirm creating this patient in the FHIR system?')">
+                    <i class="bi bi-save"></i> Save Patient
+                </button>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" name="action" value="prev_step" class="btn btn-outline-secondary btn-lg" 
+                            {% if step == 1 %}disabled{% endif %}>
+                        <i class="bi bi-arrow-left"></i> Previous
+                    </button>
+                    <button type="submit" name="action" value="next_step" class="btn btn-primary btn-lg" 
+                            {% if step == 3 %}disabled{% endif %}>
+                        Next <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

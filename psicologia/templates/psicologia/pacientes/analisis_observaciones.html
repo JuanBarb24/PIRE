@@ -1,0 +1,89 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Análisis y Observaciones - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-journal-check"></i> Análisis y observaciones del profesional que interviene</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+<p class="text-muted small">Observaciones generales de lo expuesto por el paciente y lo observado por el profesional para realizar hipótesis diagnóstica, análisis de factores predisponentes, precipitantes, perpetuantes, protectores y de riesgo.</p>
+
+{% if solo_lectura %}
+{% if vista.tiene_analisis_observaciones %}
+{% call r.resumen_contenedor(True, patient_id) %}
+<div class="psico-dato-grid">
+    {% for campo in vista.campos %}
+    {{ r.campo(campo.display, campo.texto, ancho_completo=True) }}
+    {% endfor %}
+</div>
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_analisis_observaciones %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAnalisisObservaciones') %}
+<div class="psico-dato-grid">
+    {% for campo in vista.campos %}
+    {{ r.campo(campo.display, campo.texto, ancho_completo=True) }}
+    {% endfor %}
+</div>
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formAnalisisObservaciones') }}
+{% endif %}
+
+<form method="POST" id="formAnalisisObservaciones" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% set tooltips_analisis = {
+        'observaciones_generales': 'Notas generales del profesional sobre lo expuesto por el paciente y lo observado durante la consulta, que no encajan en las demás categorías.',
+        'hipotesis_diagnostica': 'Hipótesis inicial del profesional sobre el posible diagnóstico o problemática del paciente, con base en la información recopilada hasta el momento.',
+        'factores_predisponentes': 'Condiciones o características previas que hicieron al paciente más vulnerable a desarrollar la problemática (por ejemplo, antecedentes familiares o rasgos de personalidad).',
+        'factores_precipitantes': 'Eventos o situaciones recientes que desencadenaron o hicieron evidente la problemática actual.',
+        'factores_perpetuantes': 'Elementos que mantienen o agravan la problemática en el tiempo, dificultando su resolución.',
+        'factores_protectores': 'Recursos, apoyos o características del paciente que favorecen su bienestar y su proceso de recuperación.',
+        'factores_riesgo': 'Elementos que aumentan la probabilidad de que la problemática empeore o genere consecuencias graves (por ejemplo, riesgo de autolesión o de recaída).',
+    } %}
+    <div class="psico-card mb-5">
+        {% for codigo, etiqueta in campos %}
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="{{ codigo }}">{{ etiqueta }}
+                {% if tooltips_analisis.get(codigo) %}
+                <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                   data-bs-toggle="tooltip" data-bs-placement="right"
+                   title="{{ tooltips_analisis.get(codigo) }}"></i>
+                {% endif %}
+            </label>
+            <textarea class="form-control" id="{{ codigo }}" name="{{ codigo }}" rows="3">{{ data.get(codigo, '') }}</textarea>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar
+        </button>
+    </div>
+</form>
+{% endif %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

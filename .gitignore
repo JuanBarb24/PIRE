@@ -1,0 +1,20 @@
+# Bytecode / caches
+__pycache__/
+*.pyc
+
+# Legacy manual-backup practice (replaced by git history)
+_backup_*/
+*.bak
+
+# Runtime / operational data (not source code)
+data/
+flask_session/
+logs/
+temp/
+
+# Secrets (kept outside app dir in /etc/pire/db.env, excluded defensively)
+*.env
+.env
+*.bak*
+*~
+*.old

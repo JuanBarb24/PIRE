@@ -1,0 +1,148 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Control de asistencia - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-calendar2-check"></i> Control de asistencia</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver a la ficha
+    </a>
+    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#formNuevaFila">
+        <i class="bi bi-plus-lg"></i> Agregar fila
+    </button>
+</div>
+
+<div class="collapse mb-4" id="formNuevaFila">
+    <div class="psico-card">
+        <form method="POST" action="{{ url_for('psicologia.agregar_fila_asistencia', patient_id=patient_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label small" for="fecha">Fecha
+                        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                           data-bs-toggle="tooltip" data-bs-placement="right"
+                           title="Fecha en la que se realizó la sesión."></i>
+                    </label>
+                    <input type="date" class="form-control" id="fecha" name="fecha" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small" for="hora">Hora
+                        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                           data-bs-toggle="tooltip" data-bs-placement="right"
+                           title="Hora en la que se realizó la sesión (opcional)."></i>
+                    </label>
+                    <input type="time" class="form-control" id="hora" name="hora">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small" for="asistio">Asistió
+                        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                           data-bs-toggle="tooltip" data-bs-placement="right"
+                           title="Si el paciente asistió o no a la sesión programada."></i>
+                    </label>
+                    <select class="form-select" id="asistio" name="asistio">
+                        <option value="si">Sí</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small" for="firma_paciente">Firma paciente
+                        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                           data-bs-toggle="tooltip" data-bs-placement="right"
+                           title="Nombre de quien firma como constancia de asistencia. Es un campo de texto libre, ya que el paciente no tiene cuenta en PIRE."></i>
+                    </label>
+                    <input type="text" class="form-control" id="firma_paciente" name="firma_paciente" placeholder="Nombre de quien firma">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small" for="objetivo_sesion">Objetivo de sesión
+                        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                           data-bs-toggle="tooltip" data-bs-placement="right"
+                           title="Qué se buscaba lograr en esta sesión puntual."></i>
+                    </label>
+                    <input type="text" class="form-control" id="objetivo_sesion" name="objetivo_sesion">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small" for="observaciones">Observaciones
+                        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                           data-bs-toggle="tooltip" data-bs-placement="right"
+                           title="Notas adicionales sobre la sesión o la asistencia del paciente."></i>
+                    </label>
+                    <input type="text" class="form-control" id="observaciones" name="observaciones">
+                </div>
+            </div>
+            <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Agregar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="psico-card">
+    {% if filas %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>No</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Asistió</th>
+                    <th>Objetivo de sesión</th>
+                    <th>Observaciones</th>
+                    <th>Firma paciente</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in filas %}
+                <tr>
+                    <td>{{ fila.numero_fila }}</td>
+                    <td><small>{{ fila.fecha }}</small></td>
+                    <td><small>{{ fila.hora or '-' }}</small></td>
+                    <td>
+                        {% if fila.asistio %}
+                        <span class="badge bg-success">Sí</span>
+                        {% else %}
+                        <span class="badge bg-danger">No</span>
+                        {% endif %}
+                    </td>
+                    <td><small>{{ fila.objetivo_sesion or '-' }}</small></td>
+                    <td><small>{{ fila.observaciones or '-' }}</small></td>
+                    <td><small>{{ fila.firma_paciente or '-' }}</small></td>
+                    <td class="text-end">
+                        <form method="POST" action="{{ url_for('psicologia.eliminar_fila_asistencia', patient_id=patient_id, fila_id=fila.id) }}" onsubmit="return confirm('¿Eliminar esta fila?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle"></i> Este paciente todavía no tiene filas de asistencia registradas. Use "Agregar fila" para empezar.
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

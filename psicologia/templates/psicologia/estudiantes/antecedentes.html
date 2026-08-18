@@ -1,0 +1,67 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Antecedentes (vista académica) - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-clock-history"></i> Antecedentes — vista académica</h1>
+        <p class="psico-subtitle">Paciente <code>{{ patient_id }}</code> — solo lectura, sin datos de identificación</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.estudiantes_listar_pacientes') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver a la lista
+    </a>
+</div>
+
+<div class="psico-card">
+    {% if not vista.tiene_antecedentes %}
+    <p class="text-muted mb-0"><i class="bi bi-info-circle"></i> Este paciente no tiene antecedentes registrados todavía.</p>
+    {% else %}
+
+    {% if vista.personales %}
+    <h6 class="fw-bold mt-2">Antecedentes personales</h6>
+    {% for p in vista.personales %}
+    <p class="mb-1"><strong>{{ p.subseccion }} ({{ p.area }}):</strong> {{ p.cie10 or '' }} {{ p.cie11 or '' }} {{ p.texto or '' }}</p>
+    {% endfor %}
+    {% endif %}
+
+    {% if vista.familiares %}
+    <h6 class="fw-bold mt-3">Antecedentes familiares</h6>
+    {% for f in vista.familiares %}
+    <p class="mb-1"><strong>{{ f.parentesco }} — {{ f.subseccion }} ({{ f.area }}):</strong> {{ f.cie10 or '' }} {{ f.cie11 or '' }} {{ f.texto or '' }}</p>
+    {% endfor %}
+    {% endif %}
+
+    {% if vista.habitos %}
+    <h6 class="fw-bold mt-3">Hábitos</h6>
+    {% for h in vista.habitos %}
+    <p class="mb-1"><strong>{{ h.tipo }}:</strong> {{ h.estado }}{% if h.texto %} — {{ h.texto }}{% endif %}</p>
+    {% endfor %}
+    {% endif %}
+
+    {% if vista.farmacologicos %}
+    <h6 class="fw-bold mt-3">Tratamientos farmacológicos</h6>
+    {% for m in vista.farmacologicos %}
+    <p class="mb-1"><strong>{{ m.principio_activo }}</strong>{% if m.detalle %} — {{ m.detalle }}{% endif %}</p>
+    {% endfor %}
+    {% endif %}
+
+    {% if vista.spa %}
+    <h6 class="fw-bold mt-3">Consumo de SPA</h6>
+    {% for s in vista.spa %}
+    <p class="mb-1"><strong>{{ s.sustancia }}:</strong> {{ s.frecuencias | join(', ') }}{% if s.detalle %} — {{ s.detalle }}{% endif %}</p>
+    {% endfor %}
+    {% endif %}
+
+    {% if vista.riesgo_suicida %}
+    <h6 class="fw-bold mt-3">Riesgo suicida</h6>
+    <p class="mb-1">{{ vista.riesgo_suicida.tipos | join(', ') }}{% if vista.riesgo_suicida.texto %} — {{ vista.riesgo_suicida.texto }}{% endif %}</p>
+    {% endif %}
+
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-person-circle"></i> My Profile</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h5 class="border-bottom pb-2 mb-3">Access Information</h5>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Username:</label>
+                    <p class="ms-3">{{ user.user_name }}</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold">Credential Storage:</label>
+                    <p class="ms-3 text-muted">
+                        Your password is stored securely as a hash and cannot be viewed.
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">FHIR Role:</label>
+                    <p class="ms-3">
+                        {% if user.rol == 'super_admin' %}
+                            <span class="badge bg-danger">Super Admin</span>
+                        {% elif user.rol == 'medico' %}
+                            <span class="badge bg-primary">Doctor</span>
+                        {% elif user.rol == 'enfermero' %}
+                            <span class="badge bg-info">Nurse</span>
+                        {% elif user.rol == 'auditor' %}
+                            <span class="badge bg-secondary">Auditor</span>
+                        {% elif user.rol == 'psicologo' %}
+                            <span class="badge bg-purple" style="background-color:#492564;">Psychologist</span>
+                        {% elif user.rol == 'estudiante_sistemas' %}
+                            <span class="badge bg-dark">Estudiante Sistemas</span>
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Creation Date:</label>
+                    <p class="ms-3">{{ user.create_datetime[:10] if user.create_datetime is string else user.create_datetime.strftime('%Y-%m-%d') }}</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                {% if practitioner %}
+                <h5 class="border-bottom pb-2 mb-3">Professional Information</h5>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Full Name:</label>
+                    <p class="ms-3">
+                        {% if practitioner.name %}
+                            {{ practitioner.name[0].given|join(' ') }} {{ practitioner.name[0].family }}
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Document:</label>
+                    <p class="ms-3">
+                        {% if practitioner.identifier %}
+                            {{ practitioner.identifier[0].value }}
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Specialty:</label>
+                    <p class="ms-3">
+                        {% if practitioner.qualification %}
+                            {{ practitioner.qualification[0].code.text }}
+                        {% else %}
+                            <span class="text-muted">Not specified</span>
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Phone:</label>
+                    <p class="ms-3">
+                        {% if practitioner.telecom %}
+                            {% for contact in practitioner.telecom %}
+                                {% if contact.system == 'phone' %}
+                                    {{ contact.value }}
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted">Not specified</span>
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="fw-bold">Email:</label>
+                    <p class="ms-3">
+                        {% if practitioner.telecom %}
+                            {% for contact in practitioner.telecom %}
+                                {% if contact.system == 'email' %}
+                                    {{ contact.value }}
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted">Not specified</span>
+                        {% endif %}
+                    </p>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> You do not have an associated Practitioner resource.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Home
+    </a>
+</div>
+{% endblock %}

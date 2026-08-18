@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Fill Observation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-5 text-center">📊 Create Observation – Step 2: Data Entry</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <!-- 1.2.1 Patient and Sensor Information -->
+    <div class="card mb-5 border-success shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-check-circle-fill"></i> Validated Information</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <p class="mb-2 text-muted small">ID</p>
+                    <p class="fs-5 fw-bold mb-0">{{ data.patient_documento }}</p>
+                </div>
+                <div class="col-md-5">
+                    <p class="mb-2 text-muted small">FULL NAME</p>
+                    <p class="fs-5 fw-bold mb-0">{{ data.patient_nombre }}</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="mb-2 text-muted small">DEVICE</p>
+                    <p class="fs-5 fw-bold mb-0">🔬 Zephyr {{ data.dispositivo }}</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="mb-2 text-muted small">MEASUREMENT TYPE</p>
+                    <p class="fs-5 fw-bold mb-0">
+                        {% if data.tipo_medicion == 'actividad' %}Physical Activity
+                        {% elif data.tipo_medicion == 'heart_rate' %}Heart Rate
+                        {% elif data.tipo_medicion == 'breath_rate' %}Respiratory Rate
+                        {% elif data.tipo_medicion == 'postura' %}Posture
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <form method="POST" enctype="multipart/form-data" id="formObservacion">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="create_observation">
+        
+        <!-- 1.2.2 Complementary Information Form -->
+        <div class="card mb-5 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Complementary Information</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info border-info shadow-sm mb-4">
+                    <p class="mb-0"><i class="bi bi-info-circle-fill"></i> <strong>CSV Information:</strong> The CSV file will provide measurement values and timestamps. Complete the following fields to enrich the observation.</p>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="metodo" class="form-label fw-bold">Measurement Method <span class="text-danger">*</span></label>
+                    <select class="form-select form-select-lg" id="metodo" name="metodo" required>
+                        <option value="">-- Select a method --</option>
+                        <option value="Medición continua en reposo">🛏️ Continuous measurement at rest</option>
+                        <option value="Medición continua durante actividad física">🏃 Continuous measurement during physical activity</option>
+                        <option value="Medición continua durante ejercicio controlado">🏋️ Continuous measurement during controlled exercise</option>
+                        <option value="Monitoreo ambulatorio">🚶 Ambulatory monitoring</option>
+                        <option value="Medición puntual">⏱️ Spot measurement</option>
+                    </select>
+                    <div class="form-text mt-2"><i class="bi bi-info-circle"></i> Method used to capture the measurement</div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="sitio_medicion" class="form-label fw-bold">Measurement Site <span class="text-danger">*</span></label>
+                    <select class="form-select form-select-lg" id="sitio_medicion" name="sitio_medicion" required>
+                        <option value="">-- Select a site --</option>
+                        <option value="Tórax">🫀 Chest</option>
+                        <option value="Muñeca izquierda">👈 Left wrist</option>
+                        <option value="Muñeca derecha">👉 Right wrist</option>
+                        <option value="Brazo izquierdo">💪 Left arm</option>
+                        <option value="Brazo derecho">💪 Right arm</option>
+                        <option value="Cintura">🥰 Waist</option>
+                        <option value="Tobillo">🦵 Ankle</option>
+                    </select>
+                    <div class="form-text mt-2"><i class="bi bi-info-circle"></i> Location of the BioHarness-3 sensor on the body</div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="notas" class="form-label fw-bold">Additional Notes <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="notas" name="notas" rows="4" 
+                              placeholder="Additional observations about the measurement..." required></textarea>
+                    <div class="form-text mt-2"><i class="bi bi-info-circle"></i> Any relevant information about the measurement context</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 1.2.3 CSV File Upload -->
+        <div class="card mb-5 shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-arrow-up"></i> Upload CSV File</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <label for="csv_file" class="form-label fw-bold fs-5">
+                        Measurement CSV File <span class="text-danger">*</span>
+                    </label>
+                    <input type="file" class="form-control form-control-lg" id="csv_file" name="csv_file" accept=".csv" required>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> The file must contain columns <strong>X</strong> (timestamp) and <strong>Y</strong> (value)
+                    </div>
+                </div>
+                
+                <div id="csv_validation" class="alert d-none"></div>
+                
+                <div class="alert alert-warning border-warning shadow-sm">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-exclamation-triangle-fill"></i> CSV Requirements:</h6>
+                    <ul class="mb-0">
+                        <li class="mb-2">✓ Format: CSV with tab or comma separator</li>
+                        <li class="mb-2">✓ First row: Metadata (automatically ignored)</li>
+                        <li class="mb-2">✓ Column X: Measurement timestamps</li>
+                        <li class="mb-2">✓ Column Y: Numeric measurement values</li>
+                        <li class="mb-2">✓ Data type must match the selected type</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 1.2.4 Submit Button -->
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+                    <a href="{{ url_for('seleccionar_observacion') }}" class="btn btn-outline-secondary btn-lg px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Back to Selection
+                    </a>
+                    <button type="submit" class="btn btn-success btn-lg px-5" id="btnCrear">
+                        <i class="bi bi-save"></i> Create Observation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Basic validation of the CSV file when selected
+document.getElementById('csv_file').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    const validationDiv = document.getElementById('csv_validation');
+    
+    if (file) {
+        if (!file.name.endsWith('.csv')) {
+            validationDiv.className = 'alert alert-danger';
+            validationDiv.textContent = '❌ The file must be a CSV';
+            validationDiv.classList.remove('d-none');
+            this.value = '';
+            return;
+        }
+        
+        validationDiv.className = 'alert alert-success';
+        validationDiv.textContent = `✅ Selected file: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+        validationDiv.classList.remove('d-none');
+    }
+});
+
+// Confirmation before submitting
+document.getElementById('formObservacion').addEventListener('submit', function(e) {
+    const file = document.getElementById('csv_file').files[0];
+    if (!file) {
+        e.preventDefault();
+        alert('You must select a CSV file');
+        return false;
+    }
+    
+    if (!confirm('Are you sure you want to create this observation? Please verify that all data is correct.')) {
+        e.preventDefault();
+        return false;
+    }
+});
+</script>
+{% endblock %}

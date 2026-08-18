@@ -1,0 +1,146 @@
+{
+  "8867-4": {
+    "nombre": "Heart rate",
+    "unidad": "bpm",
+    "rangos": [
+      {
+        "min": 60,
+        "max": 100,
+        "interpretacion": "Normal",
+        "code": "N",
+        "display": "Normal",
+        "descripcion": "Frecuencia cardíaca saludable. Valores dentro del rango normal en reposo."
+      },
+      {
+        "min": 0,
+        "max": 59,
+        "interpretacion": "Bradicardia",
+        "code": "L",
+        "display": "Low",
+        "descripcion": "Frecuencia cardíaca baja. Podría indicar excelente condición física o requerir evaluación médica."
+      },
+      {
+        "min": 101,
+        "max": 120,
+        "interpretacion": "Taquicardia leve",
+        "code": "H",
+        "display": "High",
+        "descripcion": "Frecuencia cardíaca elevada. Posible estrés, cafeína o actividad física reciente."
+      },
+      {
+        "min": 121,
+        "max": 300,
+        "interpretacion": "Taquicardia",
+        "code": "HH",
+        "display": "Critical high",
+        "descripcion": "Frecuencia cardíaca muy elevada. Se recomienda evaluación médica."
+      }
+    ]
+  },
+  "9279-1": {
+    "nombre": "Respiratory rate",
+    "unidad": "resp/min",
+    "rangos": [
+      {
+        "min": 12,
+        "max": 20,
+        "interpretacion": "Normal",
+        "code": "N",
+        "display": "Normal",
+        "descripcion": "Frecuencia respiratoria normal. Patrón respiratorio saludable."
+      },
+      {
+        "min": 0,
+        "max": 11,
+        "interpretacion": "Bradipnea",
+        "code": "L",
+        "display": "Low",
+        "descripcion": "Frecuencia respiratoria baja. Podría indicar depresión respiratoria."
+      },
+      {
+        "min": 21,
+        "max": 25,
+        "interpretacion": "Taquipnea leve",
+        "code": "H",
+        "display": "High",
+        "descripcion": "Frecuencia respiratoria elevada. Posible ansiedad o actividad física."
+      },
+      {
+        "min": 26,
+        "max": 100,
+        "interpretacion": "Taquipnea",
+        "code": "HH",
+        "display": "Critical high",
+        "descripcion": "Frecuencia respiratoria muy elevada. Requiere atención médica."
+      }
+    ]
+  },
+  "41950-7": {
+    "nombre": "Physical activity level",
+    "unidad": "MET",
+    "rangos": [
+      {
+        "min": 0,
+        "max": 1.49,
+        "interpretacion": "Actividad sedentaria",
+        "code": "L",
+        "display": "Low",
+        "descripcion": "Nivel de actividad muy bajo. Se recomienda incrementar la actividad física."
+      },
+      {
+        "min": 1.5,
+        "max": 2.99,
+        "interpretacion": "Actividad ligera",
+        "code": "N",
+        "display": "Normal",
+        "descripcion": "Actividad física ligera. Equivale a caminar lento o tareas domésticas."
+      },
+      {
+        "min": 3,
+        "max": 5.99,
+        "interpretacion": "Actividad moderada",
+        "code": "N",
+        "display": "Normal",
+        "descripcion": "Actividad física moderada. Excelente para la salud cardiovascular."
+      },
+      {
+        "min": 6,
+        "max": 20,
+        "interpretacion": "Actividad vigorosa",
+        "code": "H",
+        "display": "High",
+        "descripcion": "Actividad física intensa. Entrenamiento de alta intensidad."
+      }
+    ]
+  },
+  "8361-8": {
+    "nombre": "Body position",
+    "unidad": "degrees",
+    "rangos": [
+      {
+        "min": -15,
+        "max": 15,
+        "interpretacion": "Postura correcta",
+        "code": "N",
+        "display": "Normal",
+        "descripcion": "Postura predominantemente correcta. Posición neutral/erguida."
+      },
+      {
+        "min": -90,
+        "max": -16,
+        "interpretacion": "Postura irregular",
+        "code": "A",
+        "display": "Abnormal",
+        "descripcion": "Postura con desviaciones significativas. Inclinación hacia adelante. Revisar ergonomía."
+      },
+      {
+        "min": 16,
+        "max": 90,
+        "interpretacion": "Postura irregular",
+        "code": "A",
+        "display": "Abnormal",
+        "descripcion": "Postura con desviaciones significativas. Inclinación hacia atrás. Revisar ergonomía."
+      }
+    ]
+  }
+}
