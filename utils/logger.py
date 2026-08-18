@@ -64,7 +64,8 @@ class AppLogger:
         return logging.getLogger('fhir_app')
 
     @staticmethod
-    def log_patient_action(action, patient_id=None, user_ip=None, details=None, registrar_auditoria=False):
+    def log_patient_action(action, patient_id=None, user_ip=None, details=None,
+                            registrar_auditoria=False, resource_type='Patient'):
         """
         Register a patient-related action.
 
@@ -82,6 +83,11 @@ class AppLogger:
                 explícitamente solo en las acciones que representan un
                 cambio real (crear/editar/eliminar), no en las de solo
                 consulta.
+            resource_type: tipo de recurso FHIR sobre el que se actúa
+                ('Patient' u 'Observation'). El nombre del método sigue
+                siendo genérico por compatibilidad con las llamadas ya
+                existentes, que no lo pasan y por eso siguen auditando
+                como 'Patient' por defecto.
         """
         logger = logging.getLogger('fhir_app')
 
@@ -103,7 +109,7 @@ class AppLogger:
                     user_id=session.get('user_id', ''),
                     username=session.get('username', 'desconocido'),
                     action=action,
-                    resource_type='Patient',
+                    resource_type=resource_type,
                     resource_id=patient_id or '',
                     details=details or '',
                     ip_address=user_ip or '',
