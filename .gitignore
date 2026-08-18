@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 
 # Legacy manual-backup practice (replaced by git history)
-_backup_*/
+_backup_*
 *.bak
 
 # Runtime / operational data (not source code)
