@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar app SMART (Standalone Launch){% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-app"></i> Registrar aplicacion SMART on FHIR (Standalone Launch)</h4>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            <strong>Standalone Launch:</strong> para apps de terceros que actuan en nombre de un usuario de
+            PIRE ya existente (medico, enfermero, auditor, psicologo). El usuario inicia sesion normalmente en
+            PIRE y luego autoriza a la app con una pantalla de consentimiento — la app nunca ve la contraseña
+            del usuario. El acceso queda limitado a lo que ese usuario ya puede hacer segun su rol.
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="mb-3">
+                <label for="client_name" class="form-label">Nombre de la aplicacion *</label>
+                <input type="text" class="form-control" id="client_name" name="client_name"
+                       placeholder="Ej.: Visor clinico movil - Hospital San Rafael" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="redirect_uris" class="form-label">redirect_uri(s) autorizados * (uno por linea)</label>
+                <textarea class="form-control" id="redirect_uris" name="redirect_uris" rows="3"
+                          style="font-family: monospace; font-size: 0.9rem;"
+                          placeholder="https://app-del-tercero.example.com/callback" required></textarea>
+                <div class="form-text">
+                    PIRE solo redirige de vuelta a una URL EXACTAMENTE igual a una de estas — es la
+                    proteccion contra que un enlace de autorizacion capturado termine en otro sitio. Debe ser
+                    https:// (se acepta http://localhost solo para pruebas de desarrollo).
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <h5 class="mb-3">Scopes que la app puede solicitar</h5>
+            <div class="form-text mb-2">
+                Solo lectura. El acceso real que reciba quedara ademas limitado por el rol del usuario que
+                autorice — un enfermero nunca podra darle a una app mas de lo que el enfermero mismo puede ver.
+            </div>
+            {% for scope in supported_scopes %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="scopes" value="{{ scope }}" id="lscope_{{ loop.index }}">
+                <label class="form-check-label" for="lscope_{{ loop.index }}">
+                    <code>{{ scope }}</code>
+                </label>
+            </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ url_for('smart.listar_launch_clients') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Registrar aplicacion
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
