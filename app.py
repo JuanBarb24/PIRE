@@ -69,7 +69,18 @@ app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
 if os.path.exists('flask_session'):
-    shutil.rmtree('flask_session')
+    # gunicorn arranca varios workers en paralelo y cada uno importa este
+    # módulo por separado, así que todos llegan aquí casi al mismo tiempo.
+    # Si dos workers intentan borrar la misma carpeta a la vez, uno de ellos
+    # se encuentra archivos/directorios que el otro ya eliminó y truena con
+    # PermissionError/FileNotFoundError. La limpieza es de todas formas
+    # "mejor esfuerzo" (solo purga sesiones viejas al arrancar) — basta con
+    # que UN worker la complete, así que los demás simplemente ignoran el
+    # error de la carrera en lugar de tumbar el proceso completo.
+    try:
+        shutil.rmtree('flask_session')
+    except (FileNotFoundError, PermissionError, OSError):
+        pass
 
 Session(app)
 
@@ -327,7 +338,8 @@ def crear_paciente():
             )
 
             AppLogger.log_patient_action(
-                'CREATE_PATIENT', result['id'], request.remote_addr)
+                'CREATE_PATIENT', result['id'], request.remote_addr,
+                registrar_auditoria=True)
             flash(f"Paciente creado exitosamente! ID: {result['id']}", "success")
             if related_person_warning:
                 flash(related_person_warning, 'warning')
@@ -368,7 +380,8 @@ def borrar_paciente():
         try:
             PatientService.delete_patient(numero_documento)
             AppLogger.log_patient_action(
-                'DELETE_PATIENT', numero_documento, request.remote_addr)
+                'DELETE_PATIENT', numero_documento, request.remote_addr,
+                registrar_auditoria=True)
             flash("Paciente borrado exitosamente", "success")
         except Exception as e:
             AppLogger.log_error(e, 'borrar_paciente')
@@ -650,7 +663,9 @@ def diligenciar_observacion():
                             AppLogger.log_patient_action(
                                 "CREATE_OBSERVATION",
                                 resource["id"],
-                                request.remote_addr
+                                request.remote_addr,
+                                registrar_auditoria=True,
+                                resource_type='Observation'
                             )
 
                     session.pop("observation_data", None)
@@ -737,7 +752,9 @@ def diligenciar_observacion():
                 session.pop('observation_data', None)
                 session.modified = True
 
-                AppLogger.log_patient_action('CREATE_OBSERVATION', result['id'], request.remote_addr)
+                AppLogger.log_patient_action(
+                    'CREATE_OBSERVATION', result['id'], request.remote_addr,
+                    registrar_auditoria=True, resource_type='Observation')
                 flash(f'Observación creada exitosamente! ID: {result["id"]}', 'success')
                 return redirect(url_for('index'))
 
@@ -918,7 +935,8 @@ def eliminar_observaciones():
             try:
                 ObservationService.delete_observation(observation_id)
                 AppLogger.log_patient_action(
-                    'DELETE_OBSERVATION', observation_id, request.remote_addr)
+                    'DELETE_OBSERVATION', observation_id, request.remote_addr,
+                    registrar_auditoria=True, resource_type='Observation')
                 flash("Observación eliminada exitosamente", "success")
 
                 return redirect(url_for('eliminar_observaciones') + f'?refresh=1&doc={numero_documento}&page={page}')
