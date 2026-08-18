@@ -11,3 +11,4 @@ psycopg2-binary==2.9.9
 boto3
 reportlab>=4.0.0
 gunicorn>=23.0.0
+Authlib>=1.7.0,<2.0

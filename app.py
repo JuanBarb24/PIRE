@@ -40,6 +40,7 @@ from auth.user_manager import UserManager
 from auth.audit_manager import AuditManager
 
 from psicologia import psicologia_bp
+from smart import smart_bp
 
 import os
 import shutil
@@ -85,6 +86,15 @@ if os.path.exists('flask_session'):
 Session(app)
 
 app.register_blueprint(psicologia_bp)
+
+app.register_blueprint(smart_bp)
+# /oauth/token es un endpoint machine-to-machine (SMART Backend Services):
+# el cliente se autentica con un client_assertion JWT firmado, no con una
+# sesion de navegador, asi que el CSRF token de Flask-WTF (pensado para
+# formularios con cookie de sesion) no aplica ahi. El resto de smart_bp
+# (las rutas de administracion /admin/oauth-clients, que si son
+# formularios de navegador con sesion) mantiene la proteccion CSRF normal.
+csrf.exempt(app.view_functions['smart.token_endpoint'])
 
 CATALOGOS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogos')
 
