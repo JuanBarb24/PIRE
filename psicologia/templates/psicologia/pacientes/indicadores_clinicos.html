@@ -1,0 +1,97 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Indicadores Clínicos - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-lightbulb"></i> Indicadores clínicos para formulación psicodinámica</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+<div class="alert alert-secondary">
+    <i class="bi bi-shield-lock"></i>
+    Indicadores adaptados del OPD-2. Constituye un espacio de reflexión privada del profesional: no reemplaza una prueba estandarizada o diagnóstica y no es transferible a terceros. Por eso esta información se guarda con una marca de confidencialidad restringida.
+</div>
+
+{% macro resumen_indicadores(vista) %}
+{% for eje, preguntas in vista.preguntas | groupby('eje') %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-diagram-3"></i> {{ eje }}</h6>
+    <div class="psico-dato-grid">
+        {% for p in preguntas %}
+        {{ r.campo(p.pregunta, p.texto, ancho_completo=True) }}
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+{% endmacro %}
+
+{% if solo_lectura %}
+{% if vista.tiene_indicadores_clinicos %}
+{% call r.resumen_contenedor(True, patient_id) %}
+{{ resumen_indicadores(vista) }}
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_indicadores_clinicos %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formIndicadoresClinicos') %}
+{{ resumen_indicadores(vista) }}
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formIndicadoresClinicos') }}
+{% endif %}
+
+<form method="POST" id="formIndicadoresClinicos" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% set tooltips_ejes = {
+        'eje1': 'Cómo comprende el paciente su propia situación y qué expectativas tiene frente al proceso terapéutico: su motivación y disposición al cambio.',
+        'eje2': 'Patrones que se repiten en la forma en que el paciente inicia, sostiene y termina sus relaciones interpersonales.',
+        'eje3': 'Conflictos internos del paciente: qué le genera malestar, cómo maneja la toma de decisiones y qué teme al expresar lo que siente.',
+        'eje4': 'Nivel de organización de la personalidad del paciente: autopercepción, regulación emocional y estabilidad de la identidad.',
+    } %}
+    {% for eje_codigo, eje_titulo, preguntas in ejes %}
+    <h2 class="psico-section-title">{{ eje_titulo }}
+        {% if tooltips_ejes.get(eje_codigo) %}
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="{{ tooltips_ejes.get(eje_codigo) }}"></i>
+        {% endif %}
+    </h2>
+    <div class="psico-card mb-4">
+        {% for pregunta_codigo, pregunta_texto in preguntas %}
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="{{ pregunta_codigo }}">{{ pregunta_texto }}</label>
+            <textarea class="form-control" id="{{ pregunta_codigo }}" name="{{ pregunta_codigo }}" rows="2">{{ data.get(pregunta_codigo, '') }}</textarea>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar
+        </button>
+    </div>
+</form>
+{% endif %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

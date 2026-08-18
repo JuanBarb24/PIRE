@@ -1,0 +1,133 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Consulta / Atención médica - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-calendar2-heart"></i> Consulta / Atención médica</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }} — Consulta del {{ consulta.fecha_consulta.strftime('%Y-%m-%d %H:%M') if consulta.fecha_consulta is not string else consulta.fecha_consulta[:16].replace('T', ' ') }}</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.consultas_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver al historial de consultas
+    </a>
+</div>
+
+{% if alerta == 'riesgo_suicida' %}
+<div class="alert border-danger border-3 bg-danger bg-opacity-10 text-danger d-flex align-items-center gap-3 mb-4" role="alert" style="font-size:1.05rem;">
+    <i class="bi bi-exclamation-triangle-fill" style="font-size:2rem; line-height:1;"></i>
+    <div>
+        <strong>Riesgo suicida detectado en los antecedentes de este paciente.</strong><br>
+        Debe remitirlo de inmediato — diligencie el Formato de remisión a continuación.
+    </div>
+</div>
+{% endif %}
+
+{% macro tarjeta_anexo(anexo) %}
+<div class="psico-card mb-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <i class="bi {{ anexo.icono or 'bi-file-earmark-text' }}"></i>
+            <strong>{{ anexo.nombre }}</strong>
+            {% if anexos_estado.get(anexo.key) == 'completado' %}
+            <span class="badge bg-success">Completado</span>
+            {% elif anexo.opcional %}
+            <span class="badge bg-secondary">Opcional</span>
+            {% elif anexo.grupo == 'situacional' %}
+            <span class="badge bg-secondary">Si aplica</span>
+            {% else %}
+            <span class="badge bg-secondary">Pendiente</span>
+            {% endif %}
+            {% if anexo.opcional %}
+            <span class="text-muted small">— no pertenece al formato oficial de la historia clínica; su diligenciamiento no es obligatorio</span>
+            {% elif anexo.grupo == 'situacional' %}
+            <span class="text-muted small">— no se diligencia en toda consulta, solo cuando la situación del paciente lo requiere</span>
+            {% endif %}
+        </div>
+        <div class="d-flex gap-2">
+            {% if anexo.key == 'certificado_proceso_terapeutico' and certificado %}
+            <a href="{{ url_for('psicologia.certificado_proceso_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% elif anexo.key == 'formato_remision' and remision %}
+            <a href="{{ url_for('psicologia.remision_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% elif anexo.key == 'reporte_sesion_evolucion' and reporte_sesion %}
+            <a href="{{ url_for('psicologia.reporte_sesion_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% elif anexo.key == 'cierre_caso' and cierre_caso %}
+            <a href="{{ url_for('psicologia.cierre_caso_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% elif anexo.key == 'desercion_terapia' and desercion_terapia %}
+            <a href="{{ url_for('psicologia.desercion_terapia_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% elif anexo.key == 'ampliacion_psicodinamica' and ampliacion_psicodinamica %}
+            <a href="{{ url_for('psicologia.ampliacion_psicodinamica_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% elif anexo.key == 'informe_psicologico' and informe_psicologico %}
+            <a href="{{ url_for('psicologia.informe_psicologico_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+            </a>
+            {% endif %}
+            {% if anexos_estado.get(anexo.key) == 'completado' %}
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" data-bs-target="#anexo-{{ anexo.key }}">
+                <i class="bi bi-eye"></i> Ver
+            </button>
+            {% else %}
+            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#anexo-{{ anexo.key }}">
+                <i class="bi bi-pencil-square"></i> Diligenciar
+            </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<div class="collapse mb-2{{ ' show' if abrir_anexo == anexo.key else '' }}" id="anexo-{{ anexo.key }}">
+    {% include anexo.template_parcial %}
+</div>
+{% endmacro %}
+
+{% set anexos_sesion = anexos_disponibles | selectattr('grupo', 'ne', 'situacional') | list %}
+{% set anexos_situacionales = anexos_disponibles | selectattr('grupo', 'equalto', 'situacional') | list %}
+
+{% if anexos_disponibles %}
+{% if anexos_sesion %}
+<h2 class="psico-section-title">Anexos de la sesión</h2>
+{% for anexo in anexos_sesion %}
+{{ tarjeta_anexo(anexo) }}
+{% endfor %}
+{% endif %}
+
+{% if anexos_situacionales %}
+<h2 class="psico-section-title mt-4">Anexos según necesidad</h2>
+<p class="text-muted small mb-3">Estos anexos no se diligencian en toda consulta — solo cuando la situación del paciente lo requiere: remisión a otro profesional o servicio, o el cierre/deserción del proceso terapéutico (en este último caso, habitualmente aplica uno de los dos, no ambos).</p>
+{% for anexo in anexos_situacionales %}
+{{ tarjeta_anexo(anexo) }}
+{% endfor %}
+{% endif %}
+{% else %}
+<div class="psico-card">
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle"></i> Todavía no hay anexos disponibles para esta consulta. Se irán agregando aquí a medida que se construyan.
+    </div>
+</div>
+{% endif %}
+
+<script src="{{ url_for('psicologia.static', filename='js/firma_canvas.js') }}"></script>
+{% if abrir_anexo %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const el = document.getElementById('anexo-{{ abrir_anexo }}');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+{% endif %}
+{% endblock %}

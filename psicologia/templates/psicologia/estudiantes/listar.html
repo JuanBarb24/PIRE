@@ -1,0 +1,35 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Pacientes (vista académica) - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-mortarboard"></i> Pacientes — vista académica</h1>
+        <p class="psico-subtitle">Lista anonimizada, solo con fines de estudio de la arquitectura</p>
+    </div>
+</div>
+
+<div class="alert alert-secondary">
+    <i class="bi bi-info-circle"></i>
+    Esta lista no muestra nombre ni número de documento a propósito — solo el
+    identificador interno del sistema. Desde aquí solo se puede consultar la
+    sección de Antecedentes, en modo de solo lectura.
+</div>
+
+<div class="psico-card">
+    {% if ids %}
+    <div class="list-group">
+        {% for pid in ids %}
+        <a href="{{ url_for('psicologia.estudiantes_ver_antecedentes', patient_id=pid) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-file-earmark-text"></i> Paciente <code>{{ pid }}</code></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No hay pacientes registrados todavía.</p>
+    {% endif %}
+</div>
+{% endblock %}

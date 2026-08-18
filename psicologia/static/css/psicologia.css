@@ -1,0 +1,310 @@
+/* Paleta e identidad visual del módulo de Psicología, tomadas del Manual de
+   Marca oficial de UNICOC — sección "Variaciones de color / Colores para
+   colegios" (morado para el Colegio de Psicología, #492564) y "Colorimetría"
+   (negro #000000, blanco #ffffff). Tipografía institucional: Montserrat.
+   Todo queda dentro de .psico-shell para no afectar el resto de PIRE. */
+.psico-shell {
+    --psico-purple: #492564;
+    --psico-purple-deep: #331A46;
+    --psico-purple-soft: #ECE9F0;
+    --psico-ink: #000000;
+    --psico-ink-muted: #5A5A5A;
+    --psico-bg: #FBFAFC;
+    --psico-surface: #FFFFFF;
+    --psico-border: #E2DCE8;
+
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--psico-bg);
+    color: var(--psico-ink);
+    margin: -1.5rem -0.75rem 0;
+    padding: 2rem 1.5rem 3rem;
+    border-radius: 16px 16px 0 0;
+}
+
+.psico-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 3px solid var(--psico-purple);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.psico-header-logo {
+    height: 84px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.psico-header h1 {
+    color: var(--psico-purple);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.psico-subtitle {
+    color: var(--psico-ink-muted);
+    margin: 0;
+}
+
+.psico-card {
+    background: var(--psico-surface);
+    border: 1px solid var(--psico-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(73, 37, 100, 0.08);
+}
+
+.psico-shell .btn-primary {
+    background-color: var(--psico-purple);
+    border-color: var(--psico-purple);
+}
+
+.psico-shell .btn-primary:hover {
+    background-color: var(--psico-purple-deep);
+    border-color: var(--psico-purple-deep);
+}
+
+.psico-shell .btn-outline-primary {
+    color: var(--psico-purple);
+    border-color: var(--psico-purple);
+}
+
+.psico-shell .btn-outline-primary:hover {
+    background-color: var(--psico-purple);
+    border-color: var(--psico-purple);
+}
+
+.psico-shell .form-control:focus,
+.psico-shell .form-select:focus {
+    border-color: var(--psico-purple);
+    box-shadow: 0 0 0 0.25rem rgba(73, 37, 100, 0.2);
+}
+
+.psico-shell .form-check-input:checked {
+    background-color: var(--psico-purple);
+    border-color: var(--psico-purple);
+}
+
+.psico-section-title {
+    color: var(--psico-purple-deep);
+    font-weight: 600;
+    border-left: 4px solid var(--psico-purple);
+    padding-left: 0.75rem;
+    margin: 2rem 0 1rem;
+}
+
+.condicion-detalle {
+    border-color: var(--psico-purple-soft) !important;
+}
+
+/* Firma de consentimiento — canvas de firma con mouse/touch */
+.firma-canvas-wrapper {
+    border: 2px dashed var(--psico-border);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.firma-canvas {
+    width: 100%;
+    height: 220px;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+/* Header propio del módulo de Psicología (independiente del navbar
+   genérico de PIRE) — mismo morado institucional que .psico-shell. */
+.psico-navbar {
+    background: linear-gradient(135deg, #492564 0%, #331A46 100%);
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.psico-navbar .navbar-brand {
+    font-size: 1.15rem;
+}
+
+.psico-navbar .nav-link {
+    font-weight: 500;
+}
+
+.psico-navbar .nav-link:hover,
+.psico-navbar .nav-link:focus {
+    color: #ffffff;
+}
+
+/* Resumen de datos ya guardados en las 8 secciones de historia clínica —
+   antes era una lista plana de <p><strong>. Ahora cada campo es una
+   tarjetita en cuadrícula, agrupada por subsección, con chips para
+   valores tipo código o lista (CIE-10/CIE-11, frecuencias, tipos...). */
+.psico-resumen-grupo {
+    margin-bottom: 1.5rem;
+}
+
+.psico-resumen-grupo:last-child {
+    margin-bottom: 0;
+}
+
+.psico-resumen-grupo-titulo {
+    color: var(--psico-purple-deep);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--psico-border);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.psico-dato-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+
+.psico-dato {
+    background: var(--psico-bg);
+    border: 1px solid var(--psico-border);
+    border-left: 3px solid var(--psico-purple);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+}
+
+.psico-dato-full {
+    grid-column: 1 / -1;
+}
+
+.psico-dato-etiqueta {
+    color: var(--psico-ink-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
+}
+
+.psico-dato-valor {
+    color: var(--psico-ink);
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.psico-chip {
+    display: inline-block;
+    background: var(--psico-purple-soft);
+    color: var(--psico-purple-deep);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0 0.35rem 0.35rem 0;
+}
+
+.psico-chip-outline {
+    background: transparent;
+    border: 1px solid var(--psico-purple);
+}
+
+.psico-resumen-footer {
+    border-top: 1px solid var(--psico-border);
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+}
+
+/* Pantalla de inicio del módulo — banner de bienvenida + accesos directos
+   en tarjetas grandes, en vez de una lista plana de botones dentro de un
+   párrafo (que se veía como una pantalla de pruebas, no como la portada
+   de un módulo terminado). */
+.psico-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, var(--psico-purple) 0%, var(--psico-purple-deep) 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(73, 37, 100, 0.25);
+}
+
+.psico-hero-logo {
+    height: 72px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.psico-hero-title {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.psico-hero-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    max-width: 640px;
+}
+
+.psico-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+}
+
+.psico-action-card {
+    display: block;
+    background: var(--psico-surface);
+    border: 1px solid var(--psico-border);
+    border-radius: 14px;
+    padding: 1.75rem 1.5rem;
+    text-decoration: none;
+    color: var(--psico-ink);
+    box-shadow: 0 2px 8px rgba(73, 37, 100, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.psico-action-card:hover,
+.psico-action-card:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(73, 37, 100, 0.18);
+    border-color: var(--psico-purple);
+    color: var(--psico-ink);
+    text-decoration: none;
+}
+
+.psico-action-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: var(--psico-purple-soft);
+    color: var(--psico-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.psico-action-card h3 {
+    color: var(--psico-purple-deep);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.psico-action-card p {
+    color: var(--psico-ink-muted);
+    margin: 0;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 576px) {
+    .psico-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.75rem 1.5rem;
+    }
+}

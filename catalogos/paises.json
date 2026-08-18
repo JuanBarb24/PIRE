@@ -1,0 +1,782 @@
+[
+  {
+    "codigo_iso": "CO",
+    "pais": "Colombia"
+  },
+  {
+    "codigo_iso": "AF",
+    "pais": "Afganistán"
+  },
+  {
+    "codigo_iso": "AL",
+    "pais": "Albania"
+  },
+  {
+    "codigo_iso": "DE",
+    "pais": "Alemania"
+  },
+  {
+    "codigo_iso": "AD",
+    "pais": "Andorra"
+  },
+  {
+    "codigo_iso": "AO",
+    "pais": "Angola"
+  },
+  {
+    "codigo_iso": "AG",
+    "pais": "Antigua y Barbuda"
+  },
+  {
+    "codigo_iso": "SA",
+    "pais": "Arabia Saudita"
+  },
+  {
+    "codigo_iso": "DZ",
+    "pais": "Argelia"
+  },
+  {
+    "codigo_iso": "AR",
+    "pais": "Argentina"
+  },
+  {
+    "codigo_iso": "AM",
+    "pais": "Armenia"
+  },
+  {
+    "codigo_iso": "AU",
+    "pais": "Australia"
+  },
+  {
+    "codigo_iso": "AT",
+    "pais": "Austria"
+  },
+  {
+    "codigo_iso": "AZ",
+    "pais": "Azerbaiyán"
+  },
+  {
+    "codigo_iso": "BS",
+    "pais": "Bahamas"
+  },
+  {
+    "codigo_iso": "BD",
+    "pais": "Bangladés"
+  },
+  {
+    "codigo_iso": "BB",
+    "pais": "Barbados"
+  },
+  {
+    "codigo_iso": "BH",
+    "pais": "Baréin"
+  },
+  {
+    "codigo_iso": "BE",
+    "pais": "Bélgica"
+  },
+  {
+    "codigo_iso": "BZ",
+    "pais": "Belice"
+  },
+  {
+    "codigo_iso": "BJ",
+    "pais": "Benín"
+  },
+  {
+    "codigo_iso": "BY",
+    "pais": "Bielorrusia"
+  },
+  {
+    "codigo_iso": "MM",
+    "pais": "Birmania (Myanmar)"
+  },
+  {
+    "codigo_iso": "BO",
+    "pais": "Bolivia"
+  },
+  {
+    "codigo_iso": "BA",
+    "pais": "Bosnia y Herzegovina"
+  },
+  {
+    "codigo_iso": "BW",
+    "pais": "Botsuana"
+  },
+  {
+    "codigo_iso": "BR",
+    "pais": "Brasil"
+  },
+  {
+    "codigo_iso": "BN",
+    "pais": "Brunéi"
+  },
+  {
+    "codigo_iso": "BG",
+    "pais": "Bulgaria"
+  },
+  {
+    "codigo_iso": "BF",
+    "pais": "Burkina Faso"
+  },
+  {
+    "codigo_iso": "BI",
+    "pais": "Burundi"
+  },
+  {
+    "codigo_iso": "BT",
+    "pais": "Bután"
+  },
+  {
+    "codigo_iso": "CV",
+    "pais": "Cabo Verde"
+  },
+  {
+    "codigo_iso": "KH",
+    "pais": "Camboya"
+  },
+  {
+    "codigo_iso": "CM",
+    "pais": "Camerún"
+  },
+  {
+    "codigo_iso": "CA",
+    "pais": "Canadá"
+  },
+  {
+    "codigo_iso": "QA",
+    "pais": "Catar"
+  },
+  {
+    "codigo_iso": "TD",
+    "pais": "Chad"
+  },
+  {
+    "codigo_iso": "CL",
+    "pais": "Chile"
+  },
+  {
+    "codigo_iso": "CN",
+    "pais": "China"
+  },
+  {
+    "codigo_iso": "CY",
+    "pais": "Chipre"
+  },
+  {
+    "codigo_iso": "VA",
+    "pais": "Ciudad del Vaticano"
+  },
+  {
+    "codigo_iso": "KM",
+    "pais": "Comoras"
+  },
+  {
+    "codigo_iso": "KP",
+    "pais": "Corea del Norte"
+  },
+  {
+    "codigo_iso": "KR",
+    "pais": "Corea del Sur"
+  },
+  {
+    "codigo_iso": "CI",
+    "pais": "Costa de Marfil"
+  },
+  {
+    "codigo_iso": "CR",
+    "pais": "Costa Rica"
+  },
+  {
+    "codigo_iso": "HR",
+    "pais": "Croacia"
+  },
+  {
+    "codigo_iso": "CU",
+    "pais": "Cuba"
+  },
+  {
+    "codigo_iso": "DK",
+    "pais": "Dinamarca"
+  },
+  {
+    "codigo_iso": "DM",
+    "pais": "Dominica"
+  },
+  {
+    "codigo_iso": "EC",
+    "pais": "Ecuador"
+  },
+  {
+    "codigo_iso": "EG",
+    "pais": "Egipto"
+  },
+  {
+    "codigo_iso": "SV",
+    "pais": "El Salvador"
+  },
+  {
+    "codigo_iso": "AE",
+    "pais": "Emiratos Árabes Unidos"
+  },
+  {
+    "codigo_iso": "ER",
+    "pais": "Eritrea"
+  },
+  {
+    "codigo_iso": "SK",
+    "pais": "Eslovaquia"
+  },
+  {
+    "codigo_iso": "SI",
+    "pais": "Eslovenia"
+  },
+  {
+    "codigo_iso": "ES",
+    "pais": "España"
+  },
+  {
+    "codigo_iso": "US",
+    "pais": "Estados Unidos"
+  },
+  {
+    "codigo_iso": "EE",
+    "pais": "Estonia"
+  },
+  {
+    "codigo_iso": "SZ",
+    "pais": "Esuatini"
+  },
+  {
+    "codigo_iso": "ET",
+    "pais": "Etiopía"
+  },
+  {
+    "codigo_iso": "PH",
+    "pais": "Filipinas"
+  },
+  {
+    "codigo_iso": "FI",
+    "pais": "Finlandia"
+  },
+  {
+    "codigo_iso": "FJ",
+    "pais": "Fiyi"
+  },
+  {
+    "codigo_iso": "FR",
+    "pais": "Francia"
+  },
+  {
+    "codigo_iso": "GA",
+    "pais": "Gabón"
+  },
+  {
+    "codigo_iso": "GM",
+    "pais": "Gambia"
+  },
+  {
+    "codigo_iso": "GE",
+    "pais": "Georgia"
+  },
+  {
+    "codigo_iso": "GH",
+    "pais": "Ghana"
+  },
+  {
+    "codigo_iso": "GD",
+    "pais": "Granada"
+  },
+  {
+    "codigo_iso": "GR",
+    "pais": "Grecia"
+  },
+  {
+    "codigo_iso": "GT",
+    "pais": "Guatemala"
+  },
+  {
+    "codigo_iso": "GY",
+    "pais": "Guyana"
+  },
+  {
+    "codigo_iso": "GN",
+    "pais": "Guinea"
+  },
+  {
+    "codigo_iso": "GQ",
+    "pais": "Guinea Ecuatorial"
+  },
+  {
+    "codigo_iso": "GW",
+    "pais": "Guinea-Bisáu"
+  },
+  {
+    "codigo_iso": "HT",
+    "pais": "Haití"
+  },
+  {
+    "codigo_iso": "HN",
+    "pais": "Honduras"
+  },
+  {
+    "codigo_iso": "HU",
+    "pais": "Hungría"
+  },
+  {
+    "codigo_iso": "IN",
+    "pais": "India"
+  },
+  {
+    "codigo_iso": "ID",
+    "pais": "Indonesia"
+  },
+  {
+    "codigo_iso": "IQ",
+    "pais": "Irak"
+  },
+  {
+    "codigo_iso": "IR",
+    "pais": "Irán"
+  },
+  {
+    "codigo_iso": "IE",
+    "pais": "Irlanda"
+  },
+  {
+    "codigo_iso": "IS",
+    "pais": "Islandia"
+  },
+  {
+    "codigo_iso": "MH",
+    "pais": "Islas Marshall"
+  },
+  {
+    "codigo_iso": "SB",
+    "pais": "Islas Salomón"
+  },
+  {
+    "codigo_iso": "IL",
+    "pais": "Israel"
+  },
+  {
+    "codigo_iso": "IT",
+    "pais": "Italia"
+  },
+  {
+    "codigo_iso": "JM",
+    "pais": "Jamaica"
+  },
+  {
+    "codigo_iso": "JP",
+    "pais": "Japón"
+  },
+  {
+    "codigo_iso": "JO",
+    "pais": "Jordania"
+  },
+  {
+    "codigo_iso": "KZ",
+    "pais": "Kazajistán"
+  },
+  {
+    "codigo_iso": "KE",
+    "pais": "Kenia"
+  },
+  {
+    "codigo_iso": "KG",
+    "pais": "Kirguistán"
+  },
+  {
+    "codigo_iso": "KI",
+    "pais": "Kiribati"
+  },
+  {
+    "codigo_iso": "KW",
+    "pais": "Kuwait"
+  },
+  {
+    "codigo_iso": "LA",
+    "pais": "Laos"
+  },
+  {
+    "codigo_iso": "LS",
+    "pais": "Lesoto"
+  },
+  {
+    "codigo_iso": "LV",
+    "pais": "Letonia"
+  },
+  {
+    "codigo_iso": "LB",
+    "pais": "Líbano"
+  },
+  {
+    "codigo_iso": "LR",
+    "pais": "Liberia"
+  },
+  {
+    "codigo_iso": "LY",
+    "pais": "Libia"
+  },
+  {
+    "codigo_iso": "LI",
+    "pais": "Liechtenstein"
+  },
+  {
+    "codigo_iso": "LT",
+    "pais": "Lituania"
+  },
+  {
+    "codigo_iso": "LU",
+    "pais": "Luxemburgo"
+  },
+  {
+    "codigo_iso": "MK",
+    "pais": "Macedonia del Norte"
+  },
+  {
+    "codigo_iso": "MG",
+    "pais": "Madagascar"
+  },
+  {
+    "codigo_iso": "MY",
+    "pais": "Malasia"
+  },
+  {
+    "codigo_iso": "MW",
+    "pais": "Malaui"
+  },
+  {
+    "codigo_iso": "MV",
+    "pais": "Maldivas"
+  },
+  {
+    "codigo_iso": "ML",
+    "pais": "Malí"
+  },
+  {
+    "codigo_iso": "MT",
+    "pais": "Malta"
+  },
+  {
+    "codigo_iso": "MA",
+    "pais": "Marruecos"
+  },
+  {
+    "codigo_iso": "MU",
+    "pais": "Mauricio"
+  },
+  {
+    "codigo_iso": "MR",
+    "pais": "Mauritania"
+  },
+  {
+    "codigo_iso": "MX",
+    "pais": "México"
+  },
+  {
+    "codigo_iso": "FM",
+    "pais": "Micronesia"
+  },
+  {
+    "codigo_iso": "MZ",
+    "pais": "Mozambique"
+  },
+  {
+    "codigo_iso": "MD",
+    "pais": "Moldavia"
+  },
+  {
+    "codigo_iso": "MC",
+    "pais": "Mónaco"
+  },
+  {
+    "codigo_iso": "MN",
+    "pais": "Mongolia"
+  },
+  {
+    "codigo_iso": "ME",
+    "pais": "Montenegro"
+  },
+  {
+    "codigo_iso": "NA",
+    "pais": "Namibia"
+  },
+  {
+    "codigo_iso": "NR",
+    "pais": "Nauru"
+  },
+  {
+    "codigo_iso": "NP",
+    "pais": "Nepal"
+  },
+  {
+    "codigo_iso": "NI",
+    "pais": "Nicaragua"
+  },
+  {
+    "codigo_iso": "NE",
+    "pais": "Níger"
+  },
+  {
+    "codigo_iso": "NG",
+    "pais": "Nigeria"
+  },
+  {
+    "codigo_iso": "NO",
+    "pais": "Noruega"
+  },
+  {
+    "codigo_iso": "NZ",
+    "pais": "Nueva Zelanda"
+  },
+  {
+    "codigo_iso": "OM",
+    "pais": "Omán"
+  },
+  {
+    "codigo_iso": "NL",
+    "pais": "Países Bajos"
+  },
+  {
+    "codigo_iso": "PK",
+    "pais": "Pakistán"
+  },
+  {
+    "codigo_iso": "PW",
+    "pais": "Palaos"
+  },
+  {
+    "codigo_iso": "PA",
+    "pais": "Panamá"
+  },
+  {
+    "codigo_iso": "PG",
+    "pais": "Papúa Nueva Guinea"
+  },
+  {
+    "codigo_iso": "PY",
+    "pais": "Paraguay"
+  },
+  {
+    "codigo_iso": "PE",
+    "pais": "Perú"
+  },
+  {
+    "codigo_iso": "PL",
+    "pais": "Polonia"
+  },
+  {
+    "codigo_iso": "PT",
+    "pais": "Portugal"
+  },
+  {
+    "codigo_iso": "GB",
+    "pais": "Reino Unido"
+  },
+  {
+    "codigo_iso": "CF",
+    "pais": "República Centroafricana"
+  },
+  {
+    "codigo_iso": "CZ",
+    "pais": "República Checa"
+  },
+  {
+    "codigo_iso": "CG",
+    "pais": "República del Congo"
+  },
+  {
+    "codigo_iso": "CD",
+    "pais": "República Democrática del Congo"
+  },
+  {
+    "codigo_iso": "DO",
+    "pais": "República Dominicana"
+  },
+  {
+    "codigo_iso": "RW",
+    "pais": "Ruanda"
+  },
+  {
+    "codigo_iso": "RO",
+    "pais": "Rumanía"
+  },
+  {
+    "codigo_iso": "RU",
+    "pais": "Rusia"
+  },
+  {
+    "codigo_iso": "WS",
+    "pais": "Samoa"
+  },
+  {
+    "codigo_iso": "KN",
+    "pais": "San Cristóbal y Nieves"
+  },
+  {
+    "codigo_iso": "SM",
+    "pais": "San Marino"
+  },
+  {
+    "codigo_iso": "VC",
+    "pais": "San Vicente y las Granadinas"
+  },
+  {
+    "codigo_iso": "LC",
+    "pais": "Santa Lucía"
+  },
+  {
+    "codigo_iso": "ST",
+    "pais": "Santo Tomé y Príncipe"
+  },
+  {
+    "codigo_iso": "SN",
+    "pais": "Senegal"
+  },
+  {
+    "codigo_iso": "RS",
+    "pais": "Serbia"
+  },
+  {
+    "codigo_iso": "SC",
+    "pais": "Seychelles"
+  },
+  {
+    "codigo_iso": "SL",
+    "pais": "Sierra Leona"
+  },
+  {
+    "codigo_iso": "SG",
+    "pais": "Singapur"
+  },
+  {
+    "codigo_iso": "SY",
+    "pais": "Siria"
+  },
+  {
+    "codigo_iso": "SO",
+    "pais": "Somalia"
+  },
+  {
+    "codigo_iso": "LK",
+    "pais": "Sri Lanka"
+  },
+  {
+    "codigo_iso": "ZA",
+    "pais": "Sudáfrica"
+  },
+  {
+    "codigo_iso": "SD",
+    "pais": "Sudán"
+  },
+  {
+    "codigo_iso": "SS",
+    "pais": "Sudán del Sur"
+  },
+  {
+    "codigo_iso": "SE",
+    "pais": "Suecia"
+  },
+  {
+    "codigo_iso": "CH",
+    "pais": "Suiza"
+  },
+  {
+    "codigo_iso": "SR",
+    "pais": "Surinam"
+  },
+  {
+    "codigo_iso": "TH",
+    "pais": "Tailandia"
+  },
+  {
+    "codigo_iso": "TZ",
+    "pais": "Tanzania"
+  },
+  {
+    "codigo_iso": "TJ",
+    "pais": "Tayikistán"
+  },
+  {
+    "codigo_iso": "TL",
+    "pais": "Timor Oriental"
+  },
+  {
+    "codigo_iso": "TG",
+    "pais": "Togo"
+  },
+  {
+    "codigo_iso": "TO",
+    "pais": "Tonga"
+  },
+  {
+    "codigo_iso": "TT",
+    "pais": "Trinidad y Tobago"
+  },
+  {
+    "codigo_iso": "TN",
+    "pais": "Túnez"
+  },
+  {
+    "codigo_iso": "TM",
+    "pais": "Turkmenistán"
+  },
+  {
+    "codigo_iso": "TR",
+    "pais": "Turquía"
+  },
+  {
+    "codigo_iso": "TV",
+    "pais": "Tuvalu"
+  },
+  {
+    "codigo_iso": "UA",
+    "pais": "Ucrania"
+  },
+  {
+    "codigo_iso": "UG",
+    "pais": "Uganda"
+  },
+  {
+    "codigo_iso": "UY",
+    "pais": "Uruguay"
+  },
+  {
+    "codigo_iso": "UZ",
+    "pais": "Uzbekistán"
+  },
+  {
+    "codigo_iso": "VU",
+    "pais": "Vanuatu"
+  },
+  {
+    "codigo_iso": "VE",
+    "pais": "Venezuela"
+  },
+  {
+    "codigo_iso": "VN",
+    "pais": "Vietnam"
+  },
+  {
+    "codigo_iso": "YE",
+    "pais": "Yemen"
+  },
+  {
+    "codigo_iso": "DJ",
+    "pais": "Yibuti"
+  },
+  {
+    "codigo_iso": "ZM",
+    "pais": "Zambia"
+  },
+  {
+    "codigo_iso": "ZW",
+    "pais": "Zimbabue"
+  },
+  {
+    "codigo_iso": null,
+    "pais": "OTRO"
+  }
+]

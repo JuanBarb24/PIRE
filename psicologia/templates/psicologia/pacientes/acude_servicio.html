@@ -1,0 +1,100 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Acude a Servicio - Psicología{% endblock %}
+
+{% macro campo_tipo_paciente(cod, etiqueta, target, data) %}
+<div class="col-md-6">
+    <div class="form-check">
+        <input class="form-check-input check-exclusivo{{ ' toggle-check' if target }}" type="checkbox"
+               name="tipo_paciente" value="{{ cod }}" id="tipo_paciente_{{ cod }}"
+               data-grupo="tipo_paciente"
+               {% if target %}data-target="{{ target }}"{% endif %}
+               {% if data.get('tipo_paciente') == cod %}checked{% endif %}>
+        <label class="form-check-label" for="tipo_paciente_{{ cod }}">{{ etiqueta }}</label>
+    </div>
+</div>
+{% endmacro %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-signpost-split"></i> Acude a Servicio</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+{% if solo_lectura %}
+{% if vista.tiene_acude_servicio %}
+{% call r.resumen_contenedor(True, patient_id) %}
+<div class="psico-dato-grid">
+    {{ r.campo('Tipo de paciente', vista.tipo_paciente or 'No especificado') }}
+    {{ r.campo('¿Quién remite?', vista.quien_remite) }}
+</div>
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_acude_servicio %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAcudeServicio') %}
+<div class="psico-dato-grid">
+    {{ r.campo('Tipo de paciente', vista.tipo_paciente or 'No especificado') }}
+    {{ r.campo('¿Quién remite?', vista.quien_remite) }}
+</div>
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formAcudeServicio') }}
+{% endif %}
+
+<form method="POST" id="formAcudeServicio" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-5">
+        <label class="form-label fw-bold d-block mb-2">Tipo de Paciente
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="En qué calidad llega el paciente al servicio: por cuenta propia (particular), remitido por otro profesional o entidad, por convenio institucional, u otro motivo. Si es remisión u otro, se pide especificar quién remite o de qué se trata."></i>
+        </label>
+        <div class="row g-2 mb-2">
+            {{ campo_tipo_paciente('particular', 'Particular', None, data) }}
+            {{ campo_tipo_paciente('remision', 'Remisión', 'quien_remite_detalle', data) }}
+            {{ campo_tipo_paciente('convenio', 'Convenio', None, data) }}
+            {{ campo_tipo_paciente('otro', 'Otro', 'otro_tipo_detalle', data) }}
+        </div>
+
+        <div class="ps-4" id="quien_remite_detalle" style="display:none;">
+            <label class="form-label small" for="quien_remite">¿Quién Remite?</label>
+            <input type="text" class="form-control" id="quien_remite" name="quien_remite" value="{{ data.get('quien_remite', '') }}">
+        </div>
+        <div class="ps-4" id="otro_tipo_detalle" style="display:none;">
+            <label class="form-label small" for="otro_tipo_texto">Especifique el tipo de servicio</label>
+            <input type="text" class="form-control" id="otro_tipo_texto" name="otro_tipo_texto" value="{{ data.get('otro_tipo_texto', '') }}">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar
+        </button>
+    </div>
+</form>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarToggles();
+        inicializarChecksExclusivos();
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

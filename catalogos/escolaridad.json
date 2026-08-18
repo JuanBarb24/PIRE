@@ -1,0 +1,44 @@
+[
+  {
+    "nivel": "Ninguno"
+  },
+  {
+    "nivel": "Preescolar"
+  },
+  {
+    "nivel": "Básica primaria"
+  },
+  {
+    "nivel": "Básica secundaria"
+  },
+  {
+    "nivel": "Media académica"
+  },
+  {
+    "nivel": "Media técnica"
+  },
+  {
+    "nivel": "Normalista"
+  },
+  {
+    "nivel": "Técnica profesional"
+  },
+  {
+    "nivel": "Tecnológica"
+  },
+  {
+    "nivel": "Universitaria"
+  },
+  {
+    "nivel": "Especialización"
+  },
+  {
+    "nivel": "Maestría"
+  },
+  {
+    "nivel": "Doctorado"
+  },
+  {
+    "nivel": "OTRO"
+  }
+]

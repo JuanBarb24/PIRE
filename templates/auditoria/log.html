@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}System Audit{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-secondary text-white">
+        <h4 class="mb-0"><i class="bi bi-file-text"></i> Audit Log</h4>
+    </div>
+    <div class="card-body">
+        {% if logs %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Showing the latest {{ logs|length }} records
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date/Time</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Resource</th>
+                        <th>Resource ID</th>
+                        <th>IP</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>
+                            <small>
+                                {% if log.timestamp %}
+                                    {{ log.timestamp[:19].replace('T', ' ') if log.timestamp is string else log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </small>
+                        </td>
+                        <td>
+                            <strong>{{ log.username }}</strong>
+                        </td>
+                        <td>
+                            {% if 'login' in log.action %}
+                                <span class="badge bg-primary">{{ log.action }}</span>
+                            {% elif 'create' in log.action %}
+                                <span class="badge bg-success">{{ log.action }}</span>
+                            {% elif 'delete' in log.action %}
+                                <span class="badge bg-danger">{{ log.action }}</span>
+                            {% elif 'update' in log.action or 'reset_password' in log.action %}
+                                <span class="badge bg-warning text-dark">{{ log.action }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ log.action }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.resource_type %}
+                                {{ log.resource_type }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small>
+                                {% if log.resource_id %}
+                                    {{ log.resource_id[:20] }}...
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </small>
+                        </td>
+                        <td>
+                            <small>{{ log.ip_address if log.ip_address else '-' }}</small>
+                        </td>
+                        <td>
+                            {% if log.success in [True, 1, '1', 'true', 'True'] %}
+                                <i class="bi bi-check-circle text-success"></i>
+                            {% else %}
+                                <i class="bi bi-x-circle text-danger"></i>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No audit records found.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+{% endblock %}

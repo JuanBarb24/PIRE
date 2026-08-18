@@ -1,0 +1,148 @@
+{# Formulario del anexo Informe psicológico, incluido desde detalle.html
+   dentro de un <div class="collapse">. Recibe el mismo contexto que arma
+   consulta_detalle() en routes.py: paciente, patient_id, consulta,
+   informe_psicologico, numero_sesion_preview_informe, edad_actual.
+
+   Termina igual que Certificado de proceso terapéutico: identidad
+   auto-capturada del profesional + trazo de firma, sin campo libre de
+   "Responsable de la atención" (a diferencia de Reporte de sesión, Cierre
+   de caso y Deserción de terapia).
+
+   Solo se puede diligenciar una vez por consulta: si 'informe_psicologico'
+   ya existe, se muestra de solo lectura — ver nota en
+   routes.py:informe_psicologico_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mt-3 mb-2">Datos del servicio <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Número de sesión</span><strong>{{ informe_psicologico.numero_sesion if informe_psicologico else numero_sesion_preview_informe }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de sesión</span><strong>{{ consulta.fecha_consulta.strftime('%Y-%m-%d') if consulta.fecha_consulta is not string else consulta.fecha_consulta[:10] }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Hora de sesión</span><strong>{{ consulta.fecha_consulta.strftime('%H:%M') if consulta.fecha_consulta is not string else consulta.fecha_consulta[11:16] }}</strong></div>
+    </div>
+    <p class="text-muted small mb-0 mt-2">El número de sesión cuenta cuántas veces se ha diligenciado este informe para el paciente; la fecha y hora son las de la propia consulta.</p>
+</div>
+
+{% if informe_psicologico %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Motivo de consulta', informe_psicologico.motivo_consulta, ancho_completo=True) }}
+        {{ r.campo('Hipótesis diagnóstica', informe_psicologico.hipotesis_diagnostica, ancho_completo=True) }}
+        {{ r.campo('Objetivo de tratamiento', informe_psicologico.objetivo_tratamiento, ancho_completo=True) }}
+        {{ r.campo('Estrategias de evaluación o intervención aplicadas', informe_psicologico.estrategias_evaluacion_intervencion, ancho_completo=True) }}
+        {{ r.campo('Descripción del problema actual', informe_psicologico.descripcion_problema_actual, ancho_completo=True) }}
+        {{ r.campo('Observación durante la valoración', informe_psicologico.observacion_valoracion, ancho_completo=True) }}
+        {{ r.campo('Resultados de evaluación', informe_psicologico.resultados_evaluacion, ancho_completo=True) }}
+        {{ r.campo('Impresión diagnóstica (CIE-11, DSM-V, OPD-2)', informe_psicologico.impresion_diagnostica, ancho_completo=True) }}
+        {{ r.campo('Plan de tratamiento', informe_psicologico.plan_tratamiento, ancho_completo=True) }}
+        {{ r.campo('Pronóstico', informe_psicologico.pronostico, ancho_completo=True) }}
+        {{ r.campo('Recomendaciones', informe_psicologico.recomendaciones, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+    {% if informe_psicologico.firma_imagen %}
+    <img src="{{ informe_psicologico.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ informe_psicologico.firmado_por_nombre }}</strong> ({{ informe_psicologico.firmado_por_documento }}) el {{ informe_psicologico.firmado_en.strftime('%Y-%m-%d %H:%M') if informe_psicologico.firmado_en is not string else informe_psicologico.firmado_en[:16].replace('T', ' ') }}.</p>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.informe_psicologico_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="motivo_consulta">Motivo de consulta</label>
+        <textarea class="form-control" id="motivo_consulta" name="motivo_consulta" rows="3">{{ informe_psicologico.motivo_consulta if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="hipotesis_diagnostica">Hipótesis diagnóstica</label>
+        <textarea class="form-control" id="hipotesis_diagnostica" name="hipotesis_diagnostica" rows="3">{{ informe_psicologico.hipotesis_diagnostica if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="objetivo_tratamiento">Objetivo de tratamiento</label>
+        <textarea class="form-control" id="objetivo_tratamiento" name="objetivo_tratamiento" rows="3">{{ informe_psicologico.objetivo_tratamiento if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="estrategias_evaluacion_intervencion">Estrategias de evaluación o intervención aplicadas</label>
+        <textarea class="form-control" id="estrategias_evaluacion_intervencion" name="estrategias_evaluacion_intervencion" rows="3">{{ informe_psicologico.estrategias_evaluacion_intervencion if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="descripcion_problema_actual">Descripción del problema actual</label>
+        <textarea class="form-control" id="descripcion_problema_actual" name="descripcion_problema_actual" rows="3">{{ informe_psicologico.descripcion_problema_actual if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="observacion_valoracion">Observación durante la valoración</label>
+        <textarea class="form-control" id="observacion_valoracion" name="observacion_valoracion" rows="3">{{ informe_psicologico.observacion_valoracion if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="resultados_evaluacion">Resultados de evaluación</label>
+        <textarea class="form-control" id="resultados_evaluacion" name="resultados_evaluacion" rows="3">{{ informe_psicologico.resultados_evaluacion if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="impresion_diagnostica">Impresión diagnóstica (CIE-11, DSM-V, OPD-2)</label>
+        <textarea class="form-control" id="impresion_diagnostica" name="impresion_diagnostica" rows="3">{{ informe_psicologico.impresion_diagnostica if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="plan_tratamiento">Plan de tratamiento</label>
+        <textarea class="form-control" id="plan_tratamiento" name="plan_tratamiento" rows="3">{{ informe_psicologico.plan_tratamiento if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="pronostico">Pronóstico</label>
+        <textarea class="form-control" id="pronostico" name="pronostico" rows="3">{{ informe_psicologico.pronostico if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="recomendaciones">Recomendaciones</label>
+        <textarea class="form-control" id="recomendaciones" name="recomendaciones" rows="3">{{ informe_psicologico.recomendaciones if informe_psicologico else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_informe" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_informe" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_informe">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar y firmar
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_informe', 'firma_imagen_input_informe', 'firma_limpiar_btn_informe');
+    });
+</script>
+{% endif %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Create User{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-person-plus"></i> Create New User</h4>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> 
+            <strong>Information:</strong> The system will automatically generate the username and a secure password.
+            After the user is created, the generated credentials will be displayed only once.
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h5 class="mb-3">Professional Information</h5>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nombre" class="form-label">First Name *</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" 
+                           value="{{ data.nombre if data else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="segundo_nombre" class="form-label">Middle Name</label>
+                    <input type="text" class="form-control" id="segundo_nombre" name="segundo_nombre"
+                           value="{{ data.segundo_nombre if data else '' }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="apellido" class="form-label">Last Name *</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido"
+                           value="{{ data.apellido if data else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="segundo_apellido" class="form-label">Second Last Name</label>
+                    <input type="text" class="form-control" id="segundo_apellido" name="segundo_apellido"
+                           value="{{ data.segundo_apellido if data else '' }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="tipo_documento" class="form-label">Document Type *</label>
+                    <select class="form-select" id="tipo_documento" name="tipo_documento" required>
+                        {% for tipo in tipos_documento %}
+                        <option value="{{ tipo }}" {% if data and data.tipo_documento == tipo %}selected{% endif %}>
+                            {{ tipo }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="documento" class="form-label">Document Number *</label>
+                    <input type="text" class="form-control" id="documento" name="documento"
+                           value="{{ data.documento if data else '' }}" required>
+                    <div class="form-text" id="documento_ayuda"></div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="genero" class="form-label">Gender</label>
+                    <select class="form-select" id="genero" name="genero">
+                        <option value="">Select...</option>
+                        <option value="male" {% if data and data.genero == 'male' %}selected{% endif %}>Male</option>
+                        <option value="female" {% if data and data.genero == 'female' %}selected{% endif %}>Female</option>
+                        <option value="other" {% if data and data.genero == 'other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="fecha_nacimiento" class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
+                           value="{{ data.fecha_nacimiento if data else '' }}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="telefono" class="form-label">Phone</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono"
+                           value="{{ data.telefono if data else '' }}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email"
+                           value="{{ data.email if data else '' }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="direccion" class="form-label">Address</label>
+                    <input type="text" class="form-control" id="direccion" name="direccion"
+                           value="{{ data.direccion if data else '' }}">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="ciudad" class="form-label">City</label>
+                    <input type="text" class="form-control" id="ciudad" name="ciudad"
+                           value="{{ data.ciudad if data else '' }}">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="departamento" class="form-label">State / Department</label>
+                    <input type="text" class="form-control" id="departamento" name="departamento"
+                           value="{{ data.departamento if data else '' }}">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="especialidad" class="form-label">Specialty / Position *</label>
+                <input type="text" class="form-control" id="especialidad" name="especialidad"
+                       value="{{ data.especialidad if data else '' }}"
+                       placeholder="E.g.: Cardiology, General Nursing, etc." required>
+            </div>
+
+            <hr class="my-4">
+
+            <h5 class="mb-3">Access Configuration</h5>
+
+            <div class="mb-3">
+                <label for="rol" class="form-label">User FHIR Role *</label>
+                <select class="form-select" id="rol" name="rol" required>
+                    <option value="">Select a FHIR role...</option>
+                    <option value="medico" {% if data and data.rol == 'medico' %}selected{% endif %}>Doctor</option>
+                    <option value="enfermero" {% if data and data.rol == 'enfermero' %}selected{% endif %}>Nurse</option>
+                    <option value="auditor" {% if data and data.rol == 'auditor' %}selected{% endif %}>Auditor</option>
+                    <option value="psicologo" {% if data and data.rol == 'psicologo' %}selected{% endif %}>Psychologist</option>
+                    <option value="estudiante_sistemas" {% if data and data.rol == 'estudiante_sistemas' %}selected{% endif %}>Estudiante Sistemas (solo lectura de Antecedentes, sin identificación)</option>
+                </select>
+                <div class="form-text">
+                    <strong>FHIR Role</strong> defines system permissions:<br>
+                    <strong>Doctor:</strong> CRUD observations, READ/UPDATE patients<br>
+                    <strong>Nurse:</strong> CREATE observations, READ patients<br>
+                    <strong>Auditor:</strong> Read-only (patients and observations)<br>
+                    <strong>Psychologist:</strong> CREATE/READ patients, own Psicología module
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ url_for('listar_usuarios') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Create User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/usuario_documento.js') }}"></script>
+{% endblock %}

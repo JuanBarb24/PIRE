@@ -1,0 +1,477 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Antecedentes - Psicología{% endblock %}
+
+{% macro campo_subseccion(prefijo, area, subseccion, etiqueta, data, catalogos_clinicos, con_parentesco=False) %}
+{% set tiene_prioritaria = ('cie10_prioritaria_' ~ subseccion) in catalogos_clinicos %}
+<div class="col-md-6 mb-3">
+    <div class="form-check">
+        <input class="form-check-input toggle-check" type="checkbox" name="{{ prefijo }}_check" id="{{ prefijo }}_check"
+               data-target="{{ prefijo }}_detalle" {% if data.get(prefijo + '_check') %}checked{% endif %}>
+        <label class="form-check-label fw-semibold" for="{{ prefijo }}_check">{{ etiqueta }}</label>
+    </div>
+    <div class="condicion-detalle mt-2 ps-3 border-start border-3" id="{{ prefijo }}_detalle" style="display:none;">
+        <div class="mb-2">
+            <label class="form-label small">Observaciones</label>
+            <textarea class="form-control" name="{{ prefijo }}_texto" rows="2">{{ data.get(prefijo + '_texto', '') }}</textarea>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label small mb-1">Antecedentes según CIE-10 <small class="text-muted">(puede agregar varios)</small></label>
+            <div class="input-group input-group-sm">
+                <input type="text" class="form-control" list="{{ 'lista_cie10_prioritaria_' ~ subseccion if tiene_prioritaria else 'lista_cie10_' ~ area }}" id="{{ prefijo }}_cie10_input" placeholder="Escriba para buscar..." autocomplete="off"
+                       {% if tiene_prioritaria %}data-lista-priori="lista_cie10_prioritaria_{{ subseccion }}" data-lista-completa="lista_cie10_{{ area }}"{% endif %}>
+                <button type="button" class="btn btn-outline-primary" id="{{ prefijo }}_cie10_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+            </div>
+            {% if tiene_prioritaria %}
+            <div class="form-check mt-1">
+                <input class="form-check-input toggle-lista-completa" type="checkbox" id="{{ prefijo }}_cie10_ver_todo">
+                <label class="form-check-label small text-muted" for="{{ prefijo }}_cie10_ver_todo">Buscar en todos los códigos {{ 'físicos' if area == 'fisica' else 'mentales' }}, no solo los de esta subsección</label>
+            </div>
+            {% endif %}
+            <div id="{{ prefijo }}_cie10_chips" class="mt-1"></div>
+            <input type="hidden" name="{{ prefijo }}_cie10_json" id="{{ prefijo }}_cie10_json" value='{{ data.get(prefijo + "_cie10_json", "[]") }}'>
+        </div>
+
+        <div>
+            <label class="form-label small mb-1">Antecedentes según CIE-11 <small class="text-muted">(puede agregar varios)</small></label>
+            <div class="input-group input-group-sm">
+                <input type="text" class="form-control" list="{{ 'lista_cie11_prioritaria_' ~ subseccion if tiene_prioritaria else 'lista_cie11_' ~ area }}" id="{{ prefijo }}_cie11_input" placeholder="Escriba para buscar..." autocomplete="off"
+                       {% if tiene_prioritaria %}data-lista-priori="lista_cie11_prioritaria_{{ subseccion }}" data-lista-completa="lista_cie11_{{ area }}"{% endif %}>
+                <button type="button" class="btn btn-outline-primary" id="{{ prefijo }}_cie11_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+            </div>
+            {% if tiene_prioritaria %}
+            <div class="form-check mt-1">
+                <input class="form-check-input toggle-lista-completa" type="checkbox" id="{{ prefijo }}_cie11_ver_todo">
+                <label class="form-check-label small text-muted" for="{{ prefijo }}_cie11_ver_todo">Buscar en todos los códigos {{ 'físicos' if area == 'fisica' else 'mentales' }}, no solo los de esta subsección</label>
+            </div>
+            {% endif %}
+            <div id="{{ prefijo }}_cie11_chips" class="mt-1"></div>
+            <input type="hidden" name="{{ prefijo }}_cie11_json" id="{{ prefijo }}_cie11_json" value='{{ data.get(prefijo + "_cie11_json", "[]") }}'>
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+{% macro bloque_area(seccion, area, subsecciones, data, catalogos_clinicos, con_parentesco=False) %}
+{% set grupo = seccion ~ '_' ~ area ~ '_gate' %}
+<div class="mb-2">
+    <label class="form-label fw-bold d-block mb-1">¿Tiene antecedentes {{ 'físicos' if area == 'fisica' else 'mentales' }}? *</label>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input check-exclusivo" type="checkbox" name="{{ grupo }}_si" id="{{ grupo }}_si" data-grupo="{{ grupo }}" data-revela="true"
+               {% if data.get(grupo + '_si') or data.get(seccion + '_' + area + '_gate') %}checked{% endif %}>
+        <label class="form-check-label" for="{{ grupo }}_si">Sí</label>
+    </div>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input check-exclusivo" type="checkbox" name="{{ grupo }}_no" id="{{ grupo }}_no" data-grupo="{{ grupo }}"
+               {% if data.get(grupo + '_no') %}checked{% endif %}>
+        <label class="form-check-label" for="{{ grupo }}_no">No</label>
+    </div>
+</div>
+<div class="ps-4 mb-4" id="{{ grupo }}_detalle" style="display:none;">
+    <div class="row g-3">
+        {% for subseccion, etiqueta in subsecciones %}
+        {{ campo_subseccion(seccion ~ '_' ~ area ~ '_' ~ subseccion, area, subseccion, etiqueta, data, catalogos_clinicos, con_parentesco) }}
+        {% endfor %}
+    </div>
+</div>
+{% endmacro %}
+
+{% macro campo_habito(clave, etiqueta, data) %}
+<div class="col-md-6 mb-3">
+    <label class="form-label d-block">{{ etiqueta }}</label>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input check-exclusivo" type="checkbox" name="habito_{{ clave }}_con" id="habito_{{ clave }}_con" data-grupo="habito_{{ clave }}" data-revela="true"
+               {% if data.get('habito_' ~ clave ~ '_con') %}checked{% endif %}>
+        <label class="form-check-label" for="habito_{{ clave }}_con">Con dificultades</label>
+    </div>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input check-exclusivo" type="checkbox" name="habito_{{ clave }}_sin" id="habito_{{ clave }}_sin" data-grupo="habito_{{ clave }}"
+               {% if data.get('habito_' ~ clave ~ '_sin') %}checked{% endif %}>
+        <label class="form-check-label" for="habito_{{ clave }}_sin">Sin dificultades</label>
+    </div>
+    <div class="mt-1" id="habito_{{ clave }}_detalle" style="display:none;">
+        <textarea class="form-control" name="habito_{{ clave }}_texto" rows="2" placeholder="Escriba información adicional si es necesario...">{{ data.get('habito_' ~ clave ~ '_texto', '') }}</textarea>
+    </div>
+</div>
+{% endmacro %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-journal-medical"></i> Antecedentes</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+{% macro resumen_antecedentes(vista) %}
+{% if vista.personales %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-person"></i> Antecedentes personales</h6>
+    <div class="psico-dato-grid">
+        {% for p in vista.personales %}
+        <div class="psico-dato psico-dato-full">
+            <div class="psico-dato-etiqueta">{{ p.subseccion }} <span class="text-muted text-lowercase">({{ 'físico' if p.area == 'fisica' else 'mental' }})</span></div>
+            <div class="psico-dato-valor">
+                {% if p.cie10 %}{{ r.chip('CIE-10: ' ~ p.cie10) }}{% endif %}
+                {% if p.cie11 %}{{ r.chip('CIE-11: ' ~ p.cie11) }}{% endif %}
+                {% if p.texto %}<div class="mt-1">{{ p.texto }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if vista.familiares %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-people"></i> Antecedentes familiares</h6>
+    <div class="psico-dato-grid">
+        {% for f in vista.familiares %}
+        <div class="psico-dato psico-dato-full">
+            <div class="psico-dato-etiqueta">{{ f.subseccion }} <span class="text-muted text-lowercase">({{ 'físico' if f.area == 'fisica' else 'mental' }})</span></div>
+            <div class="psico-dato-valor">
+                {{ r.chip(f.parentesco) }}
+                {% if f.linea %}{{ r.chip(f.linea) }}{% endif %}
+                {% if f.cie10 %}{{ r.chip('CIE-10: ' ~ f.cie10) }}{% endif %}
+                {% if f.cie11 %}{{ r.chip('CIE-11: ' ~ f.cie11) }}{% endif %}
+                {% if f.texto %}<div class="mt-1">{{ f.texto }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if vista.habitos %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-activity"></i> Hábitos</h6>
+    <div class="psico-dato-grid">
+        {% for h in vista.habitos %}
+        <div class="psico-dato">
+            <div class="psico-dato-etiqueta">{{ h.tipo }}</div>
+            <div class="psico-dato-valor">
+                {{ r.chip(h.estado) }}
+                {% if h.texto %}<div class="mt-1">{{ h.texto }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if vista.farmacologicos %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-capsule"></i> Tratamientos farmacológicos</h6>
+    <div class="psico-dato-grid">
+        {% for m in vista.farmacologicos %}
+        <div class="psico-dato">
+            <div class="psico-dato-etiqueta">Principio activo</div>
+            <div class="psico-dato-valor">
+                {{ r.chip(m.principio_activo) }}
+                {% if m.detalle %}<div class="mt-1">{{ m.detalle }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if vista.spa %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-exclamation-diamond"></i> Consumo de SPA</h6>
+    <div class="psico-dato-grid">
+        {% for s in vista.spa %}
+        <div class="psico-dato">
+            <div class="psico-dato-etiqueta">{{ s.sustancia }}</div>
+            <div class="psico-dato-valor">
+                {% for f in s.frecuencias %}{{ r.chip(f) }}{% endfor %}
+                {% if s.detalle %}<div class="mt-1">{{ s.detalle }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if vista.riesgo_suicida %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-shield-exclamation"></i> Riesgo suicida</h6>
+    <div class="psico-dato-grid">
+        <div class="psico-dato psico-dato-full">
+            <div class="psico-dato-valor">
+                {% for t in vista.riesgo_suicida.tipos %}{{ r.chip(t) }}{% endfor %}
+                {% if vista.riesgo_suicida.duracion_tristeza %}{{ r.chip('Duración: ' ~ vista.riesgo_suicida.duracion_tristeza) }}{% endif %}
+                {% if vista.riesgo_suicida.texto %}<div class="mt-1">{{ vista.riesgo_suicida.texto }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% if solo_lectura %}
+{% if vista.tiene_antecedentes %}
+{% call r.resumen_contenedor(True, patient_id) %}
+{{ resumen_antecedentes(vista) }}
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_antecedentes %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAntecedentes') %}
+{{ resumen_antecedentes(vista) }}
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formAntecedentes') }}
+{% endif %}
+
+<form method="POST" id="formAntecedentes" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <!-- 1. Antecedentes personales -->
+    <h2 class="psico-section-title">1. Antecedentes personales
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Antecedentes de salud física y mental del propio paciente, con código CIE-10 y/o CIE-11, más hábitos de sueño/alimentación y tratamientos farmacológicos actuales."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Indique primero si tiene antecedentes físicos y/o mentales. Dentro de cada subsección puede agregar uno o varios antecedentes según CIE-10 y/o CIE-11, más una observación.</p>
+        {{ bloque_area('personales', 'fisica', subsecciones_fisica, data, catalogos_clinicos) }}
+        {{ bloque_area('personales', 'mental', subsecciones_mental, data, catalogos_clinicos) }}
+
+        <hr class="my-3">
+        <h6 class="fw-bold mb-2">Hábitos</h6>
+        <div class="row g-3">
+            {{ campo_habito('sueno', 'Hábitos de sueño', data) }}
+            {{ campo_habito('alimentacion', 'Hábitos de alimentación', data) }}
+        </div>
+
+        <hr class="my-3">
+        <h6 class="fw-bold mb-2">Tratamientos farmacológicos</h6>
+        <div class="mb-2">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input check-exclusivo" type="checkbox" name="farmacologicos_si" id="farmacologicos_si" data-grupo="farmacologicos" data-revela="true"
+                       {% if data.get('farmacologicos_si') %}checked{% endif %}>
+                <label class="form-check-label" for="farmacologicos_si">Sí</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input check-exclusivo" type="checkbox" name="farmacologicos_no" id="farmacologicos_no" data-grupo="farmacologicos"
+                       {% if data.get('farmacologicos_no') %}checked{% endif %}>
+                <label class="form-check-label" for="farmacologicos_no">No</label>
+            </div>
+            <div class="small text-muted">Debe marcar una opción.</div>
+        </div>
+        <div class="row g-3" id="farmacologicos_detalle" style="display:none;">
+            <div class="col-md-9">
+                <label for="buscador_farmacologico" class="form-label small">Buscar principio activo <small class="text-muted">(fuente: MipresINN)</small></label>
+                <input class="form-control" list="lista_mipresinn" id="buscador_farmacologico" placeholder="Escriba para buscar..." autocomplete="off">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="button" id="btnAgregarFarmacologico" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-plus-circle"></i> Agregar
+                </button>
+            </div>
+            <div class="col-12">
+                <div id="chipsFarmacologicos" class="d-flex flex-wrap gap-2 mt-1"></div>
+                <div id="farmacologicosHidden"></div>
+            </div>
+            <div class="col-12">
+                <label for="farmacologicos_detalle_texto" class="form-label small">Detalle (dosis, frecuencia, etc.)</label>
+                <textarea class="form-control" id="farmacologicos_detalle_texto" name="farmacologicos_detalle" rows="2">{{ data.get('farmacologicos_detalle', '') }}</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Antecedentes familiares -->
+    <h2 class="psico-section-title">2. Antecedentes familiares
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Antecedentes de salud física y mental en la familia del paciente. Por cada código CIE-10/CIE-11 agregado se marca qué familiar(es) lo padecen y, opcionalmente, si viene por línea materna o paterna."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Igual que en personales, pero cada antecedente que agregue le pedirá marcar qué familiar(es) lo padecen.</p>
+        {{ bloque_area('familiares', 'fisica', subsecciones_fisica, data, catalogos_clinicos, con_parentesco=True) }}
+        {{ bloque_area('familiares', 'mental', subsecciones_mental, data, catalogos_clinicos, con_parentesco=True) }}
+    </div>
+
+    <!-- 3. Consumo de sustancias psicoactivas (SPA) -->
+    <h2 class="psico-section-title">3. Consumo de sustancias psicoactivas (SPA)
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Sustancias psicoactivas consumidas por el paciente (tabaco, alcohol, marihuana, etc.), con la frecuencia de consumo de cada una."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <div class="mb-3">
+            <label class="form-label fw-bold d-block mb-1">¿Ha consumido alguna sustancia psicoactiva? *</label>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input check-exclusivo" type="checkbox" name="spa_gate_si" id="spa_gate_si" data-grupo="spa_gate" data-revela="true"
+                       {% if data.get('spa_gate_si') or data.get('spa_gate') %}checked{% endif %}>
+                <label class="form-check-label" for="spa_gate_si">Sí</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input check-exclusivo" type="checkbox" name="spa_gate_no" id="spa_gate_no" data-grupo="spa_gate"
+                       {% if data.get('spa_gate_no') %}checked{% endif %}>
+                <label class="form-check-label" for="spa_gate_no">No</label>
+            </div>
+        </div>
+        <div class="ps-4" id="spa_gate_detalle" style="display:none;">
+            <div class="row g-3">
+                {% for clave, etiqueta in spa_sustancias %}
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input class="form-check-input toggle-check" type="checkbox" name="spa_{{ clave }}_check" id="spa_{{ clave }}_check"
+                               data-target="spa_{{ clave }}_detalle" {% if data.get('spa_' ~ clave ~ '_check') %}checked{% endif %}>
+                        <label class="form-check-label" for="spa_{{ clave }}_check">{{ etiqueta }}</label>
+                    </div>
+                    <div class="mt-1 ps-4" id="spa_{{ clave }}_detalle" style="display:none;">
+                        <label class="form-label small mb-1">Frecuencia</label>
+                        {% set frecuencias_marcadas = data.getlist('spa_' ~ clave ~ '_frecuencia') %}
+                        <div class="d-flex flex-wrap gap-3 mb-2">
+                            {% for cod, fetiqueta in frecuencias_spa %}
+                            <div class="form-check form-check-inline m-0">
+                                <input class="form-check-input" type="checkbox" name="spa_{{ clave }}_frecuencia" value="{{ cod }}" id="spa_{{ clave }}_frecuencia_{{ cod }}"
+                                       {% if cod in frecuencias_marcadas %}checked{% endif %}>
+                                <label class="form-check-label small" for="spa_{{ clave }}_frecuencia_{{ cod }}">{{ fetiqueta }}</label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <input type="text" class="form-control form-control-sm" name="spa_{{ clave }}_detalle"
+                               placeholder="Cantidad u otro detalle (opcional)" value="{{ data.get('spa_' ~ clave ~ '_detalle', '') }}">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Riesgo suicida -->
+    <h2 class="psico-section-title">4. Riesgo suicida
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Indicadores de riesgo suicida del paciente (ideación, autolesión, tentativa/intento, tristeza profunda), con una descripción libre."></i>
+    </h2>
+    <div class="psico-card mb-5">
+        <label class="form-label fw-semibold d-block mb-1">¿Presenta riesgo suicida? *</label>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input check-exclusivo" type="checkbox" name="riesgo_suicida_check" id="riesgo_suicida_check" data-grupo="riesgo_suicida" data-revela="true"
+                   {% if data.get('riesgo_suicida_check') %}checked{% endif %}>
+            <label class="form-check-label" for="riesgo_suicida_check">Sí</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input check-exclusivo" type="checkbox" name="riesgo_suicida_no" id="riesgo_suicida_no" data-grupo="riesgo_suicida"
+                   {% if data.get('riesgo_suicida_no') %}checked{% endif %}>
+            <label class="form-check-label" for="riesgo_suicida_no">No</label>
+        </div>
+        <div class="mt-2 ps-4 border-start border-3" id="riesgo_suicida_detalle" style="display:none;">
+            <label class="form-label small mb-1">Indicadores</label>
+            {% set riesgo_marcados = data.getlist('riesgo_suicida_tipo') %}
+            <div class="row g-2 mb-2">
+                {% for cod, etiqueta in riesgo_suicida_tipos %}
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input class="form-check-input{{ ' toggle-check' if cod == 'tristeza_profunda' else '' }}" type="checkbox" name="riesgo_suicida_tipo" value="{{ cod }}" id="riesgo_suicida_tipo_{{ cod }}"
+                               {% if cod == 'tristeza_profunda' %}data-target="riesgo_suicida_tristeza_duracion_detalle"{% endif %}
+                               {% if cod in riesgo_marcados %}checked{% endif %}>
+                        <label class="form-check-label" for="riesgo_suicida_tipo_{{ cod }}">{{ etiqueta }}</label>
+                    </div>
+                    {% if cod == 'tristeza_profunda' %}
+                    <div class="ps-4 mt-1" id="riesgo_suicida_tristeza_duracion_detalle" style="display:none;">
+                        <label class="form-label small mb-1" for="riesgo_suicida_tristeza_duracion">¿Hace cuánto se manifiesta?</label>
+                        <select class="form-select form-select-sm" id="riesgo_suicida_tristeza_duracion" name="riesgo_suicida_tristeza_duracion">
+                            <option value="">Seleccione...</option>
+                            {% for cod_d, etiqueta_d in duracion_tristeza_profunda %}
+                            <option value="{{ cod_d }}" {% if data.get('riesgo_suicida_tristeza_duracion') == cod_d %}selected{% endif %}>{{ etiqueta_d }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            <label class="form-label small">Descripción</label>
+            <textarea class="form-control" name="riesgo_suicida_texto" rows="3">{{ data.get('riesgo_suicida_texto', '') }}</textarea>
+        </div>
+    </div>
+
+    <datalist id="lista_cie10_fisica">
+        {% for c in catalogos_clinicos.cie10_fisica %}
+        <option value="{{ c.codigo }} - {{ c.descripcion }}">
+        {% endfor %}
+    </datalist>
+    <datalist id="lista_cie10_mental">
+        {% for c in catalogos_clinicos.cie10_mental %}
+        <option value="{{ c.codigo }} - {{ c.descripcion }}">
+        {% endfor %}
+    </datalist>
+    <datalist id="lista_cie11_fisica">
+        {% for c in catalogos_clinicos.cie11_fisica %}
+        <option value="{{ c.codigo }} - {{ c.descripcion }}">
+        {% endfor %}
+    </datalist>
+    <datalist id="lista_cie11_mental">
+        {% for c in catalogos_clinicos.cie11_mental %}
+        <option value="{{ c.codigo }} - {{ c.descripcion }}">
+        {% endfor %}
+    </datalist>
+    {% for subseccion, etiqueta in (subsecciones_fisica + subsecciones_mental) %}
+    {% if ('cie10_prioritaria_' ~ subseccion) in catalogos_clinicos %}
+    <datalist id="lista_cie10_prioritaria_{{ subseccion }}">
+        {% for c in catalogos_clinicos['cie10_prioritaria_' ~ subseccion] %}
+        <option value="{{ c.codigo }} - {{ c.descripcion }}">
+        {% endfor %}
+    </datalist>
+    <datalist id="lista_cie11_prioritaria_{{ subseccion }}">
+        {% for c in catalogos_clinicos['cie11_prioritaria_' ~ subseccion] %}
+        <option value="{{ c.codigo }} - {{ c.descripcion }}">
+        {% endfor %}
+    </datalist>
+    {% endif %}
+    {% endfor %}
+    <datalist id="lista_mipresinn">
+        {% for m in catalogos_clinicos.mipresinn %}
+        <option value="{{ m.codigo }} - {{ m.principio_activo }}">
+        {% endfor %}
+    </datalist>
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" id="btnGuardarAntecedentes" class="btn btn-primary btn-lg px-5">
+            <span id="btnGuardarAntecedentesTexto"><i class="bi bi-check-circle"></i> Guardar antecedentes</span>
+        </button>
+    </div>
+</form>
+
+<script>
+    window.PARENTESCO_OPCIONES = {{ parentesco_opciones | tojson }};
+    window.FARMACOLOGICOS_PRECARGADOS = {{ farmacologicos_precargados | tojson }};
+    window.CHIP_LIST_CONFIGS = [
+        {% for seccion, con_parentesco in [('personales', False), ('familiares', True)] %}
+        {% for area, subsecciones in [('fisica', subsecciones_fisica), ('mental', subsecciones_mental)] %}
+        {% for subseccion, _ in subsecciones %}
+        {% set prefijo = seccion ~ '_' ~ area ~ '_' ~ subseccion %}
+        { inputId: "{{ prefijo }}_cie10_input", btnId: "{{ prefijo }}_cie10_btn", chipsContainerId: "{{ prefijo }}_cie10_chips", hiddenFieldId: "{{ prefijo }}_cie10_json", conParentesco: {{ con_parentesco | tojson }} },
+        { inputId: "{{ prefijo }}_cie11_input", btnId: "{{ prefijo }}_cie11_btn", chipsContainerId: "{{ prefijo }}_cie11_chips", hiddenFieldId: "{{ prefijo }}_cie11_json", conParentesco: {{ con_parentesco | tojson }} },
+        {% endfor %}
+        {% endfor %}
+        {% endfor %}
+    ];
+</script>
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
+<script src="{{ url_for('static', filename='js/antecedentes_paciente.js') }}"></script>
+{% endif %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

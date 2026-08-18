@@ -1,0 +1,9 @@
+[
+  {"codigo": "1", "grupo_etnico": "Indígena"},
+  {"codigo": "2", "grupo_etnico": "ROM (Gitano)"},
+  {"codigo": "3", "grupo_etnico": "Raizal (Archipiélago San Andrés y Providencia)"},
+  {"codigo": "4", "grupo_etnico": "Palenquero de San Basilio"},
+  {"codigo": "5", "grupo_etnico": "Negro(a), mulato(a), afrocolombiano(a) o afrodescendiente"},
+  {"codigo": "6", "grupo_etnico": "Otras etnias"},
+  {"codigo": "99", "grupo_etnico": "Ninguna de las anteriores"}
+]

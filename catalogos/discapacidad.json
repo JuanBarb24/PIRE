@@ -1,0 +1,10 @@
+[
+  {"codigo": "01", "discapacidad": "Discapacidad física"},
+  {"codigo": "02", "discapacidad": "Discapacidad visual"},
+  {"codigo": "03", "discapacidad": "Discapacidad auditiva"},
+  {"codigo": "04", "discapacidad": "Discapacidad intelectual"},
+  {"codigo": "05", "discapacidad": "Discapacidad sicosocial"},
+  {"codigo": "06", "discapacidad": "Sordoceguera"},
+  {"codigo": "07", "discapacidad": "Discapacidad múltiple"},
+  {"codigo": "08", "discapacidad": "Sin discapacidad"}
+]

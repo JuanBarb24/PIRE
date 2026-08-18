@@ -1,0 +1,79 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Auditoría del paciente - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-file-earmark-text"></i> Auditoría del paciente</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historial de cambios, registros y eliminaciones</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <a href="{{ url_for('psicologia.auditoria_buscar') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-search"></i> Buscar otro paciente
+    </a>
+    <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-person-vcard"></i> Ver ficha del paciente
+    </a>
+</div>
+
+<div class="psico-card">
+    {% if registros %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Mostrando los últimos {{ registros|length }} registros de auditoría de este paciente, del más reciente al más antiguo.
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Usuario</th>
+                    <th>Acción</th>
+                    <th>Detalles</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in registros %}
+                <tr>
+                    <td>
+                        <small>
+                            {% if log.timestamp %}
+                                {{ log.timestamp[:19].replace('T', ' ') if log.timestamp is string else log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </small>
+                    </td>
+                    <td><strong>{{ log.username or 'Desconocido' }}</strong></td>
+                    <td>
+                        {% if 'DELETE' in log.action %}
+                            <span class="badge bg-danger">{{ acciones_labels.get(log.action, log.action) }}</span>
+                        {% elif 'FIRMAR' in log.action %}
+                            <span class="badge bg-success">{{ acciones_labels.get(log.action, log.action) }}</span>
+                        {% elif 'SOLICITAR' in log.action %}
+                            <span class="badge bg-warning text-dark">{{ acciones_labels.get(log.action, log.action) }}</span>
+                        {% elif 'CREATE' in log.action %}
+                            <span class="badge" style="background-color:#6f42c1;">{{ acciones_labels.get(log.action, log.action) }}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ acciones_labels.get(log.action, log.action) }}</span>
+                        {% endif %}
+                    </td>
+                    <td><small class="text-muted">{{ log.details or '-' }}</small></td>
+                    <td><small class="text-muted">{{ log.ip_address or '-' }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle"></i> No hay registros de auditoría para este paciente todavía.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

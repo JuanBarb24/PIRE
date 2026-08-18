@@ -1,0 +1,201 @@
+{# Formulario del anexo Deserción de terapia, incluido desde detalle.html
+   dentro de un <div class="collapse">. Recibe el mismo contexto que arma
+   consulta_detalle() en routes.py: paciente, patient_id, consulta,
+   desercion_terapia, edad_actual.
+
+   Solo se puede diligenciar una vez por consulta: si 'desercion_terapia'
+   ya existe, se muestra de solo lectura — ver nota en
+   routes.py:desercion_terapia_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Información general <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if desercion_terapia %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+{% set intento_labels = {'si': 'Sí', 'no': 'No'} %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Datos del proceso</h6>
+    <div class="psico-dato-grid">
+        {{ r.campo('Número de sesiones atendidas', desercion_terapia.numero_sesiones_atendidas, ancho_completo=True) }}
+        {{ r.campo('Fecha de primera sesión', desercion_terapia.fecha_primera_sesion, ancho_completo=True) }}
+        {{ r.campo('Fecha de última sesión', desercion_terapia.fecha_ultima_sesion, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Necesidades identificadas', desercion_terapia.necesidades_identificadas, ancho_completo=True) }}
+        {{ r.campo('Necesidades abordadas', desercion_terapia.necesidades_abordadas, ancho_completo=True) }}
+        {{ r.campo('Procedimientos de evaluación o intervención realizados', desercion_terapia.procedimientos_evaluacion_intervencion, ancho_completo=True) }}
+        {{ r.campo('Motivo de deserción', desercion_terapia.motivo_desercion, ancho_completo=True) }}
+        {{ r.campo('¿Se intentaron actividades de reincorporación?', intento_labels.get(desercion_terapia.intento_reincorporacion, desercion_terapia.intento_reincorporacion), ancho_completo=True) }}
+        {{ r.campo('¿Cuáles?', desercion_terapia.actividades_reincorporacion_cuales, ancho_completo=True) }}
+        {{ r.campo('Otras observaciones', desercion_terapia.otras_observaciones, ancho_completo=True) }}
+        {{ r.campo('Responsable de la atención', desercion_terapia.responsable_atencion, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+    {% if desercion_terapia.firma_imagen %}
+    <img src="{{ desercion_terapia.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ desercion_terapia.firmado_por_nombre }}</strong> ({{ desercion_terapia.firmado_por_documento }}) el {{ desercion_terapia.firmado_en.strftime('%Y-%m-%d %H:%M') if desercion_terapia.firmado_en is not string else desercion_terapia.firmado_en[:16].replace('T', ' ') }}.</p>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.desercion_terapia_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-3">Datos del proceso</h6>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="numero_sesiones_atendidas">Número de sesiones atendidas
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Total de sesiones que se alcanzaron a atender antes de que el paciente desertara del proceso, a criterio del profesional."></i>
+                </label>
+                <input type="number" min="0" class="form-control" id="numero_sesiones_atendidas" name="numero_sesiones_atendidas"
+                       value="{{ desercion_terapia.numero_sesiones_atendidas if desercion_terapia and desercion_terapia.numero_sesiones_atendidas is not none else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="fecha_primera_sesion">Fecha de primera sesión
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Fecha en la que se realizó la primera sesión de todo el proceso terapéutico con este paciente."></i>
+                </label>
+                <input type="date" class="form-control" id="fecha_primera_sesion" name="fecha_primera_sesion"
+                       value="{{ desercion_terapia.fecha_primera_sesion if desercion_terapia else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="fecha_ultima_sesion">Fecha de última sesión
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Fecha de la última sesión a la que asistió el paciente antes de desertar."></i>
+                </label>
+                <input type="date" class="form-control" id="fecha_ultima_sesion" name="fecha_ultima_sesion"
+                       value="{{ desercion_terapia.fecha_ultima_sesion if desercion_terapia else '' }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="necesidades_identificadas">Necesidades identificadas
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Necesidades del paciente que se identificaron al inicio o durante el proceso terapéutico."></i>
+        </label>
+        <textarea class="form-control" id="necesidades_identificadas" name="necesidades_identificadas" rows="3">{{ desercion_terapia.necesidades_identificadas if desercion_terapia else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="necesidades_abordadas">Necesidades abordadas
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="De esas necesidades identificadas, cuáles se alcanzaron a trabajar antes de la deserción."></i>
+        </label>
+        <textarea class="form-control" id="necesidades_abordadas" name="necesidades_abordadas" rows="3">{{ desercion_terapia.necesidades_abordadas if desercion_terapia else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="procedimientos_evaluacion_intervencion">Procedimientos de evaluación o intervención realizados
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Técnicas, pruebas o procedimientos de evaluación e intervención que se alcanzaron a aplicar antes de la deserción."></i>
+        </label>
+        <textarea class="form-control" id="procedimientos_evaluacion_intervencion" name="procedimientos_evaluacion_intervencion" rows="3">{{ desercion_terapia.procedimientos_evaluacion_intervencion if desercion_terapia else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="motivo_desercion">Motivo de deserción
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Por qué el paciente abandonó el proceso terapéutico, según lo reportado por él mismo o según el criterio del profesional."></i>
+        </label>
+        <textarea class="form-control" id="motivo_desercion" name="motivo_desercion" rows="3">{{ desercion_terapia.motivo_desercion if desercion_terapia else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold d-block">Actividades de reincorporación a la terapia
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Si se intentó contactar al paciente o realizar alguna gestión para que retomara el proceso terapéutico después de desertar."></i>
+        </label>
+        <p class="text-muted small mb-2">¿Se intentaron realizar actividades de reincorporación al proceso terapéutico del consultante?</p>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="intento_reincorporacion" id="intento_reincorporacion_si" value="si"
+                   {% if desercion_terapia and desercion_terapia.intento_reincorporacion == 'si' %}checked{% endif %}>
+            <label class="form-check-label" for="intento_reincorporacion_si">Sí</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="intento_reincorporacion" id="intento_reincorporacion_no" value="no"
+                   {% if desercion_terapia and desercion_terapia.intento_reincorporacion == 'no' %}checked{% endif %}>
+            <label class="form-check-label" for="intento_reincorporacion_no">No</label>
+        </div>
+        <div class="mt-2">
+            <label class="form-label small mb-1" for="actividades_reincorporacion_cuales">¿Cuáles?</label>
+            <textarea class="form-control" id="actividades_reincorporacion_cuales" name="actividades_reincorporacion_cuales" rows="2">{{ desercion_terapia.actividades_reincorporacion_cuales if desercion_terapia else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="otras_observaciones">Otras observaciones
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Cualquier otra información relevante de la deserción que no encaje en los campos anteriores."></i>
+        </label>
+        <textarea class="form-control" id="otras_observaciones" name="otras_observaciones" rows="3">{{ desercion_terapia.otras_observaciones if desercion_terapia else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="responsable_atencion">Responsable de la atención
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Nombre y rol de quien atendió el proceso: estudiante en formación o profesional supervisor."></i>
+        </label>
+        <p class="text-muted small mb-1">Nombre y rol de quien atendió el proceso (estudiante en formación o profesional supervisor) — por ahora se diligencia a mano; cuando se implementen esos roles en el sistema, este campo se completará solo.</p>
+        <textarea class="form-control" id="responsable_atencion" name="responsable_atencion" rows="2">{{ desercion_terapia.responsable_atencion if desercion_terapia else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_desercion" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_desercion" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_desercion">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar y firmar
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_desercion', 'firma_imagen_input_desercion', 'firma_limpiar_btn_desercion');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}

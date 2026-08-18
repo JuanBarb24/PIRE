@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Observation Selection{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-5 text-center">📊 Create Observation - Step 1: Selection</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-clipboard-data"></i> Observation Data</h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST" id="formSeleccion">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="validate_and_continue">
+                
+                <div class="mb-5">
+                    <label for="numero_documento" class="form-label fw-bold fs-5 mb-3">
+                        <span class="badge bg-primary rounded-circle me-2">1</span>
+                        Enter the patient's document number <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control form-control-lg" id="numero_documento" name="numero_documento"
+                           placeholder="Enter the document number" required>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> If the patient does not exist, the observation cannot be created
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="mb-5">
+                    <label for="dispositivo" class="form-label fw-bold fs-5 mb-3">
+                        <span class="badge bg-primary rounded-circle me-2">2</span>
+                        Select the observation device <span class="text-danger">*</span>
+                    </label>
+                    <select class="form-select form-select-lg" id="dispositivo" name="dispositivo" required>
+                        <option value="">-- Select a device --</option>
+                        <option value="BioHarness-3">🔬 Zephyr BioHarness-3</option>
+                        <option value="T800-Ultra2">⌚ T800 Ultra2</option>
+                    </select>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> Device used to capture the measurements
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="mb-5">
+                    <label for="tipo_medicion" class="form-label fw-bold fs-5 mb-3">
+                        <span class="badge bg-primary rounded-circle me-2">3</span>
+                        Select the measurement type <span class="text-danger">*</span>
+                    </label>
+                    <select class="form-select form-select-lg" id="tipo_medicion" name="tipo_medicion" required disabled>
+                        <option value="">-- First select a device --</option>
+                    </select>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> Select the type of measurement to be recorded
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="alert alert-info border-info shadow-sm" id="deviceInfoBox">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-info-circle-fill"></i> Available measurement types:</h6>
+                    <ul class="mb-0 list-unstyled" id="deviceInfoList">
+                        <li class="mb-2">Select a device to view available measurement types.</li>
+                    </ul>
+                </div>
+                
+                <div class="d-grid gap-3 d-md-flex justify-content-md-end mt-5">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg px-4">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                        <i class="bi bi-arrow-right-circle"></i> Continue to Observation Details
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('dispositivo').addEventListener('change', function() {
+    const tipoMedicion = document.getElementById('tipo_medicion');
+    const deviceInfoList = document.getElementById('deviceInfoList');
+
+    if (this.value === 'BioHarness-3') {
+        tipoMedicion.disabled = false;
+        tipoMedicion.innerHTML = `
+            <option value="">-- Select measurement type --</option>
+            <option value="actividad">🏃 Physical Activity</option>
+            <option value="heart_rate">❤️ Heart Rate</option>
+            <option value="breath_rate">💨 Respiratory Rate</option>
+            <option value="postura">🧍 Posture</option>
+        `;
+
+        deviceInfoList.innerHTML = `
+            <li class="mb-2">🏃 <strong>Physical Activity:</strong> Activity level in MET</li>
+            <li class="mb-2">❤️ <strong>Heart Rate:</strong> Beats per minute (bpm)</li>
+            <li class="mb-2">💨 <strong>Respiratory Rate:</strong> Breaths per minute</li>
+            <li class="mb-2">🧍 <strong>Posture:</strong> Body position in degrees</li>
+        `;
+    } else if (this.value === 'T800-Ultra2') {
+        tipoMedicion.disabled = false;
+        tipoMedicion.innerHTML = `
+            <option value="">-- Select measurement type --</option>
+            <option value="combined_vitals">🩺 Combined Vitals</option>
+            <option value="ecg_session">🫀 ECG Session</option>
+            <option value="running_manual">🏃 Running Summary (Manual)</option>
+        `;
+
+        deviceInfoList.innerHTML = `
+            <li class="mb-2">🩺 <strong>Combined Vitals:</strong> Heart rate, oxygen saturation, and blood pressure</li>
+            <li class="mb-2">🫀 <strong>ECG Session:</strong> ECG session heart rate</li>
+            <li class="mb-2">🏃 <strong>Running Summary (Manual):</strong> Manual entry of running session values</li>
+        `;
+    } else {
+        tipoMedicion.disabled = true;
+        tipoMedicion.innerHTML = '<option value="">-- First select a device --</option>';
+
+        deviceInfoList.innerHTML = `
+            <li class="mb-2">Select a device to view available measurement types.</li>
+        `;
+    }
+});
+</script>
+{% endblock %}

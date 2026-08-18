@@ -1,0 +1,167 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Examen Mental - Psicología{% endblock %}
+
+{% macro campo_seccion(seccion, data) %}
+<div class="row g-2 mb-2">
+    {% for cod, etiqueta in seccion.opciones %}
+    <div class="col-md-4">
+        <div class="form-check">
+            <input class="form-check-input check-exclusivo{{ ' toggle-check' if cod in seccion.opciones_con_texto else '' }}" type="checkbox"
+                   name="{{ seccion.codigo }}" value="{{ cod }}" id="{{ seccion.codigo }}_{{ cod }}"
+                   data-grupo="{{ seccion.codigo }}"
+                   {% if cod in seccion.opciones_con_texto %}data-target="{{ seccion.codigo }}_texto_{{ cod }}_detalle"{% endif %}
+                   {% if data.get(seccion.codigo) == cod %}checked{% endif %}>
+            <label class="form-check-label" for="{{ seccion.codigo }}_{{ cod }}">{{ etiqueta }}</label>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% for cod in seccion.opciones_con_texto %}
+<div class="ps-3 mb-2" id="{{ seccion.codigo }}_texto_{{ cod }}_detalle" style="display:none;">
+    <input type="text" class="form-control form-control-sm" name="{{ seccion.codigo }}_texto_{{ cod }}"
+           placeholder="{{ (seccion.placeholders or {}).get(cod, '¿Cuál?') }}"
+           value="{{ data.get(seccion.codigo ~ '_texto_' ~ cod, '') }}">
+</div>
+{% endfor %}
+
+{% if seccion.texto_siempre %}
+<div class="mt-1">
+    <textarea class="form-control" name="{{ seccion.codigo }}_texto" rows="2" placeholder="Observaciones">{{ data.get(seccion.codigo ~ '_texto', '') }}</textarea>
+</div>
+{% endif %}
+
+{% if seccion.observaciones_extra %}
+<div class="mt-2">
+    <label class="form-label small">Observaciones</label>
+    <textarea class="form-control" name="{{ seccion.codigo }}_observaciones" rows="2">{{ data.get(seccion.codigo ~ '_observaciones', '') }}</textarea>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-clipboard2-pulse"></i> Examen Mental</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+{% if solo_lectura %}
+{% if vista.tiene_examen_mental %}
+{% call r.resumen_contenedor(True, patient_id) %}
+<div class="psico-dato-grid">
+    {% for s in vista.secciones %}
+    <div class="psico-dato">
+        <div class="psico-dato-etiqueta">{{ s.seccion }}</div>
+        <div class="psico-dato-valor">
+            {{ r.chip(s.opcion or '—') }}
+            {% if s.notas %}<div class="mt-1 small text-muted">{{ s.notas | join(', ') }}</div>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_examen_mental %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formExamenMental') %}
+<div class="psico-dato-grid">
+    {% for s in vista.secciones %}
+    <div class="psico-dato">
+        <div class="psico-dato-etiqueta">{{ s.seccion }}</div>
+        <div class="psico-dato-valor">
+            {{ r.chip(s.opcion or '—') }}
+            {% if s.notas %}<div class="mt-1 small text-muted">{{ s.notas | join(', ') }}</div>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formExamenMental') }}
+{% endif %}
+
+<form method="POST" id="formExamenMental" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% set tooltips_examen = {
+        'aspecto_fisico': 'Presentación general del paciente: higiene, arreglo personal y vestimenta, en relación con su edad, contexto y situación.',
+        'actitud_consultante': 'Cómo se muestra el paciente frente al evaluador durante la entrevista: colaborador, evasivo, hostil, indiferente, etc.',
+        'estado_consciencia': 'Nivel de alerta y respuesta del paciente frente al entorno durante la evaluación.',
+        'lenguaje_habla': 'Características del habla del paciente: ritmo, fluidez, coherencia y organización del discurso.',
+        'orientacion': 'Si el paciente reconoce correctamente el tiempo y el espacio en que se encuentra.',
+        'memoria': 'Capacidad del paciente para registrar, retener y evocar información.',
+        'atencion': 'Capacidad del paciente para concentrarse y sostener el foco durante la entrevista.',
+        'sensopercepcion': 'Si el paciente presenta alteraciones en la percepción sensorial, como alucinaciones o limitaciones sensoriales.',
+        'afectividad': 'Estado de ánimo predominante del paciente y cómo lo expresa durante la consulta.',
+        'psicomotricidad': 'Alteraciones en el movimiento o la actividad motora del paciente: agitación, lentitud, movimientos repetitivos, etc.',
+        'introspeccion': 'Capacidad del paciente para reconocer y comprender su propia situación o enfermedad.',
+    } %}
+
+    {% for seccion in secciones %}
+    {% if seccion.codigo == 'sensopercepcion' %}
+    <h2 class="psico-section-title">8. Curso y contenido del pensamiento
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Cómo fluye el pensamiento del paciente (organizado, disgregado, bloqueado, etc.) y qué tipo de contenido predomina en él (normal, obsesivo, delirante, etc.)."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold mb-2">Tipo de curso de pensamiento</h6>
+        {{ campo_seccion(curso_pensamiento, data) }}
+        <hr class="my-3">
+        <h6 class="fw-bold mb-2">Tipo de contenido de pensamiento</h6>
+        {{ campo_seccion(contenido_pensamiento, data) }}
+    </div>
+    {% endif %}
+
+    <h2 class="psico-section-title">{{ seccion.titulo }}
+        {% if tooltips_examen.get(seccion.codigo) %}
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="{{ tooltips_examen.get(seccion.codigo) }}"></i>
+        {% endif %}
+    </h2>
+    <div class="psico-card mb-4">
+        {{ campo_seccion(seccion, data) }}
+    </div>
+    {% endfor %}
+
+    <h2 class="psico-section-title">13. Observación de comportamiento (verbal/no-verbal)
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Descripción de cómo se comportó el paciente durante la sesión, tanto en el lenguaje verbal como en el no verbal (gestos, posturas, contacto visual, tono de voz, etc.)."></i>
+    </h2>
+    <div class="psico-card mb-5">
+        <textarea class="form-control" name="observacion_comportamiento" rows="4">{{ data.get('observacion_comportamiento', '') }}</textarea>
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar examen mental
+        </button>
+    </div>
+</form>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarToggles();
+        inicializarChecksExclusivos();
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

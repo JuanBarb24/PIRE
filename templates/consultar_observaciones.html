@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .obs-value-text {
+        white-space: pre-line;
+        word-break: break-word;
+        line-height: 1.4;
+        font-size: 0.95rem;
+    }
+
+    .obs-status-badge {
+        display: inline-block;
+        margin-top: 0.4rem;
+    }
+
+    .obs-time {
+        white-space: nowrap;
+    }
+</style>
+
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold"><i class="bi bi-clipboard-data"></i> View Observations</h2>
+    <p class="text-muted">Search a patient's observations by document number</p>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-search"></i> Patient Search</h5>
+    </div>
+    <div class="card-body p-4">
+        <form method="GET" action="{{ url_for('consultar_observaciones') }}">
+            <input type="hidden" name="page" value="1">
+            <div class="mb-4">
+                <label for="numero_documento" class="form-label fw-bold">Document Number</label>
+                <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="numero_documento"
+                    name="doc"
+                    value="{{ request.args.get('doc', patient.identifier[0].value if patient else '') }}"
+                    placeholder="Enter the document number"
+                    required
+                >
+            </div>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-info btn-lg px-5">
+                    <i class="bi bi-search"></i> Search Observations
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if patient %}
+<div class="card shadow-sm border-success mb-4">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-person-check-fill"></i>
+            Patient: {{ patient.name[0].given[0] }} {{ patient.name[0].family }}
+        </h5>
+    </div>
+    <div class="card-body p-3">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-0"><strong>Document:</strong> {{ patient.identifier[0].value }}</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <p class="mb-0">
+                    <strong>Total Observations:</strong>
+                    <span class="badge bg-primary">{{ total_observations }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if groups %}
+    {% for group in groups %}
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">
+                    <i class="bi bi-calendar3"></i> {{ group.date }}
+                    <span class="badge bg-secondary ms-2">{{ group.count }} measurements</span>
+                </h6>
+            </div>
+        </div>
+
+        <div class="list-group list-group-flush">
+            {% for obs in group.observations %}
+            <a href="{{ url_for('detalle_observacion', observationid=obs.id, doc=patient.identifier[0].value, page=page) }}"
+   class="list-group-item list-group-item-action">
+                <div class="row align-items-start g-3">
+                    <div class="col-md-3">
+                        <small class="text-muted obs-time">
+                            <i class="bi bi-clock"></i>
+                            {{ obs.start_time.split('T')[1][:5] if obs.start_time and 'T' in obs.start_time else '' }}
+                            -
+                            {{ obs.end_time.split('T')[1][:5] if obs.end_time and 'T' in obs.end_time else '' }}
+                        </small>
+                    </div>
+
+                    <div class="col-md-3">
+                        {% if obs.code == '8867-4' %}❤️
+                        {% elif obs.code == '9279-1' %}💨
+                        {% elif obs.code == '41950-7' %}🏃
+                        {% else %}🧍
+                        {% endif %}
+                        <strong>{{ obs.type }}</strong>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="obs-value-text">{{ obs.value }}</div>
+
+                        {% if obs.interpretation_code %}
+                        <span class="badge obs-status-badge
+                            {% if obs.interpretation_code == 'N' %}bg-success
+                            {% elif obs.interpretation_code == 'L' %}bg-warning text-dark
+                            {% elif obs.interpretation_code == 'H' %}bg-warning text-dark
+                            {% elif obs.interpretation_code == 'HH' %}bg-danger
+                            {% else %}bg-secondary{% endif %}">
+                            [{{ obs.interpretation_code }}] {{ obs.interpretation_display }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-1 text-end">
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if total_pages > 1 %}
+    <nav>
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                <a class="page-link {% if page == 1 %}disabled{% endif %}"
+                   href="{{ url_for('consultar_observaciones', doc=patient.identifier[0].value, page=page-1) }}">
+                    Previous
+                </a>
+            </li>
+
+            {% for p in range(1, total_pages + 1) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link"
+                   href="{{ url_for('consultar_observaciones', doc=patient.identifier[0].value, page=p) }}">
+                    {{ p }}
+                </a>
+            </li>
+            {% endfor %}
+
+            <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                <a class="page-link {% if page == total_pages %}disabled{% endif %}"
+                   href="{{ url_for('consultar_observaciones', doc=patient.identifier[0].value, page=page+1) }}">
+                    Next
+                </a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> No observations were found for this patient.
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

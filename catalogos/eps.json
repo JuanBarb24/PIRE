@@ -1,0 +1,176 @@
+[
+  {
+    "nombre": "COOSALUD EPS-S",
+    "codigo": "ESS024 / EPS042",
+    "nit": "900226715",
+    "regimen": "AMBOS REGÍMENES"
+  },
+  {
+    "nombre": "NUEVA EPS",
+    "codigo": "EPS037 / EPSS41",
+    "nit": "900156264",
+    "regimen": "AMBOS REGÍMENES"
+  },
+  {
+    "nombre": "MUTUAL SER",
+    "codigo": "ESS207 / EPS048",
+    "nit": "806008394",
+    "regimen": "AMBOS REGÍMENES"
+  },
+  {
+    "nombre": "SALUD MIA",
+    "codigo": "EPS046",
+    "nit": "900914254",
+    "regimen": "AMBOS REGÍMENES"
+  },
+  {
+    "nombre": "ALIANSALUD EPS",
+    "codigo": "EPS001",
+    "nit": "830113831",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "SALUD TOTAL EPS S.A.",
+    "codigo": "EPS002",
+    "nit": "800130907",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "EPS SANITAS",
+    "codigo": "EPS005",
+    "nit": "800251440",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "EPS SURA",
+    "codigo": "EPS010",
+    "nit": "800088702",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "FAMISANAR",
+    "codigo": "EPS017",
+    "nit": "830003564",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "SERVICIO OCCIDENTAL DE SALUD EPS SOS",
+    "codigo": "EPS018",
+    "nit": "805001157",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "COMFENALCO VALLE",
+    "codigo": "EPS012",
+    "nit": "890303093",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "COMPENSAR EPS",
+    "codigo": "EPS008",
+    "nit": "860066942",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "EPM - EMPRESAS PUBLICAS DE MEDELLIN",
+    "codigo": "EAS016",
+    "nit": "890904996",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "FONDO DE PASIVO SOCIAL DE FERROCARRILES NACIONALES DE COLOMBIA",
+    "codigo": "EAS027",
+    "nit": "800112806",
+    "regimen": "CONTRIBUTIVO"
+  },
+  {
+    "nombre": "CAJACOPI ATLANTICO",
+    "codigo": "CCF055",
+    "nit": "890102044",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "CAPRESOCA",
+    "codigo": "EPS025",
+    "nit": "891856000",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "COMFACHOCO",
+    "codigo": "CCF102",
+    "nit": "891600091",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "COMFAORIENTE",
+    "codigo": "CCF050",
+    "nit": "890500675",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "EPS FAMILIAR DE COLOMBIA",
+    "codigo": "CCF033",
+    "nit": "901543761",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "ASMET SALUD",
+    "codigo": "ESS062",
+    "nit": "900935126",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "EMSSANAR E.S.S.",
+    "codigo": "ESS118",
+    "nit": "901021565",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "CAPITAL SALUD EPS-S",
+    "codigo": "EPSS34",
+    "nit": "900298372",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "SAVIA SALUD EPS",
+    "codigo": "EPSS40",
+    "nit": "900604350",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "DUSAKAWI EPSI",
+    "codigo": "EPSI01",
+    "nit": "824001398",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "ASOCIACION INDIGENA DEL CAUCA EPSI",
+    "codigo": "EPSI03",
+    "nit": "817001773",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "ANAS WAYUU EPSI",
+    "codigo": "EPSI04",
+    "nit": "839000495",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "MALLAMAS EPSI",
+    "codigo": "EPSI05",
+    "nit": "837000084",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "PIJAOS SALUD EPSI",
+    "codigo": "EPSI06",
+    "nit": "809008362",
+    "regimen": "SUBSIDIADO"
+  },
+  {
+    "nombre": "OTRO",
+    "codigo": null,
+    "nit": null,
+    "regimen": null
+  }
+]

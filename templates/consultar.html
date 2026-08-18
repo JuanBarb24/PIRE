@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold"><i class="bi bi-search"></i> Search Patient</h2>
+    <p class="text-muted">Search detailed patient information by document number</p>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-search"></i> Patient Search</h5>
+    </div>
+    <div class="card-body p-4">
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-4">
+                <label for="numero_documento" class="form-label fw-bold">Document Number</label>
+                <input type="text" class="form-control form-control-lg" id="numero_documento" name="numero_documento"
+                       placeholder="Enter the document number" required>
+            </div>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-info btn-lg px-5">
+                    <i class="bi bi-search"></i> Search Patient
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if success and patient %}
+
+{% if not patient.es_perfil_completo %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle"></i>
+    Este paciente se creó con el formulario anterior y no tiene todavía los campos del perfil actual
+    (etnia, discapacidad, apellido materno, contacto de emergencia, etc.) — aparecen como "No disponible" abajo.
+</div>
+{% endif %}
+
+<div id="pantallaIdentificacion">
+<div class="card shadow-sm border-success">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="bi bi-person-check-fill"></i> Patient Information</h5>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-4 mb-2">
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded">
+                    <p class="text-muted small mb-1">PATIENT ID</p>
+                    <p class="fs-6 fw-bold mb-0">{{ patient.id }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded">
+                    <p class="text-muted small mb-1">DOCUMENT</p>
+                    <p class="fs-6 fw-bold mb-0">{{ patient.tipo_documento or '' }} {{ patient.numero_documento or 'N/A' }}</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-person"></i> 1. Datos personales</h6>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Nombres</p>
+                <p class="mb-0">{{ patient.nombres or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Primer apellido</p>
+                <p class="mb-0">{{ patient.apellido_paterno or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Segundo apellido</p>
+                <p class="mb-0">{{ patient.apellido_materno or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Fecha de nacimiento</p>
+                <p class="mb-0">{{ patient.fecha_nacimiento or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Lugar de nacimiento</p>
+                <p class="mb-0">{{ patient.lugar_nacimiento or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Nacionalidad</p>
+                <p class="mb-0">{{ patient.nacionalidad or 'No disponible' }}</p>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-gender-ambiguous"></i> 2. Género y sexo</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Identidad de género</p>
+                <p class="mb-0">{{ patient.identidad_genero or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Sexo biológico</p>
+                <p class="mb-0">{{ patient.sexo_biologico or 'No disponible' }}</p>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-people"></i> 3. Datos sociodemográficos</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Grupo étnico</p>
+                <p class="mb-0">{{ patient.grupo_etnico or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Discapacidad</p>
+                <p class="mb-0">
+                    {% if patient.discapacidad %}
+                        {{ patient.discapacidad | join(', ') }}
+                    {% else %}
+                        No disponible
+                    {% endif %}
+                </p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Escolaridad</p>
+                <p class="mb-0">{{ patient.escolaridad or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Estado civil</p>
+                <p class="mb-0">{{ patient.estado_civil or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Ocupación</p>
+                <p class="mb-0">{{ patient.ocupacion or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Empresa/Institución</p>
+                <p class="mb-0">{{ patient.empresa_institucion or 'No disponible' }}</p>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-geo-alt"></i> 4. Ubicación</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">Dirección</p>
+                <p class="mb-0">{{ patient.direccion or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Municipio</p>
+                <p class="mb-0">{{ patient.municipio_residencia or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-2">
+                <p class="text-muted small mb-1">Zona</p>
+                <p class="mb-0">{{ patient.zona_residencia or 'No disponible' }}</p>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-telephone"></i> 5. Contacto</h6>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Teléfono</p>
+                <p class="mb-0">{{ patient.telefono or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Correo electrónico</p>
+                <p class="mb-0">{{ patient.correo_electronico or 'No disponible' }}</p>
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-person-lines-fill"></i> 6. Contacto de emergencia</h6>
+        <div class="row g-3">
+            {% if patient.contacto_emergencia %}
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Nombre</p>
+                <p class="mb-0">{{ patient.contacto_emergencia.nombre or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Teléfono</p>
+                <p class="mb-0">{{ patient.contacto_emergencia.telefono or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted small mb-1">Relación</p>
+                <p class="mb-0">{{ patient.contacto_emergencia.relacion or 'No disponible' }}</p>
+            </div>
+            {% else %}
+            <div class="col-12">
+                <p class="mb-0 text-muted">No registrado (sección opcional)</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-shield-plus"></i> 7. Afiliación en salud</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="text-muted small mb-1">EPS</p>
+                <p class="mb-0">{{ patient.eps or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-3">
+                <p class="text-muted small mb-1">Tipo de afiliado</p>
+                <p class="mb-0">{{ patient.tipo_afiliado or 'No disponible' }}</p>
+            </div>
+            <div class="col-md-3">
+                <p class="text-muted small mb-1">Régimen</p>
+                <p class="mb-0">{{ patient.regimen or 'No disponible' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mt-3 mb-5">
+    <button type="button" id="btnSiguienteAntecedentes" class="btn btn-success btn-lg px-5">
+        Antecedentes <i class="bi bi-arrow-right-circle"></i>
+    </button>
+</div>
+</div>
+
+<div id="pantallaAntecedentes" style="display:none;">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-journal-medical"></i> Antecedentes</h5>
+        </div>
+        <div class="card-body p-4">
+            {% if not antecedentes.tiene_antecedentes %}
+            <p class="text-muted mb-0">Este paciente todavía no tiene antecedentes registrados.</p>
+            {% else %}
+
+            <h6 class="fw-bold mb-3"><i class="bi bi-person"></i> 1. Antecedentes personales</h6>
+            {% if antecedentes.personales %}
+            <div class="table-responsive mb-3">
+                <table class="table table-sm">
+                    <thead><tr><th>Subsección</th><th>Área</th><th>Descripción</th><th>CIE-10</th><th>CIE-11</th></tr></thead>
+                    <tbody>
+                        {% for c in antecedentes.personales %}
+                        <tr>
+                            <td>{{ c.subseccion or 'N/A' }}</td>
+                            <td>{{ c.area or 'N/A' }}</td>
+                            <td>{{ c.texto or 'N/A' }}</td>
+                            <td>{{ c.cie10 or '—' }}</td>
+                            <td>{{ c.cie11 or '—' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted small">Sin registros.</p>
+            {% endif %}
+
+            <hr class="my-3">
+            <h6 class="fw-bold mb-3"><i class="bi bi-moon"></i> Hábitos</h6>
+            {% if antecedentes.habitos %}
+            <div class="row g-3 mb-3">
+                {% for h in antecedentes.habitos %}
+                <div class="col-md-6">
+                    <p class="text-muted small mb-1">{{ h.tipo }}</p>
+                    <p class="mb-0"><span class="badge bg-secondary">{{ h.estado or 'N/A' }}</span></p>
+                    <p class="mb-0">{{ h.texto or '' }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted small">Sin registros.</p>
+            {% endif %}
+
+            <hr class="my-3">
+            <h6 class="fw-bold mb-3"><i class="bi bi-capsule"></i> Tratamientos farmacológicos</h6>
+            {% if antecedentes.farmacologicos %}
+            <div class="table-responsive mb-3">
+                <table class="table table-sm">
+                    <thead><tr><th>Principio activo</th><th>Detalle</th></tr></thead>
+                    <tbody>
+                        {% for f in antecedentes.farmacologicos %}
+                        <tr><td>{{ f.principio_activo or 'N/A' }}</td><td>{{ f.detalle or '—' }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted small">Sin registros.</p>
+            {% endif %}
+
+            <hr class="my-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-people"></i> 2. Antecedentes familiares</h6>
+            {% if antecedentes.familiares %}
+            <div class="table-responsive mb-3">
+                <table class="table table-sm">
+                    <thead><tr><th>Parentesco</th><th>Subsección</th><th>Área</th><th>Descripción</th><th>CIE-10</th><th>CIE-11</th></tr></thead>
+                    <tbody>
+                        {% for f in antecedentes.familiares %}
+                        <tr>
+                            <td>{{ f.parentesco or 'N/A' }}</td>
+                            <td>{{ f.subseccion or 'N/A' }}</td>
+                            <td>{{ f.area or 'N/A' }}</td>
+                            <td>{{ f.texto or 'N/A' }}</td>
+                            <td>{{ f.cie10 or '—' }}</td>
+                            <td>{{ f.cie11 or '—' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted small">Sin registros.</p>
+            {% endif %}
+
+            <hr class="my-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-capsule2"></i> 3. Consumo de sustancias psicoactivas (SPA)</h6>
+            {% if antecedentes.spa %}
+            <div class="table-responsive mb-3">
+                <table class="table table-sm">
+                    <thead><tr><th>Sustancia</th><th>Frecuencia</th><th>Detalle</th></tr></thead>
+                    <tbody>
+                        {% for s in antecedentes.spa %}
+                        <tr>
+                            <td>{{ s.sustancia or 'N/A' }}</td>
+                            <td>{{ s.frecuencias | join(', ') if s.frecuencias else '—' }}</td>
+                            <td>{{ s.detalle or '—' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted small">Sin registros.</p>
+            {% endif %}
+
+            <hr class="my-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-exclamation-octagon"></i> 4. Riesgo suicida</h6>
+            {% if antecedentes.riesgo_suicida %}
+            <p class="mb-1">
+                {% for t in antecedentes.riesgo_suicida.tipos %}
+                <span class="badge bg-danger me-1">{{ t }}</span>
+                {% else %}
+                <span class="text-muted">Sin indicadores marcados.</span>
+                {% endfor %}
+            </p>
+            <p class="mb-0">{{ antecedentes.riesgo_suicida.texto or '' }}</p>
+            {% else %}
+            <p class="mb-0 text-muted">Sin registros.</p>
+            {% endif %}
+
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-start mt-3 mb-5">
+        <button type="button" id="btnAnteriorIdentificacion" class="btn btn-outline-secondary btn-lg px-5">
+            <i class="bi bi-arrow-left-circle"></i> Identificación
+        </button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const pantallaId = document.getElementById('pantallaIdentificacion');
+        const pantallaAnt = document.getElementById('pantallaAntecedentes');
+        const btnSiguiente = document.getElementById('btnSiguienteAntecedentes');
+        const btnAnterior = document.getElementById('btnAnteriorIdentificacion');
+        if (!pantallaId || !pantallaAnt) return;
+
+        btnSiguiente.addEventListener('click', function () {
+            pantallaId.style.display = 'none';
+            pantallaAnt.style.display = '';
+            pantallaAnt.scrollIntoView({ behavior: 'smooth' });
+        });
+        btnAnterior.addEventListener('click', function () {
+            pantallaAnt.style.display = 'none';
+            pantallaId.style.display = '';
+            pantallaId.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

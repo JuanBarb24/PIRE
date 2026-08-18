@@ -1,0 +1,128 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Ficha del paciente - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-person-vcard"></i> {{ patient.nombres }} {{ patient.apellido_paterno }} {{ patient.apellido_materno or '' }}</h1>
+        <p class="psico-subtitle">Ficha del paciente — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end gap-2 mb-3">
+    {% if session.get('role') == 'super_admin' %}
+    <a href="{{ url_for('psicologia.auditoria_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-file-earmark-text"></i> Ver auditoría
+    </a>
+    {% endif %}
+    <a href="{{ url_for('psicologia.listar_pacientes') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver a la lista
+    </a>
+</div>
+
+<h2 class="psico-section-title">Datos de identificación</h2>
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos personales</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Documento</span><strong>{{ patient.tipo_documento or '' }} {{ patient.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ patient.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de nacimiento (país)</span><strong>{{ patient.lugar_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Nacionalidad</span><strong>{{ patient.nacionalidad or 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Género y sexo</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Identidad de género</span><strong>{{ patient.identidad_genero or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Sexo biológico</span><strong>{{ patient.sexo_biologico or 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos sociodemográficos</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Grupo étnico</span><strong>{{ patient.grupo_etnico or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Discapacidad</span><strong>{{ patient.discapacidad | join(', ') if patient.discapacidad else 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Escolaridad</span><strong>{{ patient.escolaridad or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Estado civil</span><strong>{{ patient.estado_civil or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Ocupación actual</span><strong>{{ patient.ocupacion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Empresa/Institución</span><strong>{{ patient.empresa_institucion or 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Ubicación</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Municipio de residencia</span><strong>{{ patient.municipio_residencia or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Zona</span><strong>{{ patient.zona_residencia or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Dirección de residencia</span><strong>{{ patient.direccion or 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Contacto</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Teléfono</span><strong>{{ patient.telefono or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Correo electrónico</span><strong>{{ patient.correo_electronico or 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Contacto de emergencia</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Nombre</span><strong>{{ patient.contacto_emergencia.nombre if patient.contacto_emergencia else 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Teléfono</span><strong>{{ patient.contacto_emergencia.telefono if patient.contacto_emergencia else 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Relación con el paciente</span><strong>{{ patient.contacto_emergencia.relacion if patient.contacto_emergencia else 'No disponible' }}</strong></div>
+    </div>
+
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Afiliación en salud</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col"><span class="text-muted small d-block">EPS</span><strong>{{ patient.eps or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo de afiliado</span><strong>{{ patient.tipo_afiliado or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Régimen</span><strong>{{ patient.regimen or 'No disponible' }}</strong></div>
+    </div>
+
+    {% if not patient.es_perfil_completo %}
+    <p class="text-muted small mt-3 mb-0"><i class="bi bi-exclamation-circle"></i> Este paciente fue creado con un formulario anterior; algunos datos pueden no estar disponibles.</p>
+    {% endif %}
+</div>
+
+<h2 class="psico-section-title">Historia clínica</h2>
+<div class="psico-card">
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        <div class="col">
+            <a href="{{ url_for('psicologia.antecedentes_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-clock-history"></i> Antecedentes
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.acude_servicio_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-door-open"></i> Acude a servicio
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.anamnesis_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-chat-left-text"></i> Anamnesis
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.examen_mental_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-brain"></i> Examen mental
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.indicadores_clinicos_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-diagram-3"></i> Indicadores clínicos para formulación psicodinámica
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.analisis_observaciones_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-journal-check"></i> Análisis y observaciones
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.impresion_diagnostica_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-clipboard2-pulse"></i> Impresión diagnóstica
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('psicologia.evaluacion_plan_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-clipboard2-check"></i> Evaluación y plan terapéutico
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

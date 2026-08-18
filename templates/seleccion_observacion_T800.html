@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}T800 Observation Selection{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-5 text-center">⌚ Create Observation – T800 Ultra2</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">T800 Observation Setup</h5>
+        </div>
+
+        <div class="card-body p-4">
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="validate_and_continue">
+
+                <div class="mb-4">
+                    <label for="numero_documento" class="form-label fw-bold">Patient Document Number *</label>
+                    <input type="text" class="form-control form-control-lg" id="numero_documento" name="numero_documento" required>
+                    <div class="form-text">The patient must already exist in the platform.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="dispositivo" class="form-label fw-bold">Device *</label>
+                    <select class="form-select form-select-lg" id="dispositivo" name="dispositivo" required>
+                        <option value="">-- Select a device --</option>
+                        <option value="T800-Ultra2">⌚ T800 Ultra2</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="tipo_medicion" class="form-label fw-bold">Measurement Type *</label>
+                    <select class="form-select form-select-lg" id="tipo_medicion" name="tipo_medicion" required disabled>
+                        <option value="">-- First select a device --</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-info border-info shadow-sm">
+                    <h6 class="fw-bold mb-3">Available measurement types for T800 Ultra2:</h6>
+                    <ul class="mb-0 list-unstyled">
+                        <li class="mb-2">🩺 <strong>Combined Vitals:</strong> Heart rate, oxygen saturation, blood pressure</li>
+                        <li class="mb-2">🫀 <strong>ECG Session:</strong> ECG session heart rate</li>
+                        <li class="mb-2">🏃 <strong>Running Summary (Manual):</strong> Time, calories, distance, steps</li>
+                    </ul>
+                </div>
+
+                <div class="d-grid gap-3 d-md-flex justify-content-md-end mt-5">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('dispositivo').addEventListener('change', function() {
+    const measurementType = document.getElementById('tipo_medicion');
+
+    if (this.value === 'T800-Ultra2') {
+        measurementType.disabled = false;
+        measurementType.innerHTML = `
+            <option value="">-- Select measurement type --</option>
+            <option value="combined_vitals">🩺 Combined Vitals</option>
+            <option value="ecg_session">🫀 ECG Session</option>
+            <option value="running_manual">🏃 Running Summary (Manual)</option>
+        `;
+    } else {
+        measurementType.disabled = true;
+        measurementType.innerHTML = '<option value="">-- First select a device --</option>';
+    }
+});
+</script>
+{% endblock %}

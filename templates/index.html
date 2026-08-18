@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Server status (bottom right corner) -->
+<div class="position-fixed bottom-0 end-0 m-3" style="z-index: 1050;">
+    <div class="badge {% if server_status.connected %}bg-success{% else %}bg-danger{% endif %} p-2">
+        <i class="bi {% if server_status.connected %}bi-check-circle-fill{% else %}bi-x-circle-fill{% endif %}"></i>
+        {% if server_status.connected %}Srv Conn{% else %}Srv Disc{% endif %}
+    </div>
+</div>
+
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold mb-3">FHIR Patient Management</h1>
+    <p class="lead text-muted">Patient and observation management system using the FHIR standard for Colombia</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-list-ul" style="font-size: 3rem; color: #9c27b0;"></i>
+                </div>
+                <h5 class="card-title fw-bold">List Patients</h5>
+                <p class="card-text text-muted">View all patients and search by document</p>
+                <a href="{{ url_for('listar_pacientes') }}" class="btn btn-primary btn-lg mt-2">
+                    <i class="bi bi-list-ul"></i> List
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-search" style="font-size: 3rem; color: #2196f3;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Search Patient</h5>
+                <p class="card-text text-muted">Search for specific information by document</p>
+                <a href="{{ url_for('consultar_paciente') }}" class="btn btn-info btn-lg mt-2">
+                    <i class="bi bi-search"></i> Search
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    {% if session.role in ['super_admin', 'medico'] %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-person-plus" style="font-size: 3rem; color: #4caf50;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Create Patient</h5>
+                <p class="card-text text-muted">Register a new patient in the FHIR system</p>
+                <a href="{{ url_for('crear_paciente') }}" class="btn btn-success btn-lg mt-2">
+                    <i class="bi bi-person-plus"></i> Create
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if session.role in ['super_admin', 'medico', 'enfermero'] %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-clipboard-plus" style="font-size: 3rem; color: #ff9800;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Create Observation</h5>
+                <p class="card-text text-muted">Register vital sign measurements from CSV</p>
+                <a href="{{ url_for('seleccionar_observacion') }}" class="btn btn-warning btn-lg mt-2">
+                    <i class="bi bi-clipboard-plus"></i> Create
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-clipboard-check" style="font-size: 3rem; color: #0288d1;"></i>
+                </div>
+                <h5 class="card-title fw-bold">View Observations</h5>
+                <p class="card-text text-muted">View a patient's measurement history</p>
+                <a href="{{ url_for('consultar_observaciones') }}" class="btn btn-info btn-lg mt-2">
+                    <i class="bi bi-clipboard-check"></i> View
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    {% if session.role in ['super_admin', 'medico'] %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-clipboard-x" style="font-size: 3rem; color: #e91e63;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Delete Observations</h5>
+                <p class="card-text text-muted">Delete a patient's measurements</p>
+                <a href="{{ url_for('eliminar_observaciones') }}" class="btn btn-danger btn-lg mt-2">
+                    <i class="bi bi-clipboard-x"></i> Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if session.role == 'super_admin' %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-trash" style="font-size: 3rem; color: #f44336;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Delete Patient</h5>
+                <p class="card-text text-muted">Delete a patient from the system by document</p>
+                <a href="{{ url_for('borrar_paciente') }}" class="btn btn-danger btn-lg mt-2">
+                    <i class="bi bi-trash"></i> Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if session.role == 'super_admin' %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #f3e5f5 0%, #ce93d8 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-people" style="font-size: 3rem; color: #7b1fa2;"></i>
+                </div>
+                <h5 class="card-title fw-bold">User Management</h5>
+                <p class="card-text text-muted">Create and manage system users</p>
+                <a href="{{ url_for('listar_usuarios') }}" class="btn btn-primary btn-lg mt-2">
+                    <i class="bi bi-people"></i> Users
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if session.role in ['super_admin', 'auditor'] %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-file-text" style="font-size: 3rem; color: #00796b;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Audit</h5>
+                <p class="card-text text-muted">View system activity log</p>
+                <a href="{{ url_for('ver_auditoria') }}" class="btn btn-success btn-lg mt-2">
+                    <i class="bi bi-file-text"></i> View Log
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

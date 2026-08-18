@@ -1,0 +1,185 @@
+{# Formulario del anexo Cierre de caso, incluido desde detalle.html dentro
+   de un <div class="collapse">. Recibe el mismo contexto que arma
+   consulta_detalle() en routes.py: paciente, patient_id, consulta,
+   cierre_caso, edad_actual.
+
+   Solo se puede diligenciar una vez por consulta: si 'cierre_caso' ya
+   existe, se muestra de solo lectura — ver nota en
+   routes.py:cierre_caso_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Información general <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if cierre_caso %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Datos del proceso</h6>
+    <div class="psico-dato-grid">
+        {{ r.campo('Número de sesiones atendidas', cierre_caso.numero_sesiones_atendidas, ancho_completo=True) }}
+        {{ r.campo('Fecha de primera sesión', cierre_caso.fecha_primera_sesion, ancho_completo=True) }}
+        {{ r.campo('Fecha de última sesión', cierre_caso.fecha_ultima_sesion, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <div class="psico-dato-grid">
+        {{ r.campo('Necesidades identificadas', cierre_caso.necesidades_identificadas, ancho_completo=True) }}
+        {{ r.campo('Necesidades abordadas', cierre_caso.necesidades_abordadas, ancho_completo=True) }}
+        {{ r.campo('Procedimientos de intervención empleados', cierre_caso.procedimientos_intervencion, ancho_completo=True) }}
+        {{ r.campo('Razón del cierre de caso', cierre_caso.razon_cierre, ancho_completo=True) }}
+        {{ r.campo('Consideraciones para evitar recaídas', cierre_caso.consideraciones_recaidas, ancho_completo=True) }}
+        {{ r.campo('Otras observaciones', cierre_caso.otras_observaciones, ancho_completo=True) }}
+        {{ r.campo('Responsable de la atención', cierre_caso.responsable_atencion, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+    {% if cierre_caso.firma_imagen %}
+    <img src="{{ cierre_caso.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ cierre_caso.firmado_por_nombre }}</strong> ({{ cierre_caso.firmado_por_documento }}) el {{ cierre_caso.firmado_en.strftime('%Y-%m-%d %H:%M') if cierre_caso.firmado_en is not string else cierre_caso.firmado_en[:16].replace('T', ' ') }}.</p>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.cierre_caso_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-3">Datos del proceso</h6>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="numero_sesiones_atendidas">Número de sesiones atendidas
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Total de sesiones que se atendieron a lo largo de todo el proceso terapéutico del paciente, a criterio del profesional."></i>
+                </label>
+                <input type="number" min="0" class="form-control" id="numero_sesiones_atendidas" name="numero_sesiones_atendidas"
+                       value="{{ cierre_caso.numero_sesiones_atendidas if cierre_caso and cierre_caso.numero_sesiones_atendidas is not none else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="fecha_primera_sesion">Fecha de primera sesión
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Fecha en la que se realizó la primera sesión de todo el proceso terapéutico con este paciente."></i>
+                </label>
+                <input type="date" class="form-control" id="fecha_primera_sesion" name="fecha_primera_sesion"
+                       value="{{ cierre_caso.fecha_primera_sesion if cierre_caso else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="fecha_ultima_sesion">Fecha de última sesión
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Fecha de la sesión más reciente antes de cerrar el caso."></i>
+                </label>
+                <input type="date" class="form-control" id="fecha_ultima_sesion" name="fecha_ultima_sesion"
+                       value="{{ cierre_caso.fecha_ultima_sesion if cierre_caso else '' }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="necesidades_identificadas">Necesidades identificadas
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Necesidades del paciente que se identificaron al inicio o durante el proceso terapéutico."></i>
+        </label>
+        <textarea class="form-control" id="necesidades_identificadas" name="necesidades_identificadas" rows="3">{{ cierre_caso.necesidades_identificadas if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="necesidades_abordadas">Necesidades abordadas
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="De esas necesidades identificadas, cuáles se trabajaron efectivamente durante el proceso terapéutico."></i>
+        </label>
+        <textarea class="form-control" id="necesidades_abordadas" name="necesidades_abordadas" rows="3">{{ cierre_caso.necesidades_abordadas if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="procedimientos_intervencion">Procedimientos de intervención empleados
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Técnicas, estrategias o procedimientos de intervención utilizados a lo largo del proceso terapéutico."></i>
+        </label>
+        <textarea class="form-control" id="procedimientos_intervencion" name="procedimientos_intervencion" rows="3">{{ cierre_caso.procedimientos_intervencion if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="razon_cierre">Razón del cierre de caso
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Por qué se cierra el caso: cumplimiento de objetivos, remisión a otro profesional, abandono del proceso, etc."></i>
+        </label>
+        <textarea class="form-control" id="razon_cierre" name="razon_cierre" rows="3">{{ cierre_caso.razon_cierre if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="consideraciones_recaidas">Consideraciones para evitar recaídas
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Recomendaciones para el paciente orientadas a mantener los logros del proceso y prevenir una recaída."></i>
+        </label>
+        <textarea class="form-control" id="consideraciones_recaidas" name="consideraciones_recaidas" rows="3">{{ cierre_caso.consideraciones_recaidas if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="otras_observaciones">Otras observaciones
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Cualquier otra información relevante del cierre de caso que no encaje en los campos anteriores."></i>
+        </label>
+        <textarea class="form-control" id="otras_observaciones" name="otras_observaciones" rows="3">{{ cierre_caso.otras_observaciones if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="responsable_atencion">Responsable de la atención
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Nombre y rol de quien atendió el proceso: estudiante en formación o profesional supervisor."></i>
+        </label>
+        <p class="text-muted small mb-1">Nombre y rol de quien atendió el proceso (estudiante en formación o profesional supervisor) — por ahora se diligencia a mano; cuando se implementen esos roles en el sistema, este campo se completará solo.</p>
+        <textarea class="form-control" id="responsable_atencion" name="responsable_atencion" rows="2">{{ cierre_caso.responsable_atencion if cierre_caso else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_cierre" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_cierre" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_cierre">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar y firmar
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_cierre', 'firma_imagen_input_cierre', 'firma_limpiar_btn_cierre');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}

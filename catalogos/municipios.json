@@ -1,0 +1,5617 @@
+[
+  {
+    "codigo_divipola": "91263",
+    "departamento": "AMAZONAS",
+    "municipio": "EL ENCANTO"
+  },
+  {
+    "codigo_divipola": "91405",
+    "departamento": "AMAZONAS",
+    "municipio": "LA CHORRERA"
+  },
+  {
+    "codigo_divipola": "91407",
+    "departamento": "AMAZONAS",
+    "municipio": "LA PEDRERA"
+  },
+  {
+    "codigo_divipola": "91430",
+    "departamento": "AMAZONAS",
+    "municipio": "LA VICTORIA"
+  },
+  {
+    "codigo_divipola": "91001",
+    "departamento": "AMAZONAS",
+    "municipio": "LETICIA"
+  },
+  {
+    "codigo_divipola": "91460",
+    "departamento": "AMAZONAS",
+    "municipio": "MIRITÍ - PARANÁ"
+  },
+  {
+    "codigo_divipola": "91530",
+    "departamento": "AMAZONAS",
+    "municipio": "PUERTO ALEGRÍA"
+  },
+  {
+    "codigo_divipola": "91536",
+    "departamento": "AMAZONAS",
+    "municipio": "PUERTO ARICA"
+  },
+  {
+    "codigo_divipola": "91540",
+    "departamento": "AMAZONAS",
+    "municipio": "PUERTO NARIÑO"
+  },
+  {
+    "codigo_divipola": "91669",
+    "departamento": "AMAZONAS",
+    "municipio": "PUERTO SANTANDER"
+  },
+  {
+    "codigo_divipola": "91798",
+    "departamento": "AMAZONAS",
+    "municipio": "TARAPACÁ"
+  },
+  {
+    "codigo_divipola": "05002",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ABEJORRAL"
+  },
+  {
+    "codigo_divipola": "05004",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ABRIAQUÍ"
+  },
+  {
+    "codigo_divipola": "05021",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ALEJANDRÍA"
+  },
+  {
+    "codigo_divipola": "05030",
+    "departamento": "ANTIOQUIA",
+    "municipio": "AMAGÁ"
+  },
+  {
+    "codigo_divipola": "05031",
+    "departamento": "ANTIOQUIA",
+    "municipio": "AMALFI"
+  },
+  {
+    "codigo_divipola": "05034",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ANDES"
+  },
+  {
+    "codigo_divipola": "05036",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ANGELÓPOLIS"
+  },
+  {
+    "codigo_divipola": "05038",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ANGOSTURA"
+  },
+  {
+    "codigo_divipola": "05040",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ANORÍ"
+  },
+  {
+    "codigo_divipola": "05044",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ANZÁ"
+  },
+  {
+    "codigo_divipola": "05045",
+    "departamento": "ANTIOQUIA",
+    "municipio": "APARTADÓ"
+  },
+  {
+    "codigo_divipola": "05051",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ARBOLETES"
+  },
+  {
+    "codigo_divipola": "05055",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ARGELIA"
+  },
+  {
+    "codigo_divipola": "05059",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ARMENIA"
+  },
+  {
+    "codigo_divipola": "05079",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BARBOSA"
+  },
+  {
+    "codigo_divipola": "05088",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BELLO"
+  },
+  {
+    "codigo_divipola": "05086",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BELMIRA"
+  },
+  {
+    "codigo_divipola": "05091",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BETANIA"
+  },
+  {
+    "codigo_divipola": "05093",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BETULIA"
+  },
+  {
+    "codigo_divipola": "05107",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BRICEÑO"
+  },
+  {
+    "codigo_divipola": "05113",
+    "departamento": "ANTIOQUIA",
+    "municipio": "BURITICÁ"
+  },
+  {
+    "codigo_divipola": "05125",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CAICEDO"
+  },
+  {
+    "codigo_divipola": "05129",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CALDAS"
+  },
+  {
+    "codigo_divipola": "05134",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CAMPAMENTO"
+  },
+  {
+    "codigo_divipola": "05142",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CARACOLÍ"
+  },
+  {
+    "codigo_divipola": "05145",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CARAMANTA"
+  },
+  {
+    "codigo_divipola": "05147",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CAREPA"
+  },
+  {
+    "codigo_divipola": "05150",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CAROLINA"
+  },
+  {
+    "codigo_divipola": "05154",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CAUCASIA"
+  },
+  {
+    "codigo_divipola": "05138",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CAÑASGORDAS"
+  },
+  {
+    "codigo_divipola": "05172",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CHIGORODÓ"
+  },
+  {
+    "codigo_divipola": "05190",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CISNEROS"
+  },
+  {
+    "codigo_divipola": "05101",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CIUDAD BOLÍVAR"
+  },
+  {
+    "codigo_divipola": "05197",
+    "departamento": "ANTIOQUIA",
+    "municipio": "COCORNÁ"
+  },
+  {
+    "codigo_divipola": "05206",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CONCEPCIÓN"
+  },
+  {
+    "codigo_divipola": "05209",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CONCORDIA"
+  },
+  {
+    "codigo_divipola": "05212",
+    "departamento": "ANTIOQUIA",
+    "municipio": "COPACABANA"
+  },
+  {
+    "codigo_divipola": "05120",
+    "departamento": "ANTIOQUIA",
+    "municipio": "CÁCERES"
+  },
+  {
+    "codigo_divipola": "05234",
+    "departamento": "ANTIOQUIA",
+    "municipio": "DABEIBA"
+  },
+  {
+    "codigo_divipola": "05237",
+    "departamento": "ANTIOQUIA",
+    "municipio": "DONMATÍAS"
+  },
+  {
+    "codigo_divipola": "05240",
+    "departamento": "ANTIOQUIA",
+    "municipio": "EBÉJICO"
+  },
+  {
+    "codigo_divipola": "05250",
+    "departamento": "ANTIOQUIA",
+    "municipio": "EL BAGRE"
+  },
+  {
+    "codigo_divipola": "05148",
+    "departamento": "ANTIOQUIA",
+    "municipio": "EL CARMEN DE VIBORAL"
+  },
+  {
+    "codigo_divipola": "05697",
+    "departamento": "ANTIOQUIA",
+    "municipio": "EL SANTUARIO"
+  },
+  {
+    "codigo_divipola": "05264",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ENTRERRÍOS"
+  },
+  {
+    "codigo_divipola": "05266",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ENVIGADO"
+  },
+  {
+    "codigo_divipola": "05282",
+    "departamento": "ANTIOQUIA",
+    "municipio": "FREDONIA"
+  },
+  {
+    "codigo_divipola": "05284",
+    "departamento": "ANTIOQUIA",
+    "municipio": "FRONTINO"
+  },
+  {
+    "codigo_divipola": "05306",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GIRALDO"
+  },
+  {
+    "codigo_divipola": "05308",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GIRARDOTA"
+  },
+  {
+    "codigo_divipola": "05313",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GRANADA"
+  },
+  {
+    "codigo_divipola": "05315",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GUADALUPE"
+  },
+  {
+    "codigo_divipola": "05318",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GUARNE"
+  },
+  {
+    "codigo_divipola": "05321",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GUATAPÉ"
+  },
+  {
+    "codigo_divipola": "05310",
+    "departamento": "ANTIOQUIA",
+    "municipio": "GÓMEZ PLATA"
+  },
+  {
+    "codigo_divipola": "05347",
+    "departamento": "ANTIOQUIA",
+    "municipio": "HELICONIA"
+  },
+  {
+    "codigo_divipola": "05353",
+    "departamento": "ANTIOQUIA",
+    "municipio": "HISPANIA"
+  },
+  {
+    "codigo_divipola": "05360",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ITAGÜÍ"
+  },
+  {
+    "codigo_divipola": "05361",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ITUANGO"
+  },
+  {
+    "codigo_divipola": "05364",
+    "departamento": "ANTIOQUIA",
+    "municipio": "JARDÍN"
+  },
+  {
+    "codigo_divipola": "05368",
+    "departamento": "ANTIOQUIA",
+    "municipio": "JERICÓ"
+  },
+  {
+    "codigo_divipola": "05376",
+    "departamento": "ANTIOQUIA",
+    "municipio": "LA CEJA"
+  },
+  {
+    "codigo_divipola": "05380",
+    "departamento": "ANTIOQUIA",
+    "municipio": "LA ESTRELLA"
+  },
+  {
+    "codigo_divipola": "05390",
+    "departamento": "ANTIOQUIA",
+    "municipio": "LA PINTADA"
+  },
+  {
+    "codigo_divipola": "05400",
+    "departamento": "ANTIOQUIA",
+    "municipio": "LA UNIÓN"
+  },
+  {
+    "codigo_divipola": "05411",
+    "departamento": "ANTIOQUIA",
+    "municipio": "LIBORINA"
+  },
+  {
+    "codigo_divipola": "05425",
+    "departamento": "ANTIOQUIA",
+    "municipio": "MACEO"
+  },
+  {
+    "codigo_divipola": "05440",
+    "departamento": "ANTIOQUIA",
+    "municipio": "MARINILLA"
+  },
+  {
+    "codigo_divipola": "05001",
+    "departamento": "ANTIOQUIA",
+    "municipio": "MEDELLÍN"
+  },
+  {
+    "codigo_divipola": "05467",
+    "departamento": "ANTIOQUIA",
+    "municipio": "MONTEBELLO"
+  },
+  {
+    "codigo_divipola": "05475",
+    "departamento": "ANTIOQUIA",
+    "municipio": "MURINDÓ"
+  },
+  {
+    "codigo_divipola": "05480",
+    "departamento": "ANTIOQUIA",
+    "municipio": "MUTATÁ"
+  },
+  {
+    "codigo_divipola": "05483",
+    "departamento": "ANTIOQUIA",
+    "municipio": "NARIÑO"
+  },
+  {
+    "codigo_divipola": "05495",
+    "departamento": "ANTIOQUIA",
+    "municipio": "NECHÍ"
+  },
+  {
+    "codigo_divipola": "05490",
+    "departamento": "ANTIOQUIA",
+    "municipio": "NECOCLÍ"
+  },
+  {
+    "codigo_divipola": "05501",
+    "departamento": "ANTIOQUIA",
+    "municipio": "OLAYA"
+  },
+  {
+    "codigo_divipola": "05543",
+    "departamento": "ANTIOQUIA",
+    "municipio": "PEQUE"
+  },
+  {
+    "codigo_divipola": "05541",
+    "departamento": "ANTIOQUIA",
+    "municipio": "PEÑOL"
+  },
+  {
+    "codigo_divipola": "05576",
+    "departamento": "ANTIOQUIA",
+    "municipio": "PUEBLORRICO"
+  },
+  {
+    "codigo_divipola": "05579",
+    "departamento": "ANTIOQUIA",
+    "municipio": "PUERTO BERRÍO"
+  },
+  {
+    "codigo_divipola": "05585",
+    "departamento": "ANTIOQUIA",
+    "municipio": "PUERTO NARE"
+  },
+  {
+    "codigo_divipola": "05591",
+    "departamento": "ANTIOQUIA",
+    "municipio": "PUERTO TRIUNFO"
+  },
+  {
+    "codigo_divipola": "05604",
+    "departamento": "ANTIOQUIA",
+    "municipio": "REMEDIOS"
+  },
+  {
+    "codigo_divipola": "05607",
+    "departamento": "ANTIOQUIA",
+    "municipio": "RETIRO"
+  },
+  {
+    "codigo_divipola": "05615",
+    "departamento": "ANTIOQUIA",
+    "municipio": "RIONEGRO"
+  },
+  {
+    "codigo_divipola": "05628",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SABANALARGA"
+  },
+  {
+    "codigo_divipola": "05631",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SABANETA"
+  },
+  {
+    "codigo_divipola": "05642",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SALGAR"
+  },
+  {
+    "codigo_divipola": "05647",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN ANDRÉS DE CUERQUÍA"
+  },
+  {
+    "codigo_divipola": "05649",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN CARLOS"
+  },
+  {
+    "codigo_divipola": "05652",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN FRANCISCO"
+  },
+  {
+    "codigo_divipola": "05656",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN JERÓNIMO"
+  },
+  {
+    "codigo_divipola": "05658",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN JOSÉ DE LA MONTAÑA"
+  },
+  {
+    "codigo_divipola": "05659",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN JUAN DE URABÁ"
+  },
+  {
+    "codigo_divipola": "05660",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN LUIS"
+  },
+  {
+    "codigo_divipola": "05664",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN PEDRO DE LOS MILAGROS"
+  },
+  {
+    "codigo_divipola": "05665",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN PEDRO DE URABÁ"
+  },
+  {
+    "codigo_divipola": "05667",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN RAFAEL"
+  },
+  {
+    "codigo_divipola": "05670",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN ROQUE"
+  },
+  {
+    "codigo_divipola": "05674",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SAN VICENTE FERRER"
+  },
+  {
+    "codigo_divipola": "05679",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SANTA BÁRBARA"
+  },
+  {
+    "codigo_divipola": "05042",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SANTA FÉ DE ANTIOQUIA"
+  },
+  {
+    "codigo_divipola": "05686",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SANTA ROSA DE OSOS"
+  },
+  {
+    "codigo_divipola": "05690",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SANTO DOMINGO"
+  },
+  {
+    "codigo_divipola": "05736",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SEGOVIA"
+  },
+  {
+    "codigo_divipola": "05756",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SONSÓN"
+  },
+  {
+    "codigo_divipola": "05761",
+    "departamento": "ANTIOQUIA",
+    "municipio": "SOPETRÁN"
+  },
+  {
+    "codigo_divipola": "05790",
+    "departamento": "ANTIOQUIA",
+    "municipio": "TARAZÁ"
+  },
+  {
+    "codigo_divipola": "05792",
+    "departamento": "ANTIOQUIA",
+    "municipio": "TARSO"
+  },
+  {
+    "codigo_divipola": "05809",
+    "departamento": "ANTIOQUIA",
+    "municipio": "TITIRIBÍ"
+  },
+  {
+    "codigo_divipola": "05819",
+    "departamento": "ANTIOQUIA",
+    "municipio": "TOLEDO"
+  },
+  {
+    "codigo_divipola": "05837",
+    "departamento": "ANTIOQUIA",
+    "municipio": "TURBO"
+  },
+  {
+    "codigo_divipola": "05789",
+    "departamento": "ANTIOQUIA",
+    "municipio": "TÁMESIS"
+  },
+  {
+    "codigo_divipola": "05842",
+    "departamento": "ANTIOQUIA",
+    "municipio": "URAMITA"
+  },
+  {
+    "codigo_divipola": "05847",
+    "departamento": "ANTIOQUIA",
+    "municipio": "URRAO"
+  },
+  {
+    "codigo_divipola": "05854",
+    "departamento": "ANTIOQUIA",
+    "municipio": "VALDIVIA"
+  },
+  {
+    "codigo_divipola": "05856",
+    "departamento": "ANTIOQUIA",
+    "municipio": "VALPARAÍSO"
+  },
+  {
+    "codigo_divipola": "05858",
+    "departamento": "ANTIOQUIA",
+    "municipio": "VEGACHÍ"
+  },
+  {
+    "codigo_divipola": "05861",
+    "departamento": "ANTIOQUIA",
+    "municipio": "VENECIA"
+  },
+  {
+    "codigo_divipola": "05873",
+    "departamento": "ANTIOQUIA",
+    "municipio": "VIGÍA DEL FUERTE"
+  },
+  {
+    "codigo_divipola": "05885",
+    "departamento": "ANTIOQUIA",
+    "municipio": "YALÍ"
+  },
+  {
+    "codigo_divipola": "05887",
+    "departamento": "ANTIOQUIA",
+    "municipio": "YARUMAL"
+  },
+  {
+    "codigo_divipola": "05890",
+    "departamento": "ANTIOQUIA",
+    "municipio": "YOLOMBÓ"
+  },
+  {
+    "codigo_divipola": "05893",
+    "departamento": "ANTIOQUIA",
+    "municipio": "YONDÓ"
+  },
+  {
+    "codigo_divipola": "05895",
+    "departamento": "ANTIOQUIA",
+    "municipio": "ZARAGOZA"
+  },
+  {
+    "codigo_divipola": "81001",
+    "departamento": "ARAUCA",
+    "municipio": "ARAUCA"
+  },
+  {
+    "codigo_divipola": "81065",
+    "departamento": "ARAUCA",
+    "municipio": "ARAUQUITA"
+  },
+  {
+    "codigo_divipola": "81220",
+    "departamento": "ARAUCA",
+    "municipio": "CRAVO NORTE"
+  },
+  {
+    "codigo_divipola": "81300",
+    "departamento": "ARAUCA",
+    "municipio": "FORTUL"
+  },
+  {
+    "codigo_divipola": "81591",
+    "departamento": "ARAUCA",
+    "municipio": "PUERTO RONDÓN"
+  },
+  {
+    "codigo_divipola": "81736",
+    "departamento": "ARAUCA",
+    "municipio": "SARAVENA"
+  },
+  {
+    "codigo_divipola": "81794",
+    "departamento": "ARAUCA",
+    "municipio": "TAME"
+  },
+  {
+    "codigo_divipola": "88564",
+    "departamento": "ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",
+    "municipio": "PROVIDENCIA"
+  },
+  {
+    "codigo_divipola": "88001",
+    "departamento": "ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",
+    "municipio": "SAN ANDRÉS"
+  },
+  {
+    "codigo_divipola": "08078",
+    "departamento": "ATLÁNTICO",
+    "municipio": "BARANOA"
+  },
+  {
+    "codigo_divipola": "08001",
+    "departamento": "ATLÁNTICO",
+    "municipio": "BARRANQUILLA"
+  },
+  {
+    "codigo_divipola": "08137",
+    "departamento": "ATLÁNTICO",
+    "municipio": "CAMPO DE LA CRUZ"
+  },
+  {
+    "codigo_divipola": "08141",
+    "departamento": "ATLÁNTICO",
+    "municipio": "CANDELARIA"
+  },
+  {
+    "codigo_divipola": "08296",
+    "departamento": "ATLÁNTICO",
+    "municipio": "GALAPA"
+  },
+  {
+    "codigo_divipola": "08372",
+    "departamento": "ATLÁNTICO",
+    "municipio": "JUAN DE ACOSTA"
+  },
+  {
+    "codigo_divipola": "08421",
+    "departamento": "ATLÁNTICO",
+    "municipio": "LURUACO"
+  },
+  {
+    "codigo_divipola": "08433",
+    "departamento": "ATLÁNTICO",
+    "municipio": "MALAMBO"
+  },
+  {
+    "codigo_divipola": "08436",
+    "departamento": "ATLÁNTICO",
+    "municipio": "MANATÍ"
+  },
+  {
+    "codigo_divipola": "08520",
+    "departamento": "ATLÁNTICO",
+    "municipio": "PALMAR DE VARELA"
+  },
+  {
+    "codigo_divipola": "08549",
+    "departamento": "ATLÁNTICO",
+    "municipio": "PIOJÓ"
+  },
+  {
+    "codigo_divipola": "08558",
+    "departamento": "ATLÁNTICO",
+    "municipio": "POLONUEVO"
+  },
+  {
+    "codigo_divipola": "08560",
+    "departamento": "ATLÁNTICO",
+    "municipio": "PONEDERA"
+  },
+  {
+    "codigo_divipola": "08573",
+    "departamento": "ATLÁNTICO",
+    "municipio": "PUERTO COLOMBIA"
+  },
+  {
+    "codigo_divipola": "08606",
+    "departamento": "ATLÁNTICO",
+    "municipio": "REPELÓN"
+  },
+  {
+    "codigo_divipola": "08634",
+    "departamento": "ATLÁNTICO",
+    "municipio": "SABANAGRANDE"
+  },
+  {
+    "codigo_divipola": "08638",
+    "departamento": "ATLÁNTICO",
+    "municipio": "SABANALARGA"
+  },
+  {
+    "codigo_divipola": "08675",
+    "departamento": "ATLÁNTICO",
+    "municipio": "SANTA LUCÍA"
+  },
+  {
+    "codigo_divipola": "08685",
+    "departamento": "ATLÁNTICO",
+    "municipio": "SANTO TOMÁS"
+  },
+  {
+    "codigo_divipola": "08758",
+    "departamento": "ATLÁNTICO",
+    "municipio": "SOLEDAD"
+  },
+  {
+    "codigo_divipola": "08770",
+    "departamento": "ATLÁNTICO",
+    "municipio": "SUAN"
+  },
+  {
+    "codigo_divipola": "08832",
+    "departamento": "ATLÁNTICO",
+    "municipio": "TUBARÁ"
+  },
+  {
+    "codigo_divipola": "08849",
+    "departamento": "ATLÁNTICO",
+    "municipio": "USIACURÍ"
+  },
+  {
+    "codigo_divipola": "11001",
+    "departamento": "BOGOTÁ, D.C.",
+    "municipio": "BOGOTÁ, D.C."
+  },
+  {
+    "codigo_divipola": "13006",
+    "departamento": "BOLÍVAR",
+    "municipio": "ACHÍ"
+  },
+  {
+    "codigo_divipola": "13030",
+    "departamento": "BOLÍVAR",
+    "municipio": "ALTOS DEL ROSARIO"
+  },
+  {
+    "codigo_divipola": "13042",
+    "departamento": "BOLÍVAR",
+    "municipio": "ARENAL"
+  },
+  {
+    "codigo_divipola": "13052",
+    "departamento": "BOLÍVAR",
+    "municipio": "ARJONA"
+  },
+  {
+    "codigo_divipola": "13062",
+    "departamento": "BOLÍVAR",
+    "municipio": "ARROYOHONDO"
+  },
+  {
+    "codigo_divipola": "13074",
+    "departamento": "BOLÍVAR",
+    "municipio": "BARRANCO DE LOBA"
+  },
+  {
+    "codigo_divipola": "13140",
+    "departamento": "BOLÍVAR",
+    "municipio": "CALAMAR"
+  },
+  {
+    "codigo_divipola": "13160",
+    "departamento": "BOLÍVAR",
+    "municipio": "CANTAGALLO"
+  },
+  {
+    "codigo_divipola": "13001",
+    "departamento": "BOLÍVAR",
+    "municipio": "CARTAGENA DE INDIAS"
+  },
+  {
+    "codigo_divipola": "13188",
+    "departamento": "BOLÍVAR",
+    "municipio": "CICUCO"
+  },
+  {
+    "codigo_divipola": "13222",
+    "departamento": "BOLÍVAR",
+    "municipio": "CLEMENCIA"
+  },
+  {
+    "codigo_divipola": "13212",
+    "departamento": "BOLÍVAR",
+    "municipio": "CÓRDOBA"
+  },
+  {
+    "codigo_divipola": "13244",
+    "departamento": "BOLÍVAR",
+    "municipio": "EL CARMEN DE BOLÍVAR"
+  },
+  {
+    "codigo_divipola": "13248",
+    "departamento": "BOLÍVAR",
+    "municipio": "EL GUAMO"
+  },
+  {
+    "codigo_divipola": "13268",
+    "departamento": "BOLÍVAR",
+    "municipio": "EL PEÑÓN"
+  },
+  {
+    "codigo_divipola": "13300",
+    "departamento": "BOLÍVAR",
+    "municipio": "HATILLO DE LOBA"
+  },
+  {
+    "codigo_divipola": "13430",
+    "departamento": "BOLÍVAR",
+    "municipio": "MAGANGUÉ"
+  },
+  {
+    "codigo_divipola": "13433",
+    "departamento": "BOLÍVAR",
+    "municipio": "MAHATES"
+  },
+  {
+    "codigo_divipola": "13440",
+    "departamento": "BOLÍVAR",
+    "municipio": "MARGARITA"
+  },
+  {
+    "codigo_divipola": "13442",
+    "departamento": "BOLÍVAR",
+    "municipio": "MARÍA LA BAJA"
+  },
+  {
+    "codigo_divipola": "13458",
+    "departamento": "BOLÍVAR",
+    "municipio": "MONTECRISTO"
+  },
+  {
+    "codigo_divipola": "13473",
+    "departamento": "BOLÍVAR",
+    "municipio": "MORALES"
+  },
+  {
+    "codigo_divipola": "13490",
+    "departamento": "BOLÍVAR",
+    "municipio": "NOROSÍ"
+  },
+  {
+    "codigo_divipola": "13549",
+    "departamento": "BOLÍVAR",
+    "municipio": "PINILLOS"
+  },
+  {
+    "codigo_divipola": "13580",
+    "departamento": "BOLÍVAR",
+    "municipio": "REGIDOR"
+  },
+  {
+    "codigo_divipola": "13600",
+    "departamento": "BOLÍVAR",
+    "municipio": "RÍO VIEJO"
+  },
+  {
+    "codigo_divipola": "13620",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN CRISTÓBAL"
+  },
+  {
+    "codigo_divipola": "13647",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN ESTANISLAO"
+  },
+  {
+    "codigo_divipola": "13650",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN FERNANDO"
+  },
+  {
+    "codigo_divipola": "13654",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN JACINTO"
+  },
+  {
+    "codigo_divipola": "13655",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN JACINTO DEL CAUCA"
+  },
+  {
+    "codigo_divipola": "13657",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN JUAN NEPOMUCENO"
+  },
+  {
+    "codigo_divipola": "13667",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN MARTÍN DE LOBA"
+  },
+  {
+    "codigo_divipola": "13670",
+    "departamento": "BOLÍVAR",
+    "municipio": "SAN PABLO"
+  },
+  {
+    "codigo_divipola": "13673",
+    "departamento": "BOLÍVAR",
+    "municipio": "SANTA CATALINA"
+  },
+  {
+    "codigo_divipola": "13468",
+    "departamento": "BOLÍVAR",
+    "municipio": "SANTA CRUZ DE MOMPOX"
+  },
+  {
+    "codigo_divipola": "13683",
+    "departamento": "BOLÍVAR",
+    "municipio": "SANTA ROSA"
+  },
+  {
+    "codigo_divipola": "13688",
+    "departamento": "BOLÍVAR",
+    "municipio": "SANTA ROSA DEL SUR"
+  },
+  {
+    "codigo_divipola": "13744",
+    "departamento": "BOLÍVAR",
+    "municipio": "SIMITÍ"
+  },
+  {
+    "codigo_divipola": "13760",
+    "departamento": "BOLÍVAR",
+    "municipio": "SOPLAVIENTO"
+  },
+  {
+    "codigo_divipola": "13780",
+    "departamento": "BOLÍVAR",
+    "municipio": "TALAIGUA NUEVO"
+  },
+  {
+    "codigo_divipola": "13810",
+    "departamento": "BOLÍVAR",
+    "municipio": "TIQUISIO"
+  },
+  {
+    "codigo_divipola": "13836",
+    "departamento": "BOLÍVAR",
+    "municipio": "TURBACO"
+  },
+  {
+    "codigo_divipola": "13838",
+    "departamento": "BOLÍVAR",
+    "municipio": "TURBANÁ"
+  },
+  {
+    "codigo_divipola": "13873",
+    "departamento": "BOLÍVAR",
+    "municipio": "VILLANUEVA"
+  },
+  {
+    "codigo_divipola": "13894",
+    "departamento": "BOLÍVAR",
+    "municipio": "ZAMBRANO"
+  },
+  {
+    "codigo_divipola": "15022",
+    "departamento": "BOYACÁ",
+    "municipio": "ALMEIDA"
+  },
+  {
+    "codigo_divipola": "15047",
+    "departamento": "BOYACÁ",
+    "municipio": "AQUITANIA"
+  },
+  {
+    "codigo_divipola": "15051",
+    "departamento": "BOYACÁ",
+    "municipio": "ARCABUCO"
+  },
+  {
+    "codigo_divipola": "15087",
+    "departamento": "BOYACÁ",
+    "municipio": "BELÉN"
+  },
+  {
+    "codigo_divipola": "15090",
+    "departamento": "BOYACÁ",
+    "municipio": "BERBEO"
+  },
+  {
+    "codigo_divipola": "15092",
+    "departamento": "BOYACÁ",
+    "municipio": "BETÉITIVA"
+  },
+  {
+    "codigo_divipola": "15097",
+    "departamento": "BOYACÁ",
+    "municipio": "BOAVITA"
+  },
+  {
+    "codigo_divipola": "15104",
+    "departamento": "BOYACÁ",
+    "municipio": "BOYACÁ"
+  },
+  {
+    "codigo_divipola": "15106",
+    "departamento": "BOYACÁ",
+    "municipio": "BRICEÑO"
+  },
+  {
+    "codigo_divipola": "15109",
+    "departamento": "BOYACÁ",
+    "municipio": "BUENAVISTA"
+  },
+  {
+    "codigo_divipola": "15114",
+    "departamento": "BOYACÁ",
+    "municipio": "BUSBANZÁ"
+  },
+  {
+    "codigo_divipola": "15131",
+    "departamento": "BOYACÁ",
+    "municipio": "CALDAS"
+  },
+  {
+    "codigo_divipola": "15135",
+    "departamento": "BOYACÁ",
+    "municipio": "CAMPOHERMOSO"
+  },
+  {
+    "codigo_divipola": "15162",
+    "departamento": "BOYACÁ",
+    "municipio": "CERINZA"
+  },
+  {
+    "codigo_divipola": "15172",
+    "departamento": "BOYACÁ",
+    "municipio": "CHINAVITA"
+  },
+  {
+    "codigo_divipola": "15176",
+    "departamento": "BOYACÁ",
+    "municipio": "CHIQUINQUIRÁ"
+  },
+  {
+    "codigo_divipola": "15180",
+    "departamento": "BOYACÁ",
+    "municipio": "CHISCAS"
+  },
+  {
+    "codigo_divipola": "15183",
+    "departamento": "BOYACÁ",
+    "municipio": "CHITA"
+  },
+  {
+    "codigo_divipola": "15185",
+    "departamento": "BOYACÁ",
+    "municipio": "CHITARAQUE"
+  },
+  {
+    "codigo_divipola": "15187",
+    "departamento": "BOYACÁ",
+    "municipio": "CHIVATÁ"
+  },
+  {
+    "codigo_divipola": "15236",
+    "departamento": "BOYACÁ",
+    "municipio": "CHIVOR"
+  },
+  {
+    "codigo_divipola": "15232",
+    "departamento": "BOYACÁ",
+    "municipio": "CHÍQUIZA"
+  },
+  {
+    "codigo_divipola": "15189",
+    "departamento": "BOYACÁ",
+    "municipio": "CIÉNEGA"
+  },
+  {
+    "codigo_divipola": "15212",
+    "departamento": "BOYACÁ",
+    "municipio": "COPER"
+  },
+  {
+    "codigo_divipola": "15215",
+    "departamento": "BOYACÁ",
+    "municipio": "CORRALES"
+  },
+  {
+    "codigo_divipola": "15218",
+    "departamento": "BOYACÁ",
+    "municipio": "COVARACHÍA"
+  },
+  {
+    "codigo_divipola": "15223",
+    "departamento": "BOYACÁ",
+    "municipio": "CUBARÁ"
+  },
+  {
+    "codigo_divipola": "15224",
+    "departamento": "BOYACÁ",
+    "municipio": "CUCAITA"
+  },
+  {
+    "codigo_divipola": "15226",
+    "departamento": "BOYACÁ",
+    "municipio": "CUÍTIVA"
+  },
+  {
+    "codigo_divipola": "15204",
+    "departamento": "BOYACÁ",
+    "municipio": "CÓMBITA"
+  },
+  {
+    "codigo_divipola": "15238",
+    "departamento": "BOYACÁ",
+    "municipio": "DUITAMA"
+  },
+  {
+    "codigo_divipola": "15244",
+    "departamento": "BOYACÁ",
+    "municipio": "EL COCUY"
+  },
+  {
+    "codigo_divipola": "15248",
+    "departamento": "BOYACÁ",
+    "municipio": "EL ESPINO"
+  },
+  {
+    "codigo_divipola": "15272",
+    "departamento": "BOYACÁ",
+    "municipio": "FIRAVITOBA"
+  },
+  {
+    "codigo_divipola": "15276",
+    "departamento": "BOYACÁ",
+    "municipio": "FLORESTA"
+  },
+  {
+    "codigo_divipola": "15293",
+    "departamento": "BOYACÁ",
+    "municipio": "GACHANTIVÁ"
+  },
+  {
+    "codigo_divipola": "15299",
+    "departamento": "BOYACÁ",
+    "municipio": "GARAGOA"
+  },
+  {
+    "codigo_divipola": "15317",
+    "departamento": "BOYACÁ",
+    "municipio": "GUACAMAYAS"
+  },
+  {
+    "codigo_divipola": "15322",
+    "departamento": "BOYACÁ",
+    "municipio": "GUATEQUE"
+  },
+  {
+    "codigo_divipola": "15325",
+    "departamento": "BOYACÁ",
+    "municipio": "GUAYATÁ"
+  },
+  {
+    "codigo_divipola": "15296",
+    "departamento": "BOYACÁ",
+    "municipio": "GÁMEZA"
+  },
+  {
+    "codigo_divipola": "15332",
+    "departamento": "BOYACÁ",
+    "municipio": "GÜICÁN DE LA SIERRA"
+  },
+  {
+    "codigo_divipola": "15362",
+    "departamento": "BOYACÁ",
+    "municipio": "IZA"
+  },
+  {
+    "codigo_divipola": "15367",
+    "departamento": "BOYACÁ",
+    "municipio": "JENESANO"
+  },
+  {
+    "codigo_divipola": "15368",
+    "departamento": "BOYACÁ",
+    "municipio": "JERICÓ"
+  },
+  {
+    "codigo_divipola": "15380",
+    "departamento": "BOYACÁ",
+    "municipio": "LA CAPILLA"
+  },
+  {
+    "codigo_divipola": "15403",
+    "departamento": "BOYACÁ",
+    "municipio": "LA UVITA"
+  },
+  {
+    "codigo_divipola": "15401",
+    "departamento": "BOYACÁ",
+    "municipio": "LA VICTORIA"
+  },
+  {
+    "codigo_divipola": "15377",
+    "departamento": "BOYACÁ",
+    "municipio": "LABRANZAGRANDE"
+  },
+  {
+    "codigo_divipola": "15425",
+    "departamento": "BOYACÁ",
+    "municipio": "MACANAL"
+  },
+  {
+    "codigo_divipola": "15442",
+    "departamento": "BOYACÁ",
+    "municipio": "MARIPÍ"
+  },
+  {
+    "codigo_divipola": "15455",
+    "departamento": "BOYACÁ",
+    "municipio": "MIRAFLORES"
+  },
+  {
+    "codigo_divipola": "15464",
+    "departamento": "BOYACÁ",
+    "municipio": "MONGUA"
+  },
+  {
+    "codigo_divipola": "15466",
+    "departamento": "BOYACÁ",
+    "municipio": "MONGUÍ"
+  },
+  {
+    "codigo_divipola": "15469",
+    "departamento": "BOYACÁ",
+    "municipio": "MONIQUIRÁ"
+  },
+  {
+    "codigo_divipola": "15476",
+    "departamento": "BOYACÁ",
+    "municipio": "MOTAVITA"
+  },
+  {
+    "codigo_divipola": "15480",
+    "departamento": "BOYACÁ",
+    "municipio": "MUZO"
+  },
+  {
+    "codigo_divipola": "15491",
+    "departamento": "BOYACÁ",
+    "municipio": "NOBSA"
+  },
+  {
+    "codigo_divipola": "15494",
+    "departamento": "BOYACÁ",
+    "municipio": "NUEVO COLÓN"
+  },
+  {
+    "codigo_divipola": "15500",
+    "departamento": "BOYACÁ",
+    "municipio": "OICATÁ"
+  },
+  {
+    "codigo_divipola": "15507",
+    "departamento": "BOYACÁ",
+    "municipio": "OTANCHE"
+  },
+  {
+    "codigo_divipola": "15511",
+    "departamento": "BOYACÁ",
+    "municipio": "PACHAVITA"
+  },
+  {
+    "codigo_divipola": "15516",
+    "departamento": "BOYACÁ",
+    "municipio": "PAIPA"
+  },
+  {
+    "codigo_divipola": "15518",
+    "departamento": "BOYACÁ",
+    "municipio": "PAJARITO"
+  },
+  {
+    "codigo_divipola": "15522",
+    "departamento": "BOYACÁ",
+    "municipio": "PANQUEBA"
+  },
+  {
+    "codigo_divipola": "15531",
+    "departamento": "BOYACÁ",
+    "municipio": "PAUNA"
+  },
+  {
+    "codigo_divipola": "15533",
+    "departamento": "BOYACÁ",
+    "municipio": "PAYA"
+  },
+  {
+    "codigo_divipola": "15537",
+    "departamento": "BOYACÁ",
+    "municipio": "PAZ DE RÍO"
+  },
+  {
+    "codigo_divipola": "15542",
+    "departamento": "BOYACÁ",
+    "municipio": "PESCA"
+  },
+  {
+    "codigo_divipola": "15550",
+    "departamento": "BOYACÁ",
+    "municipio": "PISBA"
+  },
+  {
+    "codigo_divipola": "15572",
+    "departamento": "BOYACÁ",
+    "municipio": "PUERTO BOYACÁ"
+  },
+  {
+    "codigo_divipola": "15514",
+    "departamento": "BOYACÁ",
+    "municipio": "PÁEZ"
+  },
+  {
+    "codigo_divipola": "15580",
+    "departamento": "BOYACÁ",
+    "municipio": "QUÍPAMA"
+  },
+  {
+    "codigo_divipola": "15599",
+    "departamento": "BOYACÁ",
+    "municipio": "RAMIRIQUÍ"
+  },
+  {
+    "codigo_divipola": "15621",
+    "departamento": "BOYACÁ",
+    "municipio": "RONDÓN"
+  },
+  {
+    "codigo_divipola": "15600",
+    "departamento": "BOYACÁ",
+    "municipio": "RÁQUIRA"
+  },
+  {
+    "codigo_divipola": "15632",
+    "departamento": "BOYACÁ",
+    "municipio": "SABOYÁ"
+  },
+  {
+    "codigo_divipola": "15646",
+    "departamento": "BOYACÁ",
+    "municipio": "SAMACÁ"
+  },
+  {
+    "codigo_divipola": "15660",
+    "departamento": "BOYACÁ",
+    "municipio": "SAN EDUARDO"
+  },
+  {
+    "codigo_divipola": "15664",
+    "departamento": "BOYACÁ",
+    "municipio": "SAN JOSÉ DE PARE"
+  },
+  {
+    "codigo_divipola": "15667",
+    "departamento": "BOYACÁ",
+    "municipio": "SAN LUIS DE GACENO"
+  },
+  {
+    "codigo_divipola": "15673",
+    "departamento": "BOYACÁ",
+    "municipio": "SAN MATEO"
+  },
+  {
+    "codigo_divipola": "15676",
+    "departamento": "BOYACÁ",
+    "municipio": "SAN MIGUEL DE SEMA"
+  },
+  {
+    "codigo_divipola": "15681",
+    "departamento": "BOYACÁ",
+    "municipio": "SAN PABLO DE BORBUR"
+  },
+  {
+    "codigo_divipola": "15690",
+    "departamento": "BOYACÁ",
+    "municipio": "SANTA MARÍA"
+  },
+  {
+    "codigo_divipola": "15693",
+    "departamento": "BOYACÁ",
+    "municipio": "SANTA ROSA DE VITERBO"
+  },
+  {
+    "codigo_divipola": "15696",
+    "departamento": "BOYACÁ",
+    "municipio": "SANTA SOFÍA"
+  },
+  {
+    "codigo_divipola": "15686",
+    "departamento": "BOYACÁ",
+    "municipio": "SANTANA"
+  },
+  {
+    "codigo_divipola": "15720",
+    "departamento": "BOYACÁ",
+    "municipio": "SATIVANORTE"
+  },
+  {
+    "codigo_divipola": "15723",
+    "departamento": "BOYACÁ",
+    "municipio": "SATIVASUR"
+  },
+  {
+    "codigo_divipola": "15740",
+    "departamento": "BOYACÁ",
+    "municipio": "SIACHOQUE"
+  },
+  {
+    "codigo_divipola": "15753",
+    "departamento": "BOYACÁ",
+    "municipio": "SOATÁ"
+  },
+  {
+    "codigo_divipola": "15757",
+    "departamento": "BOYACÁ",
+    "municipio": "SOCHA"
+  },
+  {
+    "codigo_divipola": "15755",
+    "departamento": "BOYACÁ",
+    "municipio": "SOCOTÁ"
+  },
+  {
+    "codigo_divipola": "15759",
+    "departamento": "BOYACÁ",
+    "municipio": "SOGAMOSO"
+  },
+  {
+    "codigo_divipola": "15761",
+    "departamento": "BOYACÁ",
+    "municipio": "SOMONDOCO"
+  },
+  {
+    "codigo_divipola": "15762",
+    "departamento": "BOYACÁ",
+    "municipio": "SORA"
+  },
+  {
+    "codigo_divipola": "15764",
+    "departamento": "BOYACÁ",
+    "municipio": "SORACÁ"
+  },
+  {
+    "codigo_divipola": "15763",
+    "departamento": "BOYACÁ",
+    "municipio": "SOTAQUIRÁ"
+  },
+  {
+    "codigo_divipola": "15774",
+    "departamento": "BOYACÁ",
+    "municipio": "SUSACÓN"
+  },
+  {
+    "codigo_divipola": "15776",
+    "departamento": "BOYACÁ",
+    "municipio": "SUTAMARCHÁN"
+  },
+  {
+    "codigo_divipola": "15778",
+    "departamento": "BOYACÁ",
+    "municipio": "SUTATENZA"
+  },
+  {
+    "codigo_divipola": "15638",
+    "departamento": "BOYACÁ",
+    "municipio": "SÁCHICA"
+  },
+  {
+    "codigo_divipola": "15790",
+    "departamento": "BOYACÁ",
+    "municipio": "TASCO"
+  },
+  {
+    "codigo_divipola": "15798",
+    "departamento": "BOYACÁ",
+    "municipio": "TENZA"
+  },
+  {
+    "codigo_divipola": "15804",
+    "departamento": "BOYACÁ",
+    "municipio": "TIBANÁ"
+  },
+  {
+    "codigo_divipola": "15806",
+    "departamento": "BOYACÁ",
+    "municipio": "TIBASOSA"
+  },
+  {
+    "codigo_divipola": "15808",
+    "departamento": "BOYACÁ",
+    "municipio": "TINJACÁ"
+  },
+  {
+    "codigo_divipola": "15810",
+    "departamento": "BOYACÁ",
+    "municipio": "TIPACOQUE"
+  },
+  {
+    "codigo_divipola": "15814",
+    "departamento": "BOYACÁ",
+    "municipio": "TOCA"
+  },
+  {
+    "codigo_divipola": "15816",
+    "departamento": "BOYACÁ",
+    "municipio": "TOGÜÍ"
+  },
+  {
+    "codigo_divipola": "15822",
+    "departamento": "BOYACÁ",
+    "municipio": "TOTA"
+  },
+  {
+    "codigo_divipola": "15001",
+    "departamento": "BOYACÁ",
+    "municipio": "TUNJA"
+  },
+  {
+    "codigo_divipola": "15832",
+    "departamento": "BOYACÁ",
+    "municipio": "TUNUNGUÁ"
+  },
+  {
+    "codigo_divipola": "15835",
+    "departamento": "BOYACÁ",
+    "municipio": "TURMEQUÉ"
+  },
+  {
+    "codigo_divipola": "15837",
+    "departamento": "BOYACÁ",
+    "municipio": "TUTA"
+  },
+  {
+    "codigo_divipola": "15839",
+    "departamento": "BOYACÁ",
+    "municipio": "TUTAZÁ"
+  },
+  {
+    "codigo_divipola": "15820",
+    "departamento": "BOYACÁ",
+    "municipio": "TÓPAGA"
+  },
+  {
+    "codigo_divipola": "15861",
+    "departamento": "BOYACÁ",
+    "municipio": "VENTAQUEMADA"
+  },
+  {
+    "codigo_divipola": "15407",
+    "departamento": "BOYACÁ",
+    "municipio": "VILLA DE LEYVA"
+  },
+  {
+    "codigo_divipola": "15879",
+    "departamento": "BOYACÁ",
+    "municipio": "VIRACACHÁ"
+  },
+  {
+    "codigo_divipola": "15897",
+    "departamento": "BOYACÁ",
+    "municipio": "ZETAQUIRA"
+  },
+  {
+    "codigo_divipola": "15842",
+    "departamento": "BOYACÁ",
+    "municipio": "ÚMBITA"
+  },
+  {
+    "codigo_divipola": "17013",
+    "departamento": "CALDAS",
+    "municipio": "AGUADAS"
+  },
+  {
+    "codigo_divipola": "17042",
+    "departamento": "CALDAS",
+    "municipio": "ANSERMA"
+  },
+  {
+    "codigo_divipola": "17050",
+    "departamento": "CALDAS",
+    "municipio": "ARANZAZU"
+  },
+  {
+    "codigo_divipola": "17088",
+    "departamento": "CALDAS",
+    "municipio": "BELALCÁZAR"
+  },
+  {
+    "codigo_divipola": "17174",
+    "departamento": "CALDAS",
+    "municipio": "CHINCHINÁ"
+  },
+  {
+    "codigo_divipola": "17272",
+    "departamento": "CALDAS",
+    "municipio": "FILADELFIA"
+  },
+  {
+    "codigo_divipola": "17380",
+    "departamento": "CALDAS",
+    "municipio": "LA DORADA"
+  },
+  {
+    "codigo_divipola": "17388",
+    "departamento": "CALDAS",
+    "municipio": "LA MERCED"
+  },
+  {
+    "codigo_divipola": "17001",
+    "departamento": "CALDAS",
+    "municipio": "MANIZALES"
+  },
+  {
+    "codigo_divipola": "17433",
+    "departamento": "CALDAS",
+    "municipio": "MANZANARES"
+  },
+  {
+    "codigo_divipola": "17442",
+    "departamento": "CALDAS",
+    "municipio": "MARMATO"
+  },
+  {
+    "codigo_divipola": "17444",
+    "departamento": "CALDAS",
+    "municipio": "MARQUETALIA"
+  },
+  {
+    "codigo_divipola": "17446",
+    "departamento": "CALDAS",
+    "municipio": "MARULANDA"
+  },
+  {
+    "codigo_divipola": "17486",
+    "departamento": "CALDAS",
+    "municipio": "NEIRA"
+  },
+  {
+    "codigo_divipola": "17495",
+    "departamento": "CALDAS",
+    "municipio": "NORCASIA"
+  },
+  {
+    "codigo_divipola": "17524",
+    "departamento": "CALDAS",
+    "municipio": "PALESTINA"
+  },
+  {
+    "codigo_divipola": "17541",
+    "departamento": "CALDAS",
+    "municipio": "PENSILVANIA"
+  },
+  {
+    "codigo_divipola": "17513",
+    "departamento": "CALDAS",
+    "municipio": "PÁCORA"
+  },
+  {
+    "codigo_divipola": "17614",
+    "departamento": "CALDAS",
+    "municipio": "RIOSUCIO"
+  },
+  {
+    "codigo_divipola": "17616",
+    "departamento": "CALDAS",
+    "municipio": "RISARALDA"
+  },
+  {
+    "codigo_divipola": "17653",
+    "departamento": "CALDAS",
+    "municipio": "SALAMINA"
+  },
+  {
+    "codigo_divipola": "17662",
+    "departamento": "CALDAS",
+    "municipio": "SAMANÁ"
+  },
+  {
+    "codigo_divipola": "17665",
+    "departamento": "CALDAS",
+    "municipio": "SAN JOSÉ"
+  },
+  {
+    "codigo_divipola": "17777",
+    "departamento": "CALDAS",
+    "municipio": "SUPÍA"
+  },
+  {
+    "codigo_divipola": "17867",
+    "departamento": "CALDAS",
+    "municipio": "VICTORIA"
+  },
+  {
+    "codigo_divipola": "17873",
+    "departamento": "CALDAS",
+    "municipio": "VILLAMARÍA"
+  },
+  {
+    "codigo_divipola": "17877",
+    "departamento": "CALDAS",
+    "municipio": "VITERBO"
+  },
+  {
+    "codigo_divipola": "18029",
+    "departamento": "CAQUETÁ",
+    "municipio": "ALBANIA"
+  },
+  {
+    "codigo_divipola": "18094",
+    "departamento": "CAQUETÁ",
+    "municipio": "BELÉN DE LOS ANDAQUÍES"
+  },
+  {
+    "codigo_divipola": "18150",
+    "departamento": "CAQUETÁ",
+    "municipio": "CARTAGENA DEL CHAIRÁ"
+  },
+  {
+    "codigo_divipola": "18205",
+    "departamento": "CAQUETÁ",
+    "municipio": "CURILLO"
+  },
+  {
+    "codigo_divipola": "18247",
+    "departamento": "CAQUETÁ",
+    "municipio": "EL DONCELLO"
+  },
+  {
+    "codigo_divipola": "18256",
+    "departamento": "CAQUETÁ",
+    "municipio": "EL PAUJÍL"
+  },
+  {
+    "codigo_divipola": "18001",
+    "departamento": "CAQUETÁ",
+    "municipio": "FLORENCIA"
+  },
+  {
+    "codigo_divipola": "18410",
+    "departamento": "CAQUETÁ",
+    "municipio": "LA MONTAÑITA"
+  },
+  {
+    "codigo_divipola": "18460",
+    "departamento": "CAQUETÁ",
+    "municipio": "MILÁN"
+  },
+  {
+    "codigo_divipola": "18479",
+    "departamento": "CAQUETÁ",
+    "municipio": "MORELIA"
+  },
+  {
+    "codigo_divipola": "18592",
+    "departamento": "CAQUETÁ",
+    "municipio": "PUERTO RICO"
+  },
+  {
+    "codigo_divipola": "18610",
+    "departamento": "CAQUETÁ",
+    "municipio": "SAN JOSÉ DEL FRAGUA"
+  },
+  {
+    "codigo_divipola": "18753",
+    "departamento": "CAQUETÁ",
+    "municipio": "SAN VICENTE DEL CAGUÁN"
+  },
+  {
+    "codigo_divipola": "18756",
+    "departamento": "CAQUETÁ",
+    "municipio": "SOLANO"
+  },
+  {
+    "codigo_divipola": "18785",
+    "departamento": "CAQUETÁ",
+    "municipio": "SOLITA"
+  },
+  {
+    "codigo_divipola": "18860",
+    "departamento": "CAQUETÁ",
+    "municipio": "VALPARAÍSO"
+  },
+  {
+    "codigo_divipola": "85010",
+    "departamento": "CASANARE",
+    "municipio": "AGUAZUL"
+  },
+  {
+    "codigo_divipola": "85015",
+    "departamento": "CASANARE",
+    "municipio": "CHÁMEZA"
+  },
+  {
+    "codigo_divipola": "85125",
+    "departamento": "CASANARE",
+    "municipio": "HATO COROZAL"
+  },
+  {
+    "codigo_divipola": "85136",
+    "departamento": "CASANARE",
+    "municipio": "LA SALINA"
+  },
+  {
+    "codigo_divipola": "85139",
+    "departamento": "CASANARE",
+    "municipio": "MANÍ"
+  },
+  {
+    "codigo_divipola": "85162",
+    "departamento": "CASANARE",
+    "municipio": "MONTERREY"
+  },
+  {
+    "codigo_divipola": "85225",
+    "departamento": "CASANARE",
+    "municipio": "NUNCHÍA"
+  },
+  {
+    "codigo_divipola": "85230",
+    "departamento": "CASANARE",
+    "municipio": "OROCUÉ"
+  },
+  {
+    "codigo_divipola": "85250",
+    "departamento": "CASANARE",
+    "municipio": "PAZ DE ARIPORO"
+  },
+  {
+    "codigo_divipola": "85263",
+    "departamento": "CASANARE",
+    "municipio": "PORE"
+  },
+  {
+    "codigo_divipola": "85279",
+    "departamento": "CASANARE",
+    "municipio": "RECETOR"
+  },
+  {
+    "codigo_divipola": "85300",
+    "departamento": "CASANARE",
+    "municipio": "SABANALARGA"
+  },
+  {
+    "codigo_divipola": "85325",
+    "departamento": "CASANARE",
+    "municipio": "SAN LUIS DE PALENQUE"
+  },
+  {
+    "codigo_divipola": "85315",
+    "departamento": "CASANARE",
+    "municipio": "SÁCAMA"
+  },
+  {
+    "codigo_divipola": "85410",
+    "departamento": "CASANARE",
+    "municipio": "TAURAMENA"
+  },
+  {
+    "codigo_divipola": "85430",
+    "departamento": "CASANARE",
+    "municipio": "TRINIDAD"
+  },
+  {
+    "codigo_divipola": "85400",
+    "departamento": "CASANARE",
+    "municipio": "TÁMARA"
+  },
+  {
+    "codigo_divipola": "85440",
+    "departamento": "CASANARE",
+    "municipio": "VILLANUEVA"
+  },
+  {
+    "codigo_divipola": "85001",
+    "departamento": "CASANARE",
+    "municipio": "YOPAL"
+  },
+  {
+    "codigo_divipola": "19022",
+    "departamento": "CAUCA",
+    "municipio": "ALMAGUER"
+  },
+  {
+    "codigo_divipola": "19050",
+    "departamento": "CAUCA",
+    "municipio": "ARGELIA"
+  },
+  {
+    "codigo_divipola": "19075",
+    "departamento": "CAUCA",
+    "municipio": "BALBOA"
+  },
+  {
+    "codigo_divipola": "19100",
+    "departamento": "CAUCA",
+    "municipio": "BOLÍVAR"
+  },
+  {
+    "codigo_divipola": "19110",
+    "departamento": "CAUCA",
+    "municipio": "BUENOS AIRES"
+  },
+  {
+    "codigo_divipola": "19130",
+    "departamento": "CAUCA",
+    "municipio": "CAJIBÍO"
+  },
+  {
+    "codigo_divipola": "19137",
+    "departamento": "CAUCA",
+    "municipio": "CALDONO"
+  },
+  {
+    "codigo_divipola": "19142",
+    "departamento": "CAUCA",
+    "municipio": "CALOTO"
+  },
+  {
+    "codigo_divipola": "19212",
+    "departamento": "CAUCA",
+    "municipio": "CORINTO"
+  },
+  {
+    "codigo_divipola": "19256",
+    "departamento": "CAUCA",
+    "municipio": "EL TAMBO"
+  },
+  {
+    "codigo_divipola": "19290",
+    "departamento": "CAUCA",
+    "municipio": "FLORENCIA"
+  },
+  {
+    "codigo_divipola": "19300",
+    "departamento": "CAUCA",
+    "municipio": "GUACHENÉ"
+  },
+  {
+    "codigo_divipola": "19318",
+    "departamento": "CAUCA",
+    "municipio": "GUAPI"
+  },
+  {
+    "codigo_divipola": "19355",
+    "departamento": "CAUCA",
+    "municipio": "INZÁ"
+  },
+  {
+    "codigo_divipola": "19364",
+    "departamento": "CAUCA",
+    "municipio": "JAMBALÓ"
+  },
+  {
+    "codigo_divipola": "19392",
+    "departamento": "CAUCA",
+    "municipio": "LA SIERRA"
+  },
+  {
+    "codigo_divipola": "19397",
+    "departamento": "CAUCA",
+    "municipio": "LA VEGA"
+  },
+  {
+    "codigo_divipola": "19418",
+    "departamento": "CAUCA",
+    "municipio": "LÓPEZ DE MICAY"
+  },
+  {
+    "codigo_divipola": "19450",
+    "departamento": "CAUCA",
+    "municipio": "MERCADERES"
+  },
+  {
+    "codigo_divipola": "19455",
+    "departamento": "CAUCA",
+    "municipio": "MIRANDA"
+  },
+  {
+    "codigo_divipola": "19473",
+    "departamento": "CAUCA",
+    "municipio": "MORALES"
+  },
+  {
+    "codigo_divipola": "19513",
+    "departamento": "CAUCA",
+    "municipio": "PADILLA"
+  },
+  {
+    "codigo_divipola": "19532",
+    "departamento": "CAUCA",
+    "municipio": "PATÍA"
+  },
+  {
+    "codigo_divipola": "19533",
+    "departamento": "CAUCA",
+    "municipio": "PIAMONTE"
+  },
+  {
+    "codigo_divipola": "19548",
+    "departamento": "CAUCA",
+    "municipio": "PIENDAMÓ - TUNÍA"
+  },
+  {
+    "codigo_divipola": "19001",
+    "departamento": "CAUCA",
+    "municipio": "POPAYÁN"
+  },
+  {
+    "codigo_divipola": "19573",
+    "departamento": "CAUCA",
+    "municipio": "PUERTO TEJADA"
+  },
+  {
+    "codigo_divipola": "19585",
+    "departamento": "CAUCA",
+    "municipio": "PURACÉ"
+  },
+  {
+    "codigo_divipola": "19517",
+    "departamento": "CAUCA",
+    "municipio": "PÁEZ"
+  },
+  {
+    "codigo_divipola": "19622",
+    "departamento": "CAUCA",
+    "municipio": "ROSAS"
+  },
+  {
+    "codigo_divipola": "19693",
+    "departamento": "CAUCA",
+    "municipio": "SAN SEBASTIÁN"
+  },
+  {
+    "codigo_divipola": "19701",
+    "departamento": "CAUCA",
+    "municipio": "SANTA ROSA"
+  },
+  {
+    "codigo_divipola": "19698",
+    "departamento": "CAUCA",
+    "municipio": "SANTANDER DE QUILICHAO"
+  },
+  {
+    "codigo_divipola": "19743",
+    "departamento": "CAUCA",
+    "municipio": "SILVIA"
+  },
+  {
+    "codigo_divipola": "19760",
+    "departamento": "CAUCA",
+    "municipio": "SOTARÁ - PAISPAMBA"
+  },
+  {
+    "codigo_divipola": "19785",
+    "departamento": "CAUCA",
+    "municipio": "SUCRE"
+  },
+  {
+    "codigo_divipola": "19780",
+    "departamento": "CAUCA",
+    "municipio": "SUÁREZ"
+  },
+  {
+    "codigo_divipola": "19809",
+    "departamento": "CAUCA",
+    "municipio": "TIMBIQUÍ"
+  },
+  {
+    "codigo_divipola": "19807",
+    "departamento": "CAUCA",
+    "municipio": "TIMBÍO"
+  },
+  {
+    "codigo_divipola": "19821",
+    "departamento": "CAUCA",
+    "municipio": "TORIBÍO"
+  },
+  {
+    "codigo_divipola": "19824",
+    "departamento": "CAUCA",
+    "municipio": "TOTORÓ"
+  },
+  {
+    "codigo_divipola": "19845",
+    "departamento": "CAUCA",
+    "municipio": "VILLA RICA"
+  },
+  {
+    "codigo_divipola": "20011",
+    "departamento": "CESAR",
+    "municipio": "AGUACHICA"
+  },
+  {
+    "codigo_divipola": "20013",
+    "departamento": "CESAR",
+    "municipio": "AGUSTÍN CODAZZI"
+  },
+  {
+    "codigo_divipola": "20032",
+    "departamento": "CESAR",
+    "municipio": "ASTREA"
+  },
+  {
+    "codigo_divipola": "20045",
+    "departamento": "CESAR",
+    "municipio": "BECERRIL"
+  },
+  {
+    "codigo_divipola": "20060",
+    "departamento": "CESAR",
+    "municipio": "BOSCONIA"
+  },
+  {
+    "codigo_divipola": "20175",
+    "departamento": "CESAR",
+    "municipio": "CHIMICHAGUA"
+  },
+  {
+    "codigo_divipola": "20178",
+    "departamento": "CESAR",
+    "municipio": "CHIRIGUANÁ"
+  },
+  {
+    "codigo_divipola": "20228",
+    "departamento": "CESAR",
+    "municipio": "CURUMANÍ"
+  },
+  {
+    "codigo_divipola": "20238",
+    "departamento": "CESAR",
+    "municipio": "EL COPEY"
+  },
+  {
+    "codigo_divipola": "20250",
+    "departamento": "CESAR",
+    "municipio": "EL PASO"
+  },
+  {
+    "codigo_divipola": "20295",
+    "departamento": "CESAR",
+    "municipio": "GAMARRA"
+  },
+  {
+    "codigo_divipola": "20310",
+    "departamento": "CESAR",
+    "municipio": "GONZÁLEZ"
+  },
+  {
+    "codigo_divipola": "20383",
+    "departamento": "CESAR",
+    "municipio": "LA GLORIA"
+  },
+  {
+    "codigo_divipola": "20400",
+    "departamento": "CESAR",
+    "municipio": "LA JAGUA DE IBIRICO"
+  },
+  {
+    "codigo_divipola": "20621",
+    "departamento": "CESAR",
+    "municipio": "LA PAZ"
+  },
+  {
+    "codigo_divipola": "20443",
+    "departamento": "CESAR",
+    "municipio": "MANAURE BALCÓN DEL CESAR"
+  },
+  {
+    "codigo_divipola": "20517",
+    "departamento": "CESAR",
+    "municipio": "PAILITAS"
+  },
+  {
+    "codigo_divipola": "20550",
+    "departamento": "CESAR",
+    "municipio": "PELAYA"
+  },
+  {
+    "codigo_divipola": "20570",
+    "departamento": "CESAR",
+    "municipio": "PUEBLO BELLO"
+  },
+  {
+    "codigo_divipola": "20614",
+    "departamento": "CESAR",
+    "municipio": "RÍO DE ORO"
+  },
+  {
+    "codigo_divipola": "20710",
+    "departamento": "CESAR",
+    "municipio": "SAN ALBERTO"
+  },
+  {
+    "codigo_divipola": "20750",
+    "departamento": "CESAR",
+    "municipio": "SAN DIEGO"
+  },
+  {
+    "codigo_divipola": "20770",
+    "departamento": "CESAR",
+    "municipio": "SAN MARTÍN"
+  },
+  {
+    "codigo_divipola": "20787",
+    "departamento": "CESAR",
+    "municipio": "TAMALAMEQUE"
+  },
+  {
+    "codigo_divipola": "20001",
+    "departamento": "CESAR",
+    "municipio": "VALLEDUPAR"
+  },
+  {
+    "codigo_divipola": "27006",
+    "departamento": "CHOCÓ",
+    "municipio": "ACANDÍ"
+  },
+  {
+    "codigo_divipola": "27025",
+    "departamento": "CHOCÓ",
+    "municipio": "ALTO BAUDÓ"
+  },
+  {
+    "codigo_divipola": "27050",
+    "departamento": "CHOCÓ",
+    "municipio": "ATRATO"
+  },
+  {
+    "codigo_divipola": "27073",
+    "departamento": "CHOCÓ",
+    "municipio": "BAGADÓ"
+  },
+  {
+    "codigo_divipola": "27075",
+    "departamento": "CHOCÓ",
+    "municipio": "BAHÍA SOLANO"
+  },
+  {
+    "codigo_divipola": "27077",
+    "departamento": "CHOCÓ",
+    "municipio": "BAJO BAUDÓ"
+  },
+  {
+    "codigo_divipola": "27099",
+    "departamento": "CHOCÓ",
+    "municipio": "BOJAYÁ"
+  },
+  {
+    "codigo_divipola": "27150",
+    "departamento": "CHOCÓ",
+    "municipio": "CARMEN DEL DARIÉN"
+  },
+  {
+    "codigo_divipola": "27205",
+    "departamento": "CHOCÓ",
+    "municipio": "CONDOTO"
+  },
+  {
+    "codigo_divipola": "27160",
+    "departamento": "CHOCÓ",
+    "municipio": "CÉRTEGUI"
+  },
+  {
+    "codigo_divipola": "27135",
+    "departamento": "CHOCÓ",
+    "municipio": "EL CANTÓN DEL SAN PABLO"
+  },
+  {
+    "codigo_divipola": "27245",
+    "departamento": "CHOCÓ",
+    "municipio": "EL CARMEN DE ATRATO"
+  },
+  {
+    "codigo_divipola": "27250",
+    "departamento": "CHOCÓ",
+    "municipio": "EL LITORAL DEL SAN JUAN"
+  },
+  {
+    "codigo_divipola": "27361",
+    "departamento": "CHOCÓ",
+    "municipio": "ISTMINA"
+  },
+  {
+    "codigo_divipola": "27372",
+    "departamento": "CHOCÓ",
+    "municipio": "JURADÓ"
+  },
+  {
+    "codigo_divipola": "27413",
+    "departamento": "CHOCÓ",
+    "municipio": "LLORÓ"
+  },
+  {
+    "codigo_divipola": "27425",
+    "departamento": "CHOCÓ",
+    "municipio": "MEDIO ATRATO"
+  },
+  {
+    "codigo_divipola": "27430",
+    "departamento": "CHOCÓ",
+    "municipio": "MEDIO BAUDÓ"
+  },
+  {
+    "codigo_divipola": "27450",
+    "departamento": "CHOCÓ",
+    "municipio": "MEDIO SAN JUAN"
+  },
+  {
+    "codigo_divipola": "27493",
+    "departamento": "CHOCÓ",
+    "municipio": "NUEVO BELÉN DE BAJIRÁ"
+  },
+  {
+    "codigo_divipola": "27495",
+    "departamento": "CHOCÓ",
+    "municipio": "NUQUÍ"
+  },
+  {
+    "codigo_divipola": "27491",
+    "departamento": "CHOCÓ",
+    "municipio": "NÓVITA"
+  },
+  {
+    "codigo_divipola": "27001",
+    "departamento": "CHOCÓ",
+    "municipio": "QUIBDÓ"
+  },
+  {
+    "codigo_divipola": "27615",
+    "departamento": "CHOCÓ",
+    "municipio": "RIOSUCIO"
+  },
+  {
+    "codigo_divipola": "27580",
+    "departamento": "CHOCÓ",
+    "municipio": "RÍO IRÓ"
+  },
+  {
+    "codigo_divipola": "27600",
+    "departamento": "CHOCÓ",
+    "municipio": "RÍO QUITO"
+  },
+  {
+    "codigo_divipola": "27660",
+    "departamento": "CHOCÓ",
+    "municipio": "SAN JOSÉ DEL PALMAR"
+  },
+  {
+    "codigo_divipola": "27745",
+    "departamento": "CHOCÓ",
+    "municipio": "SIPÍ"
+  },
+  {
+    "codigo_divipola": "27787",
+    "departamento": "CHOCÓ",
+    "municipio": "TADÓ"
+  },
+  {
+    "codigo_divipola": "27800",
+    "departamento": "CHOCÓ",
+    "municipio": "UNGUÍA"
+  },
+  {
+    "codigo_divipola": "27810",
+    "departamento": "CHOCÓ",
+    "municipio": "UNIÓN PANAMERICANA"
+  },
+  {
+    "codigo_divipola": "25001",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "AGUA DE DIOS"
+  },
+  {
+    "codigo_divipola": "25019",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ALBÁN"
+  },
+  {
+    "codigo_divipola": "25035",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ANAPOIMA"
+  },
+  {
+    "codigo_divipola": "25040",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ANOLAIMA"
+  },
+  {
+    "codigo_divipola": "25599",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "APULO"
+  },
+  {
+    "codigo_divipola": "25053",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ARBELÁEZ"
+  },
+  {
+    "codigo_divipola": "25086",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "BELTRÁN"
+  },
+  {
+    "codigo_divipola": "25095",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "BITUIMA"
+  },
+  {
+    "codigo_divipola": "25099",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "BOJACÁ"
+  },
+  {
+    "codigo_divipola": "25120",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CABRERA"
+  },
+  {
+    "codigo_divipola": "25123",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CACHIPAY"
+  },
+  {
+    "codigo_divipola": "25126",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CAJICÁ"
+  },
+  {
+    "codigo_divipola": "25148",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CAPARRAPÍ"
+  },
+  {
+    "codigo_divipola": "25154",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CARMEN DE CARUPA"
+  },
+  {
+    "codigo_divipola": "25168",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CHAGUANÍ"
+  },
+  {
+    "codigo_divipola": "25178",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CHIPAQUE"
+  },
+  {
+    "codigo_divipola": "25181",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CHOACHÍ"
+  },
+  {
+    "codigo_divipola": "25183",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CHOCONTÁ"
+  },
+  {
+    "codigo_divipola": "25175",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CHÍA"
+  },
+  {
+    "codigo_divipola": "25200",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "COGUA"
+  },
+  {
+    "codigo_divipola": "25214",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "COTA"
+  },
+  {
+    "codigo_divipola": "25224",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CUCUNUBÁ"
+  },
+  {
+    "codigo_divipola": "25151",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "CÁQUEZA"
+  },
+  {
+    "codigo_divipola": "25245",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "EL COLEGIO"
+  },
+  {
+    "codigo_divipola": "25258",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "EL PEÑÓN"
+  },
+  {
+    "codigo_divipola": "25260",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "EL ROSAL"
+  },
+  {
+    "codigo_divipola": "25269",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "FACATATIVÁ"
+  },
+  {
+    "codigo_divipola": "25281",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "FOSCA"
+  },
+  {
+    "codigo_divipola": "25286",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "FUNZA"
+  },
+  {
+    "codigo_divipola": "25290",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "FUSAGASUGÁ"
+  },
+  {
+    "codigo_divipola": "25279",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "FÓMEQUE"
+  },
+  {
+    "codigo_divipola": "25288",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "FÚQUENE"
+  },
+  {
+    "codigo_divipola": "25293",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GACHALÁ"
+  },
+  {
+    "codigo_divipola": "25295",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GACHANCIPÁ"
+  },
+  {
+    "codigo_divipola": "25297",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GACHETÁ"
+  },
+  {
+    "codigo_divipola": "25299",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GAMA"
+  },
+  {
+    "codigo_divipola": "25307",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GIRARDOT"
+  },
+  {
+    "codigo_divipola": "25312",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GRANADA"
+  },
+  {
+    "codigo_divipola": "25317",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUACHETÁ"
+  },
+  {
+    "codigo_divipola": "25320",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUADUAS"
+  },
+  {
+    "codigo_divipola": "25322",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUASCA"
+  },
+  {
+    "codigo_divipola": "25324",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUATAQUÍ"
+  },
+  {
+    "codigo_divipola": "25326",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUATAVITA"
+  },
+  {
+    "codigo_divipola": "25328",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUAYABAL DE SÍQUIMA"
+  },
+  {
+    "codigo_divipola": "25335",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUAYABETAL"
+  },
+  {
+    "codigo_divipola": "25339",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "GUTIÉRREZ"
+  },
+  {
+    "codigo_divipola": "25368",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "JERUSALÉN"
+  },
+  {
+    "codigo_divipola": "25372",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "JUNÍN"
+  },
+  {
+    "codigo_divipola": "25377",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "LA CALERA"
+  },
+  {
+    "codigo_divipola": "25386",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "LA MESA"
+  },
+  {
+    "codigo_divipola": "25394",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "LA PALMA"
+  },
+  {
+    "codigo_divipola": "25398",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "LA PEÑA"
+  },
+  {
+    "codigo_divipola": "25402",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "LA VEGA"
+  },
+  {
+    "codigo_divipola": "25407",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "LENGUAZAQUE"
+  },
+  {
+    "codigo_divipola": "25426",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "MACHETÁ"
+  },
+  {
+    "codigo_divipola": "25430",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "MADRID"
+  },
+  {
+    "codigo_divipola": "25436",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "MANTA"
+  },
+  {
+    "codigo_divipola": "25438",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "MEDINA"
+  },
+  {
+    "codigo_divipola": "25473",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "MOSQUERA"
+  },
+  {
+    "codigo_divipola": "25483",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "NARIÑO"
+  },
+  {
+    "codigo_divipola": "25486",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "NEMOCÓN"
+  },
+  {
+    "codigo_divipola": "25488",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "NILO"
+  },
+  {
+    "codigo_divipola": "25489",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "NIMAIMA"
+  },
+  {
+    "codigo_divipola": "25491",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "NOCAIMA"
+  },
+  {
+    "codigo_divipola": "25513",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PACHO"
+  },
+  {
+    "codigo_divipola": "25518",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PAIME"
+  },
+  {
+    "codigo_divipola": "25524",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PANDI"
+  },
+  {
+    "codigo_divipola": "25530",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PARATEBUENO"
+  },
+  {
+    "codigo_divipola": "25535",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PASCA"
+  },
+  {
+    "codigo_divipola": "25572",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PUERTO SALGAR"
+  },
+  {
+    "codigo_divipola": "25580",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "PULÍ"
+  },
+  {
+    "codigo_divipola": "25592",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "QUEBRADANEGRA"
+  },
+  {
+    "codigo_divipola": "25594",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "QUETAME"
+  },
+  {
+    "codigo_divipola": "25596",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "QUIPILE"
+  },
+  {
+    "codigo_divipola": "25612",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "RICAURTE"
+  },
+  {
+    "codigo_divipola": "25645",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SAN ANTONIO DEL TEQUENDAMA"
+  },
+  {
+    "codigo_divipola": "25649",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SAN BERNARDO"
+  },
+  {
+    "codigo_divipola": "25653",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SAN CAYETANO"
+  },
+  {
+    "codigo_divipola": "25658",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SAN FRANCISCO"
+  },
+  {
+    "codigo_divipola": "25662",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SAN JUAN DE RIOSECO"
+  },
+  {
+    "codigo_divipola": "25718",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SASAIMA"
+  },
+  {
+    "codigo_divipola": "25736",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SESQUILÉ"
+  },
+  {
+    "codigo_divipola": "25740",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SIBATÉ"
+  },
+  {
+    "codigo_divipola": "25743",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SILVANIA"
+  },
+  {
+    "codigo_divipola": "25745",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SIMIJACA"
+  },
+  {
+    "codigo_divipola": "25754",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SOACHA"
+  },
+  {
+    "codigo_divipola": "25758",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SOPÓ"
+  },
+  {
+    "codigo_divipola": "25769",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SUBACHOQUE"
+  },
+  {
+    "codigo_divipola": "25772",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SUESCA"
+  },
+  {
+    "codigo_divipola": "25777",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SUPATÁ"
+  },
+  {
+    "codigo_divipola": "25779",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SUSA"
+  },
+  {
+    "codigo_divipola": "25781",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "SUTATAUSA"
+  },
+  {
+    "codigo_divipola": "25785",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TABIO"
+  },
+  {
+    "codigo_divipola": "25793",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TAUSA"
+  },
+  {
+    "codigo_divipola": "25797",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TENA"
+  },
+  {
+    "codigo_divipola": "25799",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TENJO"
+  },
+  {
+    "codigo_divipola": "25805",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TIBACUY"
+  },
+  {
+    "codigo_divipola": "25807",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TIBIRITA"
+  },
+  {
+    "codigo_divipola": "25815",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TOCAIMA"
+  },
+  {
+    "codigo_divipola": "25817",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TOCANCIPÁ"
+  },
+  {
+    "codigo_divipola": "25823",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "TOPAIPÍ"
+  },
+  {
+    "codigo_divipola": "25839",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "UBALÁ"
+  },
+  {
+    "codigo_divipola": "25841",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "UBAQUE"
+  },
+  {
+    "codigo_divipola": "25845",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "UNE"
+  },
+  {
+    "codigo_divipola": "25506",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VENECIA"
+  },
+  {
+    "codigo_divipola": "25862",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VERGARA"
+  },
+  {
+    "codigo_divipola": "25867",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VIANÍ"
+  },
+  {
+    "codigo_divipola": "25843",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VILLA DE SAN DIEGO DE UBATÉ"
+  },
+  {
+    "codigo_divipola": "25871",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VILLAGÓMEZ"
+  },
+  {
+    "codigo_divipola": "25873",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VILLAPINZÓN"
+  },
+  {
+    "codigo_divipola": "25875",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VILLETA"
+  },
+  {
+    "codigo_divipola": "25878",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "VIOTÁ"
+  },
+  {
+    "codigo_divipola": "25885",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "YACOPÍ"
+  },
+  {
+    "codigo_divipola": "25898",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ZIPACÓN"
+  },
+  {
+    "codigo_divipola": "25899",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ZIPAQUIRÁ"
+  },
+  {
+    "codigo_divipola": "25851",
+    "departamento": "CUNDINAMARCA",
+    "municipio": "ÚTICA"
+  },
+  {
+    "codigo_divipola": "23068",
+    "departamento": "CÓRDOBA",
+    "municipio": "AYAPEL"
+  },
+  {
+    "codigo_divipola": "23079",
+    "departamento": "CÓRDOBA",
+    "municipio": "BUENAVISTA"
+  },
+  {
+    "codigo_divipola": "23090",
+    "departamento": "CÓRDOBA",
+    "municipio": "CANALETE"
+  },
+  {
+    "codigo_divipola": "23162",
+    "departamento": "CÓRDOBA",
+    "municipio": "CERETÉ"
+  },
+  {
+    "codigo_divipola": "23168",
+    "departamento": "CÓRDOBA",
+    "municipio": "CHIMÁ"
+  },
+  {
+    "codigo_divipola": "23182",
+    "departamento": "CÓRDOBA",
+    "municipio": "CHINÚ"
+  },
+  {
+    "codigo_divipola": "23189",
+    "departamento": "CÓRDOBA",
+    "municipio": "CIÉNAGA DE ORO"
+  },
+  {
+    "codigo_divipola": "23300",
+    "departamento": "CÓRDOBA",
+    "municipio": "COTORRA"
+  },
+  {
+    "codigo_divipola": "23350",
+    "departamento": "CÓRDOBA",
+    "municipio": "LA APARTADA"
+  },
+  {
+    "codigo_divipola": "23417",
+    "departamento": "CÓRDOBA",
+    "municipio": "LORICA"
+  },
+  {
+    "codigo_divipola": "23419",
+    "departamento": "CÓRDOBA",
+    "municipio": "LOS CÓRDOBAS"
+  },
+  {
+    "codigo_divipola": "23464",
+    "departamento": "CÓRDOBA",
+    "municipio": "MOMIL"
+  },
+  {
+    "codigo_divipola": "23466",
+    "departamento": "CÓRDOBA",
+    "municipio": "MONTELÍBANO"
+  },
+  {
+    "codigo_divipola": "23001",
+    "departamento": "CÓRDOBA",
+    "municipio": "MONTERÍA"
+  },
+  {
+    "codigo_divipola": "23500",
+    "departamento": "CÓRDOBA",
+    "municipio": "MOÑITOS"
+  },
+  {
+    "codigo_divipola": "23555",
+    "departamento": "CÓRDOBA",
+    "municipio": "PLANETA RICA"
+  },
+  {
+    "codigo_divipola": "23570",
+    "departamento": "CÓRDOBA",
+    "municipio": "PUEBLO NUEVO"
+  },
+  {
+    "codigo_divipola": "23574",
+    "departamento": "CÓRDOBA",
+    "municipio": "PUERTO ESCONDIDO"
+  },
+  {
+    "codigo_divipola": "23580",
+    "departamento": "CÓRDOBA",
+    "municipio": "PUERTO LIBERTADOR"
+  },
+  {
+    "codigo_divipola": "23586",
+    "departamento": "CÓRDOBA",
+    "municipio": "PURÍSIMA DE LA CONCEPCIÓN"
+  },
+  {
+    "codigo_divipola": "23660",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAHAGÚN"
+  },
+  {
+    "codigo_divipola": "23670",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAN ANDRÉS DE SOTAVENTO"
+  },
+  {
+    "codigo_divipola": "23672",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAN ANTERO"
+  },
+  {
+    "codigo_divipola": "23675",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAN BERNARDO DEL VIENTO"
+  },
+  {
+    "codigo_divipola": "23678",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAN CARLOS"
+  },
+  {
+    "codigo_divipola": "23682",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAN JOSÉ DE URÉ"
+  },
+  {
+    "codigo_divipola": "23686",
+    "departamento": "CÓRDOBA",
+    "municipio": "SAN PELAYO"
+  },
+  {
+    "codigo_divipola": "23807",
+    "departamento": "CÓRDOBA",
+    "municipio": "TIERRALTA"
+  },
+  {
+    "codigo_divipola": "23815",
+    "departamento": "CÓRDOBA",
+    "municipio": "TUCHÍN"
+  },
+  {
+    "codigo_divipola": "23855",
+    "departamento": "CÓRDOBA",
+    "municipio": "VALENCIA"
+  },
+  {
+    "codigo_divipola": "94343",
+    "departamento": "GUAINÍA",
+    "municipio": "BARRANCOMINAS"
+  },
+  {
+    "codigo_divipola": "94886",
+    "departamento": "GUAINÍA",
+    "municipio": "CACAHUAL"
+  },
+  {
+    "codigo_divipola": "94001",
+    "departamento": "GUAINÍA",
+    "municipio": "INÍRIDA"
+  },
+  {
+    "codigo_divipola": "94885",
+    "departamento": "GUAINÍA",
+    "municipio": "LA GUADALUPE"
+  },
+  {
+    "codigo_divipola": "94888",
+    "departamento": "GUAINÍA",
+    "municipio": "MORICHAL"
+  },
+  {
+    "codigo_divipola": "94887",
+    "departamento": "GUAINÍA",
+    "municipio": "PANA PANA"
+  },
+  {
+    "codigo_divipola": "94884",
+    "departamento": "GUAINÍA",
+    "municipio": "PUERTO COLOMBIA"
+  },
+  {
+    "codigo_divipola": "94883",
+    "departamento": "GUAINÍA",
+    "municipio": "SAN FELIPE"
+  },
+  {
+    "codigo_divipola": "95015",
+    "departamento": "GUAVIARE",
+    "municipio": "CALAMAR"
+  },
+  {
+    "codigo_divipola": "95025",
+    "departamento": "GUAVIARE",
+    "municipio": "EL RETORNO"
+  },
+  {
+    "codigo_divipola": "95200",
+    "departamento": "GUAVIARE",
+    "municipio": "MIRAFLORES"
+  },
+  {
+    "codigo_divipola": "95001",
+    "departamento": "GUAVIARE",
+    "municipio": "SAN JOSÉ DEL GUAVIARE"
+  },
+  {
+    "codigo_divipola": "41006",
+    "departamento": "HUILA",
+    "municipio": "ACEVEDO"
+  },
+  {
+    "codigo_divipola": "41013",
+    "departamento": "HUILA",
+    "municipio": "AGRADO"
+  },
+  {
+    "codigo_divipola": "41016",
+    "departamento": "HUILA",
+    "municipio": "AIPE"
+  },
+  {
+    "codigo_divipola": "41020",
+    "departamento": "HUILA",
+    "municipio": "ALGECIRAS"
+  },
+  {
+    "codigo_divipola": "41026",
+    "departamento": "HUILA",
+    "municipio": "ALTAMIRA"
+  },
+  {
+    "codigo_divipola": "41078",
+    "departamento": "HUILA",
+    "municipio": "BARAYA"
+  },
+  {
+    "codigo_divipola": "41132",
+    "departamento": "HUILA",
+    "municipio": "CAMPOALEGRE"
+  },
+  {
+    "codigo_divipola": "41206",
+    "departamento": "HUILA",
+    "municipio": "COLOMBIA"
+  },
+  {
+    "codigo_divipola": "41244",
+    "departamento": "HUILA",
+    "municipio": "ELÍAS"
+  },
+  {
+    "codigo_divipola": "41298",
+    "departamento": "HUILA",
+    "municipio": "GARZÓN"
+  },
+  {
+    "codigo_divipola": "41306",
+    "departamento": "HUILA",
+    "municipio": "GIGANTE"
+  },
+  {
+    "codigo_divipola": "41319",
+    "departamento": "HUILA",
+    "municipio": "GUADALUPE"
+  },
+  {
+    "codigo_divipola": "41349",
+    "departamento": "HUILA",
+    "municipio": "HOBO"
+  },
+  {
+    "codigo_divipola": "41359",
+    "departamento": "HUILA",
+    "municipio": "ISNOS"
+  },
+  {
+    "codigo_divipola": "41378",
+    "departamento": "HUILA",
+    "municipio": "LA ARGENTINA"
+  },
+  {
+    "codigo_divipola": "41396",
+    "departamento": "HUILA",
+    "municipio": "LA PLATA"
+  },
+  {
+    "codigo_divipola": "41001",
+    "departamento": "HUILA",
+    "municipio": "NEIVA"
+  },
+  {
+    "codigo_divipola": "41483",
+    "departamento": "HUILA",
+    "municipio": "NÁTAGA"
+  },
+  {
+    "codigo_divipola": "41503",
+    "departamento": "HUILA",
+    "municipio": "OPORAPA"
+  },
+  {
+    "codigo_divipola": "41518",
+    "departamento": "HUILA",
+    "municipio": "PAICOL"
+  },
+  {
+    "codigo_divipola": "41524",
+    "departamento": "HUILA",
+    "municipio": "PALERMO"
+  },
+  {
+    "codigo_divipola": "41530",
+    "departamento": "HUILA",
+    "municipio": "PALESTINA"
+  },
+  {
+    "codigo_divipola": "41548",
+    "departamento": "HUILA",
+    "municipio": "PITAL"
+  },
+  {
+    "codigo_divipola": "41551",
+    "departamento": "HUILA",
+    "municipio": "PITALITO"
+  },
+  {
+    "codigo_divipola": "41615",
+    "departamento": "HUILA",
+    "municipio": "RIVERA"
+  },
+  {
+    "codigo_divipola": "41660",
+    "departamento": "HUILA",
+    "municipio": "SALADOBLANCO"
+  },
+  {
+    "codigo_divipola": "41668",
+    "departamento": "HUILA",
+    "municipio": "SAN AGUSTÍN"
+  },
+  {
+    "codigo_divipola": "41676",
+    "departamento": "HUILA",
+    "municipio": "SANTA MARÍA"
+  },
+  {
+    "codigo_divipola": "41770",
+    "departamento": "HUILA",
+    "municipio": "SUAZA"
+  },
+  {
+    "codigo_divipola": "41791",
+    "departamento": "HUILA",
+    "municipio": "TARQUI"
+  },
+  {
+    "codigo_divipola": "41799",
+    "departamento": "HUILA",
+    "municipio": "TELLO"
+  },
+  {
+    "codigo_divipola": "41801",
+    "departamento": "HUILA",
+    "municipio": "TERUEL"
+  },
+  {
+    "codigo_divipola": "41797",
+    "departamento": "HUILA",
+    "municipio": "TESALIA"
+  },
+  {
+    "codigo_divipola": "41807",
+    "departamento": "HUILA",
+    "municipio": "TIMANÁ"
+  },
+  {
+    "codigo_divipola": "41872",
+    "departamento": "HUILA",
+    "municipio": "VILLAVIEJA"
+  },
+  {
+    "codigo_divipola": "41885",
+    "departamento": "HUILA",
+    "municipio": "YAGUARÁ"
+  },
+  {
+    "codigo_divipola": "41357",
+    "departamento": "HUILA",
+    "municipio": "ÍQUIRA"
+  },
+  {
+    "codigo_divipola": "44035",
+    "departamento": "LA GUAJIRA",
+    "municipio": "ALBANIA"
+  },
+  {
+    "codigo_divipola": "44078",
+    "departamento": "LA GUAJIRA",
+    "municipio": "BARRANCAS"
+  },
+  {
+    "codigo_divipola": "44090",
+    "departamento": "LA GUAJIRA",
+    "municipio": "DIBULLA"
+  },
+  {
+    "codigo_divipola": "44098",
+    "departamento": "LA GUAJIRA",
+    "municipio": "DISTRACCIÓN"
+  },
+  {
+    "codigo_divipola": "44110",
+    "departamento": "LA GUAJIRA",
+    "municipio": "EL MOLINO"
+  },
+  {
+    "codigo_divipola": "44279",
+    "departamento": "LA GUAJIRA",
+    "municipio": "FONSECA"
+  },
+  {
+    "codigo_divipola": "44378",
+    "departamento": "LA GUAJIRA",
+    "municipio": "HATONUEVO"
+  },
+  {
+    "codigo_divipola": "44420",
+    "departamento": "LA GUAJIRA",
+    "municipio": "LA JAGUA DEL PILAR"
+  },
+  {
+    "codigo_divipola": "44430",
+    "departamento": "LA GUAJIRA",
+    "municipio": "MAICAO"
+  },
+  {
+    "codigo_divipola": "44560",
+    "departamento": "LA GUAJIRA",
+    "municipio": "MANAURE"
+  },
+  {
+    "codigo_divipola": "44001",
+    "departamento": "LA GUAJIRA",
+    "municipio": "RIOHACHA"
+  },
+  {
+    "codigo_divipola": "44650",
+    "departamento": "LA GUAJIRA",
+    "municipio": "SAN JUAN DEL CESAR"
+  },
+  {
+    "codigo_divipola": "44847",
+    "departamento": "LA GUAJIRA",
+    "municipio": "URIBIA"
+  },
+  {
+    "codigo_divipola": "44855",
+    "departamento": "LA GUAJIRA",
+    "municipio": "URUMITA"
+  },
+  {
+    "codigo_divipola": "44874",
+    "departamento": "LA GUAJIRA",
+    "municipio": "VILLANUEVA"
+  },
+  {
+    "codigo_divipola": "47030",
+    "departamento": "MAGDALENA",
+    "municipio": "ALGARROBO"
+  },
+  {
+    "codigo_divipola": "47053",
+    "departamento": "MAGDALENA",
+    "municipio": "ARACATACA"
+  },
+  {
+    "codigo_divipola": "47058",
+    "departamento": "MAGDALENA",
+    "municipio": "ARIGUANÍ"
+  },
+  {
+    "codigo_divipola": "47161",
+    "departamento": "MAGDALENA",
+    "municipio": "CERRO DE SAN ANTONIO"
+  },
+  {
+    "codigo_divipola": "47170",
+    "departamento": "MAGDALENA",
+    "municipio": "CHIVOLO"
+  },
+  {
+    "codigo_divipola": "47189",
+    "departamento": "MAGDALENA",
+    "municipio": "CIÉNAGA"
+  },
+  {
+    "codigo_divipola": "47205",
+    "departamento": "MAGDALENA",
+    "municipio": "CONCORDIA"
+  },
+  {
+    "codigo_divipola": "47245",
+    "departamento": "MAGDALENA",
+    "municipio": "EL BANCO"
+  },
+  {
+    "codigo_divipola": "47258",
+    "departamento": "MAGDALENA",
+    "municipio": "EL PIÑÓN"
+  },
+  {
+    "codigo_divipola": "47268",
+    "departamento": "MAGDALENA",
+    "municipio": "EL RETÉN"
+  },
+  {
+    "codigo_divipola": "47288",
+    "departamento": "MAGDALENA",
+    "municipio": "FUNDACIÓN"
+  },
+  {
+    "codigo_divipola": "47318",
+    "departamento": "MAGDALENA",
+    "municipio": "GUAMAL"
+  },
+  {
+    "codigo_divipola": "47460",
+    "departamento": "MAGDALENA",
+    "municipio": "NUEVA GRANADA"
+  },
+  {
+    "codigo_divipola": "47541",
+    "departamento": "MAGDALENA",
+    "municipio": "PEDRAZA"
+  },
+  {
+    "codigo_divipola": "47545",
+    "departamento": "MAGDALENA",
+    "municipio": "PIJIÑO DEL CARMEN"
+  },
+  {
+    "codigo_divipola": "47551",
+    "departamento": "MAGDALENA",
+    "municipio": "PIVIJAY"
+  },
+  {
+    "codigo_divipola": "47555",
+    "departamento": "MAGDALENA",
+    "municipio": "PLATO"
+  },
+  {
+    "codigo_divipola": "47570",
+    "departamento": "MAGDALENA",
+    "municipio": "PUEBLOVIEJO"
+  },
+  {
+    "codigo_divipola": "47605",
+    "departamento": "MAGDALENA",
+    "municipio": "REMOLINO"
+  },
+  {
+    "codigo_divipola": "47660",
+    "departamento": "MAGDALENA",
+    "municipio": "SABANAS DE SAN ÁNGEL"
+  },
+  {
+    "codigo_divipola": "47675",
+    "departamento": "MAGDALENA",
+    "municipio": "SALAMINA"
+  },
+  {
+    "codigo_divipola": "47692",
+    "departamento": "MAGDALENA",
+    "municipio": "SAN SEBASTIÁN DE BUENAVISTA"
+  },
+  {
+    "codigo_divipola": "47703",
+    "departamento": "MAGDALENA",
+    "municipio": "SAN ZENÓN"
+  },
+  {
+    "codigo_divipola": "47707",
+    "departamento": "MAGDALENA",
+    "municipio": "SANTA ANA"
+  },
+  {
+    "codigo_divipola": "47720",
+    "departamento": "MAGDALENA",
+    "municipio": "SANTA BÁRBARA DE PINTO"
+  },
+  {
+    "codigo_divipola": "47001",
+    "departamento": "MAGDALENA",
+    "municipio": "SANTA MARTA"
+  },
+  {
+    "codigo_divipola": "47745",
+    "departamento": "MAGDALENA",
+    "municipio": "SITIONUEVO"
+  },
+  {
+    "codigo_divipola": "47798",
+    "departamento": "MAGDALENA",
+    "municipio": "TENERIFE"
+  },
+  {
+    "codigo_divipola": "47960",
+    "departamento": "MAGDALENA",
+    "municipio": "ZAPAYÁN"
+  },
+  {
+    "codigo_divipola": "47980",
+    "departamento": "MAGDALENA",
+    "municipio": "ZONA BANANERA"
+  },
+  {
+    "codigo_divipola": "50006",
+    "departamento": "META",
+    "municipio": "ACACÍAS"
+  },
+  {
+    "codigo_divipola": "50110",
+    "departamento": "META",
+    "municipio": "BARRANCA DE UPÍA"
+  },
+  {
+    "codigo_divipola": "50124",
+    "departamento": "META",
+    "municipio": "CABUYARO"
+  },
+  {
+    "codigo_divipola": "50150",
+    "departamento": "META",
+    "municipio": "CASTILLA LA NUEVA"
+  },
+  {
+    "codigo_divipola": "50223",
+    "departamento": "META",
+    "municipio": "CUBARRAL"
+  },
+  {
+    "codigo_divipola": "50226",
+    "departamento": "META",
+    "municipio": "CUMARAL"
+  },
+  {
+    "codigo_divipola": "50245",
+    "departamento": "META",
+    "municipio": "EL CALVARIO"
+  },
+  {
+    "codigo_divipola": "50251",
+    "departamento": "META",
+    "municipio": "EL CASTILLO"
+  },
+  {
+    "codigo_divipola": "50270",
+    "departamento": "META",
+    "municipio": "EL DORADO"
+  },
+  {
+    "codigo_divipola": "50287",
+    "departamento": "META",
+    "municipio": "FUENTE DE ORO"
+  },
+  {
+    "codigo_divipola": "50313",
+    "departamento": "META",
+    "municipio": "GRANADA"
+  },
+  {
+    "codigo_divipola": "50318",
+    "departamento": "META",
+    "municipio": "GUAMAL"
+  },
+  {
+    "codigo_divipola": "50350",
+    "departamento": "META",
+    "municipio": "LA MACARENA"
+  },
+  {
+    "codigo_divipola": "50400",
+    "departamento": "META",
+    "municipio": "LEJANÍAS"
+  },
+  {
+    "codigo_divipola": "50325",
+    "departamento": "META",
+    "municipio": "MAPIRIPÁN"
+  },
+  {
+    "codigo_divipola": "50330",
+    "departamento": "META",
+    "municipio": "MESETAS"
+  },
+  {
+    "codigo_divipola": "50450",
+    "departamento": "META",
+    "municipio": "PUERTO CONCORDIA"
+  },
+  {
+    "codigo_divipola": "50568",
+    "departamento": "META",
+    "municipio": "PUERTO GAITÁN"
+  },
+  {
+    "codigo_divipola": "50577",
+    "departamento": "META",
+    "municipio": "PUERTO LLERAS"
+  },
+  {
+    "codigo_divipola": "50573",
+    "departamento": "META",
+    "municipio": "PUERTO LÓPEZ"
+  },
+  {
+    "codigo_divipola": "50590",
+    "departamento": "META",
+    "municipio": "PUERTO RICO"
+  },
+  {
+    "codigo_divipola": "50606",
+    "departamento": "META",
+    "municipio": "RESTREPO"
+  },
+  {
+    "codigo_divipola": "50680",
+    "departamento": "META",
+    "municipio": "SAN CARLOS DE GUAROA"
+  },
+  {
+    "codigo_divipola": "50683",
+    "departamento": "META",
+    "municipio": "SAN JUAN DE ARAMA"
+  },
+  {
+    "codigo_divipola": "50686",
+    "departamento": "META",
+    "municipio": "SAN JUANITO"
+  },
+  {
+    "codigo_divipola": "50689",
+    "departamento": "META",
+    "municipio": "SAN MARTÍN"
+  },
+  {
+    "codigo_divipola": "50370",
+    "departamento": "META",
+    "municipio": "URIBE"
+  },
+  {
+    "codigo_divipola": "50001",
+    "departamento": "META",
+    "municipio": "VILLAVICENCIO"
+  },
+  {
+    "codigo_divipola": "50711",
+    "departamento": "META",
+    "municipio": "VISTAHERMOSA"
+  },
+  {
+    "codigo_divipola": "52019",
+    "departamento": "NARIÑO",
+    "municipio": "ALBÁN"
+  },
+  {
+    "codigo_divipola": "52022",
+    "departamento": "NARIÑO",
+    "municipio": "ALDANA"
+  },
+  {
+    "codigo_divipola": "52036",
+    "departamento": "NARIÑO",
+    "municipio": "ANCUYA"
+  },
+  {
+    "codigo_divipola": "52051",
+    "departamento": "NARIÑO",
+    "municipio": "ARBOLEDA"
+  },
+  {
+    "codigo_divipola": "52079",
+    "departamento": "NARIÑO",
+    "municipio": "BARBACOAS"
+  },
+  {
+    "codigo_divipola": "52083",
+    "departamento": "NARIÑO",
+    "municipio": "BELÉN"
+  },
+  {
+    "codigo_divipola": "52110",
+    "departamento": "NARIÑO",
+    "municipio": "BUESACO"
+  },
+  {
+    "codigo_divipola": "52240",
+    "departamento": "NARIÑO",
+    "municipio": "CHACHAGÜÍ"
+  },
+  {
+    "codigo_divipola": "52203",
+    "departamento": "NARIÑO",
+    "municipio": "COLÓN"
+  },
+  {
+    "codigo_divipola": "52207",
+    "departamento": "NARIÑO",
+    "municipio": "CONSACÁ"
+  },
+  {
+    "codigo_divipola": "52210",
+    "departamento": "NARIÑO",
+    "municipio": "CONTADERO"
+  },
+  {
+    "codigo_divipola": "52224",
+    "departamento": "NARIÑO",
+    "municipio": "CUASPUD CARLOSAMA"
+  },
+  {
+    "codigo_divipola": "52227",
+    "departamento": "NARIÑO",
+    "municipio": "CUMBAL"
+  },
+  {
+    "codigo_divipola": "52233",
+    "departamento": "NARIÑO",
+    "municipio": "CUMBITARA"
+  },
+  {
+    "codigo_divipola": "52215",
+    "departamento": "NARIÑO",
+    "municipio": "CÓRDOBA"
+  },
+  {
+    "codigo_divipola": "52250",
+    "departamento": "NARIÑO",
+    "municipio": "EL CHARCO"
+  },
+  {
+    "codigo_divipola": "52254",
+    "departamento": "NARIÑO",
+    "municipio": "EL PEÑOL"
+  },
+  {
+    "codigo_divipola": "52256",
+    "departamento": "NARIÑO",
+    "municipio": "EL ROSARIO"
+  },
+  {
+    "codigo_divipola": "52258",
+    "departamento": "NARIÑO",
+    "municipio": "EL TABLÓN DE GÓMEZ"
+  },
+  {
+    "codigo_divipola": "52260",
+    "departamento": "NARIÑO",
+    "municipio": "EL TAMBO"
+  },
+  {
+    "codigo_divipola": "52520",
+    "departamento": "NARIÑO",
+    "municipio": "FRANCISCO PIZARRO"
+  },
+  {
+    "codigo_divipola": "52287",
+    "departamento": "NARIÑO",
+    "municipio": "FUNES"
+  },
+  {
+    "codigo_divipola": "52317",
+    "departamento": "NARIÑO",
+    "municipio": "GUACHUCAL"
+  },
+  {
+    "codigo_divipola": "52320",
+    "departamento": "NARIÑO",
+    "municipio": "GUAITARILLA"
+  },
+  {
+    "codigo_divipola": "52323",
+    "departamento": "NARIÑO",
+    "municipio": "GUALMATÁN"
+  },
+  {
+    "codigo_divipola": "52352",
+    "departamento": "NARIÑO",
+    "municipio": "ILES"
+  },
+  {
+    "codigo_divipola": "52354",
+    "departamento": "NARIÑO",
+    "municipio": "IMUÉS"
+  },
+  {
+    "codigo_divipola": "52356",
+    "departamento": "NARIÑO",
+    "municipio": "IPIALES"
+  },
+  {
+    "codigo_divipola": "52378",
+    "departamento": "NARIÑO",
+    "municipio": "LA CRUZ"
+  },
+  {
+    "codigo_divipola": "52381",
+    "departamento": "NARIÑO",
+    "municipio": "LA FLORIDA"
+  },
+  {
+    "codigo_divipola": "52385",
+    "departamento": "NARIÑO",
+    "municipio": "LA LLANADA"
+  },
+  {
+    "codigo_divipola": "52390",
+    "departamento": "NARIÑO",
+    "municipio": "LA TOLA"
+  },
+  {
+    "codigo_divipola": "52399",
+    "departamento": "NARIÑO",
+    "municipio": "LA UNIÓN"
+  },
+  {
+    "codigo_divipola": "52405",
+    "departamento": "NARIÑO",
+    "municipio": "LEIVA"
+  },
+  {
+    "codigo_divipola": "52411",
+    "departamento": "NARIÑO",
+    "municipio": "LINARES"
+  },
+  {
+    "codigo_divipola": "52418",
+    "departamento": "NARIÑO",
+    "municipio": "LOS ANDES"
+  },
+  {
+    "codigo_divipola": "52427",
+    "departamento": "NARIÑO",
+    "municipio": "MAGÜÍ"
+  },
+  {
+    "codigo_divipola": "52435",
+    "departamento": "NARIÑO",
+    "municipio": "MALLAMA"
+  },
+  {
+    "codigo_divipola": "52473",
+    "departamento": "NARIÑO",
+    "municipio": "MOSQUERA"
+  },
+  {
+    "codigo_divipola": "52480",
+    "departamento": "NARIÑO",
+    "municipio": "NARIÑO"
+  },
+  {
+    "codigo_divipola": "52490",
+    "departamento": "NARIÑO",
+    "municipio": "OLAYA HERRERA"
+  },
+  {
+    "codigo_divipola": "52506",
+    "departamento": "NARIÑO",
+    "municipio": "OSPINA"
+  },
+  {
+    "codigo_divipola": "52001",
+    "departamento": "NARIÑO",
+    "municipio": "PASTO"
+  },
+  {
+    "codigo_divipola": "52540",
+    "departamento": "NARIÑO",
+    "municipio": "POLICARPA"
+  },
+  {
+    "codigo_divipola": "52560",
+    "departamento": "NARIÑO",
+    "municipio": "POTOSÍ"
+  },
+  {
+    "codigo_divipola": "52565",
+    "departamento": "NARIÑO",
+    "municipio": "PROVIDENCIA"
+  },
+  {
+    "codigo_divipola": "52573",
+    "departamento": "NARIÑO",
+    "municipio": "PUERRES"
+  },
+  {
+    "codigo_divipola": "52585",
+    "departamento": "NARIÑO",
+    "municipio": "PUPIALES"
+  },
+  {
+    "codigo_divipola": "52612",
+    "departamento": "NARIÑO",
+    "municipio": "RICAURTE"
+  },
+  {
+    "codigo_divipola": "52621",
+    "departamento": "NARIÑO",
+    "municipio": "ROBERTO PAYÁN"
+  },
+  {
+    "codigo_divipola": "52678",
+    "departamento": "NARIÑO",
+    "municipio": "SAMANIEGO"
+  },
+  {
+    "codigo_divipola": "52835",
+    "departamento": "NARIÑO",
+    "municipio": "SAN ANDRÉS DE TUMACO"
+  },
+  {
+    "codigo_divipola": "52685",
+    "departamento": "NARIÑO",
+    "municipio": "SAN BERNARDO"
+  },
+  {
+    "codigo_divipola": "52687",
+    "departamento": "NARIÑO",
+    "municipio": "SAN LORENZO"
+  },
+  {
+    "codigo_divipola": "52693",
+    "departamento": "NARIÑO",
+    "municipio": "SAN PABLO"
+  },
+  {
+    "codigo_divipola": "52694",
+    "departamento": "NARIÑO",
+    "municipio": "SAN PEDRO DE CARTAGO"
+  },
+  {
+    "codigo_divipola": "52683",
+    "departamento": "NARIÑO",
+    "municipio": "SANDONÁ"
+  },
+  {
+    "codigo_divipola": "52696",
+    "departamento": "NARIÑO",
+    "municipio": "SANTA BÁRBARA"
+  },
+  {
+    "codigo_divipola": "52699",
+    "departamento": "NARIÑO",
+    "municipio": "SANTACRUZ"
+  },
+  {
+    "codigo_divipola": "52720",
+    "departamento": "NARIÑO",
+    "municipio": "SAPUYES"
+  },
+  {
+    "codigo_divipola": "52786",
+    "departamento": "NARIÑO",
+    "municipio": "TAMINANGO"
+  },
+  {
+    "codigo_divipola": "52788",
+    "departamento": "NARIÑO",
+    "municipio": "TANGUA"
+  },
+  {
+    "codigo_divipola": "52838",
+    "departamento": "NARIÑO",
+    "municipio": "TÚQUERRES"
+  },
+  {
+    "codigo_divipola": "52885",
+    "departamento": "NARIÑO",
+    "municipio": "YACUANQUER"
+  },
+  {
+    "codigo_divipola": "54051",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "ARBOLEDAS"
+  },
+  {
+    "codigo_divipola": "54099",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "BOCHALEMA"
+  },
+  {
+    "codigo_divipola": "54109",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "BUCARASICA"
+  },
+  {
+    "codigo_divipola": "54172",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "CHINÁCOTA"
+  },
+  {
+    "codigo_divipola": "54174",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "CHITAGÁ"
+  },
+  {
+    "codigo_divipola": "54206",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "CONVENCIÓN"
+  },
+  {
+    "codigo_divipola": "54223",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "CUCUTILLA"
+  },
+  {
+    "codigo_divipola": "54128",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "CÁCHIRA"
+  },
+  {
+    "codigo_divipola": "54125",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "CÁCOTA"
+  },
+  {
+    "codigo_divipola": "54239",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "DURANIA"
+  },
+  {
+    "codigo_divipola": "54245",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "EL CARMEN"
+  },
+  {
+    "codigo_divipola": "54250",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "EL TARRA"
+  },
+  {
+    "codigo_divipola": "54261",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "EL ZULIA"
+  },
+  {
+    "codigo_divipola": "54313",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "GRAMALOTE"
+  },
+  {
+    "codigo_divipola": "54344",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "HACARÍ"
+  },
+  {
+    "codigo_divipola": "54347",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "HERRÁN"
+  },
+  {
+    "codigo_divipola": "54385",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "LA ESPERANZA"
+  },
+  {
+    "codigo_divipola": "54398",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "LA PLAYA"
+  },
+  {
+    "codigo_divipola": "54377",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "LABATECA"
+  },
+  {
+    "codigo_divipola": "54405",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "LOS PATIOS"
+  },
+  {
+    "codigo_divipola": "54418",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "LOURDES"
+  },
+  {
+    "codigo_divipola": "54480",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "MUTISCUA"
+  },
+  {
+    "codigo_divipola": "54498",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "OCAÑA"
+  },
+  {
+    "codigo_divipola": "54518",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "PAMPLONA"
+  },
+  {
+    "codigo_divipola": "54520",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "PAMPLONITA"
+  },
+  {
+    "codigo_divipola": "54553",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "PUERTO SANTANDER"
+  },
+  {
+    "codigo_divipola": "54599",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "RAGONVALIA"
+  },
+  {
+    "codigo_divipola": "54660",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SALAZAR"
+  },
+  {
+    "codigo_divipola": "54670",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SAN CALIXTO"
+  },
+  {
+    "codigo_divipola": "54673",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SAN CAYETANO"
+  },
+  {
+    "codigo_divipola": "54001",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SAN JOSÉ DE CÚCUTA"
+  },
+  {
+    "codigo_divipola": "54680",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SANTIAGO"
+  },
+  {
+    "codigo_divipola": "54720",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SARDINATA"
+  },
+  {
+    "codigo_divipola": "54743",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "SILOS"
+  },
+  {
+    "codigo_divipola": "54800",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "TEORAMA"
+  },
+  {
+    "codigo_divipola": "54810",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "TIBÚ"
+  },
+  {
+    "codigo_divipola": "54820",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "TOLEDO"
+  },
+  {
+    "codigo_divipola": "54871",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "VILLA CARO"
+  },
+  {
+    "codigo_divipola": "54874",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "VILLA DEL ROSARIO"
+  },
+  {
+    "codigo_divipola": "54003",
+    "departamento": "NORTE DE SANTANDER",
+    "municipio": "ÁBREGO"
+  },
+  {
+    "codigo_divipola": "86219",
+    "departamento": "PUTUMAYO",
+    "municipio": "COLÓN"
+  },
+  {
+    "codigo_divipola": "86001",
+    "departamento": "PUTUMAYO",
+    "municipio": "MOCOA"
+  },
+  {
+    "codigo_divipola": "86320",
+    "departamento": "PUTUMAYO",
+    "municipio": "ORITO"
+  },
+  {
+    "codigo_divipola": "86568",
+    "departamento": "PUTUMAYO",
+    "municipio": "PUERTO ASÍS"
+  },
+  {
+    "codigo_divipola": "86569",
+    "departamento": "PUTUMAYO",
+    "municipio": "PUERTO CAICEDO"
+  },
+  {
+    "codigo_divipola": "86571",
+    "departamento": "PUTUMAYO",
+    "municipio": "PUERTO GUZMÁN"
+  },
+  {
+    "codigo_divipola": "86573",
+    "departamento": "PUTUMAYO",
+    "municipio": "PUERTO LEGUÍZAMO"
+  },
+  {
+    "codigo_divipola": "86755",
+    "departamento": "PUTUMAYO",
+    "municipio": "SAN FRANCISCO"
+  },
+  {
+    "codigo_divipola": "86757",
+    "departamento": "PUTUMAYO",
+    "municipio": "SAN MIGUEL"
+  },
+  {
+    "codigo_divipola": "86760",
+    "departamento": "PUTUMAYO",
+    "municipio": "SANTIAGO"
+  },
+  {
+    "codigo_divipola": "86749",
+    "departamento": "PUTUMAYO",
+    "municipio": "SIBUNDOY"
+  },
+  {
+    "codigo_divipola": "86865",
+    "departamento": "PUTUMAYO",
+    "municipio": "VALLE DEL GUAMUEZ"
+  },
+  {
+    "codigo_divipola": "86885",
+    "departamento": "PUTUMAYO",
+    "municipio": "VILLAGARZÓN"
+  },
+  {
+    "codigo_divipola": "63001",
+    "departamento": "QUINDÍO",
+    "municipio": "ARMENIA"
+  },
+  {
+    "codigo_divipola": "63111",
+    "departamento": "QUINDÍO",
+    "municipio": "BUENAVISTA"
+  },
+  {
+    "codigo_divipola": "63130",
+    "departamento": "QUINDÍO",
+    "municipio": "CALARCÁ"
+  },
+  {
+    "codigo_divipola": "63190",
+    "departamento": "QUINDÍO",
+    "municipio": "CIRCASIA"
+  },
+  {
+    "codigo_divipola": "63212",
+    "departamento": "QUINDÍO",
+    "municipio": "CÓRDOBA"
+  },
+  {
+    "codigo_divipola": "63272",
+    "departamento": "QUINDÍO",
+    "municipio": "FILANDIA"
+  },
+  {
+    "codigo_divipola": "63302",
+    "departamento": "QUINDÍO",
+    "municipio": "GÉNOVA"
+  },
+  {
+    "codigo_divipola": "63401",
+    "departamento": "QUINDÍO",
+    "municipio": "LA TEBAIDA"
+  },
+  {
+    "codigo_divipola": "63470",
+    "departamento": "QUINDÍO",
+    "municipio": "MONTENEGRO"
+  },
+  {
+    "codigo_divipola": "63548",
+    "departamento": "QUINDÍO",
+    "municipio": "PIJAO"
+  },
+  {
+    "codigo_divipola": "63594",
+    "departamento": "QUINDÍO",
+    "municipio": "QUIMBAYA"
+  },
+  {
+    "codigo_divipola": "63690",
+    "departamento": "QUINDÍO",
+    "municipio": "SALENTO"
+  },
+  {
+    "codigo_divipola": "66045",
+    "departamento": "RISARALDA",
+    "municipio": "APÍA"
+  },
+  {
+    "codigo_divipola": "66075",
+    "departamento": "RISARALDA",
+    "municipio": "BALBOA"
+  },
+  {
+    "codigo_divipola": "66088",
+    "departamento": "RISARALDA",
+    "municipio": "BELÉN DE UMBRÍA"
+  },
+  {
+    "codigo_divipola": "66170",
+    "departamento": "RISARALDA",
+    "municipio": "DOSQUEBRADAS"
+  },
+  {
+    "codigo_divipola": "66318",
+    "departamento": "RISARALDA",
+    "municipio": "GUÁTICA"
+  },
+  {
+    "codigo_divipola": "66383",
+    "departamento": "RISARALDA",
+    "municipio": "LA CELIA"
+  },
+  {
+    "codigo_divipola": "66400",
+    "departamento": "RISARALDA",
+    "municipio": "LA VIRGINIA"
+  },
+  {
+    "codigo_divipola": "66440",
+    "departamento": "RISARALDA",
+    "municipio": "MARSELLA"
+  },
+  {
+    "codigo_divipola": "66456",
+    "departamento": "RISARALDA",
+    "municipio": "MISTRATÓ"
+  },
+  {
+    "codigo_divipola": "66001",
+    "departamento": "RISARALDA",
+    "municipio": "PEREIRA"
+  },
+  {
+    "codigo_divipola": "66572",
+    "departamento": "RISARALDA",
+    "municipio": "PUEBLO RICO"
+  },
+  {
+    "codigo_divipola": "66594",
+    "departamento": "RISARALDA",
+    "municipio": "QUINCHÍA"
+  },
+  {
+    "codigo_divipola": "66682",
+    "departamento": "RISARALDA",
+    "municipio": "SANTA ROSA DE CABAL"
+  },
+  {
+    "codigo_divipola": "66687",
+    "departamento": "RISARALDA",
+    "municipio": "SANTUARIO"
+  },
+  {
+    "codigo_divipola": "68013",
+    "departamento": "SANTANDER",
+    "municipio": "AGUADA"
+  },
+  {
+    "codigo_divipola": "68020",
+    "departamento": "SANTANDER",
+    "municipio": "ALBANIA"
+  },
+  {
+    "codigo_divipola": "68051",
+    "departamento": "SANTANDER",
+    "municipio": "ARATOCA"
+  },
+  {
+    "codigo_divipola": "68077",
+    "departamento": "SANTANDER",
+    "municipio": "BARBOSA"
+  },
+  {
+    "codigo_divipola": "68079",
+    "departamento": "SANTANDER",
+    "municipio": "BARICHARA"
+  },
+  {
+    "codigo_divipola": "68081",
+    "departamento": "SANTANDER",
+    "municipio": "BARRANCABERMEJA"
+  },
+  {
+    "codigo_divipola": "68092",
+    "departamento": "SANTANDER",
+    "municipio": "BETULIA"
+  },
+  {
+    "codigo_divipola": "68101",
+    "departamento": "SANTANDER",
+    "municipio": "BOLÍVAR"
+  },
+  {
+    "codigo_divipola": "68001",
+    "departamento": "SANTANDER",
+    "municipio": "BUCARAMANGA"
+  },
+  {
+    "codigo_divipola": "68121",
+    "departamento": "SANTANDER",
+    "municipio": "CABRERA"
+  },
+  {
+    "codigo_divipola": "68132",
+    "departamento": "SANTANDER",
+    "municipio": "CALIFORNIA"
+  },
+  {
+    "codigo_divipola": "68147",
+    "departamento": "SANTANDER",
+    "municipio": "CAPITANEJO"
+  },
+  {
+    "codigo_divipola": "68152",
+    "departamento": "SANTANDER",
+    "municipio": "CARCASÍ"
+  },
+  {
+    "codigo_divipola": "68160",
+    "departamento": "SANTANDER",
+    "municipio": "CEPITÁ"
+  },
+  {
+    "codigo_divipola": "68162",
+    "departamento": "SANTANDER",
+    "municipio": "CERRITO"
+  },
+  {
+    "codigo_divipola": "68167",
+    "departamento": "SANTANDER",
+    "municipio": "CHARALÁ"
+  },
+  {
+    "codigo_divipola": "68169",
+    "departamento": "SANTANDER",
+    "municipio": "CHARTA"
+  },
+  {
+    "codigo_divipola": "68176",
+    "departamento": "SANTANDER",
+    "municipio": "CHIMA"
+  },
+  {
+    "codigo_divipola": "68179",
+    "departamento": "SANTANDER",
+    "municipio": "CHIPATÁ"
+  },
+  {
+    "codigo_divipola": "68190",
+    "departamento": "SANTANDER",
+    "municipio": "CIMITARRA"
+  },
+  {
+    "codigo_divipola": "68207",
+    "departamento": "SANTANDER",
+    "municipio": "CONCEPCIÓN"
+  },
+  {
+    "codigo_divipola": "68209",
+    "departamento": "SANTANDER",
+    "municipio": "CONFINES"
+  },
+  {
+    "codigo_divipola": "68211",
+    "departamento": "SANTANDER",
+    "municipio": "CONTRATACIÓN"
+  },
+  {
+    "codigo_divipola": "68217",
+    "departamento": "SANTANDER",
+    "municipio": "COROMORO"
+  },
+  {
+    "codigo_divipola": "68229",
+    "departamento": "SANTANDER",
+    "municipio": "CURITÍ"
+  },
+  {
+    "codigo_divipola": "68235",
+    "departamento": "SANTANDER",
+    "municipio": "EL CARMEN DE CHUCURÍ"
+  },
+  {
+    "codigo_divipola": "68245",
+    "departamento": "SANTANDER",
+    "municipio": "EL GUACAMAYO"
+  },
+  {
+    "codigo_divipola": "68250",
+    "departamento": "SANTANDER",
+    "municipio": "EL PEÑÓN"
+  },
+  {
+    "codigo_divipola": "68255",
+    "departamento": "SANTANDER",
+    "municipio": "EL PLAYÓN"
+  },
+  {
+    "codigo_divipola": "68264",
+    "departamento": "SANTANDER",
+    "municipio": "ENCINO"
+  },
+  {
+    "codigo_divipola": "68266",
+    "departamento": "SANTANDER",
+    "municipio": "ENCISO"
+  },
+  {
+    "codigo_divipola": "68276",
+    "departamento": "SANTANDER",
+    "municipio": "FLORIDABLANCA"
+  },
+  {
+    "codigo_divipola": "68271",
+    "departamento": "SANTANDER",
+    "municipio": "FLORIÁN"
+  },
+  {
+    "codigo_divipola": "68296",
+    "departamento": "SANTANDER",
+    "municipio": "GALÁN"
+  },
+  {
+    "codigo_divipola": "68307",
+    "departamento": "SANTANDER",
+    "municipio": "GIRÓN"
+  },
+  {
+    "codigo_divipola": "68318",
+    "departamento": "SANTANDER",
+    "municipio": "GUACA"
+  },
+  {
+    "codigo_divipola": "68320",
+    "departamento": "SANTANDER",
+    "municipio": "GUADALUPE"
+  },
+  {
+    "codigo_divipola": "68322",
+    "departamento": "SANTANDER",
+    "municipio": "GUAPOTÁ"
+  },
+  {
+    "codigo_divipola": "68324",
+    "departamento": "SANTANDER",
+    "municipio": "GUAVATÁ"
+  },
+  {
+    "codigo_divipola": "68298",
+    "departamento": "SANTANDER",
+    "municipio": "GÁMBITA"
+  },
+  {
+    "codigo_divipola": "68327",
+    "departamento": "SANTANDER",
+    "municipio": "GÜEPSA"
+  },
+  {
+    "codigo_divipola": "68344",
+    "departamento": "SANTANDER",
+    "municipio": "HATO"
+  },
+  {
+    "codigo_divipola": "68368",
+    "departamento": "SANTANDER",
+    "municipio": "JESÚS MARÍA"
+  },
+  {
+    "codigo_divipola": "68370",
+    "departamento": "SANTANDER",
+    "municipio": "JORDÁN"
+  },
+  {
+    "codigo_divipola": "68377",
+    "departamento": "SANTANDER",
+    "municipio": "LA BELLEZA"
+  },
+  {
+    "codigo_divipola": "68397",
+    "departamento": "SANTANDER",
+    "municipio": "LA PAZ"
+  },
+  {
+    "codigo_divipola": "68385",
+    "departamento": "SANTANDER",
+    "municipio": "LANDÁZURI"
+  },
+  {
+    "codigo_divipola": "68406",
+    "departamento": "SANTANDER",
+    "municipio": "LEBRIJA"
+  },
+  {
+    "codigo_divipola": "68418",
+    "departamento": "SANTANDER",
+    "municipio": "LOS SANTOS"
+  },
+  {
+    "codigo_divipola": "68425",
+    "departamento": "SANTANDER",
+    "municipio": "MACARAVITA"
+  },
+  {
+    "codigo_divipola": "68444",
+    "departamento": "SANTANDER",
+    "municipio": "MATANZA"
+  },
+  {
+    "codigo_divipola": "68464",
+    "departamento": "SANTANDER",
+    "municipio": "MOGOTES"
+  },
+  {
+    "codigo_divipola": "68468",
+    "departamento": "SANTANDER",
+    "municipio": "MOLAGAVITA"
+  },
+  {
+    "codigo_divipola": "68432",
+    "departamento": "SANTANDER",
+    "municipio": "MÁLAGA"
+  },
+  {
+    "codigo_divipola": "68498",
+    "departamento": "SANTANDER",
+    "municipio": "OCAMONTE"
+  },
+  {
+    "codigo_divipola": "68500",
+    "departamento": "SANTANDER",
+    "municipio": "OIBA"
+  },
+  {
+    "codigo_divipola": "68502",
+    "departamento": "SANTANDER",
+    "municipio": "ONZAGA"
+  },
+  {
+    "codigo_divipola": "68522",
+    "departamento": "SANTANDER",
+    "municipio": "PALMAR"
+  },
+  {
+    "codigo_divipola": "68524",
+    "departamento": "SANTANDER",
+    "municipio": "PALMAS DEL SOCORRO"
+  },
+  {
+    "codigo_divipola": "68547",
+    "departamento": "SANTANDER",
+    "municipio": "PIEDECUESTA"
+  },
+  {
+    "codigo_divipola": "68549",
+    "departamento": "SANTANDER",
+    "municipio": "PINCHOTE"
+  },
+  {
+    "codigo_divipola": "68572",
+    "departamento": "SANTANDER",
+    "municipio": "PUENTE NACIONAL"
+  },
+  {
+    "codigo_divipola": "68573",
+    "departamento": "SANTANDER",
+    "municipio": "PUERTO PARRA"
+  },
+  {
+    "codigo_divipola": "68575",
+    "departamento": "SANTANDER",
+    "municipio": "PUERTO WILCHES"
+  },
+  {
+    "codigo_divipola": "68533",
+    "departamento": "SANTANDER",
+    "municipio": "PÁRAMO"
+  },
+  {
+    "codigo_divipola": "68615",
+    "departamento": "SANTANDER",
+    "municipio": "RIONEGRO"
+  },
+  {
+    "codigo_divipola": "68655",
+    "departamento": "SANTANDER",
+    "municipio": "SABANA DE TORRES"
+  },
+  {
+    "codigo_divipola": "68669",
+    "departamento": "SANTANDER",
+    "municipio": "SAN ANDRÉS"
+  },
+  {
+    "codigo_divipola": "68673",
+    "departamento": "SANTANDER",
+    "municipio": "SAN BENITO"
+  },
+  {
+    "codigo_divipola": "68679",
+    "departamento": "SANTANDER",
+    "municipio": "SAN GIL"
+  },
+  {
+    "codigo_divipola": "68682",
+    "departamento": "SANTANDER",
+    "municipio": "SAN JOAQUÍN"
+  },
+  {
+    "codigo_divipola": "68684",
+    "departamento": "SANTANDER",
+    "municipio": "SAN JOSÉ DE MIRANDA"
+  },
+  {
+    "codigo_divipola": "68686",
+    "departamento": "SANTANDER",
+    "municipio": "SAN MIGUEL"
+  },
+  {
+    "codigo_divipola": "68689",
+    "departamento": "SANTANDER",
+    "municipio": "SAN VICENTE DE CHUCURÍ"
+  },
+  {
+    "codigo_divipola": "68705",
+    "departamento": "SANTANDER",
+    "municipio": "SANTA BÁRBARA"
+  },
+  {
+    "codigo_divipola": "68720",
+    "departamento": "SANTANDER",
+    "municipio": "SANTA HELENA DEL OPÓN"
+  },
+  {
+    "codigo_divipola": "68745",
+    "departamento": "SANTANDER",
+    "municipio": "SIMACOTA"
+  },
+  {
+    "codigo_divipola": "68755",
+    "departamento": "SANTANDER",
+    "municipio": "SOCORRO"
+  },
+  {
+    "codigo_divipola": "68770",
+    "departamento": "SANTANDER",
+    "municipio": "SUAITA"
+  },
+  {
+    "codigo_divipola": "68773",
+    "departamento": "SANTANDER",
+    "municipio": "SUCRE"
+  },
+  {
+    "codigo_divipola": "68780",
+    "departamento": "SANTANDER",
+    "municipio": "SURATÁ"
+  },
+  {
+    "codigo_divipola": "68820",
+    "departamento": "SANTANDER",
+    "municipio": "TONA"
+  },
+  {
+    "codigo_divipola": "68855",
+    "departamento": "SANTANDER",
+    "municipio": "VALLE DE SAN JOSÉ"
+  },
+  {
+    "codigo_divipola": "68867",
+    "departamento": "SANTANDER",
+    "municipio": "VETAS"
+  },
+  {
+    "codigo_divipola": "68872",
+    "departamento": "SANTANDER",
+    "municipio": "VILLANUEVA"
+  },
+  {
+    "codigo_divipola": "68861",
+    "departamento": "SANTANDER",
+    "municipio": "VÉLEZ"
+  },
+  {
+    "codigo_divipola": "68895",
+    "departamento": "SANTANDER",
+    "municipio": "ZAPATOCA"
+  },
+  {
+    "codigo_divipola": "70110",
+    "departamento": "SUCRE",
+    "municipio": "BUENAVISTA"
+  },
+  {
+    "codigo_divipola": "70124",
+    "departamento": "SUCRE",
+    "municipio": "CAIMITO"
+  },
+  {
+    "codigo_divipola": "70230",
+    "departamento": "SUCRE",
+    "municipio": "CHALÁN"
+  },
+  {
+    "codigo_divipola": "70204",
+    "departamento": "SUCRE",
+    "municipio": "COLOSÓ"
+  },
+  {
+    "codigo_divipola": "70215",
+    "departamento": "SUCRE",
+    "municipio": "COROZAL"
+  },
+  {
+    "codigo_divipola": "70221",
+    "departamento": "SUCRE",
+    "municipio": "COVEÑAS"
+  },
+  {
+    "codigo_divipola": "70233",
+    "departamento": "SUCRE",
+    "municipio": "EL ROBLE"
+  },
+  {
+    "codigo_divipola": "70235",
+    "departamento": "SUCRE",
+    "municipio": "GALERAS"
+  },
+  {
+    "codigo_divipola": "70265",
+    "departamento": "SUCRE",
+    "municipio": "GUARANDA"
+  },
+  {
+    "codigo_divipola": "70400",
+    "departamento": "SUCRE",
+    "municipio": "LA UNIÓN"
+  },
+  {
+    "codigo_divipola": "70418",
+    "departamento": "SUCRE",
+    "municipio": "LOS PALMITOS"
+  },
+  {
+    "codigo_divipola": "70429",
+    "departamento": "SUCRE",
+    "municipio": "MAJAGUAL"
+  },
+  {
+    "codigo_divipola": "70473",
+    "departamento": "SUCRE",
+    "municipio": "MORROA"
+  },
+  {
+    "codigo_divipola": "70508",
+    "departamento": "SUCRE",
+    "municipio": "OVEJAS"
+  },
+  {
+    "codigo_divipola": "70523",
+    "departamento": "SUCRE",
+    "municipio": "PALMITO"
+  },
+  {
+    "codigo_divipola": "70670",
+    "departamento": "SUCRE",
+    "municipio": "SAMPUÉS"
+  },
+  {
+    "codigo_divipola": "70678",
+    "departamento": "SUCRE",
+    "municipio": "SAN BENITO ABAD"
+  },
+  {
+    "codigo_divipola": "70823",
+    "departamento": "SUCRE",
+    "municipio": "SAN JOSÉ DE TOLUVIEJO"
+  },
+  {
+    "codigo_divipola": "70702",
+    "departamento": "SUCRE",
+    "municipio": "SAN JUAN DE BETULIA"
+  },
+  {
+    "codigo_divipola": "70742",
+    "departamento": "SUCRE",
+    "municipio": "SAN LUIS DE SINCÉ"
+  },
+  {
+    "codigo_divipola": "70708",
+    "departamento": "SUCRE",
+    "municipio": "SAN MARCOS"
+  },
+  {
+    "codigo_divipola": "70713",
+    "departamento": "SUCRE",
+    "municipio": "SAN ONOFRE"
+  },
+  {
+    "codigo_divipola": "70717",
+    "departamento": "SUCRE",
+    "municipio": "SAN PEDRO"
+  },
+  {
+    "codigo_divipola": "70820",
+    "departamento": "SUCRE",
+    "municipio": "SANTIAGO DE TOLÚ"
+  },
+  {
+    "codigo_divipola": "70001",
+    "departamento": "SUCRE",
+    "municipio": "SINCELEJO"
+  },
+  {
+    "codigo_divipola": "70771",
+    "departamento": "SUCRE",
+    "municipio": "SUCRE"
+  },
+  {
+    "codigo_divipola": "73024",
+    "departamento": "TOLIMA",
+    "municipio": "ALPUJARRA"
+  },
+  {
+    "codigo_divipola": "73026",
+    "departamento": "TOLIMA",
+    "municipio": "ALVARADO"
+  },
+  {
+    "codigo_divipola": "73030",
+    "departamento": "TOLIMA",
+    "municipio": "AMBALEMA"
+  },
+  {
+    "codigo_divipola": "73043",
+    "departamento": "TOLIMA",
+    "municipio": "ANZOÁTEGUI"
+  },
+  {
+    "codigo_divipola": "73055",
+    "departamento": "TOLIMA",
+    "municipio": "ARMERO"
+  },
+  {
+    "codigo_divipola": "73067",
+    "departamento": "TOLIMA",
+    "municipio": "ATACO"
+  },
+  {
+    "codigo_divipola": "73124",
+    "departamento": "TOLIMA",
+    "municipio": "CAJAMARCA"
+  },
+  {
+    "codigo_divipola": "73148",
+    "departamento": "TOLIMA",
+    "municipio": "CARMEN DE APICALÁ"
+  },
+  {
+    "codigo_divipola": "73152",
+    "departamento": "TOLIMA",
+    "municipio": "CASABIANCA"
+  },
+  {
+    "codigo_divipola": "73168",
+    "departamento": "TOLIMA",
+    "municipio": "CHAPARRAL"
+  },
+  {
+    "codigo_divipola": "73200",
+    "departamento": "TOLIMA",
+    "municipio": "COELLO"
+  },
+  {
+    "codigo_divipola": "73217",
+    "departamento": "TOLIMA",
+    "municipio": "COYAIMA"
+  },
+  {
+    "codigo_divipola": "73226",
+    "departamento": "TOLIMA",
+    "municipio": "CUNDAY"
+  },
+  {
+    "codigo_divipola": "73236",
+    "departamento": "TOLIMA",
+    "municipio": "DOLORES"
+  },
+  {
+    "codigo_divipola": "73268",
+    "departamento": "TOLIMA",
+    "municipio": "ESPINAL"
+  },
+  {
+    "codigo_divipola": "73270",
+    "departamento": "TOLIMA",
+    "municipio": "FALAN"
+  },
+  {
+    "codigo_divipola": "73275",
+    "departamento": "TOLIMA",
+    "municipio": "FLANDES"
+  },
+  {
+    "codigo_divipola": "73283",
+    "departamento": "TOLIMA",
+    "municipio": "FRESNO"
+  },
+  {
+    "codigo_divipola": "73319",
+    "departamento": "TOLIMA",
+    "municipio": "GUAMO"
+  },
+  {
+    "codigo_divipola": "73347",
+    "departamento": "TOLIMA",
+    "municipio": "HERVEO"
+  },
+  {
+    "codigo_divipola": "73349",
+    "departamento": "TOLIMA",
+    "municipio": "HONDA"
+  },
+  {
+    "codigo_divipola": "73001",
+    "departamento": "TOLIMA",
+    "municipio": "IBAGUÉ"
+  },
+  {
+    "codigo_divipola": "73352",
+    "departamento": "TOLIMA",
+    "municipio": "ICONONZO"
+  },
+  {
+    "codigo_divipola": "73408",
+    "departamento": "TOLIMA",
+    "municipio": "LÉRIDA"
+  },
+  {
+    "codigo_divipola": "73411",
+    "departamento": "TOLIMA",
+    "municipio": "LÍBANO"
+  },
+  {
+    "codigo_divipola": "73449",
+    "departamento": "TOLIMA",
+    "municipio": "MELGAR"
+  },
+  {
+    "codigo_divipola": "73461",
+    "departamento": "TOLIMA",
+    "municipio": "MURILLO"
+  },
+  {
+    "codigo_divipola": "73483",
+    "departamento": "TOLIMA",
+    "municipio": "NATAGAIMA"
+  },
+  {
+    "codigo_divipola": "73504",
+    "departamento": "TOLIMA",
+    "municipio": "ORTEGA"
+  },
+  {
+    "codigo_divipola": "73520",
+    "departamento": "TOLIMA",
+    "municipio": "PALOCABILDO"
+  },
+  {
+    "codigo_divipola": "73547",
+    "departamento": "TOLIMA",
+    "municipio": "PIEDRAS"
+  },
+  {
+    "codigo_divipola": "73555",
+    "departamento": "TOLIMA",
+    "municipio": "PLANADAS"
+  },
+  {
+    "codigo_divipola": "73563",
+    "departamento": "TOLIMA",
+    "municipio": "PRADO"
+  },
+  {
+    "codigo_divipola": "73585",
+    "departamento": "TOLIMA",
+    "municipio": "PURIFICACIÓN"
+  },
+  {
+    "codigo_divipola": "73616",
+    "departamento": "TOLIMA",
+    "municipio": "RIOBLANCO"
+  },
+  {
+    "codigo_divipola": "73622",
+    "departamento": "TOLIMA",
+    "municipio": "RONCESVALLES"
+  },
+  {
+    "codigo_divipola": "73624",
+    "departamento": "TOLIMA",
+    "municipio": "ROVIRA"
+  },
+  {
+    "codigo_divipola": "73671",
+    "departamento": "TOLIMA",
+    "municipio": "SALDAÑA"
+  },
+  {
+    "codigo_divipola": "73675",
+    "departamento": "TOLIMA",
+    "municipio": "SAN ANTONIO"
+  },
+  {
+    "codigo_divipola": "73678",
+    "departamento": "TOLIMA",
+    "municipio": "SAN LUIS"
+  },
+  {
+    "codigo_divipola": "73443",
+    "departamento": "TOLIMA",
+    "municipio": "SAN SEBASTIÁN DE MARIQUITA"
+  },
+  {
+    "codigo_divipola": "73686",
+    "departamento": "TOLIMA",
+    "municipio": "SANTA ISABEL"
+  },
+  {
+    "codigo_divipola": "73770",
+    "departamento": "TOLIMA",
+    "municipio": "SUÁREZ"
+  },
+  {
+    "codigo_divipola": "73854",
+    "departamento": "TOLIMA",
+    "municipio": "VALLE DE SAN JUAN"
+  },
+  {
+    "codigo_divipola": "73861",
+    "departamento": "TOLIMA",
+    "municipio": "VENADILLO"
+  },
+  {
+    "codigo_divipola": "73870",
+    "departamento": "TOLIMA",
+    "municipio": "VILLAHERMOSA"
+  },
+  {
+    "codigo_divipola": "73873",
+    "departamento": "TOLIMA",
+    "municipio": "VILLARRICA"
+  },
+  {
+    "codigo_divipola": "76020",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ALCALÁ"
+  },
+  {
+    "codigo_divipola": "76036",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ANDALUCÍA"
+  },
+  {
+    "codigo_divipola": "76041",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ANSERMANUEVO"
+  },
+  {
+    "codigo_divipola": "76054",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ARGELIA"
+  },
+  {
+    "codigo_divipola": "76100",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "BOLÍVAR"
+  },
+  {
+    "codigo_divipola": "76109",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "BUENAVENTURA"
+  },
+  {
+    "codigo_divipola": "76113",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "BUGALAGRANDE"
+  },
+  {
+    "codigo_divipola": "76122",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "CAICEDONIA"
+  },
+  {
+    "codigo_divipola": "76126",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "CALIMA"
+  },
+  {
+    "codigo_divipola": "76130",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "CANDELARIA"
+  },
+  {
+    "codigo_divipola": "76147",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "CARTAGO"
+  },
+  {
+    "codigo_divipola": "76233",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "DAGUA"
+  },
+  {
+    "codigo_divipola": "76246",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "EL CAIRO"
+  },
+  {
+    "codigo_divipola": "76248",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "EL CERRITO"
+  },
+  {
+    "codigo_divipola": "76250",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "EL DOVIO"
+  },
+  {
+    "codigo_divipola": "76243",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "EL ÁGUILA"
+  },
+  {
+    "codigo_divipola": "76275",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "FLORIDA"
+  },
+  {
+    "codigo_divipola": "76306",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "GINEBRA"
+  },
+  {
+    "codigo_divipola": "76318",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "GUACARÍ"
+  },
+  {
+    "codigo_divipola": "76111",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "GUADALAJARA DE BUGA"
+  },
+  {
+    "codigo_divipola": "76364",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "JAMUNDÍ"
+  },
+  {
+    "codigo_divipola": "76377",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "LA CUMBRE"
+  },
+  {
+    "codigo_divipola": "76400",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "LA UNIÓN"
+  },
+  {
+    "codigo_divipola": "76403",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "LA VICTORIA"
+  },
+  {
+    "codigo_divipola": "76497",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "OBANDO"
+  },
+  {
+    "codigo_divipola": "76520",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "PALMIRA"
+  },
+  {
+    "codigo_divipola": "76563",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "PRADERA"
+  },
+  {
+    "codigo_divipola": "76606",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "RESTREPO"
+  },
+  {
+    "codigo_divipola": "76616",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "RIOFRÍO"
+  },
+  {
+    "codigo_divipola": "76622",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ROLDANILLO"
+  },
+  {
+    "codigo_divipola": "76670",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "SAN PEDRO"
+  },
+  {
+    "codigo_divipola": "76001",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "SANTIAGO DE CALI"
+  },
+  {
+    "codigo_divipola": "76736",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "SEVILLA"
+  },
+  {
+    "codigo_divipola": "76823",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "TORO"
+  },
+  {
+    "codigo_divipola": "76828",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "TRUJILLO"
+  },
+  {
+    "codigo_divipola": "76834",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "TULUÁ"
+  },
+  {
+    "codigo_divipola": "76845",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ULLOA"
+  },
+  {
+    "codigo_divipola": "76863",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "VERSALLES"
+  },
+  {
+    "codigo_divipola": "76869",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "VIJES"
+  },
+  {
+    "codigo_divipola": "76890",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "YOTOCO"
+  },
+  {
+    "codigo_divipola": "76892",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "YUMBO"
+  },
+  {
+    "codigo_divipola": "76895",
+    "departamento": "VALLE DEL CAUCA",
+    "municipio": "ZARZAL"
+  },
+  {
+    "codigo_divipola": "97161",
+    "departamento": "VAUPÉS",
+    "municipio": "CARURÚ"
+  },
+  {
+    "codigo_divipola": "97001",
+    "departamento": "VAUPÉS",
+    "municipio": "MITÚ"
+  },
+  {
+    "codigo_divipola": "97511",
+    "departamento": "VAUPÉS",
+    "municipio": "PACOA"
+  },
+  {
+    "codigo_divipola": "97777",
+    "departamento": "VAUPÉS",
+    "municipio": "PAPUNAHUA"
+  },
+  {
+    "codigo_divipola": "97666",
+    "departamento": "VAUPÉS",
+    "municipio": "TARAIRA"
+  },
+  {
+    "codigo_divipola": "97889",
+    "departamento": "VAUPÉS",
+    "municipio": "YAVARATÉ"
+  },
+  {
+    "codigo_divipola": "99773",
+    "departamento": "VICHADA",
+    "municipio": "CUMARIBO"
+  },
+  {
+    "codigo_divipola": "99524",
+    "departamento": "VICHADA",
+    "municipio": "LA PRIMAVERA"
+  },
+  {
+    "codigo_divipola": "99001",
+    "departamento": "VICHADA",
+    "municipio": "PUERTO CARREÑO"
+  },
+  {
+    "codigo_divipola": "99624",
+    "departamento": "VICHADA",
+    "municipio": "SANTA ROSALÍA"
+  },
+  {
+    "codigo_divipola": null,
+    "departamento": "OTRO",
+    "municipio": "OTRO"
+  }
+]

@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}Identificación del paciente - PIRE{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2><i class="bi bi-person-vcard"></i> Identificación del paciente</h2>
+    <p class="text-muted">Los campos marcados con * son obligatorios</p>
+</div>
+
+<form method="POST" id="formIdentificacion" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <!-- 1. Datos personales -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">1. Datos personales</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label for="nombres" class="form-label">Nombres *</label>
+                <input type="text" class="form-control" id="nombres" name="nombres" value="{{ data.get('nombres', '') }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+" maxlength="100" required>
+            </div>
+            <div class="col-md-4">
+                <label for="apellido_paterno" class="form-label">Primer apellido *</label>
+                <input type="text" class="form-control" id="apellido_paterno" name="apellido_paterno" value="{{ data.get('apellido_paterno', '') }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+" maxlength="100" required>
+            </div>
+            <div class="col-md-4">
+                <label for="apellido_materno" class="form-label">Segundo apellido *</label>
+                <input type="text" class="form-control" id="apellido_materno" name="apellido_materno" value="{{ data.get('apellido_materno', '') }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+" maxlength="100" required>
+            </div>
+
+            <div class="col-md-3">
+                <label for="tipo_documento" class="form-label">Tipo de documento *</label>
+                <select class="form-select" id="tipo_documento" name="tipo_documento" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('CC','Cédula de ciudadanía (CC)'), ('TI','Tarjeta de identidad (TI)'), ('CE','Cédula de extranjería (CE)'), ('PA','Pasaporte (PA)'), ('RC','Registro civil (RC)'), ('MS','Menor sin identificación (MS)'), ('AS','Adulto sin identificación (AS)'), ('PPT','Permiso de Protección Temporal (PPT)')] %}
+                    <option value="{{ cod }}" {% if data.get('tipo_documento') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="numero_documento" class="form-label">Número de documento *</label>
+                <input type="text" class="form-control" id="numero_documento" name="numero_documento" value="{{ data.get('numero_documento', '') }}" required>
+                <div class="form-text" id="numero_documento_ayuda"></div>
+            </div>
+            <div class="col-md-3">
+                <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento *</label>
+                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" value="{{ data.get('fecha_nacimiento', '') }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Edad</label>
+                <input type="text" class="form-control" id="edad_calculada" disabled placeholder="Se calcula sola">
+            </div>
+
+            <div class="col-md-6">
+                <label for="lugar_nacimiento" class="form-label">Lugar de nacimiento (país) *</label>
+                <select class="form-select" id="lugar_nacimiento" name="lugar_nacimiento" required>
+                    <option value="">Seleccione...</option>
+                    {% for p in catalogos.paises %}
+                    <option value="{{ p.codigo_iso or 'OTRO' }}" {% if data.get('lugar_nacimiento') == (p.codigo_iso or 'OTRO') %}selected{% endif %}>{{ p.pais }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="nacionalidad" class="form-label">Nacionalidad *</label>
+                <select class="form-select" id="nacionalidad" name="nacionalidad" required>
+                    <option value="">Seleccione...</option>
+                    {% for p in catalogos.paises %}
+                    <option value="{{ p.codigo_iso or 'OTRO' }}" {% if data.get('nacionalidad', 'CO') == (p.codigo_iso or 'OTRO') %}selected{% endif %}>{{ p.pais }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 2. Género y sexo -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">2. Género y sexo</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="identidad_genero" class="form-label">Identidad de género *</label>
+                <select class="form-select" id="identidad_genero" name="identidad_genero" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('masculino','Masculino'), ('femenino','Femenino'), ('no_binario','No binario'), ('otro','Otro')] %}
+                    <option value="{{ cod }}" {% if data.get('identidad_genero') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="sexo_biologico" class="form-label">Sexo biológico *</label>
+                <select class="form-select" id="sexo_biologico" name="sexo_biologico" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('01','Hombre'), ('02','Mujer'), ('03','Indeterminado o Intersexual')] %}
+                    <option value="{{ cod }}" {% if data.get('sexo_biologico') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 3. Datos sociodemográficos -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">3. Datos sociodemográficos</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="grupo_etnico" class="form-label">Grupo étnico *</label>
+                <select class="form-select" id="grupo_etnico" name="grupo_etnico" required>
+                    <option value="">Seleccione...</option>
+                    {% for g in catalogos.grupo_etnico %}
+                    <option value="{{ g.codigo }}" {% if data.get('grupo_etnico') == g.codigo %}selected{% endif %}>{{ g.grupo_etnico }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="escolaridad" class="form-label">Escolaridad *</label>
+                <select class="form-select" id="escolaridad" name="escolaridad" required>
+                    <option value="">Seleccione...</option>
+                    {% for e in catalogos.escolaridad %}
+                    <option value="{{ e.nivel }}" {% if data.get('escolaridad') == e.nivel %}selected{% endif %}>{{ e.nivel }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="estado_civil" class="form-label">Estado civil *</label>
+                <select class="form-select" id="estado_civil" name="estado_civil" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('soltero','Soltero(a)'), ('casado','Casado(a)'), ('union_libre','Unión libre'), ('separado','Separado(a)'), ('divorciado','Divorciado(a)'), ('viudo','Viudo(a)')] %}
+                    <option value="{{ cod }}" {% if data.get('estado_civil') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label d-block">Discapacidad * <small class="text-muted">(marque una o varias; si no aplica, marque "Sin discapacidad")</small></label>
+                <div class="row">
+                    {% set discapacidades_marcadas = data.getlist('discapacidad') %}
+                    {% for d in catalogos.discapacidad %}
+                    <div class="col-md-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="discapacidad" value="{{ d.codigo }}" id="discapacidad_{{ d.codigo }}"
+                                   {% if d.codigo in discapacidades_marcadas %}checked{% endif %}>
+                            <label class="form-check-label" for="discapacidad_{{ d.codigo }}">{{ d.discapacidad }}</label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="ocupacion" class="form-label">Ocupación actual</label>
+                <input class="form-control" list="lista_ocupaciones" id="ocupacion" name="ocupacion" value="{{ data.get('ocupacion', '') }}"
+                       placeholder="Escriba para buscar..." autocomplete="off">
+                <datalist id="lista_ocupaciones">
+                    {% for o in catalogos.ocupaciones %}
+                    <option value="{{ o.ocupacion }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+            <div class="col-md-6">
+                <label for="empresa_institucion" class="form-label">Empresa/Institución actual</label>
+                <input type="text" class="form-control" id="empresa_institucion" name="empresa_institucion" value="{{ data.get('empresa_institucion', '') }}">
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 4. Ubicación -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">4. Ubicación</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="municipio_residencia" class="form-label">Localidad/Municipio de residencia *</label>
+                <input class="form-control" list="lista_municipios" id="municipio_residencia" name="municipio_residencia" value="{{ data.get('municipio_residencia', '') }}"
+                       placeholder="Escriba para buscar entre 1.123 municipios..." autocomplete="off" required>
+                <datalist id="lista_municipios">
+                    {% for m in catalogos.municipios %}
+                    <option value="{{ m.municipio }}, {{ m.departamento }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+            <div class="col-md-3">
+                <label for="zona_residencia" class="form-label">Zona *</label>
+                <select class="form-select" id="zona_residencia" name="zona_residencia" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('01','Urbana'), ('02','Rural')] %}
+                    <option value="{{ cod }}" {% if data.get('zona_residencia') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-12">
+                <label for="direccion_residencia" class="form-label">Dirección de residencia *</label>
+                <input type="text" class="form-control" id="direccion_residencia" name="direccion_residencia" value="{{ data.get('direccion_residencia', '') }}" required>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 5. Contacto -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">5. Contacto</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-2">
+                <label for="telefono_prefijo" class="form-label">Prefijo *</label>
+                <input type="text" class="form-control" id="telefono_prefijo" name="telefono_prefijo" value="{{ data.get('telefono_prefijo', '+57') }}" required>
+            </div>
+            <div class="col-md-4">
+                <label for="telefono_numero" class="form-label">Teléfono *</label>
+                <input type="tel" class="form-control" id="telefono_numero" name="telefono_numero" value="{{ data.get('telefono_numero', '') }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="correo_electronico" class="form-label">Correo electrónico *</label>
+                <input type="email" class="form-control" id="correo_electronico" name="correo_electronico" value="{{ data.get('correo_electronico', '') }}" required>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 6. Contacto de emergencia -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">6. Contacto de emergencia <small class="text-muted fw-normal">(opcional)</small></h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label for="contacto_emergencia_nombre" class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" id="contacto_emergencia_nombre" name="contacto_emergencia_nombre" value="{{ data.get('contacto_emergencia_nombre', '') }}">
+            </div>
+            <div class="col-md-2">
+                <label for="contacto_emergencia_prefijo" class="form-label">Prefijo</label>
+                <input type="text" class="form-control" id="contacto_emergencia_prefijo" name="contacto_emergencia_prefijo" value="{{ data.get('contacto_emergencia_prefijo', '+57') }}">
+            </div>
+            <div class="col-md-3">
+                <label for="contacto_emergencia_telefono" class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" id="contacto_emergencia_telefono" name="contacto_emergencia_telefono" value="{{ data.get('contacto_emergencia_telefono', '') }}">
+            </div>
+            <div class="col-md-3">
+                <label for="contacto_emergencia_relacion" class="form-label">Relación con el paciente</label>
+                <select class="form-select" id="contacto_emergencia_relacion" name="contacto_emergencia_relacion">
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('madre','Madre'), ('padre','Padre'), ('hermano','Hermano/a'), ('hijo','Hijo/a'), ('conyuge','Cónyuge/Pareja'), ('abuelo','Abuelo/a'), ('tio','Tío/a'), ('amigo','Amigo/a'), ('otro','Otro')] %}
+                    <option value="{{ cod }}" {% if data.get('contacto_emergencia_relacion') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 7. Afiliación en salud -->
+    <h5 class="mt-4 mb-3 border-bottom pb-2">7. Afiliación en salud</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="eps" class="form-label">EPS *</label>
+                <select class="form-select" id="eps" name="eps" required>
+                    <option value="">Seleccione...</option>
+                    {% for e in catalogos.eps %}
+                    <option value="{{ e.codigo or 'OTRO' }}" {% if data.get('eps') == (e.codigo or 'OTRO') %}selected{% endif %}>{{ e.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="tipo_afiliado" class="form-label">Tipo de afiliado *</label>
+                <select class="form-select" id="tipo_afiliado" name="tipo_afiliado" required>
+                    <option value="">Seleccione...</option>
+                    {% for t in catalogos.tipo_afiliado %}
+                    <option value="{{ t.codigo or 'OTRO' }}" {% if data.get('tipo_afiliado') == (t.codigo or 'OTRO') %}selected{% endif %}>{{ t.tipo_afiliado }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="regimen" class="form-label">Régimen *</label>
+                <select class="form-select" id="regimen" name="regimen" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('contributivo','Contributivo'), ('subsidiado','Subsidiado'), ('especial','Especial'), ('exceptuado','Exceptuado')] %}
+                    <option value="{{ cod }}" {% if data.get('regimen') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-x-circle"></i> Cancelar
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar paciente
+        </button>
+    </div>
+</form>
+
+<script src="{{ url_for('static', filename='js/identificacion_paciente.js') }}"></script>
+{% endblock %}

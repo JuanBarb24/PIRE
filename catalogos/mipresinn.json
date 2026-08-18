@@ -1,0 +1,4130 @@
+[
+  {
+    "codigo": "00001",
+    "principio_activo": "HIDRALAZINA"
+  },
+  {
+    "codigo": "00002",
+    "principio_activo": "METARBITAL"
+  },
+  {
+    "codigo": "00003",
+    "principio_activo": "ACIDO IOPANOICO"
+  },
+  {
+    "codigo": "00004",
+    "principio_activo": "FENILBUTAZONA"
+  },
+  {
+    "codigo": "00006",
+    "principio_activo": "TALBUTAL"
+  },
+  {
+    "codigo": "00007",
+    "principio_activo": "BUTALBITAL"
+  },
+  {
+    "codigo": "00008",
+    "principio_activo": "BRALOBARBITAL"
+  },
+  {
+    "codigo": "00010",
+    "principio_activo": "HEPTABARBO"
+  },
+  {
+    "codigo": "00014",
+    "principio_activo": "TIALBARBITAL"
+  },
+  {
+    "codigo": "00015",
+    "principio_activo": "PAROXIPROPIONA"
+  },
+  {
+    "codigo": "00016",
+    "principio_activo": "GLICOBIARSOL"
+  },
+  {
+    "codigo": "00017",
+    "principio_activo": "CANFOTAMIDA"
+  },
+  {
+    "codigo": "00018",
+    "principio_activo": "PARETOXICAINA"
+  },
+  {
+    "codigo": "00019",
+    "principio_activo": "IPRONIAZIDA"
+  },
+  {
+    "codigo": "00020",
+    "principio_activo": "BROMURO DE OXIFENONIO"
+  },
+  {
+    "codigo": "00021",
+    "principio_activo": "PIRIDOCAINA"
+  },
+  {
+    "codigo": "00022",
+    "principio_activo": "FENTOLAMINA"
+  },
+  {
+    "codigo": "00024",
+    "principio_activo": "BROMURO DE AZAMETONIO"
+  },
+  {
+    "codigo": "00025",
+    "principio_activo": "HIDROXIPROCAINA"
+  },
+  {
+    "codigo": "00027",
+    "principio_activo": "CLORURO DE SUXETONIO"
+  },
+  {
+    "codigo": "00031",
+    "principio_activo": "HIDROXITETRACAINA"
+  },
+  {
+    "codigo": "00034",
+    "principio_activo": "METARAMINOL"
+  },
+  {
+    "codigo": "00035",
+    "principio_activo": "METALENESTRILO"
+  },
+  {
+    "codigo": "00037",
+    "principio_activo": "TIACETARSAMIDA DE SODIO"
+  },
+  {
+    "codigo": "00038",
+    "principio_activo": "HIDROCORTISONA"
+  },
+  {
+    "codigo": "00039",
+    "principio_activo": "ERITROMICINA"
+  },
+  {
+    "codigo": "00045",
+    "principio_activo": "PIROXILINA"
+  },
+  {
+    "codigo": "00058",
+    "principio_activo": "BENCILPENICILINA"
+  },
+  {
+    "codigo": "00063",
+    "principio_activo": "AMINOQUINURIDA"
+  },
+  {
+    "codigo": "00066",
+    "principio_activo": "ACIDO GLUTAMICO"
+  },
+  {
+    "codigo": "00068",
+    "principio_activo": "ACIDO FOLICO"
+  },
+  {
+    "codigo": "00077",
+    "principio_activo": "INYECTABLE DE INSULINA CINC GLOBINA"
+  },
+  {
+    "codigo": "00083",
+    "principio_activo": "DITRANOL"
+  },
+  {
+    "codigo": "00089",
+    "principio_activo": "SULFATO DE MENADIOL Y SODIO"
+  },
+  {
+    "codigo": "00091",
+    "principio_activo": "LEVORFANOL"
+  },
+  {
+    "codigo": "00092",
+    "principio_activo": "FENACEMIDA"
+  },
+  {
+    "codigo": "00097",
+    "principio_activo": "ISETIONATO DE ESTILBAMIDINA"
+  },
+  {
+    "codigo": "00099",
+    "principio_activo": "SULFISOMIDINA"
+  },
+  {
+    "codigo": "00103",
+    "principio_activo": "OXITETRACICLINA"
+  },
+  {
+    "codigo": "00104",
+    "principio_activo": "CLORFENAMINA"
+  },
+  {
+    "codigo": "00105",
+    "principio_activo": "FENIRAMINA"
+  },
+  {
+    "codigo": "00106",
+    "principio_activo": "MEPIRAMINA"
+  },
+  {
+    "codigo": "00108",
+    "principio_activo": "CINCOCAINA"
+  },
+  {
+    "codigo": "00112",
+    "principio_activo": "CLORURO DE ACRIFLAVINIO"
+  },
+  {
+    "codigo": "00113",
+    "principio_activo": "CLORURO DE METILROSANILINA"
+  },
+  {
+    "codigo": "00114",
+    "principio_activo": "CLORAZODINA"
+  },
+  {
+    "codigo": "00118",
+    "principio_activo": "CLORURO DE METILBENCETONIO"
+  },
+  {
+    "codigo": "00119",
+    "principio_activo": "METENAMINA"
+  },
+  {
+    "codigo": "00121",
+    "principio_activo": "NITROSULFATIAZOL"
+  },
+  {
+    "codigo": "00122",
+    "principio_activo": "SULFACETAMIDA"
+  },
+  {
+    "codigo": "00123",
+    "principio_activo": "ESTIBAMINA GLUCOSIDO"
+  },
+  {
+    "codigo": "00128",
+    "principio_activo": "MORRUATO DE SODIO"
+  },
+  {
+    "codigo": "00130",
+    "principio_activo": "TETRADECILSULFATO DE SODIO"
+  },
+  {
+    "codigo": "00131",
+    "principio_activo": "METILBROMURO DE HOMATROPINA"
+  },
+  {
+    "codigo": "00134",
+    "principio_activo": "BROMURO DE BENZOPIRINIO"
+  },
+  {
+    "codigo": "00135",
+    "principio_activo": "CICLOPENTAMINA"
+  },
+  {
+    "codigo": "00136",
+    "principio_activo": "HIDROXIANFETAMINA"
+  },
+  {
+    "codigo": "00137",
+    "principio_activo": "METOXIFENAMINA"
+  },
+  {
+    "codigo": "00139",
+    "principio_activo": "FENPROMETAMINA"
+  },
+  {
+    "codigo": "00140",
+    "principio_activo": "TUAMINOHEPTANO"
+  },
+  {
+    "codigo": "00143",
+    "principio_activo": "HEXANITRATO DE MANITOL"
+  },
+  {
+    "codigo": "00145",
+    "principio_activo": "PROBARBITAL DE SODIO"
+  },
+  {
+    "codigo": "00146",
+    "principio_activo": "SECOBARBITAL"
+  },
+  {
+    "codigo": "00152",
+    "principio_activo": "ACETRIZOATO DE SODIO"
+  },
+  {
+    "codigo": "00155",
+    "principio_activo": "MERCUMATILINA DE SODIO"
+  },
+  {
+    "codigo": "00157",
+    "principio_activo": "ACIDO DEHIDROCOLICO"
+  },
+  {
+    "codigo": "00158",
+    "principio_activo": "DEHIDROCOLATO DE SODIO"
+  },
+  {
+    "codigo": "00159",
+    "principio_activo": "METILCELULOSA"
+  },
+  {
+    "codigo": "00162",
+    "principio_activo": "BENCESTROL"
+  },
+  {
+    "codigo": "00164",
+    "principio_activo": "METESTROL"
+  },
+  {
+    "codigo": "00165",
+    "principio_activo": "INSULINA ISOFANA"
+  },
+  {
+    "codigo": "00168",
+    "principio_activo": "CICLAMATO DE SODIO"
+  },
+  {
+    "codigo": "00174",
+    "principio_activo": "ASCORBATO DE SODIO"
+  },
+  {
+    "codigo": "00179",
+    "principio_activo": "CLOROPIRAMINA"
+  },
+  {
+    "codigo": "00180",
+    "principio_activo": "IBROTAMIDA"
+  },
+  {
+    "codigo": "00181",
+    "principio_activo": "DIBEMETINA"
+  },
+  {
+    "codigo": "00183",
+    "principio_activo": "CLORPROMAZINA"
+  },
+  {
+    "codigo": "00185",
+    "principio_activo": "INYECTABLE DE INSULINA CINC PROTAMINA"
+  },
+  {
+    "codigo": "00186",
+    "principio_activo": "AUROTIOGLICANIDA"
+  },
+  {
+    "codigo": "00187",
+    "principio_activo": "CLORURO DE EDROFONIO"
+  },
+  {
+    "codigo": "00194",
+    "principio_activo": "FUROSTILBESTROL"
+  },
+  {
+    "codigo": "00196",
+    "principio_activo": "DIBUNATO DE SODIO"
+  },
+  {
+    "codigo": "00198",
+    "principio_activo": "SALACETAMIDA"
+  },
+  {
+    "codigo": "00202",
+    "principio_activo": "CARBOMICINA"
+  },
+  {
+    "codigo": "00203",
+    "principio_activo": "BENZATINA BENCILPENICILINA"
+  },
+  {
+    "codigo": "00206",
+    "principio_activo": "CLORURO DE OXIDIPENTONIO"
+  },
+  {
+    "codigo": "00215",
+    "principio_activo": "CLORQUINALDOL"
+  },
+  {
+    "codigo": "00219",
+    "principio_activo": "HIDROXIPETIDINA"
+  },
+  {
+    "codigo": "00221",
+    "principio_activo": "PENICILINA-BENETAMINA"
+  },
+  {
+    "codigo": "00222",
+    "principio_activo": "IODOTIOURACILO"
+  },
+  {
+    "codigo": "00223",
+    "principio_activo": "METILPENTINOL"
+  },
+  {
+    "codigo": "00224",
+    "principio_activo": "PROCICLIDINA"
+  },
+  {
+    "codigo": "00226",
+    "principio_activo": "BROMURO DE PROPANTELINA"
+  },
+  {
+    "codigo": "00231",
+    "principio_activo": "CLORURO DE TOLONIO"
+  },
+  {
+    "codigo": "00232",
+    "principio_activo": "NEOMICINA"
+  },
+  {
+    "codigo": "00235",
+    "principio_activo": "PRAMOCAINA"
+  },
+  {
+    "codigo": "00236",
+    "principio_activo": "CLORTETRACICLINA"
+  },
+  {
+    "codigo": "00238",
+    "principio_activo": "ANDROSTANOLONA"
+  },
+  {
+    "codigo": "00239",
+    "principio_activo": "SOMATROPINA"
+  },
+  {
+    "codigo": "00242",
+    "principio_activo": "SUSPENSION DE INSULINA CINC (COMPUESTA)"
+  },
+  {
+    "codigo": "00253",
+    "principio_activo": "FRAMICETINA"
+  },
+  {
+    "codigo": "00273",
+    "principio_activo": "FURAZOLIDONA"
+  },
+  {
+    "codigo": "00274",
+    "principio_activo": "HEXILCAINA"
+  },
+  {
+    "codigo": "00275",
+    "principio_activo": "OXIBUPROCAINA"
+  },
+  {
+    "codigo": "00278",
+    "principio_activo": "BROMURO DE PIRIDOSTIGMINA"
+  },
+  {
+    "codigo": "00279",
+    "principio_activo": "IODURO (131I) DE SODIO"
+  },
+  {
+    "codigo": "00282",
+    "principio_activo": "RESERPINA"
+  },
+  {
+    "codigo": "00286",
+    "principio_activo": "ESTREPTONIAZIDA"
+  },
+  {
+    "codigo": "00287",
+    "principio_activo": "METIPRILON"
+  },
+  {
+    "codigo": "00290",
+    "principio_activo": "METILSULFATO DE LAUDEXIO"
+  },
+  {
+    "codigo": "00292",
+    "principio_activo": "BENZATROPINA"
+  },
+  {
+    "codigo": "00296",
+    "principio_activo": "CANSILATO DE TRIMETAFAN"
+  },
+  {
+    "codigo": "00298",
+    "principio_activo": "TETRACICLINA"
+  },
+  {
+    "codigo": "00301",
+    "principio_activo": "SULFAPROXILINA"
+  },
+  {
+    "codigo": "00305",
+    "principio_activo": "CALCIOEDETATO DE SODIO"
+  },
+  {
+    "codigo": "00308",
+    "principio_activo": "CROTETAMIDA"
+  },
+  {
+    "codigo": "00314",
+    "principio_activo": "SULFADICRAMIDA"
+  },
+  {
+    "codigo": "00315",
+    "principio_activo": "DIMETILTIAMBUTENO"
+  },
+  {
+    "codigo": "00316",
+    "principio_activo": "ETILMETILTIAMBUTENO"
+  },
+  {
+    "codigo": "00317",
+    "principio_activo": "DIETILTIAMBUTENO"
+  },
+  {
+    "codigo": "00319",
+    "principio_activo": "PROPOXICAINA"
+  },
+  {
+    "codigo": "00323",
+    "principio_activo": "CARBIMAZOL"
+  },
+  {
+    "codigo": "00325",
+    "principio_activo": "BISCUMACETATO DE ETILO"
+  },
+  {
+    "codigo": "00332",
+    "principio_activo": "DICLOROXILENOL"
+  },
+  {
+    "codigo": "00333",
+    "principio_activo": "AMINOPTERINA DE SODIO"
+  },
+  {
+    "codigo": "00334",
+    "principio_activo": "CARCENIDA"
+  },
+  {
+    "codigo": "00335",
+    "principio_activo": "FOSFATO DE ADENOSINA"
+  },
+  {
+    "codigo": "00336",
+    "principio_activo": "BROMAZINA"
+  },
+  {
+    "codigo": "00337",
+    "principio_activo": "LUCANTONA"
+  },
+  {
+    "codigo": "00338",
+    "principio_activo": "SUSPENSION DE INSULINA CINC (AMORFA)"
+  },
+  {
+    "codigo": "00339",
+    "principio_activo": "SUSPENSION DE INSULINA CINC (CRISTAL.)"
+  },
+  {
+    "codigo": "00340",
+    "principio_activo": "CETOMACROGOL 1000"
+  },
+  {
+    "codigo": "00341",
+    "principio_activo": "WARFARINA"
+  },
+  {
+    "codigo": "00342",
+    "principio_activo": "METILSULFATO DE DIFEMANILO"
+  },
+  {
+    "codigo": "00343",
+    "principio_activo": "ACIDO IOFENOICO"
+  },
+  {
+    "codigo": "00349",
+    "principio_activo": "METILDESORFINA"
+  },
+  {
+    "codigo": "00351",
+    "principio_activo": "ALFACETILMETADOL"
+  },
+  {
+    "codigo": "00352",
+    "principio_activo": "ALFAMETADOL"
+  },
+  {
+    "codigo": "00353",
+    "principio_activo": "BETACETILMETADOL"
+  },
+  {
+    "codigo": "00357",
+    "principio_activo": "FENAZOPIRIDINA"
+  },
+  {
+    "codigo": "00358",
+    "principio_activo": "AMIDOTRIZOATO DE SODIO"
+  },
+  {
+    "codigo": "00360",
+    "principio_activo": "CLORBETAMIDA"
+  },
+  {
+    "codigo": "00363",
+    "principio_activo": "MESULFAMIDA"
+  },
+  {
+    "codigo": "00364",
+    "principio_activo": "TETRABARBITAL"
+  },
+  {
+    "codigo": "00365",
+    "principio_activo": "TIOTETRABARBITAL"
+  },
+  {
+    "codigo": "00367",
+    "principio_activo": "QUINISOCAINA"
+  },
+  {
+    "codigo": "00370",
+    "principio_activo": "MEPRILCAINA"
+  },
+  {
+    "codigo": "00372",
+    "principio_activo": "ACIDO ASCORBICO"
+  },
+  {
+    "codigo": "00373",
+    "principio_activo": "ACIDO NICOTINICO"
+  },
+  {
+    "codigo": "00379",
+    "principio_activo": "BARBITAL"
+  },
+  {
+    "codigo": "00380",
+    "principio_activo": "BARBITAL DE SODIO"
+  },
+  {
+    "codigo": "00381",
+    "principio_activo": "BUTACAINA"
+  },
+  {
+    "codigo": "00388",
+    "principio_activo": "DIETILESTILBESTROL"
+  },
+  {
+    "codigo": "00389",
+    "principio_activo": "DIGOXINA"
+  },
+  {
+    "codigo": "00392",
+    "principio_activo": "HEPARINA DE SODIO"
+  },
+  {
+    "codigo": "00399",
+    "principio_activo": "METILTESTOSTERONA"
+  },
+  {
+    "codigo": "00403",
+    "principio_activo": "NIQUETAMIDA"
+  },
+  {
+    "codigo": "00404",
+    "principio_activo": "NICOTINAMIDA"
+  },
+  {
+    "codigo": "00405",
+    "principio_activo": "BENZOATO DE ESTRADIOL"
+  },
+  {
+    "codigo": "00406",
+    "principio_activo": "ESTRADIOL"
+  },
+  {
+    "codigo": "00407",
+    "principio_activo": "ESTRONA"
+  },
+  {
+    "codigo": "00410",
+    "principio_activo": "PENTETRAZOL"
+  },
+  {
+    "codigo": "00411",
+    "principio_activo": "PETIDINA"
+  },
+  {
+    "codigo": "00412",
+    "principio_activo": "FENACETINA"
+  },
+  {
+    "codigo": "00414",
+    "principio_activo": "FENOBARBITAL"
+  },
+  {
+    "codigo": "00417",
+    "principio_activo": "PROGESTERONA"
+  },
+  {
+    "codigo": "00420",
+    "principio_activo": "SUCCINILSULFATIAZOL"
+  },
+  {
+    "codigo": "00421",
+    "principio_activo": "SULFADIAZINA"
+  },
+  {
+    "codigo": "00422",
+    "principio_activo": "SULFADIAZINA DE SODIO"
+  },
+  {
+    "codigo": "00423",
+    "principio_activo": "SULFAGUANIDINA"
+  },
+  {
+    "codigo": "00424",
+    "principio_activo": "SULFAMERAZINA"
+  },
+  {
+    "codigo": "00426",
+    "principio_activo": "SULFANILAMIDA"
+  },
+  {
+    "codigo": "00428",
+    "principio_activo": "SULFATIAZOL"
+  },
+  {
+    "codigo": "00431",
+    "principio_activo": "TETRACAINA"
+  },
+  {
+    "codigo": "00434",
+    "principio_activo": "TOSILCLORAMIDA DE SODIO"
+  },
+  {
+    "codigo": "00435",
+    "principio_activo": "TRIPARSAMIDA"
+  },
+  {
+    "codigo": "00436",
+    "principio_activo": "METONITRATO DE ATROPINA"
+  },
+  {
+    "codigo": "00438",
+    "principio_activo": "CLORURO DE ACETILCOLINA"
+  },
+  {
+    "codigo": "00439",
+    "principio_activo": "SACARATO DE CALCIO"
+  },
+  {
+    "codigo": "00440",
+    "principio_activo": "CLOROBUTANOL"
+  },
+  {
+    "codigo": "00442",
+    "principio_activo": "CLORURO DE COLINA"
+  },
+  {
+    "codigo": "00445",
+    "principio_activo": "BORATO DE FENILMERCURIO"
+  },
+  {
+    "codigo": "00450",
+    "principio_activo": "DIBROMPROPAMIDINA"
+  },
+  {
+    "codigo": "00456",
+    "principio_activo": "HIDROXIESTILBAMIDINA"
+  },
+  {
+    "codigo": "00458",
+    "principio_activo": "CLORURO DE TRICICLAMOL"
+  },
+  {
+    "codigo": "00460",
+    "principio_activo": "FLUDROCORTISONA"
+  },
+  {
+    "codigo": "00463",
+    "principio_activo": "BROMURO DE CLIDINIO"
+  },
+  {
+    "codigo": "00464",
+    "principio_activo": "PROPERIDINA"
+  },
+  {
+    "codigo": "00466",
+    "principio_activo": "METILDIHIDROMORFINA"
+  },
+  {
+    "codigo": "00467",
+    "principio_activo": "NORMETADONA"
+  },
+  {
+    "codigo": "00470",
+    "principio_activo": "BETAMETADOL"
+  },
+  {
+    "codigo": "00471",
+    "principio_activo": "CORTICOTROPINA HIDROXIDO DE ZINC"
+  },
+  {
+    "codigo": "00473",
+    "principio_activo": "FENOBUTIODIL"
+  },
+  {
+    "codigo": "00478",
+    "principio_activo": "ESPIRAMICINA"
+  },
+  {
+    "codigo": "00481",
+    "principio_activo": "ACETAZOLAMIDA"
+  },
+  {
+    "codigo": "00482",
+    "principio_activo": "PROPAZOLAMIDA"
+  },
+  {
+    "codigo": "00485",
+    "principio_activo": "METILFENIDATO"
+  },
+  {
+    "codigo": "00487",
+    "principio_activo": "CLOROPROCAINA"
+  },
+  {
+    "codigo": "00490",
+    "principio_activo": "POLIMIXINA B"
+  },
+  {
+    "codigo": "00500",
+    "principio_activo": "CLORHEXIDINA"
+  },
+  {
+    "codigo": "00502",
+    "principio_activo": "TRIPROLIDINA"
+  },
+  {
+    "codigo": "00510",
+    "principio_activo": "AMIFENAZOL"
+  },
+  {
+    "codigo": "00511",
+    "principio_activo": "BEMEGRIDA"
+  },
+  {
+    "codigo": "00516",
+    "principio_activo": "PROMETAZINA"
+  },
+  {
+    "codigo": "00518",
+    "principio_activo": "FENOXIMETILPENICILINA"
+  },
+  {
+    "codigo": "00521",
+    "principio_activo": "AMBUCAINA"
+  },
+  {
+    "codigo": "00522",
+    "principio_activo": "HEXETIDINA"
+  },
+  {
+    "codigo": "00524",
+    "principio_activo": "ZOXAZOLAMINA"
+  },
+  {
+    "codigo": "00527",
+    "principio_activo": "FOSFATO (32P) DE SODIO"
+  },
+  {
+    "codigo": "00528",
+    "principio_activo": "ANILERIDINA"
+  },
+  {
+    "codigo": "00534",
+    "principio_activo": "ACIDO EDETICO"
+  },
+  {
+    "codigo": "00537",
+    "principio_activo": "METOCIDINA"
+  },
+  {
+    "codigo": "00539",
+    "principio_activo": "NISTATINA"
+  },
+  {
+    "codigo": "00540",
+    "principio_activo": "PROXIMETACAINA"
+  },
+  {
+    "codigo": "00549",
+    "principio_activo": "ETINAMATO"
+  },
+  {
+    "codigo": "00552",
+    "principio_activo": "CLORURO DE AMBENONIO"
+  },
+  {
+    "codigo": "00554",
+    "principio_activo": "RISTOCETINA"
+  },
+  {
+    "codigo": "00566",
+    "principio_activo": "PROPILHEXEDRINA"
+  },
+  {
+    "codigo": "00569",
+    "principio_activo": "CLORURO DE LAURALCONIO"
+  },
+  {
+    "codigo": "00580",
+    "principio_activo": "EDETATO DE PIPERAZINA Y CALCIO"
+  },
+  {
+    "codigo": "00584",
+    "principio_activo": "BROMURO DE PRODECONIO"
+  },
+  {
+    "codigo": "00586",
+    "principio_activo": "CLORMETINA"
+  },
+  {
+    "codigo": "00587",
+    "principio_activo": "MERCAPTOPURINA"
+  },
+  {
+    "codigo": "00588",
+    "principio_activo": "MONOBENZONA"
+  },
+  {
+    "codigo": "00601",
+    "principio_activo": "CLORURO DE PIRVINIO"
+  },
+  {
+    "codigo": "00608",
+    "principio_activo": "FENOXIBENZAMINA"
+  },
+  {
+    "codigo": "00609",
+    "principio_activo": "CLORURO DE CLORISONDAMINA"
+  },
+  {
+    "codigo": "00610",
+    "principio_activo": "DESOMORFINA"
+  },
+  {
+    "codigo": "00612",
+    "principio_activo": "FENOMORFANO"
+  },
+  {
+    "codigo": "00613",
+    "principio_activo": "DIMEFEPTANOL"
+  },
+  {
+    "codigo": "00614",
+    "principio_activo": "FORMINITRAZOL"
+  },
+  {
+    "codigo": "00621",
+    "principio_activo": "BROPARESTROL"
+  },
+  {
+    "codigo": "00622",
+    "principio_activo": "ESTREPTODORNASA"
+  },
+  {
+    "codigo": "00623",
+    "principio_activo": "ESTREPTOQUINASA"
+  },
+  {
+    "codigo": "00626",
+    "principio_activo": "PARACETAMOL"
+  },
+  {
+    "codigo": "00632",
+    "principio_activo": "NOSCAPINA"
+  },
+  {
+    "codigo": "00633",
+    "principio_activo": "CAPROATO DE HIDROXIPROGESTERONA"
+  },
+  {
+    "codigo": "00639",
+    "principio_activo": "DICLOFENAMIDA"
+  },
+  {
+    "codigo": "00640",
+    "principio_activo": "DICLONINA"
+  },
+  {
+    "codigo": "00643",
+    "principio_activo": "FENAMAZOLINA"
+  },
+  {
+    "codigo": "00644",
+    "principio_activo": "FENILTOLOXAMINA"
+  },
+  {
+    "codigo": "00647",
+    "principio_activo": "PERCLORATO DE NITRICOLINA"
+  },
+  {
+    "codigo": "00648",
+    "principio_activo": "FENETURIDA"
+  },
+  {
+    "codigo": "00651",
+    "principio_activo": "BENZONATATO"
+  },
+  {
+    "codigo": "00652",
+    "principio_activo": "BROMURO DE PIPENZOLATO"
+  },
+  {
+    "codigo": "00654",
+    "principio_activo": "ACETILMETADOL"
+  },
+  {
+    "codigo": "00665",
+    "principio_activo": "OLEANDOMICINA"
+  },
+  {
+    "codigo": "00672",
+    "principio_activo": "METILSULFATO DE HEXOCICLO"
+  },
+  {
+    "codigo": "00674",
+    "principio_activo": "DICLOROFENO"
+  },
+  {
+    "codigo": "00679",
+    "principio_activo": "TIROTROPINA"
+  },
+  {
+    "codigo": "00680",
+    "principio_activo": "VANCOMICINA"
+  },
+  {
+    "codigo": "00684",
+    "principio_activo": "ESTREPTOVARICINA"
+  },
+  {
+    "codigo": "00695",
+    "principio_activo": "DIFENILPIRALINA"
+  },
+  {
+    "codigo": "00698",
+    "principio_activo": "CLORURO DE PENTACINIO"
+  },
+  {
+    "codigo": "00703",
+    "principio_activo": "PENTOBARBITAL"
+  },
+  {
+    "codigo": "00705",
+    "principio_activo": "LEVOMEPROMAZINA"
+  },
+  {
+    "codigo": "00707",
+    "principio_activo": "GLIPROTIAZOL"
+  },
+  {
+    "codigo": "00708",
+    "principio_activo": "GLIBUTIAZOL"
+  },
+  {
+    "codigo": "00716",
+    "principio_activo": "HIDROXIPROGESTERONA"
+  },
+  {
+    "codigo": "00719",
+    "principio_activo": "BROMURO DE HEXADIMETRINA"
+  },
+  {
+    "codigo": "00727",
+    "principio_activo": "POLIBENZARSOL"
+  },
+  {
+    "codigo": "00728",
+    "principio_activo": "DIHIDROCODEINA"
+  },
+  {
+    "codigo": "00731",
+    "principio_activo": "LEVOPROPOXIFENO"
+  },
+  {
+    "codigo": "00735",
+    "principio_activo": "PROPIOMAZINA"
+  },
+  {
+    "codigo": "00736",
+    "principio_activo": "FENIRACILINA"
+  },
+  {
+    "codigo": "00738",
+    "principio_activo": "DIATIMOSULFONA"
+  },
+  {
+    "codigo": "00741",
+    "principio_activo": "TROLNITRATO"
+  },
+  {
+    "codigo": "00743",
+    "principio_activo": "DILOXANIDA"
+  },
+  {
+    "codigo": "00756",
+    "principio_activo": "ACIDO GENTISICO"
+  },
+  {
+    "codigo": "00757",
+    "principio_activo": "TEOFILINATO DE COLINA"
+  },
+  {
+    "codigo": "00759",
+    "principio_activo": "MANOMUSTINA"
+  },
+  {
+    "codigo": "00764",
+    "principio_activo": "BROMURO DE DISTIGMINA"
+  },
+  {
+    "codigo": "00766",
+    "principio_activo": "VINBARBITAL"
+  },
+  {
+    "codigo": "00767",
+    "principio_activo": "ACIDO TRETOCANICO"
+  },
+  {
+    "codigo": "00769",
+    "principio_activo": "BROMURO DE DEMECARIO"
+  },
+  {
+    "codigo": "00772",
+    "principio_activo": "BENZMALECENO"
+  },
+  {
+    "codigo": "00774",
+    "principio_activo": "OXIFENISATINA"
+  },
+  {
+    "codigo": "00776",
+    "principio_activo": "METOCARBAMOL"
+  },
+  {
+    "codigo": "00778",
+    "principio_activo": "DIMETAZAN"
+  },
+  {
+    "codigo": "00780",
+    "principio_activo": "SULFAMETOXIPIRIDAZINA"
+  },
+  {
+    "codigo": "00781",
+    "principio_activo": "DICLORMEZANONA"
+  },
+  {
+    "codigo": "00789",
+    "principio_activo": "NICOMORFINA"
+  },
+  {
+    "codigo": "00791",
+    "principio_activo": "CICLOBENZAPRINA"
+  },
+  {
+    "codigo": "00792",
+    "principio_activo": "ACETILDIGITOXINA"
+  },
+  {
+    "codigo": "00793",
+    "principio_activo": "IMIPRAMINA"
+  },
+  {
+    "codigo": "00794",
+    "principio_activo": "AMSONATO DE CLORFENOCTIO"
+  },
+  {
+    "codigo": "00797",
+    "principio_activo": "CLORURO DE FENACTROPINIO"
+  },
+  {
+    "codigo": "00801",
+    "principio_activo": "TROPIGLINA"
+  },
+  {
+    "codigo": "00805",
+    "principio_activo": "TROLEANDOMICINA"
+  },
+  {
+    "codigo": "00806",
+    "principio_activo": "CLORBENZOXAMINA"
+  },
+  {
+    "codigo": "00808",
+    "principio_activo": "METOSULFATO DE TRIMETIDINIO"
+  },
+  {
+    "codigo": "00809",
+    "principio_activo": "XILOMETAZOLINA"
+  },
+  {
+    "codigo": "00814",
+    "principio_activo": "AMINOXITRIFENO"
+  },
+  {
+    "codigo": "00818",
+    "principio_activo": "TIORIDAZINA"
+  },
+  {
+    "codigo": "00827",
+    "principio_activo": "CLEMIZOL PENICILINA"
+  },
+  {
+    "codigo": "00832",
+    "principio_activo": "NORCODEINA"
+  },
+  {
+    "codigo": "00833",
+    "principio_activo": "NORMORFINA"
+  },
+  {
+    "codigo": "00836",
+    "principio_activo": "TRIACETINA"
+  },
+  {
+    "codigo": "00840",
+    "principio_activo": "SULFADIMETOXINA"
+  },
+  {
+    "codigo": "00845",
+    "principio_activo": "METILBROMURO DE TIHEXINOL"
+  },
+  {
+    "codigo": "00849",
+    "principio_activo": "SIROSINGOPINA"
+  },
+  {
+    "codigo": "00850",
+    "principio_activo": "DIFENOXILATO"
+  },
+  {
+    "codigo": "00853",
+    "principio_activo": "MEDROXIPROGESTERONA"
+  },
+  {
+    "codigo": "00857",
+    "principio_activo": "CLORURO DE HALOPENIO"
+  },
+  {
+    "codigo": "00859",
+    "principio_activo": "PRAMPINA"
+  },
+  {
+    "codigo": "00861",
+    "principio_activo": "SULFATOLAMIDA"
+  },
+  {
+    "codigo": "00862",
+    "principio_activo": "MESTANOLONA"
+  },
+  {
+    "codigo": "00870",
+    "principio_activo": "KANAMICINA"
+  },
+  {
+    "codigo": "00873",
+    "principio_activo": "NORLEVORFANOL"
+  },
+  {
+    "codigo": "00876",
+    "principio_activo": "HIDROXINAFTOATO DE BEFENIO"
+  },
+  {
+    "codigo": "00882",
+    "principio_activo": "METAZOLAMIDA"
+  },
+  {
+    "codigo": "00883",
+    "principio_activo": "FITONADIOL DE SODIO DIFOSFATO"
+  },
+  {
+    "codigo": "00885",
+    "principio_activo": "CLORFENOXAMINA"
+  },
+  {
+    "codigo": "00889",
+    "principio_activo": "BROMURO DE MEPENZOLATO"
+  },
+  {
+    "codigo": "00890",
+    "principio_activo": "FERROCOLINATO"
+  },
+  {
+    "codigo": "00893",
+    "principio_activo": "BENZAMIDOSALICILATO DE CALCIO"
+  },
+  {
+    "codigo": "00904",
+    "principio_activo": "ACIDO TIROPROPICO"
+  },
+  {
+    "codigo": "00905",
+    "principio_activo": "PENICILINASA"
+  },
+  {
+    "codigo": "00908",
+    "principio_activo": "BROMURO DE HEXACARBACOLINA"
+  },
+  {
+    "codigo": "00910",
+    "principio_activo": "SULFACLORPIRIDAZINA"
+  },
+  {
+    "codigo": "00913",
+    "principio_activo": "METILBROMURO DE OCTATROPINA"
+  },
+  {
+    "codigo": "00917",
+    "principio_activo": "DEMECLOCICLINA"
+  },
+  {
+    "codigo": "00918",
+    "principio_activo": "HALOPERIDOL"
+  },
+  {
+    "codigo": "00923",
+    "principio_activo": "ALCOHOL BENCILICO"
+  },
+  {
+    "codigo": "00931",
+    "principio_activo": "FENFORMINA"
+  },
+  {
+    "codigo": "00938",
+    "principio_activo": "DICLORISONA"
+  },
+  {
+    "codigo": "00939",
+    "principio_activo": "PAROMOMICINA"
+  },
+  {
+    "codigo": "00941",
+    "principio_activo": "PENTAPIPERIDA"
+  },
+  {
+    "codigo": "00943",
+    "principio_activo": "QUIMOTRIPSINA"
+  },
+  {
+    "codigo": "00944",
+    "principio_activo": "BENZTIAZIDA"
+  },
+  {
+    "codigo": "00945",
+    "principio_activo": "HIDRARGAFENO"
+  },
+  {
+    "codigo": "00951",
+    "principio_activo": "BUTADIAZAMIDA"
+  },
+  {
+    "codigo": "00953",
+    "principio_activo": "ALILESTRENOL"
+  },
+  {
+    "codigo": "00957",
+    "principio_activo": "TRIMETOBENZAMIDA"
+  },
+  {
+    "codigo": "00958",
+    "principio_activo": "ESTANOZOLOL"
+  },
+  {
+    "codigo": "00965",
+    "principio_activo": "METFORMINA"
+  },
+  {
+    "codigo": "00967",
+    "principio_activo": "DOCETRIZOATO DE PROPILO"
+  },
+  {
+    "codigo": "00973",
+    "principio_activo": "MEFENOXALONA"
+  },
+  {
+    "codigo": "00976",
+    "principio_activo": "AMITRIPTILINA"
+  },
+  {
+    "codigo": "00978",
+    "principio_activo": "BENZFETAMINA"
+  },
+  {
+    "codigo": "00985",
+    "principio_activo": "DEXTRIFERRON"
+  },
+  {
+    "codigo": "00990",
+    "principio_activo": "TRICLORMETINA"
+  },
+  {
+    "codigo": "00996",
+    "principio_activo": "DINITRATO DE ISOSORBIDA"
+  },
+  {
+    "codigo": "01010",
+    "principio_activo": "TRIPARANOL"
+  },
+  {
+    "codigo": "01011",
+    "principio_activo": "FENETICILINA"
+  },
+  {
+    "codigo": "01013",
+    "principio_activo": "NEALBARBITAL"
+  },
+  {
+    "codigo": "01018",
+    "principio_activo": "ACIDO XENIHEXENICO"
+  },
+  {
+    "codigo": "01019",
+    "principio_activo": "ACIDO XENAZOICO"
+  },
+  {
+    "codigo": "01020",
+    "principio_activo": "SULFAMONOMETOXINA"
+  },
+  {
+    "codigo": "01029",
+    "principio_activo": "BROMURO DE TROPENZOLINA"
+  },
+  {
+    "codigo": "01032",
+    "principio_activo": "METRONIDAZOL"
+  },
+  {
+    "codigo": "01040",
+    "principio_activo": "PIROXAMINA"
+  },
+  {
+    "codigo": "01041",
+    "principio_activo": "ROLITETRACICLINA"
+  },
+  {
+    "codigo": "01049",
+    "principio_activo": "CLORDIAZEPOXIDO"
+  },
+  {
+    "codigo": "01059",
+    "principio_activo": "TROPICAMIDA"
+  },
+  {
+    "codigo": "01060",
+    "principio_activo": "HALOPROGESTERONA"
+  },
+  {
+    "codigo": "01066",
+    "principio_activo": "NITRATO DE AMINOETILO"
+  },
+  {
+    "codigo": "01069",
+    "principio_activo": "SECRETINA"
+  },
+  {
+    "codigo": "01100",
+    "principio_activo": "BUTINAMINA"
+  },
+  {
+    "codigo": "01103",
+    "principio_activo": "METICILINA"
+  },
+  {
+    "codigo": "01107",
+    "principio_activo": "ETILESTRENOL"
+  },
+  {
+    "codigo": "01111",
+    "principio_activo": "AMOBARBITAL"
+  },
+  {
+    "codigo": "01112",
+    "principio_activo": "DEXTROTIROXINA DE SODIO"
+  },
+  {
+    "codigo": "01121",
+    "principio_activo": "PENICILAMINA"
+  },
+  {
+    "codigo": "01123",
+    "principio_activo": "FLUDROXICORTIDA"
+  },
+  {
+    "codigo": "01135",
+    "principio_activo": "CLOFEDANOL"
+  },
+  {
+    "codigo": "01139",
+    "principio_activo": "MESTRANOL"
+  },
+  {
+    "codigo": "01145",
+    "principio_activo": "CAPREOMICINA"
+  },
+  {
+    "codigo": "01151",
+    "principio_activo": "FENADIAZOL"
+  },
+  {
+    "codigo": "01152",
+    "principio_activo": "SECBUTABARBITAL"
+  },
+  {
+    "codigo": "01155",
+    "principio_activo": "DACTINOMICINA"
+  },
+  {
+    "codigo": "01159",
+    "principio_activo": "DROSTANOLONA"
+  },
+  {
+    "codigo": "01189",
+    "principio_activo": "ACIDO AMINOCAPROICO"
+  },
+  {
+    "codigo": "01190",
+    "principio_activo": "ACIDO FOSCOLICO"
+  },
+  {
+    "codigo": "01204",
+    "principio_activo": "FENIRAMIDOL"
+  },
+  {
+    "codigo": "01205",
+    "principio_activo": "INDOPINA"
+  },
+  {
+    "codigo": "01228",
+    "principio_activo": "ISOPROPICILINA"
+  },
+  {
+    "codigo": "01229",
+    "principio_activo": "TIFENCILINA"
+  },
+  {
+    "codigo": "01236",
+    "principio_activo": "PROPATILNITRATO"
+  },
+  {
+    "codigo": "01237",
+    "principio_activo": "XANTOCILINA"
+  },
+  {
+    "codigo": "01247",
+    "principio_activo": "ETIBENZATROPINA"
+  },
+  {
+    "codigo": "01256",
+    "principio_activo": "MELARSONILO DE POTASIO"
+  },
+  {
+    "codigo": "01258",
+    "principio_activo": "PRISTINAMICINA"
+  },
+  {
+    "codigo": "01260",
+    "principio_activo": "PANTOTENATO DE CALCIO"
+  },
+  {
+    "codigo": "01261",
+    "principio_activo": "RUFOCROMOMICINA"
+  },
+  {
+    "codigo": "01267",
+    "principio_activo": "VISTATOLON"
+  },
+  {
+    "codigo": "01269",
+    "principio_activo": "VIRGINIAMICINA"
+  },
+  {
+    "codigo": "01270",
+    "principio_activo": "PIPACICLINA"
+  },
+  {
+    "codigo": "01271",
+    "principio_activo": "PENIMEPICICLINA"
+  },
+  {
+    "codigo": "01276",
+    "principio_activo": "ETRIPTAMINA"
+  },
+  {
+    "codigo": "01285",
+    "principio_activo": "BAMIPINA"
+  },
+  {
+    "codigo": "01294",
+    "principio_activo": "DIAZOXIDO"
+  },
+  {
+    "codigo": "01295",
+    "principio_activo": "DIAZEPAM"
+  },
+  {
+    "codigo": "01297",
+    "principio_activo": "OXIDO DE ATROPINA"
+  },
+  {
+    "codigo": "01305",
+    "principio_activo": "CLOXOTESTOSTERONA"
+  },
+  {
+    "codigo": "01322",
+    "principio_activo": "GLUCONATO DE COLINA"
+  },
+  {
+    "codigo": "01323",
+    "principio_activo": "LEVOPROPICILINA"
+  },
+  {
+    "codigo": "01326",
+    "principio_activo": "CLOMETOCILINA"
+  },
+  {
+    "codigo": "01328",
+    "principio_activo": "NORTRIPTILINA"
+  },
+  {
+    "codigo": "01331",
+    "principio_activo": "DEPTROPINA"
+  },
+  {
+    "codigo": "01335",
+    "principio_activo": "SULFAMETOXIDIAZINA"
+  },
+  {
+    "codigo": "01351",
+    "principio_activo": "URAMUSTINA"
+  },
+  {
+    "codigo": "01360",
+    "principio_activo": "LUCIMICINA"
+  },
+  {
+    "codigo": "01366",
+    "principio_activo": "CORTICOTROPINA"
+  },
+  {
+    "codigo": "01368",
+    "principio_activo": "CORTISONA"
+  },
+  {
+    "codigo": "01372",
+    "principio_activo": "OXACILINA"
+  },
+  {
+    "codigo": "01421",
+    "principio_activo": "FLUOROURACILO"
+  },
+  {
+    "codigo": "01448",
+    "principio_activo": "TETRANITRATO DE ERITRITILO"
+  },
+  {
+    "codigo": "01455",
+    "principio_activo": "TETRANITRATO DE PENTAERITRITILO"
+  },
+  {
+    "codigo": "01458",
+    "principio_activo": "CLONITRATO"
+  },
+  {
+    "codigo": "01487",
+    "principio_activo": "ETASULFATO DE SODIO"
+  },
+  {
+    "codigo": "01490",
+    "principio_activo": "ACETRIPTINA"
+  },
+  {
+    "codigo": "01496",
+    "principio_activo": "PANTOTENATO DE CLORANFENICOL COMPUESTO"
+  },
+  {
+    "codigo": "01498",
+    "principio_activo": "DICLOROFENARSINA"
+  },
+  {
+    "codigo": "01507",
+    "principio_activo": "OXAZEPAM"
+  },
+  {
+    "codigo": "01524",
+    "principio_activo": "INDOMETACINA"
+  },
+  {
+    "codigo": "01533",
+    "principio_activo": "CLOXACILINA"
+  },
+  {
+    "codigo": "01535",
+    "principio_activo": "ACETILCISTEINA"
+  },
+  {
+    "codigo": "01545",
+    "principio_activo": "DIPIRIDAMOL"
+  },
+  {
+    "codigo": "01547",
+    "principio_activo": "DIGITOXINA"
+  },
+  {
+    "codigo": "01548",
+    "principio_activo": "TRIPELENAMINA"
+  },
+  {
+    "codigo": "01557",
+    "principio_activo": "INSULINA DALANATADA"
+  },
+  {
+    "codigo": "01561",
+    "principio_activo": "CLORINDANOL"
+  },
+  {
+    "codigo": "01566",
+    "principio_activo": "MECLOCICLINA"
+  },
+  {
+    "codigo": "01635",
+    "principio_activo": "GLUCALDRATO DE POTASIO"
+  },
+  {
+    "codigo": "01641",
+    "principio_activo": "PRILOCAINA"
+  },
+  {
+    "codigo": "01644",
+    "principio_activo": "DEMECICLINA"
+  },
+  {
+    "codigo": "01646",
+    "principio_activo": "MINOCICLINA"
+  },
+  {
+    "codigo": "01650",
+    "principio_activo": "CAPURIDA"
+  },
+  {
+    "codigo": "01655",
+    "principio_activo": "ESPIROXATRINA"
+  },
+  {
+    "codigo": "01663",
+    "principio_activo": "PROTRIPTILINA"
+  },
+  {
+    "codigo": "01679",
+    "principio_activo": "LIMECICLINA"
+  },
+  {
+    "codigo": "01700",
+    "principio_activo": "HIDROCODONA"
+  },
+  {
+    "codigo": "01701",
+    "principio_activo": "OXICODONA"
+  },
+  {
+    "codigo": "01710",
+    "principio_activo": "BROMURO DE PARAPENZOLATO"
+  },
+  {
+    "codigo": "01725",
+    "principio_activo": "NIFURCICLINA"
+  },
+  {
+    "codigo": "01726",
+    "principio_activo": "AMICICLINA"
+  },
+  {
+    "codigo": "01727",
+    "principio_activo": "PRAZEPAM"
+  },
+  {
+    "codigo": "01728",
+    "principio_activo": "SULAZEPAM"
+  },
+  {
+    "codigo": "01731",
+    "principio_activo": "ALOPURINOL"
+  },
+  {
+    "codigo": "01740",
+    "principio_activo": "METOCLOPRAMIDA"
+  },
+  {
+    "codigo": "01748",
+    "principio_activo": "ESPIROXASONA"
+  },
+  {
+    "codigo": "01749",
+    "principio_activo": "PROPIOLACTONA"
+  },
+  {
+    "codigo": "01772",
+    "principio_activo": "TROCLOSENO DE POTASIO"
+  },
+  {
+    "codigo": "01776",
+    "principio_activo": "OCTAMOXINA"
+  },
+  {
+    "codigo": "01777",
+    "principio_activo": "BROMURO DE XENITROPIO"
+  },
+  {
+    "codigo": "01806",
+    "principio_activo": "PENGITOXINA"
+  },
+  {
+    "codigo": "01813",
+    "principio_activo": "MENGLITATO"
+  },
+  {
+    "codigo": "01818",
+    "principio_activo": "ATROMEPINA"
+  },
+  {
+    "codigo": "01839",
+    "principio_activo": "TESTOLACTONA"
+  },
+  {
+    "codigo": "01841",
+    "principio_activo": "SANCICLINA"
+  },
+  {
+    "codigo": "01858",
+    "principio_activo": "PENTETATO CALCIO Y TRISODIO"
+  },
+  {
+    "codigo": "01880",
+    "principio_activo": "METAFENILENO"
+  },
+  {
+    "codigo": "01885",
+    "principio_activo": "MERALURIDA"
+  },
+  {
+    "codigo": "01900",
+    "principio_activo": "TESTOSTERONA"
+  },
+  {
+    "codigo": "01909",
+    "principio_activo": "QUINGESTANOL"
+  },
+  {
+    "codigo": "01930",
+    "principio_activo": "KETOCAINA"
+  },
+  {
+    "codigo": "01933",
+    "principio_activo": "SULFOMIXINA"
+  },
+  {
+    "codigo": "01935",
+    "principio_activo": "INYECTABLE NEUTRO DE INSULINA"
+  },
+  {
+    "codigo": "01938",
+    "principio_activo": "SALICILATO DE COLINA"
+  },
+  {
+    "codigo": "01940",
+    "principio_activo": "PROPRANOLOL"
+  },
+  {
+    "codigo": "01954",
+    "principio_activo": "FERROTRENINA"
+  },
+  {
+    "codigo": "01970",
+    "principio_activo": "CETOLAURATO DE TESTOSTERONA"
+  },
+  {
+    "codigo": "01984",
+    "principio_activo": "DICLOXACILINA"
+  },
+  {
+    "codigo": "02009",
+    "principio_activo": "FLOPROPIONA"
+  },
+  {
+    "codigo": "02019",
+    "principio_activo": "MESORIDAZINA"
+  },
+  {
+    "codigo": "02023",
+    "principio_activo": "DIMETIL SULFOXIDO"
+  },
+  {
+    "codigo": "02061",
+    "principio_activo": "SULFADOXINA"
+  },
+  {
+    "codigo": "02072",
+    "principio_activo": "CIPRAZEPAM"
+  },
+  {
+    "codigo": "02083",
+    "principio_activo": "INYECTABLE DE INSULINA BIFASICA"
+  },
+  {
+    "codigo": "02108",
+    "principio_activo": "HIALURONIDASA"
+  },
+  {
+    "codigo": "02118",
+    "principio_activo": "IBUPROFENO"
+  },
+  {
+    "codigo": "02121",
+    "principio_activo": "NITRAZEPAM"
+  },
+  {
+    "codigo": "02123",
+    "principio_activo": "BUTRIPTILINA"
+  },
+  {
+    "codigo": "02125",
+    "principio_activo": "DOXICICLINA"
+  },
+  {
+    "codigo": "02159",
+    "principio_activo": "OXICLOZANIDA"
+  },
+  {
+    "codigo": "02179",
+    "principio_activo": "METILSULFATO DE TOLOCONIO"
+  },
+  {
+    "codigo": "02181",
+    "principio_activo": "NITRAZEPATO DE POTASIO"
+  },
+  {
+    "codigo": "02209",
+    "principio_activo": "SALAZOSULFATIAZOL"
+  },
+  {
+    "codigo": "02216",
+    "principio_activo": "PIRIDOXINA"
+  },
+  {
+    "codigo": "02223",
+    "principio_activo": "OXIRIDAZINA"
+  },
+  {
+    "codigo": "02224",
+    "principio_activo": "CLORAZEPATO DE DIPOTASIO"
+  },
+  {
+    "codigo": "02225",
+    "principio_activo": "GANFEXINA"
+  },
+  {
+    "codigo": "02234",
+    "principio_activo": "NIRIDAZOL"
+  },
+  {
+    "codigo": "02235",
+    "principio_activo": "AUROTIOSULFATO DE SODIO"
+  },
+  {
+    "codigo": "02257",
+    "principio_activo": "DAUNORUBICINA"
+  },
+  {
+    "codigo": "02258",
+    "principio_activo": "CICLOFENILO"
+  },
+  {
+    "codigo": "02262",
+    "principio_activo": "CLOPERIDONA"
+  },
+  {
+    "codigo": "02265",
+    "principio_activo": "PICOSULFATO DE SODIO"
+  },
+  {
+    "codigo": "02269",
+    "principio_activo": "CIMEMOXINA"
+  },
+  {
+    "codigo": "02299",
+    "principio_activo": "ACIDO CLAMIDOXICO"
+  },
+  {
+    "codigo": "02308",
+    "principio_activo": "FLUCLOXACILINA"
+  },
+  {
+    "codigo": "02324",
+    "principio_activo": "ACIDO ANFONELICO"
+  },
+  {
+    "codigo": "02352",
+    "principio_activo": "AMILORIDA"
+  },
+  {
+    "codigo": "02353",
+    "principio_activo": "ZOLAMINA"
+  },
+  {
+    "codigo": "02359",
+    "principio_activo": "SULPIRIDA"
+  },
+  {
+    "codigo": "02360",
+    "principio_activo": "LEVOMETIOMEPRAZINA"
+  },
+  {
+    "codigo": "02370",
+    "principio_activo": "OXIPURINOL"
+  },
+  {
+    "codigo": "02393",
+    "principio_activo": "MAFENIDA"
+  },
+  {
+    "codigo": "02423",
+    "principio_activo": "CLOPERASTINA"
+  },
+  {
+    "codigo": "02448",
+    "principio_activo": "CANRENOATO DE POTASIO"
+  },
+  {
+    "codigo": "02452",
+    "principio_activo": "VISNAFILINA"
+  },
+  {
+    "codigo": "02455",
+    "principio_activo": "DICLOMETIDA"
+  },
+  {
+    "codigo": "02460",
+    "principio_activo": "CREATINOLFOSFATO"
+  },
+  {
+    "codigo": "02461",
+    "principio_activo": "ALPRENOLOL"
+  },
+  {
+    "codigo": "02484",
+    "principio_activo": "CLIOXANIDA"
+  },
+  {
+    "codigo": "02496",
+    "principio_activo": "FRUCTOSA FERRICA"
+  },
+  {
+    "codigo": "02506",
+    "principio_activo": "OXPRENOLOL"
+  },
+  {
+    "codigo": "02517",
+    "principio_activo": "MEDAZEPAM"
+  },
+  {
+    "codigo": "02518",
+    "principio_activo": "ACIDO IOBUTOICO"
+  },
+  {
+    "codigo": "02519",
+    "principio_activo": "ACIDO METIAZINICO"
+  },
+  {
+    "codigo": "02551",
+    "principio_activo": "FLURAZEPAM"
+  },
+  {
+    "codigo": "02573",
+    "principio_activo": "NORTETRAZEPAM"
+  },
+  {
+    "codigo": "02578",
+    "principio_activo": "FLUOCINONIDA"
+  },
+  {
+    "codigo": "02617",
+    "principio_activo": "DOBESILATO DE CALCIO"
+  },
+  {
+    "codigo": "02621",
+    "principio_activo": "NARANOL"
+  },
+  {
+    "codigo": "02622",
+    "principio_activo": "FLUNIDAZOL"
+  },
+  {
+    "codigo": "02638",
+    "principio_activo": "DEXPROPRANOLOL"
+  },
+  {
+    "codigo": "02642",
+    "principio_activo": "TIFORMINA"
+  },
+  {
+    "codigo": "02653",
+    "principio_activo": "TINIDAZOL"
+  },
+  {
+    "codigo": "02655",
+    "principio_activo": "XIPRANOLOL"
+  },
+  {
+    "codigo": "02656",
+    "principio_activo": "OXITRIPTILINA"
+  },
+  {
+    "codigo": "02660",
+    "principio_activo": "IPRONIDAZOL"
+  },
+  {
+    "codigo": "02672",
+    "principio_activo": "PENIMOCICLINA"
+  },
+  {
+    "codigo": "02673",
+    "principio_activo": "MENITRAZEPAM"
+  },
+  {
+    "codigo": "02674",
+    "principio_activo": "MEPIROXOL"
+  },
+  {
+    "codigo": "02691",
+    "principio_activo": "FAMOTINA"
+  },
+  {
+    "codigo": "02692",
+    "principio_activo": "BROMAZEPAM"
+  },
+  {
+    "codigo": "02698",
+    "principio_activo": "PINDOLOL"
+  },
+  {
+    "codigo": "02722",
+    "principio_activo": "TRAMADOL"
+  },
+  {
+    "codigo": "02749",
+    "principio_activo": "KETOXAL"
+  },
+  {
+    "codigo": "02753",
+    "principio_activo": "TEMAZEPAM"
+  },
+  {
+    "codigo": "02762",
+    "principio_activo": "BUNOLOL"
+  },
+  {
+    "codigo": "02765",
+    "principio_activo": "CLONAZEPAM"
+  },
+  {
+    "codigo": "02797",
+    "principio_activo": "INJECTABLE DE CITRATO FERRICO (59FE)"
+  },
+  {
+    "codigo": "02843",
+    "principio_activo": "TIPRENOLOL"
+  },
+  {
+    "codigo": "02877",
+    "principio_activo": "ESTRAMUSTINA"
+  },
+  {
+    "codigo": "02889",
+    "principio_activo": "DESONIDA"
+  },
+  {
+    "codigo": "02890",
+    "principio_activo": "GLUBIONATO DE CALCIO"
+  },
+  {
+    "codigo": "02904",
+    "principio_activo": "BROTIANIDA"
+  },
+  {
+    "codigo": "02935",
+    "principio_activo": "DEMEGESTONA"
+  },
+  {
+    "codigo": "02936",
+    "principio_activo": "FLOCTAFENINA"
+  },
+  {
+    "codigo": "02937",
+    "principio_activo": "PROXIFEZONA"
+  },
+  {
+    "codigo": "02938",
+    "principio_activo": "RAFOXANIDA"
+  },
+  {
+    "codigo": "02940",
+    "principio_activo": "DELFANTRINA"
+  },
+  {
+    "codigo": "02941",
+    "principio_activo": "TILORONA"
+  },
+  {
+    "codigo": "02942",
+    "principio_activo": "MEBENDAZOL"
+  },
+  {
+    "codigo": "02943",
+    "principio_activo": "BUMETANIDA"
+  },
+  {
+    "codigo": "02944",
+    "principio_activo": "ACIDO IOZOMICO"
+  },
+  {
+    "codigo": "02945",
+    "principio_activo": "PROXIBUTENO"
+  },
+  {
+    "codigo": "02947",
+    "principio_activo": "CLOBENOSIDO"
+  },
+  {
+    "codigo": "02954",
+    "principio_activo": "MEPIPRAZOL"
+  },
+  {
+    "codigo": "02959",
+    "principio_activo": "CARMUSTINA"
+  },
+  {
+    "codigo": "02960",
+    "principio_activo": "ENPIPRAZOL"
+  },
+  {
+    "codigo": "02978",
+    "principio_activo": "NAPROXOL"
+  },
+  {
+    "codigo": "02979",
+    "principio_activo": "NAPROXENO"
+  },
+  {
+    "codigo": "03001",
+    "principio_activo": "CLORURO DE TROSPIO"
+  },
+  {
+    "codigo": "03002",
+    "principio_activo": "AZAPROCINA"
+  },
+  {
+    "codigo": "03005",
+    "principio_activo": "DOXORUBICINA"
+  },
+  {
+    "codigo": "03013",
+    "principio_activo": "OXAZOLAM"
+  },
+  {
+    "codigo": "03017",
+    "principio_activo": "PENBUTOLOL"
+  },
+  {
+    "codigo": "03032",
+    "principio_activo": "TOPRILIDINA"
+  },
+  {
+    "codigo": "03038",
+    "principio_activo": "PROCINOLOL"
+  },
+  {
+    "codigo": "03042",
+    "principio_activo": "METOCALCONA"
+  },
+  {
+    "codigo": "03066",
+    "principio_activo": "TOLPIPRAZOL"
+  },
+  {
+    "codigo": "03083",
+    "principio_activo": "IODURO DE DICOLINIO"
+  },
+  {
+    "codigo": "03098",
+    "principio_activo": "LOPERAMIDA"
+  },
+  {
+    "codigo": "03101",
+    "principio_activo": "CICLOPIROX"
+  },
+  {
+    "codigo": "03102",
+    "principio_activo": "METIPIROX"
+  },
+  {
+    "codigo": "03107",
+    "principio_activo": "KETAZOLAM"
+  },
+  {
+    "codigo": "03109",
+    "principio_activo": "INTRIPTILINA"
+  },
+  {
+    "codigo": "03110",
+    "principio_activo": "COTRIPTILINA"
+  },
+  {
+    "codigo": "03124",
+    "principio_activo": "FERROPOLIMALERO"
+  },
+  {
+    "codigo": "03161",
+    "principio_activo": "CLORURO DE METACOLINA"
+  },
+  {
+    "codigo": "03166",
+    "principio_activo": "BUPRANOLOL"
+  },
+  {
+    "codigo": "03184",
+    "principio_activo": "LOMUSTINA"
+  },
+  {
+    "codigo": "03191",
+    "principio_activo": "SEMUSTINA"
+  },
+  {
+    "codigo": "03230",
+    "principio_activo": "AMOXICILINA"
+  },
+  {
+    "codigo": "03263",
+    "principio_activo": "BROMURO DE IPRATROPIO"
+  },
+  {
+    "codigo": "03266",
+    "principio_activo": "BUNITROLOL"
+  },
+  {
+    "codigo": "03270",
+    "principio_activo": "DICLOFENACO"
+  },
+  {
+    "codigo": "03284",
+    "principio_activo": "KETOPROFENO"
+  },
+  {
+    "codigo": "03285",
+    "principio_activo": "DICLORVOS"
+  },
+  {
+    "codigo": "03295",
+    "principio_activo": "ACEBUTOLOL"
+  },
+  {
+    "codigo": "03309",
+    "principio_activo": "PENTOXIFILINA"
+  },
+  {
+    "codigo": "03311",
+    "principio_activo": "ZOLAZEPAM"
+  },
+  {
+    "codigo": "03313",
+    "principio_activo": "TALINOLOL"
+  },
+  {
+    "codigo": "03316",
+    "principio_activo": "PEPSTATINA"
+  },
+  {
+    "codigo": "03331",
+    "principio_activo": "CLAZOLAM"
+  },
+  {
+    "codigo": "03334",
+    "principio_activo": "TETRIPROFENO"
+  },
+  {
+    "codigo": "03344",
+    "principio_activo": "CLOFIBRATO DE MAGNESIO"
+  },
+  {
+    "codigo": "03367",
+    "principio_activo": "FERRICLATO CALCICO DE SODIO"
+  },
+  {
+    "codigo": "03379",
+    "principio_activo": "BENFOSFORMINA"
+  },
+  {
+    "codigo": "03381",
+    "principio_activo": "CORTISUZOL"
+  },
+  {
+    "codigo": "03400",
+    "principio_activo": "CLOXAZOLAM"
+  },
+  {
+    "codigo": "03409",
+    "principio_activo": "TRIAZOLAM"
+  },
+  {
+    "codigo": "03426",
+    "principio_activo": "ALPRAZOLAM"
+  },
+  {
+    "codigo": "03498",
+    "principio_activo": "BROMURO DE BUTROPIO"
+  },
+  {
+    "codigo": "03513",
+    "principio_activo": "CINOXACINO"
+  },
+  {
+    "codigo": "03518",
+    "principio_activo": "PREDNIMUSTINA"
+  },
+  {
+    "codigo": "03535",
+    "principio_activo": "FLUOCORTINA"
+  },
+  {
+    "codigo": "03559",
+    "principio_activo": "DICLORALUREA"
+  },
+  {
+    "codigo": "03562",
+    "principio_activo": "BUPROPION"
+  },
+  {
+    "codigo": "03568",
+    "principio_activo": "BENURESTAT"
+  },
+  {
+    "codigo": "03569",
+    "principio_activo": "DOPAMANTINA"
+  },
+  {
+    "codigo": "03583",
+    "principio_activo": "PAZOXIDO"
+  },
+  {
+    "codigo": "03587",
+    "principio_activo": "DICLONIXINO"
+  },
+  {
+    "codigo": "03603",
+    "principio_activo": "ETIROXATO"
+  },
+  {
+    "codigo": "03649",
+    "principio_activo": "DIBUPROL"
+  },
+  {
+    "codigo": "03660",
+    "principio_activo": "PRORENOATO DE POTASIO"
+  },
+  {
+    "codigo": "03661",
+    "principio_activo": "ESPIROXEPINA"
+  },
+  {
+    "codigo": "03701",
+    "principio_activo": "KETOCAINOL"
+  },
+  {
+    "codigo": "03713",
+    "principio_activo": "PIROXICAM"
+  },
+  {
+    "codigo": "03727",
+    "principio_activo": "MEXRENOATO DE POTASIO"
+  },
+  {
+    "codigo": "03800",
+    "principio_activo": "TRIFLUOMEPRAZINA"
+  },
+  {
+    "codigo": "03816",
+    "principio_activo": "ALRESTATINA"
+  },
+  {
+    "codigo": "03821",
+    "principio_activo": "ETOFORMINA"
+  },
+  {
+    "codigo": "03838",
+    "principio_activo": "TIOXACINO"
+  },
+  {
+    "codigo": "03842",
+    "principio_activo": "TISOPURINA"
+  },
+  {
+    "codigo": "03848",
+    "principio_activo": "CLOFIBRATO DE CALCIO"
+  },
+  {
+    "codigo": "03849",
+    "principio_activo": "FLOXACRINA"
+  },
+  {
+    "codigo": "03874",
+    "principio_activo": "CINPRAZOL"
+  },
+  {
+    "codigo": "03878",
+    "principio_activo": "NISOXETINA"
+  },
+  {
+    "codigo": "03883",
+    "principio_activo": "FLUOXETINA"
+  },
+  {
+    "codigo": "03884",
+    "principio_activo": "MEGLITINIDA"
+  },
+  {
+    "codigo": "03891",
+    "principio_activo": "OXACEPROL"
+  },
+  {
+    "codigo": "03903",
+    "principio_activo": "ROSOXACINO"
+  },
+  {
+    "codigo": "03925",
+    "principio_activo": "IMIPRAMINOXIDO"
+  },
+  {
+    "codigo": "03926",
+    "principio_activo": "AMITRIPTILINOXIDO"
+  },
+  {
+    "codigo": "03955",
+    "principio_activo": "BROMURO DE OXITROPIO"
+  },
+  {
+    "codigo": "03978",
+    "principio_activo": "IBUPROXAM"
+  },
+  {
+    "codigo": "03985",
+    "principio_activo": "TIMOPRAZOL"
+  },
+  {
+    "codigo": "03993",
+    "principio_activo": "KETOTIFENO"
+  },
+  {
+    "codigo": "04009",
+    "principio_activo": "FOSFATO DE POLIESTRADIOL"
+  },
+  {
+    "codigo": "04013",
+    "principio_activo": "GLEPTOFERRON"
+  },
+  {
+    "codigo": "04032",
+    "principio_activo": "FEMOXETINA"
+  },
+  {
+    "codigo": "04054",
+    "principio_activo": "ZOMEPIRACO"
+  },
+  {
+    "codigo": "04069",
+    "principio_activo": "PENIROLOL"
+  },
+  {
+    "codigo": "04089",
+    "principio_activo": "FLUDIAZEPAM"
+  },
+  {
+    "codigo": "04110",
+    "principio_activo": "DOMPERIDONA"
+  },
+  {
+    "codigo": "04118",
+    "principio_activo": "TOLMESOXIDO"
+  },
+  {
+    "codigo": "04136",
+    "principio_activo": "PICOFOSFATO DE SODIO"
+  },
+  {
+    "codigo": "04150",
+    "principio_activo": "METILTIOURACILO"
+  },
+  {
+    "codigo": "04174",
+    "principio_activo": "FENILEFRINA"
+  },
+  {
+    "codigo": "04183",
+    "principio_activo": "PROPILIODONA"
+  },
+  {
+    "codigo": "04184",
+    "principio_activo": "PROPILTIOURACILO"
+  },
+  {
+    "codigo": "04232",
+    "principio_activo": "OXIDOPAMINA"
+  },
+  {
+    "codigo": "04234",
+    "principio_activo": "GLUSOFERRON"
+  },
+  {
+    "codigo": "04251",
+    "principio_activo": "NILPRAZOL"
+  },
+  {
+    "codigo": "04258",
+    "principio_activo": "NIMUSTINA"
+  },
+  {
+    "codigo": "04279",
+    "principio_activo": "LEVOPROPILHEXEDRINA"
+  },
+  {
+    "codigo": "04311",
+    "principio_activo": "SOMATOSTATINA"
+  },
+  {
+    "codigo": "04327",
+    "principio_activo": "PAROXETINA"
+  },
+  {
+    "codigo": "04349",
+    "principio_activo": "ZORUBICINA"
+  },
+  {
+    "codigo": "04355",
+    "principio_activo": "PENTOSTATINA"
+  },
+  {
+    "codigo": "04373",
+    "principio_activo": "CAPTOPRIL"
+  },
+  {
+    "codigo": "04399",
+    "principio_activo": "IOPAMIDOL"
+  },
+  {
+    "codigo": "04403",
+    "principio_activo": "ZOLOPERONA"
+  },
+  {
+    "codigo": "04417",
+    "principio_activo": "FUPRAZOL"
+  },
+  {
+    "codigo": "04426",
+    "principio_activo": "CISPLATINO"
+  },
+  {
+    "codigo": "04441",
+    "principio_activo": "DICLOFURIMA"
+  },
+  {
+    "codigo": "04451",
+    "principio_activo": "CIDEFERRON"
+  },
+  {
+    "codigo": "04458",
+    "principio_activo": "ZINOSTATINA"
+  },
+  {
+    "codigo": "04524",
+    "principio_activo": "MILOXACINO"
+  },
+  {
+    "codigo": "04552",
+    "principio_activo": "CARUBICINA"
+  },
+  {
+    "codigo": "04556",
+    "principio_activo": "PIKETOPROFENO"
+  },
+  {
+    "codigo": "04594",
+    "principio_activo": "KETOCONAZOL"
+  },
+  {
+    "codigo": "04602",
+    "principio_activo": "DICLOFENSINA"
+  },
+  {
+    "codigo": "04605",
+    "principio_activo": "BUTILFENINA"
+  },
+  {
+    "codigo": "04611",
+    "principio_activo": "DETORUBICINA"
+  },
+  {
+    "codigo": "04657",
+    "principio_activo": "BENZAPRINOXIDO"
+  },
+  {
+    "codigo": "04660",
+    "principio_activo": "RANITIDINA"
+  },
+  {
+    "codigo": "04673",
+    "principio_activo": "FENOLDOPAM"
+  },
+  {
+    "codigo": "04691",
+    "principio_activo": "BROMURO DE TIPETROPIO"
+  },
+  {
+    "codigo": "04710",
+    "principio_activo": "CLOXACEPRIDA"
+  },
+  {
+    "codigo": "04718",
+    "principio_activo": "FOSFATO DE CLOFILIO"
+  },
+  {
+    "codigo": "04793",
+    "principio_activo": "CEFTIOXIDO"
+  },
+  {
+    "codigo": "04838",
+    "principio_activo": "BOFUMUSTINA"
+  },
+  {
+    "codigo": "04884",
+    "principio_activo": "LOPRAZOLAM"
+  },
+  {
+    "codigo": "04943",
+    "principio_activo": "MEVASTATINA"
+  },
+  {
+    "codigo": "04945",
+    "principio_activo": "ACLARUBICINA"
+  },
+  {
+    "codigo": "04955",
+    "principio_activo": "FENILPROPANOLAMINA"
+  },
+  {
+    "codigo": "04966",
+    "principio_activo": "TENDAMISTAT"
+  },
+  {
+    "codigo": "04975",
+    "principio_activo": "ESAPRAZOL"
+  },
+  {
+    "codigo": "04980",
+    "principio_activo": "NEPTAMUSTINA"
+  },
+  {
+    "codigo": "04982",
+    "principio_activo": "PROPENIDAZOL"
+  },
+  {
+    "codigo": "04983",
+    "principio_activo": "DAPIPRAZOL"
+  },
+  {
+    "codigo": "05006",
+    "principio_activo": "PEFLOXACINO"
+  },
+  {
+    "codigo": "05081",
+    "principio_activo": "OMEPRAZOL"
+  },
+  {
+    "codigo": "05105",
+    "principio_activo": "NORFLOXACINO"
+  },
+  {
+    "codigo": "05117",
+    "principio_activo": "ENALAPRIL"
+  },
+  {
+    "codigo": "05119",
+    "principio_activo": "PICOPRAZOL"
+  },
+  {
+    "codigo": "05124",
+    "principio_activo": "DIAZICUONA"
+  },
+  {
+    "codigo": "05125",
+    "principio_activo": "KETOTREXATO"
+  },
+  {
+    "codigo": "05169",
+    "principio_activo": "BROMURO DE SINTROPIO"
+  },
+  {
+    "codigo": "05171",
+    "principio_activo": "EPIRUBICINA"
+  },
+  {
+    "codigo": "05172",
+    "principio_activo": "ESORUBICINA"
+  },
+  {
+    "codigo": "05173",
+    "principio_activo": "MEDORUBICINA"
+  },
+  {
+    "codigo": "05174",
+    "principio_activo": "IDARUBICINA"
+  },
+  {
+    "codigo": "05177",
+    "principio_activo": "MONONITRATO DE ISOSORBIDA"
+  },
+  {
+    "codigo": "05181",
+    "principio_activo": "IMIPENEM"
+  },
+  {
+    "codigo": "05186",
+    "principio_activo": "INSULINA HUMANA"
+  },
+  {
+    "codigo": "05188",
+    "principio_activo": "ESPIROMUSTINA"
+  },
+  {
+    "codigo": "05200",
+    "principio_activo": "FURAFILINA"
+  },
+  {
+    "codigo": "05201",
+    "principio_activo": "MEXAFILINA"
+  },
+  {
+    "codigo": "05203",
+    "principio_activo": "ALFOSCERATO DE COLINA"
+  },
+  {
+    "codigo": "05213",
+    "principio_activo": "MITINDOMIDA"
+  },
+  {
+    "codigo": "05217",
+    "principio_activo": "FAMOTIDINA"
+  },
+  {
+    "codigo": "05228",
+    "principio_activo": "BENDAMUSTINA"
+  },
+  {
+    "codigo": "05231",
+    "principio_activo": "CARBOPLATINO"
+  },
+  {
+    "codigo": "05270",
+    "principio_activo": "INTERFERON ALFA"
+  },
+  {
+    "codigo": "05278",
+    "principio_activo": "ESPIROPLATINO"
+  },
+  {
+    "codigo": "05289",
+    "principio_activo": "BITIONOLOXIDO"
+  },
+  {
+    "codigo": "05292",
+    "principio_activo": "DITIOMUSTINA"
+  },
+  {
+    "codigo": "05300",
+    "principio_activo": "ELMUSTINA"
+  },
+  {
+    "codigo": "05305",
+    "principio_activo": "PIROXICILINA"
+  },
+  {
+    "codigo": "05308",
+    "principio_activo": "KETORFANOL"
+  },
+  {
+    "codigo": "05322",
+    "principio_activo": "OFLOXACINO"
+  },
+  {
+    "codigo": "05351",
+    "principio_activo": "ENOXACINO"
+  },
+  {
+    "codigo": "05354",
+    "principio_activo": "ATOMOXETINA"
+  },
+  {
+    "codigo": "05364",
+    "principio_activo": "CIGLITAZONA"
+  },
+  {
+    "codigo": "05380",
+    "principio_activo": "INTERFERON BETA"
+  },
+  {
+    "codigo": "05406",
+    "principio_activo": "BROMURO DE FLUTROPIO"
+  },
+  {
+    "codigo": "05418",
+    "principio_activo": "BROMURO DE CICLOTROPIO"
+  },
+  {
+    "codigo": "05424",
+    "principio_activo": "ENALAPRILAT"
+  },
+  {
+    "codigo": "05425",
+    "principio_activo": "LISINOPRIL"
+  },
+  {
+    "codigo": "05431",
+    "principio_activo": "TEOPRANITOL"
+  },
+  {
+    "codigo": "05441",
+    "principio_activo": "INDOLAPRIL"
+  },
+  {
+    "codigo": "05450",
+    "principio_activo": "TAUROMUSTINA"
+  },
+  {
+    "codigo": "05457",
+    "principio_activo": "CILASTATINA"
+  },
+  {
+    "codigo": "05458",
+    "principio_activo": "ALACEPRIL"
+  },
+  {
+    "codigo": "05478",
+    "principio_activo": "BROMURO DE CIMETROPIO"
+  },
+  {
+    "codigo": "05486",
+    "principio_activo": "IPROPLATINO"
+  },
+  {
+    "codigo": "05529",
+    "principio_activo": "TOLRESTAT"
+  },
+  {
+    "codigo": "05535",
+    "principio_activo": "ZOFENOPRIL"
+  },
+  {
+    "codigo": "05539",
+    "principio_activo": "ACETATO BASICO DE ZINC"
+  },
+  {
+    "codigo": "05558",
+    "principio_activo": "KETOROLACO"
+  },
+  {
+    "codigo": "05561",
+    "principio_activo": "RAMIPRIL"
+  },
+  {
+    "codigo": "05568",
+    "principio_activo": "CINAPROXENO"
+  },
+  {
+    "codigo": "05569",
+    "principio_activo": "PIVOPRIL"
+  },
+  {
+    "codigo": "05570",
+    "principio_activo": "INTERFERON GAMMA"
+  },
+  {
+    "codigo": "05615",
+    "principio_activo": "MELOXICAM"
+  },
+  {
+    "codigo": "05675",
+    "principio_activo": "CILAZAPRIL"
+  },
+  {
+    "codigo": "05682",
+    "principio_activo": "NAFAMOSTAT"
+  },
+  {
+    "codigo": "05713",
+    "principio_activo": "RAMIPRILAT"
+  },
+  {
+    "codigo": "05753",
+    "principio_activo": "OXPRENOATO DE POTASIO"
+  },
+  {
+    "codigo": "05782",
+    "principio_activo": "CLOMIFENOXIDO"
+  },
+  {
+    "codigo": "05787",
+    "principio_activo": "PRENOXDIAZINA"
+  },
+  {
+    "codigo": "05805",
+    "principio_activo": "IFOXETINA"
+  },
+  {
+    "codigo": "05837",
+    "principio_activo": "RODORUBICINA"
+  },
+  {
+    "codigo": "05838",
+    "principio_activo": "TECELEUKINA"
+  },
+  {
+    "codigo": "05847",
+    "principio_activo": "ACEPONATO DE HIDROCORTISONA"
+  },
+  {
+    "codigo": "05858",
+    "principio_activo": "REBOXETINA"
+  },
+  {
+    "codigo": "05859",
+    "principio_activo": "IOMEPROL"
+  },
+  {
+    "codigo": "05877",
+    "principio_activo": "PIRARUBICINA"
+  },
+  {
+    "codigo": "05878",
+    "principio_activo": "EMIGLITATO"
+  },
+  {
+    "codigo": "05896",
+    "principio_activo": "EPALRESTAT"
+  },
+  {
+    "codigo": "05938",
+    "principio_activo": "ULINASTATINA"
+  },
+  {
+    "codigo": "05965",
+    "principio_activo": "ONDANSETRON"
+  },
+  {
+    "codigo": "05979",
+    "principio_activo": "OXIDO DE ALBENDAZOL"
+  },
+  {
+    "codigo": "05999",
+    "principio_activo": "TORBAFILINA"
+  },
+  {
+    "codigo": "06012",
+    "principio_activo": "OXALIPLATINO"
+  },
+  {
+    "codigo": "06015",
+    "principio_activo": "RILOPIROX"
+  },
+  {
+    "codigo": "06026",
+    "principio_activo": "DISUPRAZOL"
+  },
+  {
+    "codigo": "06046",
+    "principio_activo": "MESILATO DE SEVITROPIO"
+  },
+  {
+    "codigo": "06047",
+    "principio_activo": "AMPIROXICAM"
+  },
+  {
+    "codigo": "06070",
+    "principio_activo": "PRAVASTATINA"
+  },
+  {
+    "codigo": "06074",
+    "principio_activo": "LOVASTATINA"
+  },
+  {
+    "codigo": "06112",
+    "principio_activo": "INSULINA ARGINA"
+  },
+  {
+    "codigo": "06139",
+    "principio_activo": "OXIDO DE LOPERAMIDA"
+  },
+  {
+    "codigo": "06146",
+    "principio_activo": "SEGLITIDA"
+  },
+  {
+    "codigo": "06147",
+    "principio_activo": "SIMVASTATINA"
+  },
+  {
+    "codigo": "06168",
+    "principio_activo": "FENILALANINA"
+  },
+  {
+    "codigo": "06185",
+    "principio_activo": "UFIPRAZOL"
+  },
+  {
+    "codigo": "06229",
+    "principio_activo": "ANSOXETINA"
+  },
+  {
+    "codigo": "06246",
+    "principio_activo": "PIROXANTRONA"
+  },
+  {
+    "codigo": "06272",
+    "principio_activo": "LAPRAFILINA"
+  },
+  {
+    "codigo": "06343",
+    "principio_activo": "PIOGLITAZONA"
+  },
+  {
+    "codigo": "06396",
+    "principio_activo": "MEROPENEM"
+  },
+  {
+    "codigo": "06397",
+    "principio_activo": "LANSOPRAZOL"
+  },
+  {
+    "codigo": "06426",
+    "principio_activo": "DEXIBUPROFENO"
+  },
+  {
+    "codigo": "06547",
+    "principio_activo": "FLUVASTATINA"
+  },
+  {
+    "codigo": "06548",
+    "principio_activo": "PANTOPRAZOL"
+  },
+  {
+    "codigo": "06603",
+    "principio_activo": "ORMAPLATINO"
+  },
+  {
+    "codigo": "06621",
+    "principio_activo": "DOCETAXEL"
+  },
+  {
+    "codigo": "06623",
+    "principio_activo": "CRILVASTATINA"
+  },
+  {
+    "codigo": "06633",
+    "principio_activo": "FOMEPIZOL"
+  },
+  {
+    "codigo": "06642",
+    "principio_activo": "IBUTILIDA"
+  },
+  {
+    "codigo": "06644",
+    "principio_activo": "ZENIPLATINO"
+  },
+  {
+    "codigo": "06652",
+    "principio_activo": "ENGLITAZONA"
+  },
+  {
+    "codigo": "06662",
+    "principio_activo": "LITOXETINA"
+  },
+  {
+    "codigo": "06666",
+    "principio_activo": "CORTICORELINA"
+  },
+  {
+    "codigo": "06668",
+    "principio_activo": "ENLOPLATINO"
+  },
+  {
+    "codigo": "06672",
+    "principio_activo": "LEURUBICINA"
+  },
+  {
+    "codigo": "06717",
+    "principio_activo": "DALVASTATINA"
+  },
+  {
+    "codigo": "06749",
+    "principio_activo": "PANIPENEM"
+  },
+  {
+    "codigo": "06762",
+    "principio_activo": "DEXORMAPLATINO"
+  },
+  {
+    "codigo": "06777",
+    "principio_activo": "SEPROXETINA"
+  },
+  {
+    "codigo": "06790",
+    "principio_activo": "LOBAPLATINO"
+  },
+  {
+    "codigo": "06802",
+    "principio_activo": "AMRUBICINA"
+  },
+  {
+    "codigo": "06815",
+    "principio_activo": "NEVIRAPINA"
+  },
+  {
+    "codigo": "06818",
+    "principio_activo": "REPAGLINIDA"
+  },
+  {
+    "codigo": "06834",
+    "principio_activo": "DAPOXETINA"
+  },
+  {
+    "codigo": "06848",
+    "principio_activo": "MIBOPLATINO"
+  },
+  {
+    "codigo": "06851",
+    "principio_activo": "TROGLITAZONA"
+  },
+  {
+    "codigo": "06883",
+    "principio_activo": "LEVOFOLINATO DE CALCIO"
+  },
+  {
+    "codigo": "06913",
+    "principio_activo": "LOSARTAN"
+  },
+  {
+    "codigo": "06917",
+    "principio_activo": "POLAPREZINC"
+  },
+  {
+    "codigo": "06942",
+    "principio_activo": "NEDAPLATINO"
+  },
+  {
+    "codigo": "06969",
+    "principio_activo": "RITIPENEM"
+  },
+  {
+    "codigo": "07012",
+    "principio_activo": "DULOXETINA"
+  },
+  {
+    "codigo": "07016",
+    "principio_activo": "VALSARTAN"
+  },
+  {
+    "codigo": "07023",
+    "principio_activo": "SEBRIPLATINO"
+  },
+  {
+    "codigo": "07028",
+    "principio_activo": "SULOPENEM"
+  },
+  {
+    "codigo": "07045",
+    "principio_activo": "ILOPERIDONA"
+  },
+  {
+    "codigo": "07052",
+    "principio_activo": "PACLITAXEL"
+  },
+  {
+    "codigo": "07074",
+    "principio_activo": "BIAPENEM"
+  },
+  {
+    "codigo": "07083",
+    "principio_activo": "CERIVASTATINA"
+  },
+  {
+    "codigo": "07086",
+    "principio_activo": "FAROPENEM"
+  },
+  {
+    "codigo": "07092",
+    "principio_activo": "DARGLITAZONA"
+  },
+  {
+    "codigo": "07100",
+    "principio_activo": "ORMELOXIFENO"
+  },
+  {
+    "codigo": "07120",
+    "principio_activo": "DEXKETOPROFENO"
+  },
+  {
+    "codigo": "07144",
+    "principio_activo": "TELMISARTAN"
+  },
+  {
+    "codigo": "07166",
+    "principio_activo": "ABITESARTAN"
+  },
+  {
+    "codigo": "07199",
+    "principio_activo": "GLENVASTATINA"
+  },
+  {
+    "codigo": "07204",
+    "principio_activo": "ZOLASARTAN"
+  },
+  {
+    "codigo": "07219",
+    "principio_activo": "NEMORUBICINA"
+  },
+  {
+    "codigo": "07223",
+    "principio_activo": "EPROSARTAN"
+  },
+  {
+    "codigo": "07229",
+    "principio_activo": "IRBESARTAN"
+  },
+  {
+    "codigo": "07239",
+    "principio_activo": "CANDESARTAN"
+  },
+  {
+    "codigo": "07259",
+    "principio_activo": "ATORVASTATINA"
+  },
+  {
+    "codigo": "07278",
+    "principio_activo": "INSULINA LISPRO"
+  },
+  {
+    "codigo": "07306",
+    "principio_activo": "SAPRISARTAN"
+  },
+  {
+    "codigo": "07309",
+    "principio_activo": "ELISARTAN"
+  },
+  {
+    "codigo": "07315",
+    "principio_activo": "BERVASTATINA"
+  },
+  {
+    "codigo": "07334",
+    "principio_activo": "TASOSARTAN"
+  },
+  {
+    "codigo": "07357",
+    "principio_activo": "LEVORMELOXIFENE"
+  },
+  {
+    "codigo": "07365",
+    "principio_activo": "RIPISARTAN"
+  },
+  {
+    "codigo": "07374",
+    "principio_activo": "SILDENAFILO"
+  },
+  {
+    "codigo": "07380",
+    "principio_activo": "POMISARTAN"
+  },
+  {
+    "codigo": "07384",
+    "principio_activo": "LENAPENEM"
+  },
+  {
+    "codigo": "07391",
+    "principio_activo": "CIAFTALAN ZINC"
+  },
+  {
+    "codigo": "07415",
+    "principio_activo": "FORASARTAN"
+  },
+  {
+    "codigo": "07421",
+    "principio_activo": "TIVIRAPINA"
+  },
+  {
+    "codigo": "07521",
+    "principio_activo": "TALVIRALINA"
+  },
+  {
+    "codigo": "07527",
+    "principio_activo": "EMBUSARTAN"
+  },
+  {
+    "codigo": "07541",
+    "principio_activo": "INSULINA ASPARTA"
+  },
+  {
+    "codigo": "07548",
+    "principio_activo": "INSULINA GLARGINA"
+  },
+  {
+    "codigo": "07559",
+    "principio_activo": "INTERFERON ALFACON-1"
+  },
+  {
+    "codigo": "07579",
+    "principio_activo": "OMILOXETINA"
+  },
+  {
+    "codigo": "07594",
+    "principio_activo": "NATEGLINIDA"
+  },
+  {
+    "codigo": "07624",
+    "principio_activo": "ENILURACILO"
+  },
+  {
+    "codigo": "07662",
+    "principio_activo": "ROSIGLITAZONA"
+  },
+  {
+    "codigo": "07710",
+    "principio_activo": "MITIGLINIDA"
+  },
+  {
+    "codigo": "07730",
+    "principio_activo": "PITAVASTATINA"
+  },
+  {
+    "codigo": "07735",
+    "principio_activo": "INSULINA DETEMIR"
+  },
+  {
+    "codigo": "07766",
+    "principio_activo": "ESOMEPRAZOL"
+  },
+  {
+    "codigo": "07767",
+    "principio_activo": "CELECOXIB"
+  },
+  {
+    "codigo": "07780",
+    "principio_activo": "SATRAPLATINO"
+  },
+  {
+    "codigo": "07840",
+    "principio_activo": "BALAGLITAZONA"
+  },
+  {
+    "codigo": "07871",
+    "principio_activo": "PEGINTERFERON ALFA-2A"
+  },
+  {
+    "codigo": "07909",
+    "principio_activo": "PEGINTERFERON ALFA-2B"
+  },
+  {
+    "codigo": "07924",
+    "principio_activo": "TEBIPENEM PIVOXILO"
+  },
+  {
+    "codigo": "07948",
+    "principio_activo": "ZELANDOPAM"
+  },
+  {
+    "codigo": "07950",
+    "principio_activo": "VARDENAFIL"
+  },
+  {
+    "codigo": "07975",
+    "principio_activo": "DORIPENEM"
+  },
+  {
+    "codigo": "07986",
+    "principio_activo": "EPTAPLATINO"
+  },
+  {
+    "codigo": "08020",
+    "principio_activo": "OPAVIRALINA"
+  },
+  {
+    "codigo": "08021",
+    "principio_activo": "ROSUVASTATINA"
+  },
+  {
+    "codigo": "08042",
+    "principio_activo": "REGLITAZAR"
+  },
+  {
+    "codigo": "08049",
+    "principio_activo": "ERTAPENEM"
+  },
+  {
+    "codigo": "08064",
+    "principio_activo": "FARGLITAZAR"
+  },
+  {
+    "codigo": "08081",
+    "principio_activo": "RIVOGLITAZONA"
+  },
+  {
+    "codigo": "08082",
+    "principio_activo": "ETORICOXIB"
+  },
+  {
+    "codigo": "08092",
+    "principio_activo": "TESAGLITAZAR"
+  },
+  {
+    "codigo": "08120",
+    "principio_activo": "TENIVASTATINA"
+  },
+  {
+    "codigo": "08136",
+    "principio_activo": "TADALAFILO"
+  },
+  {
+    "codigo": "08177",
+    "principio_activo": "BEMINAFILO"
+  },
+  {
+    "codigo": "08235",
+    "principio_activo": "TACAPENEM"
+  },
+  {
+    "codigo": "08259",
+    "principio_activo": "TETRANITRATO DE TRIPLATINO"
+  },
+  {
+    "codigo": "08271",
+    "principio_activo": "ORTATAXEL"
+  },
+  {
+    "codigo": "08294",
+    "principio_activo": "CERIBATO DE PACLITAXEL"
+  },
+  {
+    "codigo": "08377",
+    "principio_activo": "GLUCURONIDO DE MORFINA"
+  },
+  {
+    "codigo": "08434",
+    "principio_activo": "PACLITAXEL POLIGLUMEX"
+  },
+  {
+    "codigo": "08455",
+    "principio_activo": "CANFOSFAMIDA"
+  },
+  {
+    "codigo": "08456",
+    "principio_activo": "MILATAXEL"
+  },
+  {
+    "codigo": "08485",
+    "principio_activo": "DASANTAFILO"
+  },
+  {
+    "codigo": "08515",
+    "principio_activo": "TALACTOFERRINA ALFA"
+  },
+  {
+    "codigo": "08523",
+    "principio_activo": "LEVOLANSOPRAZOL"
+  },
+  {
+    "codigo": "08524",
+    "principio_activo": "DEXLANSOPRAZOL"
+  },
+  {
+    "codigo": "08551",
+    "principio_activo": "UDENAFILO"
+  },
+  {
+    "codigo": "08572",
+    "principio_activo": "AVANAFILO"
+  },
+  {
+    "codigo": "08592",
+    "principio_activo": "TESETAXEL"
+  },
+  {
+    "codigo": "08603",
+    "principio_activo": "TRANSFERRINA ALDIFITOX"
+  },
+  {
+    "codigo": "08671",
+    "principio_activo": "LAROTAXEL"
+  },
+  {
+    "codigo": "08673",
+    "principio_activo": "NAPROXCINOD"
+  },
+  {
+    "codigo": "08674",
+    "principio_activo": "CARBONATO DE LODENAFILO"
+  },
+  {
+    "codigo": "08714",
+    "principio_activo": "SIMOTAXEL"
+  },
+  {
+    "codigo": "08735",
+    "principio_activo": "TOMOPENEM"
+  },
+  {
+    "codigo": "08774",
+    "principio_activo": "FERROQUINA"
+  },
+  {
+    "codigo": "08776",
+    "principio_activo": "MIRODENAFILO"
+  },
+  {
+    "codigo": "08806",
+    "principio_activo": "MANAGLINAT DIALANETILO"
+  },
+  {
+    "codigo": "08824",
+    "principio_activo": "ALBINTERFERON ALFA-2B"
+  },
+  {
+    "codigo": "08853",
+    "principio_activo": "CARBOXIMALTOSA FERRICA"
+  },
+  {
+    "codigo": "08967",
+    "principio_activo": "CABAZITAXEL"
+  },
+  {
+    "codigo": "08997",
+    "principio_activo": "ESREBOXETINA"
+  },
+  {
+    "codigo": "09095",
+    "principio_activo": "TUROFEXORATO DE ISOPROPILO"
+  },
+  {
+    "codigo": "09140",
+    "principio_activo": "GISADENAFILO"
+  },
+  {
+    "codigo": "09149",
+    "principio_activo": "RAZUPENEM"
+  },
+  {
+    "codigo": "09189",
+    "principio_activo": "PEGINTERFERON LAMBDA-1A"
+  },
+  {
+    "codigo": "09216",
+    "principio_activo": "GLICINATO DE METFORMINA"
+  },
+  {
+    "codigo": "09220",
+    "principio_activo": "TOPIROXOSTAT"
+  },
+  {
+    "codigo": "09279",
+    "principio_activo": "VORTIOXETINA"
+  },
+  {
+    "codigo": "09420",
+    "principio_activo": "CEPEGINTERFERON ALFA-2B"
+  },
+  {
+    "codigo": "09515",
+    "principio_activo": "SAMIDORFANO"
+  },
+  {
+    "codigo": "09517",
+    "principio_activo": "FENILBUTIRATO DE GLICEROL"
+  },
+  {
+    "codigo": "09661",
+    "principio_activo": "PEGINTERFERON BETA-1A"
+  },
+  {
+    "codigo": "09673",
+    "principio_activo": "CLORURO DE METILSAMIDORFANO"
+  },
+  {
+    "codigo": "09683",
+    "principio_activo": "ROPEGINTERFERON ALFA-2B"
+  },
+  {
+    "codigo": "09712",
+    "principio_activo": "DERISOMALTOSA FERRICA"
+  },
+  {
+    "codigo": "09769",
+    "principio_activo": "TOPSALISINA"
+  },
+  {
+    "codigo": "09770",
+    "principio_activo": "ASTODRIMERO"
+  },
+  {
+    "codigo": "09771",
+    "principio_activo": "FILANESIB"
+  },
+  {
+    "codigo": "09772",
+    "principio_activo": "CERALIFIMOD"
+  },
+  {
+    "codigo": "09773",
+    "principio_activo": "PEGBOVIGRASTIM"
+  },
+  {
+    "codigo": "09801",
+    "principio_activo": "RICOLINOSTAT"
+  },
+  {
+    "codigo": "09820",
+    "principio_activo": "PACLITAXEL TREVATIDA"
+  },
+  {
+    "codigo": "09914",
+    "principio_activo": "BUTILFTALIDA"
+  },
+  {
+    "codigo": "50000",
+    "principio_activo": "ACIDO ACETICO"
+  },
+  {
+    "codigo": "50001",
+    "principio_activo": "ACIDO ACETIL SALICILICO"
+  },
+  {
+    "codigo": "50005",
+    "principio_activo": "ACIDO PANTOTENICO"
+  },
+  {
+    "codigo": "50007",
+    "principio_activo": "ALCANFOR"
+  },
+  {
+    "codigo": "50008",
+    "principio_activo": "ALCOHOL ISOPROPILICO"
+  },
+  {
+    "codigo": "50018",
+    "principio_activo": "CALCIO"
+  },
+  {
+    "codigo": "50020",
+    "principio_activo": "HIDROXIPROPILMETILCELULOSA"
+  },
+  {
+    "codigo": "50021",
+    "principio_activo": "MAGNESIO"
+  },
+  {
+    "codigo": "50023",
+    "principio_activo": "POTASIO"
+  },
+  {
+    "codigo": "50024",
+    "principio_activo": "PROPILENGLICOL"
+  },
+  {
+    "codigo": "50027",
+    "principio_activo": "YODO"
+  },
+  {
+    "codigo": "50043",
+    "principio_activo": "BUTILESCOPOLAMINA"
+  },
+  {
+    "codigo": "50044",
+    "principio_activo": "CARBON ACTIVADO"
+  },
+  {
+    "codigo": "50050",
+    "principio_activo": "CILOSTAZOL"
+  },
+  {
+    "codigo": "50052",
+    "principio_activo": "CITICOLINA"
+  },
+  {
+    "codigo": "50055",
+    "principio_activo": "CODEINA"
+  },
+  {
+    "codigo": "50065",
+    "principio_activo": "DOPAMINA"
+  },
+  {
+    "codigo": "50095",
+    "principio_activo": "ZINC"
+  },
+  {
+    "codigo": "50100",
+    "principio_activo": "COLINA"
+  },
+  {
+    "codigo": "50110",
+    "principio_activo": "HEPARINOIDE"
+  },
+  {
+    "codigo": "50132",
+    "principio_activo": "POTASIO SALICILATO"
+  },
+  {
+    "codigo": "50138",
+    "principio_activo": "TRINITRATO DE GLICEROL"
+  },
+  {
+    "codigo": "50144",
+    "principio_activo": "COLERA, COMBINACIONES CON VACUNA CONTRA LA TIFOIDEA INACTIVADO CELULAS ENTERAS"
+  },
+  {
+    "codigo": "50177",
+    "principio_activo": "MENINGOCOCO B, VACUNA DE VESICULAS DE MEMBRANA EXTERNA"
+  },
+  {
+    "codigo": "50179",
+    "principio_activo": "MENINGOCOCO B, VACUNA MULTICOMPONENTE"
+  },
+  {
+    "codigo": "50213",
+    "principio_activo": "VACUNA BCG"
+  },
+  {
+    "codigo": "50214",
+    "principio_activo": "VACUNA CONTRA EL MELANOMA"
+  },
+  {
+    "codigo": "50235",
+    "principio_activo": "POTASIO CITRATO"
+  },
+  {
+    "codigo": "50236",
+    "principio_activo": "POTASIO CLORURO"
+  },
+  {
+    "codigo": "50238",
+    "principio_activo": "YODOPOVIDONA"
+  },
+  {
+    "codigo": "50278",
+    "principio_activo": "ALUMINIO POTASIO SULFATO"
+  },
+  {
+    "codigo": "50292",
+    "principio_activo": "APOMORFINA"
+  },
+  {
+    "codigo": "50301",
+    "principio_activo": "BENCILPENICILINA PROCAINICA"
+  },
+  {
+    "codigo": "50302",
+    "principio_activo": "BENCILPENICILINA SODICA"
+  },
+  {
+    "codigo": "50305",
+    "principio_activo": "BETAMETASONA FOSFATO"
+  },
+  {
+    "codigo": "50307",
+    "principio_activo": "BICARBONATO DE POTASIO"
+  },
+  {
+    "codigo": "50311",
+    "principio_activo": "CALCIO ACETATO"
+  },
+  {
+    "codigo": "50312",
+    "principio_activo": "CALCIO CARBONATO"
+  },
+  {
+    "codigo": "50313",
+    "principio_activo": "CALCIO GLUCONATO"
+  },
+  {
+    "codigo": "50327",
+    "principio_activo": "DESOXIRRIBONUCLEASA"
+  },
+  {
+    "codigo": "50363",
+    "principio_activo": "HIDROXIPROPILETILCELULOSA"
+  },
+  {
+    "codigo": "50381",
+    "principio_activo": "MAGNESIO CARBONATO"
+  },
+  {
+    "codigo": "50382",
+    "principio_activo": "MAGNESIO CLORURO"
+  },
+  {
+    "codigo": "50383",
+    "principio_activo": "MAGNESIO HIDROXIDO"
+  },
+  {
+    "codigo": "50384",
+    "principio_activo": "MAGNESIO OXIDO"
+  },
+  {
+    "codigo": "50385",
+    "principio_activo": "MAGNESIO SULFATO"
+  },
+  {
+    "codigo": "50386",
+    "principio_activo": "MAGNESIO TRISILICATO"
+  },
+  {
+    "codigo": "50400",
+    "principio_activo": "MORFINA"
+  },
+  {
+    "codigo": "50418",
+    "principio_activo": "PLATA NITRATO"
+  },
+  {
+    "codigo": "50423",
+    "principio_activo": "POTASIO CARBONATO"
+  },
+  {
+    "codigo": "50424",
+    "principio_activo": "POTASIO FOSFATO DIBASICO"
+  },
+  {
+    "codigo": "50425",
+    "principio_activo": "POTASIO FOSFATO MONOBASICO"
+  },
+  {
+    "codigo": "50428",
+    "principio_activo": "POTASIO NITRATO"
+  },
+  {
+    "codigo": "50441",
+    "principio_activo": "SODIO BICARBONATO"
+  },
+  {
+    "codigo": "50442",
+    "principio_activo": "SODIO CARBONATO"
+  },
+  {
+    "codigo": "50462",
+    "principio_activo": "URACILO"
+  },
+  {
+    "codigo": "50463",
+    "principio_activo": "VALPROATO DE MAGNESIO"
+  },
+  {
+    "codigo": "50465",
+    "principio_activo": "ZINC UNDECILENATO"
+  },
+  {
+    "codigo": "50475",
+    "principio_activo": "CALCIO FOSFATOS"
+  },
+  {
+    "codigo": "50495",
+    "principio_activo": "OXIPURINA"
+  },
+  {
+    "codigo": "50504",
+    "principio_activo": "SODIO FOSFATOS"
+  },
+  {
+    "codigo": "50505",
+    "principio_activo": "SODIO GLICEROFOSFATO"
+  },
+  {
+    "codigo": "50525",
+    "principio_activo": "LEVOTIROXINA"
+  },
+  {
+    "codigo": "50627",
+    "principio_activo": "ALERGENO 1,3-DIFENILGUANIDINA"
+  },
+  {
+    "codigo": "50657",
+    "principio_activo": "ALERGENO BHT (BUTILHIDROXITOLUENO)"
+  },
+  {
+    "codigo": "50673",
+    "principio_activo": "ALERGENO COCAMIDOPROPIL BETAINA"
+  },
+  {
+    "codigo": "50689",
+    "principio_activo": "ALERGENO DETERMINANTE DE AMOXICILINA - AMOXICILINA SODICA"
+  },
+  {
+    "codigo": "50690",
+    "principio_activo": "ALERGENO DETERMINANTE MAYOR DE PENICILINA PPL - PENICILOIL POLILISINA"
+  },
+  {
+    "codigo": "50691",
+    "principio_activo": "ALERGENO DETERMINANTES MENORES DE PENICILINA MDM"
+  },
+  {
+    "codigo": "50692",
+    "principio_activo": "ALERGENO DIAZOLIDINIL UREA"
+  },
+  {
+    "codigo": "50697",
+    "principio_activo": "ALERGENO DISOLVENTE PARA PRUEBA CON DETERMINANTES DE AMOXICILINA"
+  },
+  {
+    "codigo": "50710",
+    "principio_activo": "ALERGENO FENIL SALICILATO"
+  },
+  {
+    "codigo": "50721",
+    "principio_activo": "ALERGENO HIDROCORTISONA 17 BUTIRATO"
+  },
+  {
+    "codigo": "50724",
+    "principio_activo": "ALERGENO HISTAMINA"
+  },
+  {
+    "codigo": "50727",
+    "principio_activo": "ALERGENO ISOPROPIL MIRISTATO"
+  },
+  {
+    "codigo": "50748",
+    "principio_activo": "ALERGENO N ISOPROPIL N FENIL 4 FENILENODIAMINA (IPPD)"
+  },
+  {
+    "codigo": "50749",
+    "principio_activo": "ALERGENO N,N-DIBUTILTIOUREA"
+  },
+  {
+    "codigo": "50751",
+    "principio_activo": "ALERGENO N,N-DIFENILTIOUREA (DPTU)"
+  },
+  {
+    "codigo": "50754",
+    "principio_activo": "ALERGENO PARAFENILENODIAMINA"
+  },
+  {
+    "codigo": "50767",
+    "principio_activo": "ALERGENO PROPIL GALATO"
+  },
+  {
+    "codigo": "50768",
+    "principio_activo": "ALERGENO PROPILENO GLICOL"
+  },
+  {
+    "codigo": "50771",
+    "principio_activo": "ALERGENO RESINA BUTIL FENOL FORMALDEHIDO (PTBP)"
+  },
+  {
+    "codigo": "50796",
+    "principio_activo": "SODIO FOSFATO DIBASICO"
+  },
+  {
+    "codigo": "50797",
+    "principio_activo": "SODIO FOSFATO MONOBASICO"
+  },
+  {
+    "codigo": "50822",
+    "principio_activo": "YODO (131I)"
+  },
+  {
+    "codigo": "50873",
+    "principio_activo": "CORTICOLIBERINA"
+  },
+  {
+    "codigo": "50968",
+    "principio_activo": "INTERFERON ALFA-2A"
+  },
+  {
+    "codigo": "50969",
+    "principio_activo": "INTERFERON ALFA-2B"
+  },
+  {
+    "codigo": "50970",
+    "principio_activo": "INTERFERON BETA-1A"
+  },
+  {
+    "codigo": "50971",
+    "principio_activo": "INTERFERON BETA-1B"
+  },
+  {
+    "codigo": "50995",
+    "principio_activo": "TAFASITAMAB"
+  },
+  {
+    "codigo": "50996",
+    "principio_activo": "PEMIGATINIB"
+  },
+  {
+    "codigo": "50997",
+    "principio_activo": "BEROTRALSTAT"
+  },
+  {
+    "codigo": "50998",
+    "principio_activo": "ESPESOLIMAB"
+  },
+  {
+    "codigo": "50999",
+    "principio_activo": "MARALIXIBAT"
+  },
+  {
+    "codigo": "51000",
+    "principio_activo": "DEUCRAVACITINIB"
+  },
+  {
+    "codigo": "51014",
+    "principio_activo": "INMUNOGLOBULINA EQUINA QUE NEUTRALIZA VENENO LOXOSCELES SP"
+  },
+  {
+    "codigo": "51062",
+    "principio_activo": "VACUNA PARA COVID-19, VIRUS INACTIVADO"
+  },
+  {
+    "codigo": "51063",
+    "principio_activo": "VACUNA PARA COVID-19, SUBUNIDAD PROTEICA"
+  },
+  {
+    "codigo": "51064",
+    "principio_activo": "VACUNA PARA COVID-19, VACUNA BASADA EN ARN"
+  },
+  {
+    "codigo": "51065",
+    "principio_activo": "VACUNA PARA COVID-19, VECTOR VIRAL, NO REPLICANTE"
+  },
+  {
+    "codigo": "51066",
+    "principio_activo": "VACUNA PARA COVID-19, PART&#205;CULAS SIMILARES A VIRUS"
+  },
+  {
+    "codigo": "51079",
+    "principio_activo": "VACUNA CONTRA EL VIRUS RESPIRATORIO SINCITIAL"
+  },
+  {
+    "codigo": "OTRO",
+    "principio_activo": "Otro / No está en el listado"
+  }
+]

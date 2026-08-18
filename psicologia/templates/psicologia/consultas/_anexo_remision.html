@@ -1,0 +1,110 @@
+{# Formulario del anexo Formato de remisión, incluido desde detalle.html
+   dentro de un <div class="collapse">. Recibe el mismo contexto que arma
+   consulta_detalle() en routes.py: paciente, patient_id, consulta,
+   remision, edad_actual.
+
+   Solo se puede diligenciar una vez por consulta: si 'remision' ya
+   existe, se muestra de solo lectura — ver nota en
+   routes.py:remision_guardar. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Nivel de escolaridad</span><strong>{{ paciente.escolaridad or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Género</span><strong>{{ paciente.identidad_genero or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de nacimiento</span><strong>{{ paciente.lugar_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Localidad/Municipio de residencia</span><strong>{{ paciente.municipio_residencia or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Dirección de residencia</span><strong>{{ paciente.direccion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Estado civil</span><strong>{{ paciente.estado_civil or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Correo electrónico</span><strong>{{ paciente.correo_electronico or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Teléfono de contacto</span><strong>{{ paciente.telefono or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Ocupación actual</span><strong>{{ paciente.ocupacion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Empresa/institución</span><strong>{{ paciente.empresa_institucion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Contacto de emergencia</span><strong>{{ paciente.contacto_emergencia.nombre if paciente.contacto_emergencia else 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Teléfono de emergencia</span><strong>{{ paciente.contacto_emergencia.telefono if paciente.contacto_emergencia else 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">EPS</span><strong>{{ paciente.eps or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo de afiliado</span><strong>{{ paciente.tipo_afiliado or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Régimen</span><strong>{{ paciente.regimen or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if remision %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Servicio al que se remite</h6>
+    <div class="psico-dato-grid">
+        {{ r.campo('Especialidad remitida', remision.especialidad_remitida, ancho_completo=True) }}
+        {{ r.campo('Motivo por el cual se remite', remision.motivo_remision, ancho_completo=True) }}
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+    {% if remision.firma_imagen %}
+    <img src="{{ remision.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ remision.firmado_por_nombre }}</strong> ({{ remision.firmado_por_documento }}) el {{ remision.firmado_en.strftime('%Y-%m-%d %H:%M') if remision.firmado_en is not string else remision.firmado_en[:16].replace('T', ' ') }}.</p>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.remision_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Servicio al que se remite</h6>
+        <label class="form-label fw-semibold" for="especialidad_remitida">Especialidad remitida
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="A qué especialidad o servicio se remite al paciente (por ejemplo, Psiquiatría, Trabajo Social, Medicina General)."></i>
+        </label>
+        <input type="text" class="form-control" id="especialidad_remitida" name="especialidad_remitida" placeholder="Ej. Psiquiatría"
+               value="{{ remision.especialidad_remitida if remision else '' }}">
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="motivo_remision">Motivo por el cual se remite
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Justificación clínica de por qué se remite al paciente a esa especialidad o servicio: qué se busca evaluar, tratar o descartar."></i>
+        </label>
+        <textarea class="form-control" id="motivo_remision" name="motivo_remision" rows="4">{{ remision.motivo_remision if remision else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_remision" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_remision" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_remision">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar y firmar
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_remision', 'firma_imagen_input_remision', 'firma_limpiar_btn_remision');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}
