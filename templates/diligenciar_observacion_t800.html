@@ -99,7 +99,7 @@
         </div>
     </div>
 
-    <form method="POST" id="formT800Observation">
+    <form method="POST" id="formT800Observation" data-frecuencia="{{ data.frecuencia_monitoreo or 'manual' }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="action" value="create_observation">
         <input type="hidden" name="captureMode" id="captureMode" value="">
@@ -158,6 +158,31 @@
                 </div>
             </div>
         </div>
+
+        {% if data.tipo_medicion == 'combined_vitals' and data.frecuencia_monitoreo and data.frecuencia_monitoreo != 'manual' %}
+        <div class="card mb-5 shadow-sm border-warning" id="autoSaveCard">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">
+                    Automatic Monitoring —
+                    {% if data.frecuencia_monitoreo == 'tiempo_real' %}Real time
+                    {% elif data.frecuencia_monitoreo == 'cada_hora' %}Every hour
+                    {% elif data.frecuencia_monitoreo == 'cada_6_horas' %}Every 6 hours
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning mb-3">
+                    Keep this tab open and the T800 connected for the whole monitoring period — Web Bluetooth
+                    cannot capture readings while the tab is closed or the browser is in the background.
+                    Fill in Method, Measurement Site and Notes below <strong>before</strong> starting live capture;
+                    that same note will be reused for every automatic snapshot.
+                </div>
+                <p class="mb-2"><strong>Status:</strong> <span id="autoSaveStatus">Waiting for connection...</span></p>
+                <p class="mb-2"><strong>Snapshots saved this session:</strong> <span id="autoSaveCount">0</span></p>
+                <ul class="mb-0" id="autoSaveLog" style="max-height: 220px; overflow-y: auto;"></ul>
+            </div>
+        </div>
+        {% endif %}
         {% else %}
         <div class="card mb-5 shadow-sm">
             <div class="card-header bg-secondary text-white">

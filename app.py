@@ -517,6 +517,9 @@ def seleccionar_observacion():
             numero_documento = request.form.get('numero_documento')
             dispositivo = request.form.get('dispositivo')
             tipo_medicion = request.form.get('tipo_medicion')
+            frecuencia_monitoreo = request.form.get('frecuencia_monitoreo', 'manual')
+            if frecuencia_monitoreo not in ('manual', 'tiempo_real', 'cada_hora', 'cada_6_horas'):
+                frecuencia_monitoreo = 'manual'
 
             try:
                 patient = PatientService.search_by_identifier(numero_documento)
@@ -530,7 +533,8 @@ def seleccionar_observacion():
                     'patient_nombre': f"{patient['name'][0]['given'][0]} {patient['name'][0]['family']}",
                     'patient_documento': numero_documento,
                     'dispositivo': dispositivo,
-                    'tipo_medicion': tipo_medicion
+                    'tipo_medicion': tipo_medicion,
+                    'frecuencia_monitoreo': frecuencia_monitoreo if tipo_medicion == 'combined_vitals' else 'manual'
                 }
                 session.modified = True
 
@@ -562,6 +566,14 @@ def diligenciar_observacion():
             action = request.form.get("action")
 
             if action == "create_observation":
+                auto_save = request.form.get("auto_save") == "1"
+
+                def fail(mensaje):
+                    if auto_save:
+                        return jsonify(status="error", message=mensaje), 400
+                    flash(mensaje, "error")
+                    return render_template("diligenciar_observacion_t800.html", data=data)
+
                 try:
                     tipo_medicion = data["tipo_medicion"]
                     notas = request.form.get("notas", "").strip()
@@ -572,22 +584,27 @@ def diligenciar_observacion():
                     )
 
                     if not metodo:
-                        flash("Measurement method is required.", "error")
-                        return render_template("diligenciar_observacion_t800.html", data=data)
+                        return fail("Measurement method is required.")
 
                     if not sitio_medicion:
-                        flash("Measurement site is required.", "error")
-                        return render_template("diligenciar_observacion_t800.html", data=data)
+                        return fail("Measurement site is required.")
 
                     if not notas:
-                        flash("Additional notes are required.", "error")
-                        return render_template("diligenciar_observacion_t800.html", data=data)
+                        return fail("Additional notes are required.")
+
+                    # El monitoreo automatico (RF12-15) reusa la misma nota que el
+                    # clinico escribio al iniciar la captura para cada guardado
+                    # periodico, marcandolo para distinguirlo de un guardado manual.
+                    frecuencia_monitoreo = data.get("frecuencia_monitoreo", "manual")
+                    if auto_save:
+                        etiqueta_frecuencia = {
+                            "tiempo_real": "tiempo real",
+                            "cada_hora": "cada hora",
+                            "cada_6_horas": "cada 6 horas",
+                        }.get(frecuencia_monitoreo, frecuencia_monitoreo)
+                        notas = f"{notas} (auto-guardado — monitoreo {etiqueta_frecuencia})"
 
                     created_resources = []
-                    metrics_logger = None
-                    capture_mode = request.form.get("captureMode", "").strip() or "web-bluetooth"
-                    capture_session_id = None
-                    capture_scenario = "stable_connection"
 
                     if tipo_medicion == "combined_vitals":
                         hr_bpm = request.form.get("hr_bpm", "").strip()
@@ -596,23 +613,7 @@ def diligenciar_observacion():
                         bp_diastolic_mmhg = request.form.get("bp_diastolic_mmhg", "").strip()
 
                         if not all([hr_bpm, spo2_percent, bp_systolic_mmhg, bp_diastolic_mmhg]):
-                            flash("All combined vitals fields are required.", "error")
-                            return render_template("diligenciar_observacion_t800.html", data=data)
-
-                        livesample = None
-                        if capture_mode != 'web-bluetooth':
-                            livesample = t800bleservice.getlatestsample(
-                            signaltype='vitals',
-                maxageseconds=30
-                )
-
-                            if not livesample:
-                                flash(
-                                    "No recent T800 live vitals sample was found. "
-                                    "Start capture and take a new measurement before saving the observation.",
-                                    "error"
-                                )
-                                return render_template("diligenciar_observacion_t800.html", data=data)
+                            return fail("All combined vitals fields are required.")
 
                         combined_obs = T800ObservationService.build_combined_vitals_observation(
                             patient_id=data["patient_id"],
@@ -627,22 +628,9 @@ def diligenciar_observacion():
                             body_site=sitio_medicion
                         )
 
-                        sample_id = livesample.get("_sample_id") if livesample else None
-                        signal_type = livesample.get("_signal_type", "vitals") if livesample else "vitals"
-                        ble_received_ts = livesample.get("_ble_received_ts") if livesample else None
-                        session_id = livesample.get("_session_id") if livesample else capture_session_id
-                        scenario = livesample.get("_scenario") if livesample else capture_scenario
-
                         created_resources.append(
                             T800ObservationService.create_observation(
-                                observation_data=combined_obs,
-                                metrics_logger=metrics_logger,
-                                sample_id=sample_id,
-                                signal_type=signal_type,
-                                ble_received_ts=ble_received_ts,
-                                ui_ready_ts=time.time(),
-                                session_id=session_id,
-                                scenario=scenario
+                                observation_data=combined_obs
                             )
                         )
 
@@ -650,23 +638,7 @@ def diligenciar_observacion():
                         ecg_hr_bpm = request.form.get("ecg_hr_bpm", "").strip()
 
                         if not ecg_hr_bpm:
-                            flash("ECG heart rate is required.", "error")
-                            return render_template("diligenciar_observacion_t800.html", data=data)
-
-                        livesample = None
-                        if capture_mode != 'web-bluetooth':
-                            livesample = t800bleservice.getlatestsample(
-                                signaltype='vitals',
-                                maxageseconds=30
-                            )
-
-                            if not livesample:
-                                flash(
-                                    "No recent T800 live ECG sample was found. "
-                                    "Start capture and take a new ECG measurement before saving the observation.",
-                                    "error"
-                                )
-                                return render_template("diligenciar_observacion_t800.html", data=data)
+                            return fail("ECG heart rate is required.")
 
                         ecg_obs = T800ObservationService.build_quantity_observation(
                             patient_id=data["patient_id"],
@@ -682,22 +654,9 @@ def diligenciar_observacion():
                             body_site=sitio_medicion
                         )
 
-                        sample_id = livesample.get("_sample_id") if livesample else None
-                        signal_type = livesample.get("_signal_type", "ecg") if livesample else "ecg"
-                        ble_received_ts = livesample.get("_ble_received_ts") if livesample else None
-                        session_id = livesample.get("_session_id") if livesample else capture_session_id
-                        scenario = livesample.get("_scenario") if livesample else capture_scenario
-
                         created_resources.append(
                             T800ObservationService.create_observation(
-                                observation_data=ecg_obs,
-                                metrics_logger=metrics_logger,
-                                sample_id=sample_id,
-                                signal_type=signal_type,
-                                ble_received_ts=ble_received_ts,
-                                ui_ready_ts=time.time(),
-                                session_id=session_id,
-                                scenario=scenario
+                                observation_data=ecg_obs
                             )
                         )
 
@@ -720,8 +679,7 @@ def diligenciar_observacion():
                         ]
 
                         if any(not field for field in required_fields):
-                            flash("All required running fields must be completed.", "error")
-                            return render_template("diligenciar_observacion_t800.html", data=data)
+                            return fail("All required running fields must be completed.")
 
                         running_obs = T800ObservationService.build_running_manual_observation(
                             patient_id=data["patient_id"],
@@ -735,20 +693,12 @@ def diligenciar_observacion():
 
                         created_resources.append(
                             T800ObservationService.create_observation(
-                                observation_data=running_obs,
-                                metrics_logger=metrics_logger,
-                                sample_id=None,
-                                signal_type="running_manual",
-                                ble_received_ts=None,
-                                ui_ready_ts=time.time(),
-                                session_id=capture_session_id,
-                                scenario=capture_scenario
+                                observation_data=running_obs
                             )
                         )
 
                     else:
-                        flash("Unsupported T800 measurement type.", "error")
-                        return render_template("diligenciar_observacion_t800.html", data=data)
+                        return fail("Unsupported T800 measurement type.")
 
                     for resource in created_resources:
                         if resource.get("id"):
@@ -759,6 +709,17 @@ def diligenciar_observacion():
                                 registrar_auditoria=True,
                                 resource_type='Observation'
                             )
+
+                    # El monitoreo automatico mantiene la conexion BLE y la sesion
+                    # activas para seguir guardando lecturas periodicas — solo el
+                    # guardado MANUAL (el clinico hace clic en "Guardar y finalizar")
+                    # cierra la sesion de captura y redirige.
+                    if auto_save:
+                        return jsonify(
+                            status="ok",
+                            resource_id=created_resources[0].get("id") if created_resources else None,
+                            timestamp=T800ObservationService.now_iso()
+                        )
 
                     session.pop("observation_data", None)
                     session.modified = True
@@ -771,8 +732,7 @@ def diligenciar_observacion():
 
                 except Exception as e:
                     AppLogger.log_error(e, "diligenciar_observacion_t800")
-                    flash("No se pudo guardar la observación. Intente de nuevo.", "error")
-                    return render_template("diligenciar_observacion_t800.html", data=data)
+                    return fail("No se pudo guardar la observación. Intente de nuevo.")
 
         return render_template("diligenciar_observacion_t800.html", data=data)
 
