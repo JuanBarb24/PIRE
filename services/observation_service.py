@@ -162,6 +162,43 @@ class ObservationService:
         }
 
     @staticmethod
+    def calcular_fiabilidad(codigo_loinc, valores, interpretacion_promedio_code):
+        # ---------------------------------------------------------------------
+        # INDICADOR DE FIABILIDAD (RF09)
+        # ---------------------------------------------------------------------
+        # Dr.2 (entrevistas ICWI2026) señaló el riesgo de resultados
+        # "falsamente normales": el promedio de una sesión completa puede
+        # caer en rango Normal aunque contenga muestras individuales que no
+        # lo son (ej. un pico breve de taquicardia durante una sesión de 3
+        # minutos del Bioharness-3). Esta función re-clasifica cada muestra
+        # individual contra el mismo rango clínico usado para el promedio y
+        # señala la discrepancia. Solo aplica cuando el promedio YA dice
+        # "Normal": si el promedio mismo es anormal, el clínico ya está
+        # alertado por el badge existente y no hace falta una señal extra.
+        # ---------------------------------------------------------------------
+        if interpretacion_promedio_code != "N" or len(valores) < 2:
+            return None
+
+        rangos = ObservationService.load_rangos()
+        if codigo_loinc not in rangos:
+            return None
+
+        fuera_de_rango = [
+            v for v in valores
+            if ObservationService.calcular_interpretacion(codigo_loinc, v)["code"] != "N"
+        ]
+        if not fuera_de_rango:
+            return None
+
+        return {
+            "alerta": True,
+            "detalle": (
+                f"{len(fuera_de_rango)} de {len(valores)} muestras individuales de esta "
+                f"sesión están fuera del rango normal, aunque el promedio clasifica como Normal."
+            ),
+        }
+
+    @staticmethod
     def get_mediciones_disponibles():
         # ---------------------------------------------------------------------
         # SUPPORTED BIOHARNESS MEASUREMENTS
@@ -583,6 +620,7 @@ class ObservationService:
 
         avg_value = ""
         unit = ""
+        values = None
 
         if "valueSampledData" in observation:
             data_str = observation["valueSampledData"].get("data", "").strip()
@@ -609,6 +647,11 @@ class ObservationService:
                 interpretation_code = coding[0].get("code", "N")
                 interpretation_display = coding[0].get("display", "Normal")
 
+        fiabilidad = None
+        if values:
+            fiabilidad = ObservationService.calcular_fiabilidad(
+                code_value, values, interpretation_code)
+
         start_time = observation.get("effectivePeriod", {}).get("start", "")
         end_time = observation.get("effectivePeriod", {}).get("end", "")
 
@@ -626,6 +669,7 @@ class ObservationService:
             "unit": unit,
             "interpretation_code": interpretation_code,
             "interpretation_display": interpretation_display,
+            "fiabilidad": fiabilidad,
             "start_time": start_time,
             "end_time": end_time,
             "issued": observation.get("issued", "")
@@ -703,23 +747,23 @@ class ObservationService:
             code_info = ObservationService._get_code_info(obs)
             unit = sampled.get("origin", {}).get("unit", "")
 
-            interpretation_code = "N"
-            interpretation_display = "Normal"
-            if obs.get("interpretation"):
-                coding = obs["interpretation"][0].get("coding", [])
-                if coding:
-                    interpretation_code = coding[0].get("code", "N")
-                    interpretation_display = coding[0].get("display", "Normal")
-
+            # Cada muestra se clasifica CONTRA SU PROPIO VALOR, no con la
+            # etiqueta del promedio de toda la sesion — de lo contrario un
+            # pico real (ej. taquicardia breve) queda pintado en verde solo
+            # porque el promedio de la sesion cae en rango normal (el mismo
+            # problema de "falsamente normal" que motiva el indicador de
+            # fiabilidad, ver calcular_fiabilidad()).
             n = len(values)
             span = (end_dt - start_dt) if n > 1 else None
             for i, value in enumerate(values):
                 sample_dt = start_dt if not span else start_dt + span * (i / (n - 1))
+                punto_interpretacion = ObservationService.calcular_interpretacion(
+                    code_info["code"], value)
                 by_code[code_info["code"]].append({
                     "date": sample_dt.isoformat().replace("+00:00", "Z"),
                     "value": value,
-                    "interpretation_code": interpretation_code,
-                    "interpretation_display": interpretation_display,
+                    "interpretation_code": punto_interpretacion["code"],
+                    "interpretation_display": punto_interpretacion["display"],
                     "type": code_info["display"],
                     "unit": unit,
                 })
