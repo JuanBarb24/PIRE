@@ -27,7 +27,7 @@ from services.practitioner_service import PractitionerService
 from services.t800_observation_service import T800ObservationService
 from services.patient_rda_service import PatientRDAService
 from services.patient_form_helper import cargar_todos_los_catalogos, extraer_datos_formulario
-from services.patient_view_helper import build_patient_view
+from services.patient_view_helper import build_patient_view, build_patient_form_data
 from services.antecedentes_view_helper import build_antecedentes_view
 from services import pacientes_locales_db
 
@@ -382,6 +382,83 @@ def crear_paciente():
         'pacientes/identificacion.html',
         catalogos=catalogos,
         data=ImmutableMultiDict({}),
+    )
+
+
+# -----------------------------------------------------------------------------
+# PATIENT UPDATE (PatientRDA profile)
+# -----------------------------------------------------------------------------
+# Reutiliza la misma plantilla y el mismo servicio de creacion: la unica
+# diferencia es que 'data' llega precargado con los valores actuales del
+# paciente (build_patient_form_data), en vez de vacio, y que el formulario
+# hace PUT en lugar de POST del lado de PatientRDAService.
+# -----------------------------------------------------------------------------
+@app.route('/editar/<patient_id>', methods=['GET', 'POST'])
+@login_required
+@require_permission('patient', 'update')
+def editar_paciente(patient_id):
+    """Formulario de edicion de un paciente ya existente (perfil PatientRDA)."""
+    catalogos = cargar_todos_los_catalogos(CATALOGOS_DIR)
+
+    try:
+        patient = PatientService.get_patient_by_id(patient_id)
+    except Exception as e:
+        AppLogger.log_error(e, 'editar_paciente')
+        flash("No se encontró el paciente que intenta editar.", "error")
+        return redirect(url_for('index'))
+
+    if request.method == 'POST':
+        data, errores = extraer_datos_formulario(request.form, catalogos)
+
+        if errores:
+            for err in errores:
+                flash(err, 'danger')
+            return render_template(
+                'pacientes/identificacion.html',
+                catalogos=catalogos, data=request.form,
+                modo_edicion=True, patient_id=patient_id,
+            )
+
+        try:
+            result, related_person_warning = PatientRDAService.actualizar_paciente(
+                patient_id, data, actualizado_por=session.get('username', 'desconocido')
+            )
+
+            AppLogger.log_patient_action(
+                'UPDATE_PATIENT', result['id'], request.remote_addr,
+                registrar_auditoria=True)
+            flash(f"Paciente actualizado exitosamente! ID: {result['id']}", "success")
+            if related_person_warning:
+                flash(related_person_warning, 'warning')
+
+            return redirect(url_for('index'))
+
+        except ValueError as ve:
+            flash(str(ve), 'danger')
+            return render_template(
+                'pacientes/identificacion.html',
+                catalogos=catalogos, data=request.form,
+                modo_edicion=True, patient_id=patient_id,
+            )
+
+        except Exception as e:
+            AppLogger.log_error(e, 'editar_paciente')
+            flash("No se pudo actualizar el paciente. Verifique los datos e intente de nuevo.", "error")
+            return render_template(
+                'pacientes/identificacion.html',
+                catalogos=catalogos, data=request.form,
+                modo_edicion=True, patient_id=patient_id,
+            )
+
+    related_persons = PatientService.get_related_persons(patient_id)
+    datos_locales = pacientes_locales_db.obtener_datos_locales(patient_id)
+    form_data = build_patient_form_data(patient, related_persons, datos_locales, catalogos)
+
+    return render_template(
+        'pacientes/identificacion.html',
+        catalogos=catalogos,
+        data=ImmutableMultiDict(form_data),
+        modo_edicion=True, patient_id=patient_id,
     )
 
 

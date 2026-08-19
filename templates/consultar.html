@@ -42,8 +42,13 @@
 
 <div id="pantallaIdentificacion">
 <div class="card shadow-sm border-success">
-    <div class="card-header bg-success text-white">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
         <h5 class="mb-0"><i class="bi bi-person-check-fill"></i> Patient Information</h5>
+        {% if session.get('role') in ['super_admin', 'medico'] %}
+        <a href="{{ url_for('editar_paciente', patient_id=patient.id) }}" class="btn btn-light btn-sm">
+            <i class="bi bi-pencil-square"></i> Editar
+        </a>
+        {% endif %}
     </div>
     <div class="card-body p-4">
         <div class="row g-4 mb-2">
