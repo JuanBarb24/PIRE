@@ -641,11 +641,24 @@ class ObservationService:
         # sorted chronologically. Requested directly by PC3 in the interviews
         # ("gráficas de tendencia"), alongside the color-coded interpretation
         # badges and the alphanumeric record list that already existed.
+        #
+        # Solo se grafican observaciones con valueSampledData (una serie de
+        # tiempo real con multiples muestras, como las que produce el
+        # Bioharness-3). El T800 Ultra 2 sube una lectura suelta por
+        # Observation (valueQuantity) — a veces varias por segundo durante
+        # una captura en vivo — y encadenar esas lecturas casi instantaneas
+        # como si fueran una tendencia no representa nada clinico, solo
+        # ruido. El criterio es por CAPACIDAD del dato (¿esta Observation
+        # trae una serie de muestras?), no por nombre de dispositivo — así
+        # cualquier dispositivo futuro que tambien produzca
+        # valueSampledData entra automaticamente, sin tocar este codigo.
         # ---------------------------------------------------------------------
         from collections import defaultdict
 
         by_code = defaultdict(list)
         for obs in observations:
+            if "valueSampledData" not in obs:
+                continue  # lectura suelta (ej. T800), no una serie de muestras
             summary = ObservationService.extract_observation_summary(obs)
             if summary["value"] == "" or not summary["start_time"]:
                 continue  # sin valor numérico o sin fecha, no se puede graficar
