@@ -637,10 +637,10 @@ class ObservationService:
         # TREND DATA FOR THE OBSERVATIONS-OVER-TIME CHART
         # ---------------------------------------------------------------------
         # Groups a patient's observations by LOINC code (signal type) so the
-        # UI can plot how each one evolved over time — one line per signal,
-        # sorted chronologically. Requested directly by PC3 in the interviews
-        # ("gráficas de tendencia"), alongside the color-coded interpretation
-        # badges and the alphanumeric record list that already existed.
+        # UI can plot how each one evolved over time. Requested directly by
+        # PC3 in the interviews ("gráficas de tendencia"), alongside the
+        # color-coded interpretation badges and the alphanumeric record list
+        # that already existed.
         #
         # Solo se grafican observaciones con valueSampledData (una serie de
         # tiempo real con multiples muestras, como las que produce el
@@ -652,28 +652,88 @@ class ObservationService:
         # trae una serie de muestras?), no por nombre de dispositivo — así
         # cualquier dispositivo futuro que tambien produzca
         # valueSampledData entra automaticamente, sin tocar este codigo.
+        #
+        # Cada Observation-SampledData representa UNA sesion de monitoreo
+        # completa (ej. 78 muestras del Bioharness-3 a lo largo de 3
+        # minutos), no un solo punto — asi que se expande cada muestra de
+        # 'data' a su propio punto de la grafica, con su instante
+        # interpolado entre effectivePeriod.start y .end (FHIR no guarda un
+        # timestamp individual por muestra, solo el intervalo promedio en
+        # 'period', asi que interpolar linealmente sobre el rango real es
+        # mas fiel que asumirlo constante). Reducir la sesion a un solo
+        # promedio (como hacia la primera version de esta funcion) perdia
+        # toda la variacion real capturada durante la sesion — el usuario
+        # lo detecto al crear una observacion real y ver un solo punto en
+        # vez de la curva completa.
         # ---------------------------------------------------------------------
         from collections import defaultdict
+        from datetime import datetime as _dt
+
+        def _parse_iso(value):
+            if not value:
+                return None
+            try:
+                return _dt.fromisoformat(value.replace("Z", "+00:00"))
+            except ValueError:
+                return None
 
         by_code = defaultdict(list)
         for obs in observations:
-            if "valueSampledData" not in obs:
+            sampled = obs.get("valueSampledData")
+            if not sampled:
                 continue  # lectura suelta (ej. T800), no una serie de muestras
-            summary = ObservationService.extract_observation_summary(obs)
-            if summary["value"] == "" or not summary["start_time"]:
-                continue  # sin valor numérico o sin fecha, no se puede graficar
-            by_code[summary["code"]].append(summary)
+
+            data_str = (sampled.get("data") or "").strip()
+            if not data_str:
+                continue
+            try:
+                values = [float(v) for v in data_str.split()]
+            except ValueError:
+                continue
+            if not values:
+                continue
+
+            start_dt = _parse_iso(obs.get("effectivePeriod", {}).get("start", ""))
+            if start_dt is None:
+                continue  # sin instante de inicio, no se puede ubicar en el tiempo
+            end_dt = _parse_iso(obs.get("effectivePeriod", {}).get("end", ""))
+            if end_dt is None or end_dt <= start_dt:
+                end_dt = start_dt  # sesion sin duracion util conocida: todas las muestras al mismo instante
+
+            code_info = ObservationService._get_code_info(obs)
+            unit = sampled.get("origin", {}).get("unit", "")
+
+            interpretation_code = "N"
+            interpretation_display = "Normal"
+            if obs.get("interpretation"):
+                coding = obs["interpretation"][0].get("coding", [])
+                if coding:
+                    interpretation_code = coding[0].get("code", "N")
+                    interpretation_display = coding[0].get("display", "Normal")
+
+            n = len(values)
+            span = (end_dt - start_dt) if n > 1 else None
+            for i, value in enumerate(values):
+                sample_dt = start_dt if not span else start_dt + span * (i / (n - 1))
+                by_code[code_info["code"]].append({
+                    "date": sample_dt.isoformat().replace("+00:00", "Z"),
+                    "value": value,
+                    "interpretation_code": interpretation_code,
+                    "interpretation_display": interpretation_display,
+                    "type": code_info["display"],
+                    "unit": unit,
+                })
 
         series = []
         for code, points in by_code.items():
-            points_sorted = sorted(points, key=lambda p: p["start_time"])
+            points_sorted = sorted(points, key=lambda p: p["date"])
             series.append({
                 "code": code,
                 "type": points_sorted[0]["type"],
                 "unit": points_sorted[0]["unit"],
                 "points": [
                     {
-                        "date": p["start_time"],
+                        "date": p["date"],
                         "value": p["value"],
                         "interpretation_code": p["interpretation_code"],
                         "interpretation_display": p["interpretation_display"],
