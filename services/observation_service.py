@@ -632,6 +632,60 @@ class ObservationService:
         }
 
     @staticmethod
+    def build_trend_series(observations):
+        # ---------------------------------------------------------------------
+        # TREND DATA FOR THE OBSERVATIONS-OVER-TIME CHART
+        # ---------------------------------------------------------------------
+        # Groups a patient's observations by LOINC code (signal type) so the
+        # UI can plot how each one evolved over time — one line per signal,
+        # sorted chronologically. Requested directly by PC3 in the interviews
+        # ("gráficas de tendencia"), alongside the color-coded interpretation
+        # badges and the alphanumeric record list that already existed.
+        #
+        # Solo se grafican observaciones con valueSampledData (una serie de
+        # tiempo real con multiples muestras, como las que produce el
+        # Bioharness-3). El T800 Ultra 2 sube una lectura suelta por
+        # Observation (valueQuantity) — a veces varias por segundo durante
+        # una captura en vivo — y encadenar esas lecturas casi instantaneas
+        # como si fueran una tendencia no representa nada clinico, solo
+        # ruido. El criterio es por CAPACIDAD del dato (¿esta Observation
+        # trae una serie de muestras?), no por nombre de dispositivo — así
+        # cualquier dispositivo futuro que tambien produzca
+        # valueSampledData entra automaticamente, sin tocar este codigo.
+        # ---------------------------------------------------------------------
+        from collections import defaultdict
+
+        by_code = defaultdict(list)
+        for obs in observations:
+            if "valueSampledData" not in obs:
+                continue  # lectura suelta (ej. T800), no una serie de muestras
+            summary = ObservationService.extract_observation_summary(obs)
+            if summary["value"] == "" or not summary["start_time"]:
+                continue  # sin valor numérico o sin fecha, no se puede graficar
+            by_code[summary["code"]].append(summary)
+
+        series = []
+        for code, points in by_code.items():
+            points_sorted = sorted(points, key=lambda p: p["start_time"])
+            series.append({
+                "code": code,
+                "type": points_sorted[0]["type"],
+                "unit": points_sorted[0]["unit"],
+                "points": [
+                    {
+                        "date": p["start_time"],
+                        "value": p["value"],
+                        "interpretation_code": p["interpretation_code"],
+                        "interpretation_display": p["interpretation_display"],
+                    }
+                    for p in points_sorted
+                ],
+            })
+
+        series.sort(key=lambda s: s["type"])
+        return series
+
+    @staticmethod
     def delete_observation(observation_id):
         # ---------------------------------------------------------------------
         # OBSERVATION DELETION
