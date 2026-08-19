@@ -7,6 +7,7 @@
 # =============================================================================
 
 import re
+import unicodedata
 
 # Formato esperado del número de documento según el tipo — debe coincidir
 # con CONFIG_DOCUMENTO en static/js/identificacion_paciente.js. La validación
@@ -24,16 +25,35 @@ PATRONES_NUMERO_DOCUMENTO = {
 }
 
 
+def normalizar_texto(texto):
+    """Quita tildes/diéresis y pasa a minúsculas para comparar texto libre
+    sin que 'Bogota' (sin tilde) o 'BOGOTÁ' (mayúsculas) queden tratados
+    como distintos de 'Bogotá' — la falta de esta homogeneización fue
+    señalada explícitamente por uno de los ingenieros entrevistados como
+    una limitación real de integración entre sistemas. No se usa para
+    decidir qué se GUARDA (el catálogo conserva su forma canónica con
+    tildes), solo para decidir si dos textos se refieren a lo mismo."""
+    sin_tildes = unicodedata.normalize('NFKD', texto or '')
+    sin_tildes = ''.join(c for c in sin_tildes if not unicodedata.combining(c))
+    return ' '.join(sin_tildes.strip().lower().split())
+
+
 def resolver_municipio(municipios_catalogo, texto_municipio):
     """El municipio viaja como texto libre ("Municipio, Departamento")
     elegido de la lista con autocompletar — hay que resolverlo al código
     DIVIPOLA real antes de construir el recurso FHIR. Devuelve None si el
-    texto no coincide con ninguna entrada del catálogo."""
+    texto no coincide con ninguna entrada del catálogo.
+
+    La comparación es insensible a tildes/mayúsculas (normalizar_texto):
+    alguien que escriba "Bogota, Bogota D.C." sin tildes debe resolver al
+    mismo código DIVIPOLA que "Bogotá, Bogotá D.C." — antes se exigía una
+    coincidencia exacta caracter por caracter, y un dato tan común como
+    una ciudad sin tildes quedaba rechazado."""
     municipios_por_texto = {
-        f"{m['municipio']}, {m['departamento']}": m['codigo_divipola']
+        normalizar_texto(f"{m['municipio']}, {m['departamento']}"): m['codigo_divipola']
         for m in municipios_catalogo
     }
-    return municipios_por_texto.get((texto_municipio or '').strip())
+    return municipios_por_texto.get(normalizar_texto(texto_municipio))
 
 
 def extraer_datos_formulario(form, catalogos):
