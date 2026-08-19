@@ -632,6 +632,47 @@ class ObservationService:
         }
 
     @staticmethod
+    def build_trend_series(observations):
+        # ---------------------------------------------------------------------
+        # TREND DATA FOR THE OBSERVATIONS-OVER-TIME CHART
+        # ---------------------------------------------------------------------
+        # Groups a patient's observations by LOINC code (signal type) so the
+        # UI can plot how each one evolved over time — one line per signal,
+        # sorted chronologically. Requested directly by PC3 in the interviews
+        # ("gráficas de tendencia"), alongside the color-coded interpretation
+        # badges and the alphanumeric record list that already existed.
+        # ---------------------------------------------------------------------
+        from collections import defaultdict
+
+        by_code = defaultdict(list)
+        for obs in observations:
+            summary = ObservationService.extract_observation_summary(obs)
+            if summary["value"] == "" or not summary["start_time"]:
+                continue  # sin valor numérico o sin fecha, no se puede graficar
+            by_code[summary["code"]].append(summary)
+
+        series = []
+        for code, points in by_code.items():
+            points_sorted = sorted(points, key=lambda p: p["start_time"])
+            series.append({
+                "code": code,
+                "type": points_sorted[0]["type"],
+                "unit": points_sorted[0]["unit"],
+                "points": [
+                    {
+                        "date": p["start_time"],
+                        "value": p["value"],
+                        "interpretation_code": p["interpretation_code"],
+                        "interpretation_display": p["interpretation_display"],
+                    }
+                    for p in points_sorted
+                ],
+            })
+
+        series.sort(key=lambda s: s["type"])
+        return series
+
+    @staticmethod
     def delete_observation(observation_id):
         # ---------------------------------------------------------------------
         # OBSERVATION DELETION

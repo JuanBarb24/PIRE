@@ -900,7 +900,8 @@ def consultar_observaciones():
                 groups=[],
                 page=1,
                 total_pages=0,
-                total_observations=0
+                total_observations=0,
+                trend_series=[]
             )
 
         grouped_obs = ObservationService.group_observations_by_date(
@@ -925,13 +926,16 @@ def consultar_observaciones():
                 'count': len(summaries)
             })
 
+        trend_series = ObservationService.build_trend_series(observations)
+
         return render_template(
             'consultar_observaciones.html',
             patient=patient,
             groups=processed_groups,
             page=page,
             total_pages=total_pages,
-            total_observations=len(observations)
+            total_observations=len(observations),
+            trend_series=trend_series
         )
 
     except Exception as e:
