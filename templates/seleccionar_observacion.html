@@ -70,8 +70,26 @@
                     </div>
                 </div>
                 
+                <div class="mb-5 d-none" id="frecuenciaBox">
+                    <label for="frecuencia_monitoreo" class="form-label fw-bold fs-5 mb-3">
+                        <span class="badge bg-primary rounded-circle me-2">4</span>
+                        Monitoring frequency <span class="text-danger">*</span>
+                    </label>
+                    <select class="form-select form-select-lg" id="frecuencia_monitoreo" name="frecuencia_monitoreo">
+                        <option value="manual">✋ Manual (save only when clicking)</option>
+                        <option value="tiempo_real">🔴 Real time (auto-save every stable reading)</option>
+                        <option value="cada_hora">🕐 Every hour</option>
+                        <option value="cada_6_horas">🕕 Every 6 hours</option>
+                    </select>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> Applies to sustained live-capture monitoring (Combined Vitals).
+                        Automatic modes require the browser tab to stay open and the T800 connected for the whole
+                        monitoring period — Web Bluetooth cannot run in the background.
+                    </div>
+                </div>
+
                 <hr class="my-4">
-                
+
                 <div class="alert alert-info border-info shadow-sm" id="deviceInfoBox">
                     <h6 class="fw-bold mb-3"><i class="bi bi-info-circle-fill"></i> Available measurement types:</h6>
                     <ul class="mb-0 list-unstyled" id="deviceInfoList">
@@ -93,6 +111,20 @@
 </div>
 
 <script>
+function updateFrecuenciaVisibility() {
+    const tipoMedicion = document.getElementById('tipo_medicion');
+    const frecuenciaBox = document.getElementById('frecuenciaBox');
+    const frecuenciaSelect = document.getElementById('frecuencia_monitoreo');
+    const showFrecuencia = tipoMedicion.value === 'combined_vitals';
+
+    frecuenciaBox.classList.toggle('d-none', !showFrecuencia);
+    if (!showFrecuencia) {
+        frecuenciaSelect.value = 'manual';
+    }
+}
+
+document.getElementById('tipo_medicion').addEventListener('change', updateFrecuenciaVisibility);
+
 document.getElementById('dispositivo').addEventListener('change', function() {
     const tipoMedicion = document.getElementById('tipo_medicion');
     const deviceInfoList = document.getElementById('deviceInfoList');
@@ -135,6 +167,8 @@ document.getElementById('dispositivo').addEventListener('change', function() {
             <li class="mb-2">Select a device to view available measurement types.</li>
         `;
     }
+
+    updateFrecuenciaVisibility();
 });
 </script>
 {% endblock %}
