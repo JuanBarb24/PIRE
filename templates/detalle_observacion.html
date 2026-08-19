@@ -221,6 +221,13 @@
             <p class="mb-0">{{ observation.interpretation[0].text }}</p>
         </div>
         {% endif %}
+
+        {% if fiabilidad %}
+        <div class="alert alert-warning">
+            <h6 class="fw-bold"><i class="bi bi-exclamation-triangle"></i> Indicador de fiabilidad</h6>
+            <p class="mb-0">{{ fiabilidad.detalle }}</p>
+        </div>
+        {% endif %}
     </div>
 </div>
 

@@ -243,6 +243,12 @@
                             [{{ obs.interpretation_code }}] {{ obs.interpretation_display }}
                         </span>
                         {% endif %}
+
+                        {% if obs.fiabilidad %}
+                        <span class="badge bg-warning text-dark obs-status-badge" title="{{ obs.fiabilidad.detalle }}">
+                            <i class="bi bi-exclamation-triangle"></i> Revisar variabilidad
+                        </span>
+                        {% endif %}
                     </div>
 
                     <div class="col-md-1 text-end">

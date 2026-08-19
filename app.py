@@ -953,11 +953,13 @@ def detalle_observacion(observationid):
         patient_ref = observation["subject"]["reference"]
         patient_id = patient_ref.split("/")[-1]
         patient = PatientService.get_patient_by_id(patient_id)
+        summary = ObservationService.extract_observation_summary(observation)
 
         return render_template(
             'detalle_observacion.html',
             observation=observation,
-            patient=patient
+            patient=patient,
+            fiabilidad=summary['fiabilidad']
         )
     except Exception as e:
         AppLogger.log_error(e, 'detalle_observacion')
