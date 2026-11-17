@@ -18,6 +18,13 @@ let autoSaveDebounceId = null;
 let autoSaveInFlight = false;
 let lastAutoSavedValues = null;
 let autoSaveCount = 0;
+// Un guardado programado que falla (red caida, servidor reiniciandose) se
+// reintenta a los 2 minutos, hasta 3 veces, en vez de esperar al siguiente
+// ciclo completo (1 h o 6 h) y perder esa lectura.
+const AUTO_SAVE_RETRY_MS = 2 * 60 * 1000;
+const AUTO_SAVE_MAX_RETRIES = 3;
+let autoSaveRetryId = null;
+let autoSaveRetries = 0;
 
 function getEl(id) {
   return document.getElementById(id);
@@ -263,7 +270,29 @@ function startScheduledAutoSaveIfNeeded() {
   autoSaveIntervalId = setInterval(performAutoSave, intervalMs);
 }
 
+function scheduleAutoSaveRetry(message) {
+  const frecuencia = getFrecuenciaMonitoreo();
+  const scheduled = frecuencia === 'cada_hora' || frecuencia === 'cada_6_horas';
+  if (!scheduled || !autoSaveIntervalId || autoSaveRetries >= AUTO_SAVE_MAX_RETRIES) {
+    autoSaveRetries = 0;
+    setText('autoSaveStatus', `Last snapshot failed: ${message}. Retrying on the next cycle.`);
+    return;
+  }
+  autoSaveRetries += 1;
+  setText('autoSaveStatus', `Last snapshot failed: ${message}. Retrying in 2 minutes (attempt ${autoSaveRetries} of ${AUTO_SAVE_MAX_RETRIES}).`);
+  if (autoSaveRetryId) clearTimeout(autoSaveRetryId);
+  autoSaveRetryId = setTimeout(() => {
+    autoSaveRetryId = null;
+    performAutoSave();
+  }, AUTO_SAVE_RETRY_MS);
+}
+
 function stopAutoSave(reason) {
+  if (autoSaveRetryId) {
+    clearTimeout(autoSaveRetryId);
+    autoSaveRetryId = null;
+  }
+  autoSaveRetries = 0;
   if (autoSaveIntervalId) {
     clearInterval(autoSaveIntervalId);
     autoSaveIntervalId = null;
@@ -312,10 +341,11 @@ async function performAutoSave() {
 
     if (!response.ok || !result || result.status !== 'ok') {
       const message = result?.message || `HTTP ${response.status}`;
-      setText('autoSaveStatus', `Last snapshot failed: ${message}. Retrying on the next cycle.`);
+      scheduleAutoSaveRetry(message);
       return;
     }
 
+    autoSaveRetries = 0;
     lastAutoSavedValues = values;
     autoSaveCount += 1;
     setText('autoSaveCount', String(autoSaveCount));
@@ -329,7 +359,7 @@ async function performAutoSave() {
       log.prepend(item);
     }
   } catch (error) {
-    setText('autoSaveStatus', `Last snapshot failed: ${error.message}. Retrying on the next cycle.`);
+    scheduleAutoSaveRetry(error.message);
   } finally {
     autoSaveInFlight = false;
   }
