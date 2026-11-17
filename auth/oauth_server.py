@@ -16,7 +16,7 @@ import base64
 import hashlib
 import time
 import uuid
-from authlib.jose import jwt, JoseError
+from authlib.jose import JsonWebToken, JoseError
 from .oauth_keys import load_signing_key, SIGNING_KEY_ID
 from .oauth_client_manager import OAuthClientManager
 from .oauth_launch_manager import OAuthLaunchManager, SCOPE_RESOURCE_TO_RBAC
@@ -35,6 +35,55 @@ LAUNCH_ACCESS_TOKEN_TTL_SECONDS = 900  # 15 minutes — a human is behind
 
 CLIENT_ASSERTION_TYPE = 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'
 
+# Hallazgos de la matriz de pruebas de seguridad SMART (nov 2026):
+# - Solo se aceptan algoritmos asimetricos. Con el objeto jwt generico de
+#   authlib un JWT con alg=HS256 firmado con la llave PUBLICA del cliente
+#   provocaba un error 500 (se rechazaba, pero sin manejo); ahora se
+#   rechaza limpiamente como invalid_client.
+# - 'exp' es obligatorio en el client_assertion y no puede estar a mas de
+#   5 min (limite de SMART Backend Services). Antes se aceptaban
+#   assertions sin exp o con exp a 60 min, y como los jti se purgan a los
+#   10 min, esas assertions se podian reutilizar indefinidamente.
+# - /oauth/token tiene limite de peticiones por IP (ver _enforce_token_rate_limit).
+ASSERTION_ALGORITHMS = ['RS384', 'ES384', 'RS256']
+ASSERTION_MAX_LIFETIME_SECONDS = 300
+CLOCK_LEEWAY_SECONDS = 30
+TOKEN_RATE_LIMIT_PER_MINUTE = 30
+jwt = JsonWebToken(['RS256'])               # tokens que PIRE emite y valida
+_assertion_jwt = JsonWebToken(ASSERTION_ALGORITHMS)
+
+
+def _enforce_token_rate_limit():
+    """Ventana fija de 1 minuto por IP, guardada en PostgreSQL para que el
+    limite sea comun a los 3 workers de gunicorn (un limitador en memoria
+    seria por proceso). Si la BD falla, no bloquea la emision de tokens."""
+    from flask import request
+    from .db import get_db_connection
+    ip = request.remote_addr or 'unknown'   # ProxyFix(x_for=1) ya entrega la IP real del cliente
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    CREATE TABLE IF NOT EXISTS oauth_token_rate (
+                        ip VARCHAR(64) NOT NULL,
+                        window_start TIMESTAMP NOT NULL,
+                        hits INTEGER NOT NULL,
+                        PRIMARY KEY (ip, window_start)
+                    )""")
+                cur.execute("DELETE FROM oauth_token_rate WHERE window_start < NOW() - INTERVAL '5 minutes'")
+                cur.execute("""
+                    INSERT INTO oauth_token_rate (ip, window_start, hits)
+                    VALUES (%s, date_trunc('minute', NOW()), 1)
+                    ON CONFLICT (ip, window_start) DO UPDATE SET hits = oauth_token_rate.hits + 1
+                    RETURNING hits""", (ip,))
+                row = cur.fetchone()
+                conn.commit()
+        hits = row['hits'] if isinstance(row, dict) else row[0]
+    except Exception:
+        return
+    if hits > TOKEN_RATE_LIMIT_PER_MINUTE:
+        raise OAuthError('slow_down', 'Demasiadas solicitudes al token endpoint; intente de nuevo en un minuto.', status=429)
+
 
 class OAuthError(Exception):
     """Carries a standard OAuth2 error code + human-readable description,
@@ -50,11 +99,16 @@ class OAuthError(Exception):
 
 def _decode_client_assertion(assertion: str, client_public_key_pem: str):
     try:
-        claims = jwt.decode(assertion, client_public_key_pem)
-        claims.validate(leeway=30)
-        return claims
+        claims = _assertion_jwt.decode(assertion, client_public_key_pem,
+                                       claims_options={'exp': {'essential': True}})
+        claims.validate(leeway=CLOCK_LEEWAY_SECONDS)
     except JoseError as e:
         raise OAuthError('invalid_client', f'Firma o reclamos del client_assertion invalidos: {e}')
+    except Exception:
+        raise OAuthError('invalid_client', 'client_assertion invalido (algoritmo o llave no aceptados).')
+    if int(claims['exp']) - int(time.time()) > ASSERTION_MAX_LIFETIME_SECONDS + CLOCK_LEEWAY_SECONDS:
+        raise OAuthError('invalid_client', 'El exp del client_assertion no puede estar a mas de 5 minutos.')
+    return claims
 
 
 def issue_token(issuer_base_url: str, token_endpoint_url: str, grant_type: str,
@@ -68,6 +122,7 @@ def issue_token(issuer_base_url: str, token_endpoint_url: str, grant_type: str,
     token_endpoint_url: this token endpoint's own full URL, used only to
     check the client assertion's 'aud' claim against RFC 7523 §3.
     """
+    _enforce_token_rate_limit()
     if grant_type != 'client_credentials':
         raise OAuthError('unsupported_grant_type',
                           'Solo se soporta grant_type=client_credentials (SMART Backend Services).')
@@ -246,6 +301,7 @@ def issue_authorization_code(client_id: str, redirect_uri: str, scope: str,
 
 def issue_token_from_auth_code(issuer_base_url: str, code: str, redirect_uri: str,
                                 client_id: str, code_verifier: str) -> dict:
+    _enforce_token_rate_limit()
     launch_manager = OAuthLaunchManager()
     row = launch_manager.consume_code(code)
     if not row:
@@ -272,7 +328,9 @@ def issue_token_from_auth_code(issuer_base_url: str, code: str, redirect_uri: st
 
 def validate_access_token(bearer_token: str) -> dict:
     """Verifies a token PIRE itself issued (signature + expiry) and
-    returns its claims. Raises OAuthError if invalid/expired."""
+    returns its claims. Raises OAuthError if invalid/expired, or if the
+    client it was issued to has since been deactivated (revocation takes
+    effect immediately instead of when the token expires)."""
     from .oauth_keys import get_jwks
     from authlib.jose import JsonWebKey
 
@@ -280,7 +338,59 @@ def validate_access_token(bearer_token: str) -> dict:
     jwk = JsonWebKey.import_key(jwks['keys'][0])
     try:
         claims = jwt.decode(bearer_token, jwk)
-        claims.validate(leeway=30)
+        claims.validate(leeway=CLOCK_LEEWAY_SECONDS)
     except JoseError as e:
         raise OAuthError('invalid_token', f'Token invalido o expirado: {e}', status=401)
+    except Exception:
+        raise OAuthError('invalid_token', 'Token invalido.', status=401)
+
+    if claims.get('client_id'):   # Standalone Launch
+        client = OAuthLaunchManager().get_client(claims['client_id'])
+    else:                         # Backend Services: sub es el client_id
+        client = OAuthClientManager().get_client(claims.get('sub', ''))
+    if not client or not client['active']:
+        raise OAuthError('invalid_token', 'El cliente de este token fue desactivado.', status=401)
     return claims
+
+
+# ---------------------------------------------------------------------
+# Proxy FHIR de solo lectura: limites sobre lo que se reenvia a Blaze
+# ---------------------------------------------------------------------
+# Hallazgo de la matriz de pruebas: el proxy reenviaba TODOS los
+# parametros de busqueda a Blaze, asi que un token con scope solo de
+# Observation obtenia nombre, documento, fecha de nacimiento y sexo de
+# los pacientes con ?_include=Observation:subject. Se bloquean los
+# parametros que traen o filtran por OTROS tipos de recurso, y ademas
+# se filtra el Bundle de respuesta por los scopes concedidos.
+_BLOCKED_SEARCH_PREFIXES = ('_include', '_revinclude', '_has', '_contained', '_type', '_query', '_filter')
+
+
+def filter_search_params(args):
+    """Returns (params_to_forward, rejected_param_names)."""
+    params, rejected = {}, []
+    for key, value in args.items():
+        base, _, modifier = key.partition(':')
+        if (key.startswith(_BLOCKED_SEARCH_PREFIXES) or '.' in key
+                or (modifier[:1].isupper())):
+            rejected.append(key)
+        else:
+            params[key] = value
+    return params, rejected
+
+
+def filter_bundle_by_scope(content: bytes, scope: str) -> bytes:
+    import json
+    allowed = {s.split('/', 1)[1].split('.', 1)[0] for s in (scope or '').split() if '/' in s}
+    allowed.add('OperationOutcome')
+    try:
+        bundle = json.loads(content)
+    except Exception:
+        return content
+    if not isinstance(bundle, dict) or bundle.get('resourceType') != 'Bundle':
+        return content
+    entries = bundle.get('entry') or []
+    kept = [e for e in entries if (e.get('resource') or {}).get('resourceType') in allowed]
+    if len(kept) == len(entries):
+        return content
+    bundle['entry'] = kept
+    return json.dumps(bundle).encode('utf-8')
