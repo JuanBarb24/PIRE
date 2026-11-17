@@ -35,7 +35,7 @@ from auth.oauth_launch_manager import OAuthLaunchManager, SUPPORTED_LAUNCH_SCOPE
 from auth.oauth_keys import get_jwks
 from auth.oauth_server import (
     issue_token, issue_authorization_code, issue_token_from_auth_code,
-    validate_access_token, OAuthError,
+    validate_access_token, OAuthError, filter_search_params, filter_bundle_by_scope,
 )
 from auth.audit_manager import AuditManager
 from config.settings import FHIR_BASE_URL
@@ -290,7 +290,12 @@ def fhir_proxy_search(resource_type):
     if err:
         return err
 
-    params = {k: v for k, v in request.args.items()}
+    params, rejected = filter_search_params(request.args)
+    if rejected:
+        _audit_denied_fhir(claims, 'OAUTH_FHIR_DENIED', resource_type, None,
+                           f"parametros no permitidos: {', '.join(rejected)}"[:250])
+        return jsonify({'error': 'invalid_request',
+                        'error_description': f"Parametros no permitidos por el proxy SMART: {', '.join(rejected)}"}), 400
     try:
         upstream = requests.get(f'{FHIR_BASE_URL}/{resource_type}', params=params, timeout=15)
     except requests.RequestException:
@@ -301,7 +306,8 @@ def fhir_proxy_search(resource_type):
         resource_type=resource_type, resource_id='', ip_address=request.remote_addr,
         success=upstream.ok,
     )
-    return (upstream.content, upstream.status_code, {'Content-Type': 'application/fhir+json'})
+    body = filter_bundle_by_scope(upstream.content, claims.get('scope', ''))
+    return (body, upstream.status_code, {'Content-Type': 'application/fhir+json'})
 
 
 @smart_bp.route('/fhir-api/<resource_type>/<resource_id>', methods=['GET'])
