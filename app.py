@@ -68,6 +68,11 @@ app.config['SESSION_USE_SIGNER'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
+# El token CSRF vive lo mismo que la sesion. Con el valor por defecto de
+# Flask-WTF (3600 s) el monitoreo automatico del T800 en modo "cada hora" o
+# "cada 6 horas" fallaba SIEMPRE en su primer guardado: la pagina reusa el
+# token generado al cargarse y el primer envio sale una hora despues.
+app.config['WTF_CSRF_TIME_LIMIT'] = None
 
 if os.path.exists('flask_session'):
     # gunicorn arranca varios workers en paralelo y cada uno importa este
@@ -78,10 +83,19 @@ if os.path.exists('flask_session'):
     # "mejor esfuerzo" (solo purga sesiones viejas al arrancar) — basta con
     # que UN worker la complete, así que los demás simplemente ignoran el
     # error de la carrera en lugar de tumbar el proceso completo.
-    try:
-        shutil.rmtree('flask_session')
-    except (FileNotFoundError, PermissionError, OSError):
-        pass
+    # Solo se purgan las sesiones sin uso en las ultimas 24 h: borrar la
+    # carpeta entera en cada arranque cerraba la sesion de todos los usuarios
+    # con cada despliegue y cortaba en silencio los monitoreos en curso.
+    import time as _time
+    _limite_sesion = _time.time() - 24 * 3600
+    for _raiz, _dirs, _archivos in os.walk('flask_session'):
+        for _archivo in _archivos:
+            _ruta = os.path.join(_raiz, _archivo)
+            try:
+                if os.path.getmtime(_ruta) < _limite_sesion:
+                    os.remove(_ruta)
+            except (FileNotFoundError, PermissionError, OSError):
+                pass
 
 Session(app)
 
