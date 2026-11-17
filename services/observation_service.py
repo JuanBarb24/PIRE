@@ -155,10 +155,20 @@ class ObservationService:
                     "text": f"{rango['descripcion']} (average: {mean_val:.2f} {config['unidad']})"
                 }
 
+        # El valor no cae dentro de ningun rango: o esta en un hueco entre
+        # dos rangos con limites enteros (p. ej. 59.5 lpm entre 0-59 y 60-100)
+        # o fuera de todos (p. ej. postura > 90 grados). Antes se devolvia
+        # "Normal" por defecto, lo que ocultaba valores anormales y hacia que
+        # el indicador de fiabilidad (RF09) no los marcara. Ahora se usa el
+        # rango mas cercano; en caso de empate se prefiere el no Normal.
+        def _distancia(r):
+            # redondeo para que los empates no dependan del error de punto flotante
+            return round(min(abs(mean_val - r["min"]), abs(mean_val - r["max"])), 9)
+        rango = min(config["rangos"], key=lambda r: (_distancia(r), r["code"] == "N"))
         return {
-            "code": "N",
-            "display": "Normal",
-            "text": f"Recorded Measurement (average: {mean_val:.2f})"
+            "code": rango["code"],
+            "display": rango["display"],
+            "text": f"{rango['descripcion']} (average: {mean_val:.2f} {config['unidad']})"
         }
 
     @staticmethod
