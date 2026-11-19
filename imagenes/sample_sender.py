@@ -5,6 +5,7 @@ receptor DICOM y el visor sin disponer de imagenes clinicas.
 """
 
 import argparse
+import ssl
 from io import BytesIO
 from pathlib import Path
 
@@ -52,12 +53,16 @@ def to_bytes(dataset: FileDataset) -> bytes:
     return output.getvalue()
 
 
-def send_store(dataset: FileDataset, host: str, port: int, calling_ae: str, called_ae: str) -> None:
+def send_store(
+    dataset: FileDataset, host: str, port: int, calling_ae: str, called_ae: str,
+    tls_context: ssl.SSLContext | None = None, tls_server_name: str | None = None,
+) -> None:
     """Ejecuta C-ECHO y C-STORE contra el servidor configurado."""
     ae = AE(ae_title=calling_ae)
     ae.add_requested_context(Verification)
     ae.add_requested_context(dataset.SOPClassUID, dataset.file_meta.TransferSyntaxUID)
-    association = ae.associate(host, port, ae_title=called_ae)
+    tls_args = (tls_context, tls_server_name or host) if tls_context else None
+    association = ae.associate(host, port, ae_title=called_ae, tls_args=tls_args)
     if not association.is_established:
         raise RuntimeError("No fue posible establecer la asociacion DICOM")
     try:
@@ -77,6 +82,8 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=11112)
     parser.add_argument("--calling-ae", default="BUTTERFLY")
     parser.add_argument("--called-ae", default="POCUS_BACKEND")
+    parser.add_argument("--tls-ca-cert", type=Path, help="Certificado del servidor DICOM-TLS que se va a validar")
+    parser.add_argument("--tls-server-name", help="Nombre del certificado TLS cuando difiere del host TCP")
     parser.add_argument("--output", type=Path, help="Guarda una copia .dcm para probar el endpoint HTTP")
     args = parser.parse_args()
 
@@ -85,7 +92,8 @@ def main() -> None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_bytes(to_bytes(dataset))
         print(f"DICOM sintetico guardado en {args.output}")
-    send_store(dataset, args.host, args.port, args.calling_ae, args.called_ae)
+    tls_context = ssl.create_default_context(cafile=str(args.tls_ca_cert)) if args.tls_ca_cert else None
+    send_store(dataset, args.host, args.port, args.calling_ae, args.called_ae, tls_context, args.tls_server_name)
     print(f"C-ECHO y C-STORE correctos: {dataset.SOPInstanceUID}")
 
 

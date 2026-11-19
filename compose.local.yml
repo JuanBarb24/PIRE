@@ -16,8 +16,8 @@ x-pire: &pire
     DATABASE_PATH: /app/data/dicom/index.sqlite3
     DICOM_LISTEN_HOST: 0.0.0.0
     DICOM_LISTEN_PORT: 11112
-    DICOM_AE_TITLE: PIRE_DICOM
-    DICOM_ALLOWED_CALLING_AETS: LOCALTEST
+    DICOM_AE_TITLE: POCUS_BACKEND
+    DICOM_ALLOWED_CALLING_AETS: LOCALTEST,BUTTERFLY
     STUDY_STABILITY_SECONDS: 5
   volumes:
     - dicom-data:/app/data/dicom
@@ -66,6 +66,13 @@ services:
   dicom:
     <<: *pire
     command: ["python", "-m", "imagenes.dicom_backend.dicom_server"]
+    environment:
+      <<: *pire-env
+      DICOM_TLS_CERT_FILE: /app/certs/Butterfly_SCP_Cert.pem
+      DICOM_TLS_KEY_FILE: /app/certs/Butterfly_SCP_Key.pem
+    volumes:
+      - dicom-data:/app/data/dicom
+      - ./certs:/app/certs:ro
     ports:
       - "127.0.0.1:11112:11112"
     depends_on:

@@ -7,6 +7,7 @@ Este entorno es de prueba y utiliza pacientes e imágenes sintéticos. `compose.
 - Docker Desktop con el motor Linux iniciado y Docker Compose.
 - Puertos locales 8000, 8080 y 11112 libres.
 - PowerShell en `C:\Users\Aurik3\Desktop\pire\PIRE-PISCOLOG-A`.
+- Para DICOM-TLS, los archivos de certificado y clave que corresponden a la conexión configurada en Butterfly Cloud deben estar en `certs/Butterfly_SCP_Cert.pem` y `certs/Butterfly_SCP_Key.pem` antes de iniciar el servicio `dicom`.
 
 ## Arranque
 
@@ -23,7 +24,21 @@ La primera descarga y compilación puede tomar varios minutos. Si algún servici
 docker compose -f compose.local.yml logs --tail=100 app dicom fhir-sync blaze postgres
 ```
 
-PIRE: `http://127.0.0.1:8000/login`. Blaze de prueba: `http://127.0.0.1:8080/fhir/metadata`. Receptor DICOM: `127.0.0.1:11112`, Called AE `PIRE_DICOM`, Calling AE permitido `LOCALTEST`.
+PIRE: `http://127.0.0.1:8000/login`. Blaze de prueba: `http://127.0.0.1:8080/fhir/metadata`. Receptor DICOM: `127.0.0.1:11112`, Called AE `POCUS_BACKEND`, Calling AE permitido `LOCALTEST` o `BUTTERFLY`. El servicio DICOM usa el certificado y la clave locales en `certs/` para DICOM-TLS; estos archivos no se incorporan a la imagen ni a Git.
+
+## Conexión DICOM-TLS desde Butterfly Cloud por ngrok
+
+En una ventana PowerShell independiente, mantenga `ngrok tcp 11112` en ejecución. Ngrok mostrará una dirección `tcp://HOST:PUERTO`; use **HOST** y **PUERTO** por separado en Butterfly Cloud. Este es un túnel TCP: la negociación DICOM-TLS termina en el servicio `dicom` de PIRE. El certificado del servidor debe corresponder al SCP Certificate cargado en la conexión de Butterfly.
+
+En **Connectivity → Connections**, abra la conexión DICOM-TLS de PIRE y cambie **SCP Host** al HOST publicado por ngrok. En **Connectivity → Integrations → PACS/VNA**, abra la integración y cambie **SCP Port** al PUERTO publicado. Mantenga **SCU Calling AET** `BUTTERFLY` y **SCP AET** `POCUS_BACKEND`. Guarde la conexión y la integración, luego ejecute **Echo**. Si Echo pasa, envíe un estudio de prueba y revise **Imágenes** en PIRE.
+
+Para consultar la dirección del túnel mientras ngrok está activo:
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:4040/api/tunnels).tunnels | Select-Object public_url
+```
+
+Una dirección aleatoria puede cambiar al reiniciar ngrok; en ese caso actualice de nuevo Host y Port en Butterfly. Las direcciones TCP fijas requieren reservar una dirección en ngrok. Esta configuración local debe usarse solo con estudios sintéticos de prueba.
 
 ## Crear usuario y paciente de prueba
 
@@ -36,7 +51,7 @@ El comando pide usuario y contraseña (mínimo 10 caracteres), crea un `super_ad
 ## Enviar un DICOM sintético por el protocolo real
 
 ```powershell
-docker compose -f compose.local.yml exec app python -m imagenes.sample_sender --host dicom --port 11112 --calling-ae LOCALTEST --called-ae PIRE_DICOM
+docker compose -f compose.local.yml exec dicom python -m imagenes.sample_sender --host 127.0.0.1 --port 11112 --calling-ae LOCALTEST --called-ae POCUS_BACKEND --tls-ca-cert /app/certs/Butterfly_SCP_Cert.pem --tls-server-name butterflynetwork.com
 ```
 
 El comando ejecuta C-ECHO y C-STORE y muestra el SOP Instance UID. Luego:
@@ -76,4 +91,4 @@ Ese comando conserva los volúmenes para continuar las pruebas. El volumen `dico
 
 ## Alcance de este Compose
 
-La configuración incluida es solo local: claves y contraseña conocidas de prueba, puertos enlazados a loopback, Calling AE de ejemplo y DICOM sin TLS. Para usar Butterfly o desplegar en una sandbox compartida se necesita configurar red, certificados, AE, credenciales, volumen y respaldo propios de ese entorno. Este archivo no debe usarse como despliegue de producción.
+La configuración incluida es solo local: claves y contraseña conocidas de prueba, puertos enlazados a loopback y certificado de prueba. Para usar Butterfly con datos clínicos o desplegar en una sandbox compartida se necesita configurar autenticación del emisor, red, certificados, AE, credenciales, volumen y respaldo propios de ese entorno. Este archivo no debe usarse como despliegue de producción.

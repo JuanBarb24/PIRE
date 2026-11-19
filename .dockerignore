@@ -8,3 +8,4 @@ logs
 temp
 .env
 *.pem
+certs
