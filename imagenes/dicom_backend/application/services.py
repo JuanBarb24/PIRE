@@ -202,6 +202,8 @@ class StudyQueryService:
         status = self.get_study_status(study_uid)
         if status is None:
             raise KeyError(study_uid)
+        if self._repository.has_active_dicom_associations():
+            raise ValueError("No se puede confirmar mientras una asociación DICOM sigue activa")
         if status["expected_instance_count"] is not None and status["instance_count"] < status["expected_instance_count"]:
             raise ValueError("Aún faltan instancias DICOM según el total anunciado")
         instances = self._repository.list_instances(study_uid)
