@@ -31,7 +31,7 @@ PIRE: `http://127.0.0.1:8000/login`. Blaze de prueba: `http://127.0.0.1:8080/fhi
 docker compose -f compose.local.yml exec app python -m imagenes.local_bootstrap
 ```
 
-El comando pide usuario y contraseña (mínimo 10 caracteres), crea un `super_admin` local y un paciente sintético en Blaze con documento `TEST-DICOM-001`. No usa credenciales de sandbox ni producción. Inicie sesión en PIRE con ese usuario.
+El comando pide usuario y contraseña (mínimo 10 caracteres), crea un `super_admin` local y un paciente sintético en Blaze con documento `TEST-DICOM-001`. Al escribir la contraseña no aparecen caracteres en pantalla; escríbala y pulse Enter, luego repítala para confirmarla. Si es demasiado corta o no coincide, el comando vuelve a pedirla. No usa credenciales de sandbox ni producción. Inicie sesión en PIRE con ese usuario.
 
 ## Enviar un DICOM sintético por el protocolo real
 
