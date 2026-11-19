@@ -1,10 +1,12 @@
 """Renderizado de pixel data DICOM a PNG para el visualizador web."""
 
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageOps
 from pydicom.dataset import Dataset
+from pydicom.pixels import pixel_array
 from pydicom.pixels.processing import apply_modality_lut, apply_voi_lut
 
 
@@ -25,6 +27,7 @@ class DicomImageRenderer:
         rotation: int = 0,
         flip_horizontal: bool = False,
         flip_vertical: bool = False,
+        pixel_source: Path | None = None,
     ) -> bytes:
         """Renderiza un frame con opciones de visualizacion controladas.
 
@@ -36,9 +39,12 @@ class DicomImageRenderer:
             frames = int(getattr(dataset, "NumberOfFrames", 1))
             if frame < 0 or frame >= frames:
                 raise DicomRenderError(f"El frame debe estar entre 0 y {frames - 1}")
-            pixels = dataset.pixel_array
-            if frames > 1:
-                pixels = pixels[frame]
+            if pixel_source is not None:
+                pixels = pixel_array(str(pixel_source), index=frame)
+            else:
+                pixels = dataset.pixel_array
+                if frames > 1:
+                    pixels = pixels[frame]
             pixels = np.asarray(pixels)
             if window_center is not None or window_width is not None:
                 if window_center is None or window_width is None or window_width <= 0:

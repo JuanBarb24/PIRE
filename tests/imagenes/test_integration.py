@@ -181,6 +181,18 @@ def test_viewer_uses_pire_routes_without_api_key_prompt():
     assert "X-API-Key" not in html
 
 
+def test_multiframe_render_reads_requested_frame_from_file(tmp_path):
+    container, _ = setup(tmp_path)
+    sample = shorten_uids(build_sample())
+    sample.NumberOfFrames = 49
+    sample.PixelData *= 49
+    instance = DicomIngestionService(container.repository).ingest_dataset(sample, "LOCALTEST", "127.0.0.1")
+    header = container.repository.get_dataset_header(instance.sop_instance_uid)
+    path = container.repository.get_file_path(instance.sop_instance_uid)
+    image = container.renderer.render_png(header, frame=48, pixel_source=path)
+    assert image.startswith(b"\x89PNG\r\n\x1a\n")
+
+
 def test_flask_viewer_requires_pire_session_and_image_permission(tmp_path, monkeypatch):
     import importlib
     from flask import Flask

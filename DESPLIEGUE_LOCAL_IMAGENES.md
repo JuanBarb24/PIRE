@@ -49,13 +49,13 @@ docker compose -f compose.local.yml logs --tail=80 dicom
 
 Si el contador no aumenta, Butterfly aún no está abriendo una conexión hacia el túnel: confirme que Host y Port quedaron guardados en las dos pantallas, que la integración usa la conexión DICOM-TLS correcta y que la organización tiene habilitada esa ruta. Si aumenta pero no aparece `Received Echo Request`, revise el certificado TLS de la conexión. Si Echo funciona y no llegan imágenes, confirme que el estudio de la tablet está finalizado y que su archive tiene asignado este PACS.
 
-## Crear usuario y paciente de prueba
+## Crear usuario local
 
 ```powershell
 docker compose -f compose.local.yml exec app python -m imagenes.local_bootstrap
 ```
 
-El comando pide usuario y contraseña (mínimo 10 caracteres), crea un `super_admin` local y un paciente sintético en Blaze con documento `TEST-DICOM-001`. Al escribir la contraseña no aparecen caracteres en pantalla; escríbala y pulse Enter, luego repítala para confirmarla. Si es demasiado corta o no coincide, el comando vuelve a pedirla. No usa credenciales de sandbox ni producción. Inicie sesión en PIRE con ese usuario.
+El comando pide usuario y contraseña (mínimo 10 caracteres) y crea un `super_admin` local. Al escribir la contraseña no aparecen caracteres en pantalla; escríbala y pulse Enter, luego repítala para confirmarla. Si es demasiado corta o no coincide, el comando vuelve a pedirla. No usa credenciales de sandbox ni producción. Inicie sesión en PIRE con ese usuario.
 
 ## Enviar un DICOM sintético por el protocolo real
 
@@ -66,15 +66,16 @@ docker compose -f compose.local.yml exec dicom python -m imagenes.sample_sender 
 El comando ejecuta C-ECHO y C-STORE y muestra el SOP Instance UID. Luego:
 
 1. Abra `http://127.0.0.1:8000/imagenes` y confirme que el estudio aparece.
-2. Abra **Visor** y compruebe imagen, zoom, ventana/nivel y descarga DICOM.
-3. En la fila del estudio, escriba `TEST-DICOM-001` en **Documento de paciente en PIRE** y pulse **Revisar paciente**. Compare los datos DICOM y FHIR en la pantalla de revisión y confirme el vínculo. El `PatientID` DICOM del ejemplo es `SAMPLE-POCUS`, así que esta es una asociación manual deliberada.
-4. Tras comprobar que el emisor terminó, pulse **Confirmar entrega**. El estudio sintético no anuncia el total de instancias; esta confirmación habilita la publicación clínica.
-5. Actualice la lista: la columna FHIR debe indicar `ImagingStudy`. Verifique además en `http://127.0.0.1:8080/fhir/ImagingStudy?_count=10` que existe un recurso con `subject=Patient/<id>` y el `StudyInstanceUID` recibido.
-6. Abra la lista desde **Imágenes** en la ficha del paciente o en `/imagenes/pacientes/<id>`.
+2. Espere unos segundos y actualice la lista: **Paciente PIRE** debe mostrar **Ver paciente**. Si no existía un paciente identificable, el worker crea un `Patient` básico en Blaze con el PatientID DICOM, nombre, nacimiento y sexo disponibles.
+3. Abra **Visor** y compruebe imagen, zoom, ventana/nivel y descarga DICOM.
+4. La columna FHIR debe indicar `ImagingStudy` cuando termine la verificación de los archivos. Verifique además en `http://127.0.0.1:8080/fhir/ImagingStudy?_count=10` que existe un recurso con `subject=Patient/<id>` y el UID DICOM recibido.
+5. Abra la lista desde **Imágenes** en la ficha del paciente o en `/imagenes/pacientes/<id>`.
 
-El DICOM enviado desde Butterfly conserva su `StudyInstanceUID`: PIRE agrupa las instancias con ese UID en un solo estudio. En **Revisar paciente** se muestran `PatientID`, nacimiento, Accession Number, descripción y AE emisor para comparar con el estudio de la tablet antes de vincularlo al paciente FHIR. El perfil `super_admin` puede usar **Eliminar** en la bandeja para borrar un estudio de prueba; si ya se publicó en FHIR, PIRE elimina primero el `ImagingStudy` correspondiente y después los archivos DICOM.
+PIRE agrupa las instancias DICOM de la tablet por su StudyInstanceUID internamente. Primero busca un identificador DICOM ya vinculado; luego un documento numérico coincidente; después un único paciente con nombre, nacimiento y sexo compatibles. Si no existe, crea un `Patient` básico y vincula el estudio. Si hay varios candidatos, muestra **Error de vinculación** y evita crear o asociar uno arbitrariamente. El perfil `super_admin` puede usar **Eliminar** en la bandeja para borrar un estudio de prueba; si ya se publicó en FHIR, PIRE elimina primero el `ImagingStudy` correspondiente y después los archivos DICOM.
 
-Si Blaze tarda o falla, el worker reintenta cada 15 segundos. Revise:
+Cuando coinciden el documento, el nombre completo y el sexo, pero el nacimiento informado por el PACS difiere del registrado en PIRE, el estudio se vincula al paciente existente y aparece **Revisar nacimiento** en la bandeja. Se debe corregir el dato en la fuente que esté equivocada antes de continuar con otros envíos.
+
+Si Blaze tarda o falla, el worker reintenta cada 5 segundos. Revise:
 
 ```powershell
 docker compose -f compose.local.yml logs --tail=100 fhir-sync

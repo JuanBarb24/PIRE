@@ -72,7 +72,7 @@ _LANGUAGE_SCRIPT = r"""
             frame_error: 'The frame could not be loaded', no_dicom_scale: 'no DICOM scale', area: 'area'
         }
     };
-    let language = localStorage.getItem('pocus-language') || 'es';
+    let language = localStorage.getItem('pire-language') || 'es';
     const t = (key) => (translations[language] && translations[language][key]) || translations.es[key] || key;
     function translateStatus(value) {
         if (!value || language === 'es') return value;
@@ -113,15 +113,15 @@ _LANGUAGE_SCRIPT = r"""
             button.classList.toggle('active', active);
             button.setAttribute('aria-pressed', String(active));
         });
-        window.dispatchEvent(new CustomEvent('pocus-languagechange', {detail: {language}}));
+        window.dispatchEvent(new CustomEvent('pire-languagechange', {detail: {language}}));
     }
     function setLanguage(nextLanguage) {
         if (!translations[nextLanguage] || nextLanguage === language) return;
         language = nextLanguage;
-        localStorage.setItem('pocus-language', language);
+        localStorage.setItem('pire-language', language);
         translatePage();
     }
-    window.PocusI18n = {t, getLanguage: () => language, setLanguage, translatePage, translateStatus};
+    window.PireI18n = {t, getLanguage: () => language, setLanguage, translatePage, translateStatus};
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-language]').forEach((button) => {
             button.addEventListener('click', () => setLanguage(button.dataset.language));
@@ -175,8 +175,8 @@ def _study_loading_body(study_uid: str, status: dict) -> str:
     </section>
     <script>
     const studyUid = {encoded_uid};
-    const t = window.PocusI18n.t;
-    const translateStatus = window.PocusI18n.translateStatus;
+    const t = window.PireI18n.t;
+    const translateStatus = window.PireI18n.translateStatus;
     async function checkStudy() {{
         try {{
             const response = await fetch(`/imagenes/estudios/${{encodeURIComponent(studyUid)}}/delivery?ts=${{Date.now()}}`, {{cache: 'no-store'}});
@@ -228,7 +228,7 @@ def _study_body(study_uid: str) -> str:
     const status = document.getElementById('study-status');
     const refreshButton = document.getElementById('refresh-study');
     
-    const t = window.PocusI18n.t;
+    const t = window.PireI18n.t;
     let currentStudyData = null;
     let selectedIndex = 0;
 
@@ -822,151 +822,10 @@ def _study_body(study_uid: str) -> str:
     }}
 
     refreshButton.addEventListener('click', refreshStudy);
-    window.addEventListener('pocus-languagechange', () => {{
+    window.addEventListener('pire-languagechange', () => {{
         if (currentStudyData) renderStudy(currentStudyData);
     }});
 
     refreshStudy();
     </script>
     """
-
-
-def _page(title: str, body: str) -> str:
-    normalized_title = title.lower()
-    if "incompleto" in normalized_title or "reenvío" in normalized_title:
-        page_title_en = "Incomplete study: resend required"
-    elif "cargando" in normalized_title:
-        page_title_en = "Loading study instances"
-    elif title == "Estudios DICOM":
-        page_title_en = "DICOM Studies"
-    elif title == "Visor DICOM":
-        page_title_en = "DICOM Viewer"
-    else:
-        page_title_en = title
-    return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{escape(title)}</title><style>
-    :root{{--ink:#172b4d;--muted:#64748b;--muted-strong:#475569;--navy:#0f2942;--teal:#0d9488;--teal-dark:#0f766e;--cyan:#19b5c5;--line:#dbe5ec;--surface:#ffffff;--canvas:#f4f8fa;--danger:#be123c;--shadow:0 12px 34px rgba(15,41,66,.08);--radius:16px}}
-    *{{box-sizing:border-box}}
-    body{{font-family:"Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;max-width:none;min-height:100vh;margin:0;padding:0;color:var(--ink);background:radial-gradient(circle at 90% -10%,#dff5f5 0,transparent 34rem),var(--canvas);font-size:15px;line-height:1.5}}
-    body::before{{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--navy),var(--teal),var(--cyan))}}
-    .app-shell{{max-width:1480px;margin:0 auto;padding:0 34px 42px}}
-    .topbar{{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(203,213,225,.75);gap:1rem}}
-    .brand{{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}}
-    .brand-mark{{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--teal),#0a6e84);box-shadow:0 8px 18px rgba(13,148,136,.23);font-size:1.45rem;font-weight:700}}
-    .brand-copy{{display:flex;flex-direction:column;line-height:1.05}}
-    .brand-name{{font-size:1.05rem;font-weight:800;letter-spacing:-.02em}}
-    .brand-name span{{color:var(--teal)}}
-    .brand-caption{{color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.27rem}}
-    .topbar-meta{{display:flex;align-items:center;gap:1.2rem;color:var(--muted);font-size:.78rem}}
-    .secure-label{{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}}
-    .secure-label::before{{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7}}
-    .main-content{{padding:42px 0 0}}
-    h1,h2,h3,p{{margin-top:0}}
-    h1{{margin:0;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.1;letter-spacing:-.045em;color:var(--navy)}}
-    h2{{font-size:1.32rem;letter-spacing:-.025em;color:var(--navy);margin-bottom:.3rem}}
-    h3{{font-size:1rem}}
-    a{{color:var(--teal-dark);font-weight:650;text-decoration:none}}
-    a:hover{{color:#115e59;text-decoration:underline}}
-    button,input{{font:inherit}}
-    button{{transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}}
-    button:not(:disabled):hover{{transform:translateY(-1px)}}
-    .eyebrow{{display:inline-block;margin-bottom:.5rem;color:var(--teal-dark);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}}
-    .page-subtitle{{color:var(--muted);margin:.55rem 0 0;font-size:.98rem}}
-    .page-head,.viewer-head{{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:28px}}
-    .live-status,.sync-status{{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.8rem;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:.55rem .8rem;box-shadow:0 3px 12px rgba(15,41,66,.04)}}
-    .status-dot{{display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px #d1fae5;flex:0 0 auto}}
-    .list-card{{overflow:hidden;background:var(--surface);border:1px solid rgba(215,226,234,.92);border-radius:var(--radius);box-shadow:var(--shadow)}}
-    .table-toolbar{{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:20px 24px;border-bottom:1px solid #edf2f5}}
-    .section-title{{display:block;color:var(--navy);font-size:1rem;font-weight:750}}
-    .section-caption{{display:block;color:var(--muted);font-size:.78rem;margin-top:.15rem}}
-    .record-count{{color:var(--muted);font-size:.78rem;background:#f1f7f8;border:1px solid #d7eceb;border-radius:999px;padding:.35rem .65rem;white-space:nowrap}}
-    .table-scroll{{overflow-x:auto}}
-    table{{width:100%;border-collapse:collapse;background:var(--surface);min-width:780px}}
-    th,td{{padding:15px 20px;border-bottom:1px solid #edf2f5;text-align:left;vertical-align:middle}}
-    th{{color:#6b7f8c;background:#f8fbfc;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}}
-    td{{color:#334e68;font-size:.9rem}}
-    tbody tr{{transition:background .15s ease}}
-    tbody tr:hover{{background:#f7fbfb}}
-    tbody tr:last-child td{{border-bottom:0}}
-    td:first-child{{color:var(--muted);font-variant-numeric:tabular-nums}}
-    td:nth-child(4){{color:var(--navy);font-weight:700}}
-    td:nth-child(5){{font-weight:700;color:var(--teal-dark)}}
-    .empty-cell{{text-align:center!important;color:var(--muted)!important;padding:56px 20px!important}}
-    .open-disabled{{border:1px solid #d7e0e7;border-radius:8px;background:#f3f6f8;color:#8a9aa6;padding:.45rem .7rem;cursor:not-allowed;font-size:.8rem}}
-    .delivery-warning{{display:inline-flex;align-items:center;gap:.3rem;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:.42rem .65rem;font-size:.78rem;font-weight:750;white-space:nowrap}}
-    td a{{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}}
-    td a::after{{content:"→";font-size:1rem;transition:transform .15s ease}}
-    td a:hover::after{{transform:translateX(3px)}}
-    .viewer-nav{{margin-bottom:24px}}
-    .back-link{{display:inline-flex;align-items:center;gap:.3rem;color:var(--muted);font-size:.82rem;font-weight:650}}
-    .back-link:hover{{color:var(--teal-dark)}}
-    .viewer-head{{align-items:flex-end}}
-    .viewer-actions{{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.6rem}}
-    button.secondary,button.danger{{border:0;border-radius:9px;padding:.66rem .9rem;color:#fff;cursor:pointer;font-weight:750;font-size:.8rem;box-shadow:0 5px 12px rgba(15,41,66,.12)}}
-    button.secondary{{background:var(--teal)}}
-    button.secondary:hover{{background:var(--teal-dark);box-shadow:0 7px 16px rgba(13,148,136,.22)}}
-    button.danger{{background:#fff;color:var(--danger);border:1px solid #fecdd3;box-shadow:none}}
-    button.danger:hover{{background:#fff1f2;border-color:#fda4af}}
-    button.secondary:disabled,button.danger:disabled{{opacity:.6;cursor:wait;transform:none}}
-    .summary{{background:var(--surface);padding:24px;margin:0 0 18px;border:1px solid rgba(215,226,234,.92);border-radius:var(--radius);box-shadow:var(--shadow)}}
-    .summary>p{{color:var(--muted);font-size:.82rem;margin-bottom:.5rem}}
-    .compact-info{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin:18px 0 12px}}
-    .compact-field{{display:flex;flex-direction:column;gap:.25rem;min-width:0;padding:11px 13px;background:#f7fbfc;border:1px solid #e3eef1;border-left:3px solid var(--cyan);border-radius:9px}}
-    .compact-label{{font-size:.64rem;color:#78909c;text-transform:uppercase;letter-spacing:.08em;font-weight:750}}
-    .compact-field strong{{font-size:.84rem;word-break:break-word;font-weight:700;color:var(--navy)}}
-    .single-viewer{{background:linear-gradient(145deg,#122d43,#0c1d2e);border:1px solid #20445a;border-radius:var(--radius) var(--radius) 0 0;padding:20px;box-shadow:0 14px 35px rgba(8,27,43,.2)}}
-    .single-viewer .dicom-card{{background:transparent;color:#dbeafe;box-shadow:none;padding:0;margin:0}}
-    .single-viewer .dicom-card h3{{margin:0;color:#f8fafc;font-size:1rem}}
-    .single-viewer .dicom-card>p{{color:#9fb5c5;font-size:.78rem;margin:.6rem 0}}
-    .single-viewer .dicom-card a{{color:#7dd3fc;font-size:.8rem}}
-    .image-toolbar{{display:flex;flex-wrap:wrap;gap:.4rem;margin:14px 0 11px;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.17)}}
-    .image-toolbar button{{border:1px solid #38556a;border-radius:7px;background:#17364d;color:#c9d9e5;padding:.43rem .64rem;cursor:pointer;font-size:.76rem}}
-    .image-toolbar button:hover,.image-toolbar button.active{{background:#0f8f96;color:#fff;border-color:#38c9cf;box-shadow:0 4px 10px rgba(25,181,197,.18)}}
-    .image-viewport{{height:min(68vh,720px);min-height:420px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#02070b;border:1px solid #2d7181;border-radius:10px;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}}
-    .image-viewport:active{{cursor:grabbing}}
-    .measurement-overlay{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}
-    .image-viewport.measurement-mode{{cursor:crosshair}}
-    .dicom-card img.dicom-image{{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;user-select:none}}
-    .viewer-controls{{display:flex;flex-wrap:wrap;align-items:end;gap:.55rem;margin:15px 0 0;padding-top:14px;border-top:1px solid rgba(148,163,184,.17)}}
-    .viewer-controls button{{border:1px solid #486477;border-radius:7px;background:#19384e;color:#dbeafe;padding:.42rem .58rem;cursor:pointer;font-size:.78rem}}
-    .viewer-controls button:hover{{border-color:#7dd3fc;background:#24516b}}
-    .viewer-controls button:disabled{{opacity:.4;cursor:not-allowed;transform:none}}
-    .viewer-controls .playback-toggle{{min-width:108px;border-color:#2bb8c1;background:#0d6f79;color:#fff;font-weight:750}}
-    .viewer-controls .playback-toggle.active{{background:#0faaa5;border-color:#67e8f9;box-shadow:0 0 0 3px rgba(25,181,197,.15)}}
-    .viewer-controls .playback-rate select{{min-width:76px;padding:.39rem .45rem;color:#e2e8f0;background:#102b40;border:1px solid #486477;border-radius:7px}}
-    .buffer-status{{margin-left:auto;color:#8eb7c5;font-size:.7rem;white-space:nowrap}}
-    .control-group{{display:flex;flex-direction:column;gap:.23rem;font-size:.67rem;color:#a9bfce;font-weight:650}}
-    .control-group input{{width:88px;padding:.39rem .45rem;color:#e2e8f0;background:#102b40;border:1px solid #486477;border-radius:7px}}
-    .control-group input:focus{{outline:2px solid rgba(25,181,197,.35);border-color:#67e8f9}}
-    .viewer-controls input[type=range]{{width:100px;accent-color:var(--cyan)}}
-    .viewer-controls label:not(.control-group){{display:inline-flex;align-items:center;gap:.3rem;color:#b7cbd7;font-size:.75rem;padding:.45rem .1rem}}
-    .control-value{{font-size:.76rem;min-width:44px;text-align:center;color:#cfe1ea}}
-    .filmstrip{{display:flex;gap:.7rem;align-items:center;overflow-x:auto;background:#0b1e2f;padding:16px 20px 20px;border-radius:0 0 var(--radius) var(--radius);border:1px solid #20445a;border-top:0}}
-    .filmstrip::-webkit-scrollbar{{height:8px}}.filmstrip::-webkit-scrollbar-thumb{{background:#31566b;border-radius:99px}}
-    .thumbnail{{position:relative;flex:0 0 104px;height:78px;padding:3px;border:2px solid #36566a;border-radius:8px;background:#050e16;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}}
-    .thumbnail:hover{{transform:translateY(-2px);border-color:#7dd3fc}}
-    .thumbnail.selected{{border-color:#38d5dc;box-shadow:0 0 0 2px rgba(25,181,197,.35)}}
-    .thumbnail img{{width:100%;height:100%;object-fit:contain;background:#000;border-radius:4px}}
-    .thumbnail span{{position:absolute;right:4px;bottom:3px;padding:0 4px;border-radius:4px;background:#06121dd9;color:#fff;font-size:.68rem}}
-    .study-loading{{max-width:720px;background:var(--surface);padding:58px 28px;margin:70px auto 0;border:1px solid rgba(215,226,234,.92);border-radius:var(--radius);box-shadow:var(--shadow);text-align:center}}
-    .study-loading .eyebrow{{margin-bottom:25px}}
-    .study-loading.needs-resend{{border-color:#fed7aa;background:linear-gradient(180deg,#fffaf3,#fff)}}
-    .study-loading.needs-resend .loading-spinner{{border-color:#ffedd5;border-top-color:#f59e0b;animation:none}}
-    .study-loading h1{{font-size:1.65rem}}
-    .study-loading p{{color:var(--muted);font-size:.9rem}}
-    .loading-spinner{{width:42px;height:42px;margin:0 auto 22px;border:4px solid #d7f3f1;border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite}}
-    @keyframes spin{{to{{transform:rotate(360deg)}}}}
-    details summary{{cursor:pointer;color:var(--teal-dark);font-weight:700;padding:.5rem 0}}
-    .footer{{padding-top:28px;color:#91a4af;font-size:.72rem;text-align:center}}
-    @media (max-width:760px){{
-        .app-shell{{padding:0 16px 28px}}.topbar{{min-height:72px}}.topbar-meta{{display:flex;margin-left:auto;gap:0}}.topbar-meta>.secure-label,.topbar-meta>span:nth-child(2){{display:none}}.main-content{{padding-top:28px}}
-        .page-head,.viewer-head{{display:block;margin-bottom:22px}}.live-status,.viewer-actions{{margin-top:18px;justify-content:flex-start}}
-        .viewer-actions .sync-status{{order:3;width:100%;justify-content:center}}.table-toolbar{{padding:16px}}th,td{{padding:12px 14px}}
-        .summary{{padding:18px}}.single-viewer{{padding:14px}}.image-viewport{{min-height:300px;height:56vh}}
-        .filmstrip{{padding-left:14px;padding-right:14px}}.viewer-controls{{align-items:stretch}}.buffer-status{{width:100%;margin-left:0}}
-    }}
-    .language-switch{{display:inline-flex;align-items:center;gap:.2rem;padding:.18rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 3px 12px rgba(15,41,66,.04)}}
-    .language-label{{color:var(--muted);font-size:.7rem;padding:0 .35rem 0 .5rem}}
-    .language-switch button{{border:0;border-radius:999px;background:transparent;color:var(--muted);padding:.3rem .45rem;font-size:.68rem;font-weight:800;cursor:pointer}}
-    .language-switch button:hover,.language-switch button.active{{background:var(--teal);color:#fff}}
-    </style>{_LANGUAGE_SCRIPT}</head><body data-page-title-es="{escape(title, quote=True)}" data-page-title-en="{escape(page_title_en, quote=True)}"><div class="app-shell"><header class="topbar"><a class="brand" href="/imagenes"><span class="brand-mark">⌁</span><span class="brand-copy"><span class="brand-name">PIRE</span><span class="brand-caption" data-i18n="platform">Plataforma PIRE</span></span></a><div class="topbar-meta"><span class="secure-label" data-i18n="secure_network">Red clínica segura</span><span data-i18n="dicom_viewer">Visor DICOM</span><div class="language-switch" role="group" aria-label="Idioma"><span class="language-label" data-i18n="language">Idioma</span><button type="button" data-language="es" aria-pressed="true">ES</button><button type="button" data-language="en" aria-pressed="false">EN</button></div></div></header><main class="main-content">{body}</main><footer class="footer" data-i18n="footer">PIRE · Imágenes médicas</footer></div></body></html>"""

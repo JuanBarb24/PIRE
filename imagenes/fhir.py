@@ -55,7 +55,7 @@ def sync_study(study_uid, links=None, container=None, fhir_base_url=None, sessio
     if not status:
         links.failed(study_uid, "El estudio DICOM ya no existe")
         return "missing"
-    ready_for_fhir = status["is_ready"] and status["completion_source"] in {"dicom_expected_count", "manual_confirmation"}
+    ready_for_fhir = status["is_ready"]
     if not ready_for_fhir and not link["imagingstudy_id"]:
         return "pending_delivery"
     publication_status = "available" if ready_for_fhir else "registered"

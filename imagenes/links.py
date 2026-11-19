@@ -28,6 +28,29 @@ class StudyLinks:
             if "deleting" not in columns:
                 db.execute("ALTER TABLE study_links ADD COLUMN deleting INTEGER NOT NULL DEFAULT 0")
             db.execute("CREATE INDEX IF NOT EXISTS idx_study_links_patient ON study_links(fhir_patient_id)")
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS dicom_patient_links (
+                    source_ae TEXT NOT NULL,
+                    dicom_patient_id TEXT NOT NULL,
+                    fhir_patient_id TEXT NOT NULL,
+                    linked_at TEXT NOT NULL,
+                    PRIMARY KEY (source_ae, dicom_patient_id)
+                )
+            """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS study_reconciliation_errors (
+                    study_uid TEXT PRIMARY KEY,
+                    error TEXT NOT NULL,
+                    attempted_at TEXT NOT NULL
+                )
+            """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS study_reconciliation_warnings (
+                    study_uid TEXT PRIMARY KEY,
+                    warning TEXT NOT NULL,
+                    checked_at TEXT NOT NULL
+                )
+            """)
 
     def _connect(self):
         db = sqlite3.connect(self.path, timeout=30)
@@ -83,6 +106,66 @@ class StudyLinks:
     def remove(self, study_uid):
         with self._connect() as db:
             db.execute("DELETE FROM study_links WHERE study_uid = ?", (study_uid,))
+            db.execute("DELETE FROM study_reconciliation_errors WHERE study_uid = ?", (study_uid,))
+            db.execute("DELETE FROM study_reconciliation_warnings WHERE study_uid = ?", (study_uid,))
+
+    def patient_for_dicom(self, source_ae, dicom_patient_id):
+        with self._connect() as db:
+            row = db.execute(
+                "SELECT fhir_patient_id FROM dicom_patient_links WHERE source_ae = ? AND dicom_patient_id = ?",
+                (source_ae, dicom_patient_id),
+            ).fetchone()
+        return row["fhir_patient_id"] if row else None
+
+    def bind_dicom_patient(self, source_ae, dicom_patient_id, fhir_patient_id):
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute(
+                "SELECT fhir_patient_id FROM dicom_patient_links WHERE source_ae = ? AND dicom_patient_id = ?",
+                (source_ae, dicom_patient_id),
+            ).fetchone()
+            if existing and existing["fhir_patient_id"] != fhir_patient_id:
+                raise ValueError("El PatientID DICOM ya está asociado a otro paciente FHIR")
+            if not existing:
+                db.execute(
+                    "INSERT INTO dicom_patient_links VALUES (?, ?, ?, ?)",
+                    (source_ae, dicom_patient_id, fhir_patient_id, datetime.now(timezone.utc).isoformat()),
+                )
+
+    def reconciliation_error(self, study_uid):
+        with self._connect() as db:
+            row = db.execute(
+                "SELECT error FROM study_reconciliation_errors WHERE study_uid = ?", (study_uid,),
+            ).fetchone()
+        return row["error"] if row else None
+
+    def set_reconciliation_error(self, study_uid, error):
+        with self._connect() as db:
+            db.execute(
+                "INSERT OR REPLACE INTO study_reconciliation_errors VALUES (?, ?, ?)",
+                (study_uid, str(error)[:500], datetime.now(timezone.utc).isoformat()),
+            )
+
+    def clear_reconciliation_error(self, study_uid):
+        with self._connect() as db:
+            db.execute("DELETE FROM study_reconciliation_errors WHERE study_uid = ?", (study_uid,))
+
+    def reconciliation_warning(self, study_uid):
+        with self._connect() as db:
+            row = db.execute(
+                "SELECT warning FROM study_reconciliation_warnings WHERE study_uid = ?", (study_uid,),
+            ).fetchone()
+        return row["warning"] if row else None
+
+    def set_reconciliation_warning(self, study_uid, warning):
+        with self._connect() as db:
+            if warning:
+                db.execute(
+                    "INSERT OR REPLACE INTO study_reconciliation_warnings VALUES (?, ?, ?)",
+                    (study_uid, str(warning)[:500], datetime.now(timezone.utc).isoformat()),
+                )
+            else:
+                db.execute("DELETE FROM study_reconciliation_warnings WHERE study_uid = ?", (study_uid,))
 
     def synced(self, study_uid, resource_id, fingerprint):
         with self._connect() as db:

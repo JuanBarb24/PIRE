@@ -54,7 +54,7 @@ services:
 
   app:
     <<: *pire
-    command: ["gunicorn", "--preload", "--workers", "2", "--bind", "0.0.0.0:8000", "app:app"]
+    command: ["gunicorn", "--preload", "--worker-class", "gthread", "--workers", "2", "--threads", "4", "--timeout", "60", "--bind", "0.0.0.0:8000", "app:app"]
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

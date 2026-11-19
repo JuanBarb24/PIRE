@@ -1,0 +1,56 @@
+/* El visor usa la navegación, tipografía y paleta de PIRE. */
+body > .container:has(.pire-viewer) { max-width: 1600px; }
+.pire-viewer { color: #212529; padding-bottom: 2rem; }
+.pire-viewer .viewer-nav { margin-bottom: 1rem; }
+.pire-viewer .back-link { color: #667eea; text-decoration: none; font-size: .88rem; font-weight: 600; }
+.pire-viewer .back-link:hover { color: #593ca3; text-decoration: underline; }
+.pire-viewer .viewer-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
+.pire-viewer .viewer-head .back-link { display: block; margin-bottom: 1rem; }
+.pire-viewer h1 { font-size: 2.25rem; font-weight: 500; margin: 0 0 .3rem; }
+.pire-viewer .eyebrow { display: block; color: #7657b5; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem; }
+.pire-viewer .page-subtitle { color: #6c757d; margin: 0; }
+.pire-viewer .viewer-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.pire-viewer .sync-status { display: inline-flex; gap: .55rem; align-items: center; color: #495057; font-size: .82rem; }
+.pire-viewer .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #198754; flex: 0 0 auto; }
+.pire-viewer button.secondary { background: #667eea; color: #fff; border: 1px solid #667eea; border-radius: 8px; padding: .45rem .75rem; font-size: .85rem; font-weight: 500; }
+.pire-viewer button.secondary:hover { background: #593ca3; border-color: #593ca3; }
+.pire-viewer .summary { background: #fff; padding: 1.25rem; margin-bottom: 1rem; border-radius: 12px; box-shadow: 0 1px 4px #00000015; }
+.pire-viewer .summary p { color: #6c757d; }
+.pire-viewer .compact-info { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: .65rem; margin: 1rem 0 .3rem; }
+.pire-viewer .compact-field { min-width: 0; display: flex; flex-direction: column; padding: .7rem .85rem; border-radius: 8px; background: #f8f9fa; border-left: 3px solid #7657b5; }
+.pire-viewer .compact-label { color: #6c757d; font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; }
+.pire-viewer .compact-field strong { overflow-wrap: anywhere; font-size: .88rem; }
+.pire-viewer .single-viewer { background: #202532; padding: 1.1rem; border-radius: 12px 12px 0 0; color: #e9ecef; }
+.pire-viewer .dicom-card h3 { color: #fff; font-size: 1rem; margin: 0; }
+.pire-viewer .dicom-card > p { color: #ced4da; font-size: .83rem; }
+.pire-viewer .dicom-card a { color: #b6a9ef; }
+.pire-viewer .image-toolbar, .pire-viewer .viewer-controls { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .8rem 0; }
+.pire-viewer .image-toolbar button, .pire-viewer .viewer-controls button { color: #e9ecef; background: #353b4b; border: 1px solid #626a7f; border-radius: 6px; padding: .35rem .6rem; font-size: .8rem; }
+.pire-viewer .image-toolbar button:hover, .pire-viewer .image-toolbar button.active, .pire-viewer .viewer-controls button:hover, .pire-viewer .viewer-controls .playback-toggle.active { background: #7657b5; border-color: #a796d2; color: #fff; }
+.pire-viewer .viewer-controls button:disabled { opacity: .45; cursor: not-allowed; }
+.pire-viewer .image-viewport { height: min(68vh,720px); min-height: 420px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #030406; border: 1px solid #555d70; border-radius: 8px; cursor: grab; touch-action: none; }
+.pire-viewer .image-viewport:active { cursor: grabbing; }
+.pire-viewer .image-viewport.measurement-mode { cursor: crosshair; }
+.pire-viewer .measurement-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pire-viewer .dicom-image { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center center; user-select: none; }
+.pire-viewer .viewer-controls { padding-top: .8rem; border-top: 1px solid #555d70; }
+.pire-viewer .viewer-controls label:not(.control-group) { color: #e9ecef; font-size: .8rem; display: inline-flex; gap: .3rem; align-items: center; }
+.pire-viewer .viewer-controls input[type=range] { accent-color: #7657b5; width: 110px; }
+.pire-viewer .control-group { display: flex; flex-direction: column; gap: .2rem; color: #ced4da; font-size: .72rem; }
+.pire-viewer .control-group input, .pire-viewer .control-group select { max-width: 92px; color: #f8f9fa; background: #353b4b; border: 1px solid #626a7f; border-radius: 5px; padding: .3rem; }
+.pire-viewer .control-value { color: #ced4da; font-size: .8rem; }
+.pire-viewer .buffer-status { margin-left: auto; color: #ced4da; font-size: .75rem; }
+.pire-viewer .filmstrip { display: flex; gap: .7rem; align-items: center; overflow-x: auto; background: #292f3d; padding: 1rem; border-radius: 0 0 12px 12px; }
+.pire-viewer .thumbnail { position: relative; flex: 0 0 104px; height: 78px; padding: 3px; border: 2px solid #626a7f; border-radius: 7px; background: #05080d; }
+.pire-viewer .thumbnail:hover, .pire-viewer .thumbnail.selected { border-color: #b6a9ef; }
+.pire-viewer .thumbnail.selected { box-shadow: 0 0 0 2px #7657b5; }
+.pire-viewer .thumbnail img { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.pire-viewer .thumbnail span { position: absolute; right: 4px; bottom: 3px; color: #fff; background: #000b; font-size: .7rem; padding: 0 3px; }
+.pire-viewer .study-loading { max-width: 720px; text-align: center; background: #fff; padding: 3rem 1.5rem; margin: 4rem auto; border-radius: 12px; box-shadow: 0 1px 4px #00000020; }
+.pire-viewer .study-loading h1 { font-size: 1.7rem; }
+.pire-viewer .study-loading p { color: #6c757d; }
+.pire-viewer .study-loading.needs-resend { border: 1px solid #fdc98a; }
+.pire-viewer .loading-spinner { width: 42px; height: 42px; margin: 0 auto 1.5rem; border: 4px solid #e6e0f6; border-top-color: #7657b5; border-radius: 50%; animation: pire-spin 1s linear infinite; }
+.pire-viewer .needs-resend .loading-spinner { animation: none; border-top-color: #fd7e14; }
+@keyframes pire-spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .pire-viewer .viewer-head { display: block; } .pire-viewer .viewer-actions { margin-top: 1rem; } .pire-viewer .image-viewport { height: 56vh; min-height: 300px; } .pire-viewer h1 { font-size: 1.8rem; } }

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} - PIRE{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('imagenes.static', filename='imagenes/visor.css') }}">
+{{ language_script|safe }}
+{% endblock %}
+{% block content %}
+<div class="pire-viewer">
+  {{ viewer_body|safe }}
+</div>
+{% endblock %}

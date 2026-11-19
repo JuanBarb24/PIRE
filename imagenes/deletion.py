@@ -55,8 +55,7 @@ def delete_study(study_uid, links=None, container=None, fhir_base_url=None, sess
         removed = container.queries.delete_study(study_uid)
         if not removed:
             raise ValueError("El estudio ya no contiene archivos DICOM")
-        if link:
-            links.remove(study_uid)
+        links.remove(study_uid)
         return removed
     except Exception:
         if link:

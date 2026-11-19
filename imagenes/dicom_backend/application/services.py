@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from io import BytesIO
 
 from pydicom import dcmread
+from pydicom.pixels import pixel_array
 from pydicom.dataset import Dataset, FileMetaDataset
 from pydicom.uid import ExplicitVRLittleEndian
 
@@ -239,20 +240,15 @@ class StudyQueryService:
         verified_frames = 0
         for instance in instances:
             declared_frames = max(int(instance.number_of_frames or 1), 1)
-            dataset = self._repository.get_dataset(instance.sop_instance_uid)
-            if dataset is None:
-                break
             try:
                 if instance.content_sha256:
-                    digest = hashlib.sha256(instance.file_path.read_bytes()).hexdigest()
+                    with instance.file_path.open("rb") as source:
+                        digest = hashlib.file_digest(source, "sha256").hexdigest()
                     if digest != instance.content_sha256:
                         break
-                pixels = dataset.pixel_array
-                # En una imagen single-frame RGB la primera dimensión son filas;
-                # solo usamos shape[0] como contador cuando es multiframe.
-                actual_frames = declared_frames if declared_frames == 1 else int(pixels.shape[0])
-                if actual_frames < declared_frames:
-                    break
+                # La lectura selectiva evita decodificar el cine completo en
+                # cada request del visor; el último índice valida el total.
+                pixel_array(str(instance.file_path), index=declared_frames - 1)
                 verified_frames += declared_frames
             except Exception:
                 # El renderer fallaría igualmente; el estudio permanece cerrado

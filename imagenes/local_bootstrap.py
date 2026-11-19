@@ -2,10 +2,8 @@
 
 import getpass
 import os
-import requests
 
 from auth.user_manager import UserManager
-from config.settings import FHIR_BASE_URL
 
 
 def main():
@@ -28,22 +26,5 @@ def main():
             print("Las contraseñas no coinciden. Inténtelo de nuevo.")
         users.create_user(username, password, "super_admin", "manual")
         print("Usuario local creado")
-    identifier = "TEST-DICOM-001"
-    response = requests.get(f"{FHIR_BASE_URL}/Patient", params={"identifier": identifier}, timeout=10)
-    response.raise_for_status()
-    entries = response.json().get("entry", [])
-    if entries:
-        print("Paciente sintético existente:", entries[0]["resource"]["id"])
-    else:
-        response = requests.post(
-            f"{FHIR_BASE_URL}/Patient",
-            json={"resourceType": "Patient", "identifier": [{"system": "https://pire.local/test-id", "value": identifier}],
-                  "name": [{"family": "Prueba", "given": ["DICOM"]}]},
-            headers={"Content-Type": "application/fhir+json"}, timeout=10,
-        )
-        response.raise_for_status()
-        print("Paciente sintético creado:", response.json()["id"], "documento:", identifier)
-
-
 if __name__ == "__main__":
     main()

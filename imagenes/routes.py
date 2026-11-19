@@ -9,11 +9,11 @@ from imagenes.dicom_backend.container import get_container
 from imagenes.deletion import delete_study
 from imagenes.fhir import sync_study
 from imagenes.links import StudyLinks
-from imagenes.viewer_html import _page, _study_body, _study_loading_body
+from imagenes.viewer_html import _LANGUAGE_SCRIPT, _study_body, _study_loading_body
 from services.patient_service import PatientService
 
 
-imagenes_bp = Blueprint("imagenes", __name__, url_prefix="/imagenes", template_folder="templates")
+imagenes_bp = Blueprint("imagenes", __name__, url_prefix="/imagenes", template_folder="templates", static_folder="static")
 
 
 def _can(action):
@@ -56,8 +56,9 @@ def lista():
     for item in studies:
         link = links.get(item["study_instance_uid"])
         if link or _can("link"):
-            rows.append({**item, "link": link})
-    return render_template("imagenes/lista.html", studies=rows, can_link=_can("link"), can_confirm=_can("confirm"), can_delete=_can("delete"))
+            rows.append({**item, "link": link, "reconciliation_error": links.reconciliation_error(item["study_instance_uid"]),
+                         "reconciliation_warning": links.reconciliation_warning(item["study_instance_uid"])})
+    return render_template("imagenes/lista.html", studies=rows, can_delete=_can("delete"))
 
 
 @imagenes_bp.get("/estado")
@@ -132,23 +133,6 @@ def candidato(study_uid):
     return render_template("imagenes/candidato.html", study=study, patient=patient, document=document)
 
 
-@imagenes_bp.post("/estudios/<study_uid>/confirmar")
-@login_required
-@require_permission("imaging", "confirm")
-def confirmar(study_uid):
-    if not get_container().queries.get_study_status(study_uid):
-        abort(404)
-    try:
-        get_container().queries.confirm_delivery(study_uid, session.get("username", "desconocido"))
-    except ValueError as exc:
-        flash(str(exc), "danger")
-        return redirect(url_for("imagenes.lista"))
-    _audit("CONFIRM_DICOM_DELIVERY", study_uid)
-    _try_sync(study_uid)
-    flash("Entrega DICOM confirmada.", "success")
-    return redirect(url_for("imagenes.lista"))
-
-
 @imagenes_bp.post("/estudios/<study_uid>/eliminar")
 @login_required
 @require_permission("imaging", "delete")
@@ -175,9 +159,11 @@ def ver_estudio(study_uid):
     if not status:
         abort(404)
     _audit("VIEW_DICOM_STUDY", study_uid)
-    if not status["is_ready"]:
-        return Response(_page(status["loading_status"], _study_loading_body(study_uid, status)), mimetype="text/html")
-    return Response(_page("Visor DICOM", _study_body(study_uid)), mimetype="text/html")
+    waiting = not status["is_ready"]
+    body = _study_loading_body(study_uid, status) if waiting else _study_body(study_uid)
+    return render_template("imagenes/visor.html", viewer_body=body,
+                           language_script=_LANGUAGE_SCRIPT,
+                           page_title=status["loading_status"] if waiting else "Visor DICOM")
 
 
 @imagenes_bp.get("/estudios/<study_uid>/state")
@@ -212,8 +198,10 @@ def _instance(sop_uid):
 @login_required
 def render(sop_uid):
     _instance(sop_uid)
-    dataset = get_container().repository.get_dataset(sop_uid)
-    if dataset is None:
+    repository = get_container().repository
+    dataset = repository.get_dataset_header(sop_uid)
+    path = repository.get_file_path(sop_uid)
+    if dataset is None or path is None or not path.is_file():
         abort(404)
     try:
         content = get_container().renderer.render_png(
@@ -224,6 +212,7 @@ def render(sop_uid):
             rotation=request.args.get("rotation", 0, type=int),
             flip_horizontal=request.args.get("flip_horizontal", "false").lower() == "true",
             flip_vertical=request.args.get("flip_vertical", "false").lower() == "true",
+            pixel_source=path,
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 422
