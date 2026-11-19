@@ -2,14 +2,43 @@
 {% block title %}Imágenes del paciente - PIRE{% endblock %}
 {% block content %}
 <h1>Imágenes del paciente</h1>
-<p>Recurso FHIR: <code>Patient/{{ patient_id }}</code></p>
+<p class="text-muted">Estos estudios están vinculados a la ficha <code>Patient/{{ patient_id }}</code> de PIRE.</p>
 <a class="btn btn-outline-secondary mb-3" href="{{ url_for('imagenes.lista') }}">Ver todos los estudios</a>
 <div class="list-group">
 {% for study in studies %}
-  <a class="list-group-item list-group-item-action" href="{{ url_for('imagenes.ver_estudio', study_uid=study.link.study_uid) }}">
-    {{ study.status.study_date if study.status else 'Archivo no disponible' }} — {{ study.status.modality if study.status else '' }} — {{ study.link.study_uid }}
-    {% if study.status %}<span class="badge bg-secondary">{{ study.status.delivery_state }}</span>{% endif %}
-  </a>
+  <div class="list-group-item p-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <strong>{{ 'Ecografía' if study.status and study.status.modality == 'US' else (study.status.modality if study.status else 'Estudio DICOM') }}</strong>
+        {% if study.status %}
+          <span class="text-muted ms-2">{% if study.status.study_date and study.status.study_date|length == 8 %}{{ study.status.study_date[6:8] }}/{{ study.status.study_date[4:6] }}/{{ study.status.study_date[:4] }}{% else %}{{ study.status.study_date or 'Fecha no disponible' }}{% endif %}</span>
+          <span class="badge bg-secondary ms-2">{{ study.status.instance_count }} archivo{{ '' if study.status.instance_count == 1 else 's' }} DICOM</span>
+          <span class="badge {{ 'bg-success' if study.status.is_ready else 'bg-warning text-dark' }} ms-1">{{ study.status.delivery_state }}</span>
+        {% else %}<span class="text-muted ms-2">Archivo no disponible</span>{% endif %}
+      </div>
+      {% if study.status %}<a class="btn btn-outline-primary btn-sm" href="{{ url_for('imagenes.ver_estudio', study_uid=study.link.study_uid) }}">Abrir visor</a>{% endif %}
+    </div>
+    <details class="mt-3 small">
+      <summary class="text-primary" style="cursor:pointer">Ver relación e identificadores DICOM</summary>
+      <p class="mt-2 mb-2">PIRE vincula el paciente con el estudio; el estudio agrupa las series y cada archivo tiene su propio identificador.</p>
+      <dl class="row mb-2" style="overflow-wrap:anywhere">
+        <dt class="col-md-3">Paciente PIRE</dt><dd class="col-md-9"><code>Patient/{{ patient_id }}</code></dd>
+        {% if study.status %}<dt class="col-md-3">Paciente en PACS</dt><dd class="col-md-9"><code>{{ study.status.patient_id }}</code></dd>{% endif %}
+        <dt class="col-md-3">Estudio DICOM</dt><dd class="col-md-9"><code>{{ study.link.study_uid }}</code></dd>
+        {% if study.link.imagingstudy_id %}<dt class="col-md-3">Recurso FHIR del estudio</dt><dd class="col-md-9"><code>ImagingStudy/{{ study.link.imagingstudy_id }}</code></dd>{% endif %}
+      </dl>
+      {% if study.instances %}
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Archivo</th><th>Serie DICOM</th><th>Imagen DICOM (SOP)</th></tr></thead>
+          <tbody>{% for instance in study.instances %}<tr>
+            <td>{{ loop.index }}</td>
+            <td><code style="overflow-wrap:anywhere">{{ instance.series_instance_uid }}</code></td>
+            <td><code style="overflow-wrap:anywhere">{{ instance.sop_instance_uid }}</code></td>
+          </tr>{% endfor %}</tbody>
+        </table></div>
+      {% endif %}
+    </details>
+  </div>
 {% else %}<div class="list-group-item">No hay estudios vinculados a este paciente.</div>{% endfor %}
 </div>
 {% endblock %}

@@ -235,6 +235,13 @@ def test_flask_viewer_requires_pire_session_and_image_permission(tmp_path, monke
                          data={"documento": "TEST-DICOM-001", "patient_id": "patient-test"})
     assert linked.status_code == 302
     assert links.get(instance.study_instance_uid)["fhir_patient_id"] == "patient-test"
+    patient_page = client.get("/imagenes/pacientes/patient-test")
+    assert patient_page.status_code == 200
+    assert b"Ver relaci" in patient_page.data
+    assert instance.study_instance_uid.encode() in patient_page.data
+    assert instance.sop_instance_uid.encode() in patient_page.data
+    state = client.get("/imagenes/estudios/" + instance.study_instance_uid + "/state")
+    assert state.json["pire_patient_id"] == "patient-test"
     with client.session_transaction() as sess:
         sess.update(user_id="auditor", username="auditor", role="auditor")
     assert client.get(path).status_code == 200

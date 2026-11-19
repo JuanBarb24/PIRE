@@ -31,7 +31,7 @@ _LANGUAGE_SCRIPT = r"""
             previous_frame: 'Frame anterior', next_frame: 'Frame siguiente', play: 'Reproducir', pause: 'Pausar', level: 'Nivel', width: 'Ancho',
             apply_window: 'Aplicar ventana', apply_window_title: 'Aplicar ventana/nivel DICOM', invert: 'Invertir', reset: 'Restablecer',
             series: 'Serie', instance: 'Instancia', frames: 'Frames', download_original: 'Descargar DICOM original',
-            patient_without_name: 'Paciente sin nombre', patient_id: 'Patient ID', birth_date: 'Fecha de nacimiento', sex: 'Sexo',
+            patient_without_name: 'Paciente sin nombre', patient_id: 'ID del paciente en PACS', pire_patient: 'Paciente PIRE', birth_date: 'Fecha de nacimiento', sex: 'Sexo',
             accession_number: 'Accession Number', image_comments: 'Comentarios de imagen', study_datetime: 'Fecha y hora del estudio',
             study_description: 'Descripción del estudio', series_description: 'Descripción de serie', institution: 'Institución',
             department: 'Departamento', station: 'Estación', received: 'Recibidas', total_current: 'total actual', last_received: 'Última recepción',
@@ -63,7 +63,7 @@ _LANGUAGE_SCRIPT = r"""
             previous_frame: 'Previous frame', next_frame: 'Next frame', play: 'Play', pause: 'Pause', level: 'Level', width: 'Width',
             apply_window: 'Apply window', apply_window_title: 'Apply DICOM window/level', invert: 'Invert', reset: 'Reset',
             series: 'Series', instance: 'Instance', frames: 'Frames', download_original: 'Download original DICOM',
-            patient_without_name: 'Unnamed patient', patient_id: 'Patient ID', birth_date: 'Date of birth', sex: 'Sex',
+            patient_without_name: 'Unnamed patient', patient_id: 'PACS patient ID', pire_patient: 'PIRE patient', birth_date: 'Date of birth', sex: 'Sex',
             accession_number: 'Accession Number', image_comments: 'Image comments', study_datetime: 'Study date and time',
             study_description: 'Study description', series_description: 'Series description', institution: 'Institution',
             department: 'Department', station: 'Station', received: 'Received', total_current: 'current total', last_received: 'Last received',
@@ -767,8 +767,9 @@ def _study_body(study_uid: str) -> str:
         const studyDateTime = [data.study_date, data.study_time].filter(Boolean).join(' ');
         summary.replaceChildren(
             textElement('h2', patient.display_name || t('patient_without_name')),
-            textElement('p', `${{t('patient_id')}}: ${{data.patient_id || '-'}} · ${{t('date')}}: ${{data.study_date || '-'}} · ${{t('modality')}}: ${{data.modality || '-'}}`),
+            textElement('p', `${{t('pire_patient')}}: ${{data.pire_patient_id ? 'Patient/' + data.pire_patient_id : '-'}} · ${{t('date')}}: ${{data.study_date || '-'}} · ${{t('modality')}}: ${{data.modality || '-'}}`),
             compactInfo([
+                [t('pire_patient'), data.pire_patient_id ? 'Patient/' + data.pire_patient_id : '-'],
                 [t('patient_id'), data.patient_id],
                 [t('birth_date'), formatDicomDate(data.patient_birth_date)],
                 [t('sex'), data.patient_sex],

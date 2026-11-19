@@ -76,9 +76,11 @@ def estado():
 def paciente(patient_id):
     links = StudyLinks().for_patient(patient_id)
     studies = []
+    container = get_container()
     for link in links:
-        status = get_container().queries.get_study_status(link["study_uid"])
-        studies.append({"link": link, "status": status})
+        status = container.queries.get_study_status(link["study_uid"])
+        instances = container.repository.list_instances(link["study_uid"]) if status else []
+        studies.append({"link": link, "status": status, "instances": instances})
     return render_template("imagenes/paciente.html", patient_id=patient_id, studies=studies)
 
 
@@ -169,10 +171,11 @@ def ver_estudio(study_uid):
 @imagenes_bp.get("/estudios/<study_uid>/state")
 @login_required
 def detalle_estudio(study_uid):
-    _access_study(study_uid)
+    link = _access_study(study_uid)
     study = get_container().queries.get_study(study_uid, include_metadata=True)
     if not study:
         abort(404)
+    study["pire_patient_id"] = link["fhir_patient_id"] if link else None
     return jsonify(study)
 
 
