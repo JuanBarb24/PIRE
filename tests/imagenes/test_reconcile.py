@@ -132,6 +132,55 @@ def test_demographics_match_pire_second_surname_extension(tmp_path):
     assert fhir.created == 0
 
 
+def test_existing_dicom_crosswalk_prefers_original_pire_patient(tmp_path):
+    dicom_id = "0ab194f5-c1d8-4dac-a731-5bb16717763d"
+    container, links, uid = setup(tmp_path, patient_id=dicom_id,
+                                  patient_name="Gonzalez Caro^Fredy^Alejandro", patient_sex="M")
+    original = {
+        "id": "original", "identifier": [{"value": "1014456789"}],
+        "name": [{"family": "GONZALEZ", "given": ["FREDY ALEJANDRO"],
+                  "_family": {"extension": [{
+                      "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMothersFamilyName",
+                      "valueString": "CARO"}]}}],
+        "birthDate": "1992-04-23", "gender": "male",
+    }
+    imported = {
+        "id": "imported", "identifier": [{
+            "system": "https://pire.local/identifier/dicom-patient-id/butterfly",
+            "value": dicom_id}],
+        "name": [{"family": "Gonzalez Caro", "given": ["Fredy", "Alejandro"]}],
+        "birthDate": "1992-04-23", "gender": "male",
+        "meta": {"tag": [{"system": "https://pire.local/codes/source", "code": "dicom-import"}]},
+    }
+    links.bind_dicom_patient("BUTTERFLY", dicom_id, "imported")
+    fhir = Fhir([original, imported])
+    assert reconcile_study(uid, links, container, "http://fhir.test", fhir) == "linked"
+    assert links.get(uid)["fhir_patient_id"] == "original"
+    assert links.patient_for_dicom("BUTTERFLY", dicom_id) == "original"
+    assert fhir.created == 0
+
+
+def test_crosswalk_with_existing_study_requires_explicit_reassignment(tmp_path):
+    _, links, uid = setup(tmp_path)
+    links.bind_dicom_patient("BUTTERFLY", "BUTTERFLY-123", "imported")
+    links.link(uid, "imported", "dicom-auto")
+    with pytest.raises(ValueError, match="requieren traslado"):
+        links.rebind_dicom_patient("BUTTERFLY", "BUTTERFLY-123", "imported", "original")
+    assert links.patient_for_dicom("BUTTERFLY", "BUTTERFLY-123") == "imported"
+
+
+def test_patient_crosswalk_cleanup_preserves_linked_studies(tmp_path):
+    _, links, uid = setup(tmp_path)
+    links.bind_dicom_patient("BUTTERFLY", "BUTTERFLY-123", "imported")
+    links.link(uid, "imported", "dicom-auto")
+    with pytest.raises(ValueError, match="todavía tiene estudios"):
+        links.remove_patient_crosswalks("imported")
+    assert links.patient_for_dicom("BUTTERFLY", "BUTTERFLY-123") == "imported"
+    links.remove(uid)
+    links.remove_patient_crosswalks("imported")
+    assert links.patient_for_dicom("BUTTERFLY", "BUTTERFLY-123") is None
+
+
 def test_ambiguous_demographics_do_not_create_or_link(tmp_path):
     container, links, uid = setup(tmp_path)
     patients = [

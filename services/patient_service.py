@@ -271,13 +271,16 @@ class PatientService:
             revisiones_estudiante_db.eliminar_revisiones_de_paciente(patient_id)
             consultas_db.eliminar_consultas_de_paciente(patient_id)
 
-            response = requests.delete(f"{FHIR_BASE_URL}/Patient/{patient_id}")
+            response = requests.delete(f"{FHIR_BASE_URL}/Patient/{patient_id}", timeout=20)
 
             if response.status_code in [200, 204]:
+                StudyLinks().remove_patient_crosswalks(patient_id)
                 return True
 
             raise Exception(f"Error deleting patient: {response.status_code}")
 
+        except ValueError:
+            raise
         except Exception as e:
             raise Exception(f"Error deleting patient: {str(e)}")
 

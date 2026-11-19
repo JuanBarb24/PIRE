@@ -46,6 +46,12 @@ def _name_matches(patient, name):
     return False
 
 
+def _is_dicom_import(patient):
+    return any(tag.get("system") == "https://pire.local/codes/source"
+               and tag.get("code") == "dicom-import"
+               for tag in patient.get("meta", {}).get("tag", []))
+
+
 def _search(session, base_url, **params):
     response = session.get(f"{base_url}/Patient", params=params, timeout=10)
     response.raise_for_status()
@@ -67,8 +73,18 @@ def _match_demographics(session, base_url, name, birth_date, gender):
             raise ValueError("Existe un paciente con el mismo nombre y nacimiento, pero sexo diferente")
         matches.append(patient)
     if len(matches) > 1:
+        pire_matches = [patient for patient in matches if not _is_dicom_import(patient)]
+        if len(pire_matches) == 1:
+            return pire_matches[0]
         raise ValueError("Hay varios pacientes FHIR con el mismo nombre y nacimiento")
     return matches[0] if matches else None
+
+
+def _prefer_pire_patient(session, base_url, patient, name, birth_date, gender):
+    if not patient or not _is_dicom_import(patient):
+        return patient
+    matched = _match_demographics(session, base_url, name, birth_date, gender)
+    return matched if matched and not _is_dicom_import(matched) else patient
 
 
 def _assert_compatible(patient, name, birth_date, gender, allow_birth_mismatch=False):
@@ -109,6 +125,11 @@ def reconcile_study(study_uid, links=None, container=None, fhir_base_url=None, s
         response = session.get(f"{base_url}/Patient/{patient_id}", timeout=10)
         response.raise_for_status()
         patient = response.json()
+        preferred = _prefer_pire_patient(session, base_url, patient, name, birth_date, gender)
+        if preferred["id"] != patient_id:
+            links.rebind_dicom_patient(source_ae, dicom_id, patient_id, preferred["id"])
+            patient = preferred
+            patient_id = preferred["id"]
         document_matches = numeric_document and any(identifier.get("value") == dicom_id
             for identifier in patient.get("identifier", []))
         warning = _assert_compatible(patient, name, birth_date, gender, document_matches)
@@ -116,7 +137,8 @@ def reconcile_study(study_uid, links=None, container=None, fhir_base_url=None, s
         matches = _search(session, base_url, identifier=f"{system}|{dicom_id}", _count=2)
         if len(matches) > 1:
             raise ValueError("El PatientID DICOM coincide con varios pacientes FHIR")
-        patient = matches[0] if matches else None
+        patient = _prefer_pire_patient(session, base_url, matches[0] if matches else None,
+                                       name, birth_date, gender)
         matched_document = False
         if not patient and numeric_document:
             matches = _search(session, base_url, identifier=dicom_id, _count=2)

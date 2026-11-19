@@ -132,6 +132,30 @@ class StudyLinks:
                     (source_ae, dicom_patient_id, fhir_patient_id, datetime.now(timezone.utc).isoformat()),
                 )
 
+    def rebind_dicom_patient(self, source_ae, dicom_patient_id, old_patient_id, new_patient_id):
+        """Corrige un vínculo antiguo solo si el paciente importado ya no tiene estudios."""
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM study_links WHERE fhir_patient_id = ? LIMIT 1",
+                          (old_patient_id,)).fetchone():
+                raise ValueError("Hay estudios vinculados al paciente importado; requieren traslado antes de corregirlo")
+            result = db.execute(
+                """UPDATE dicom_patient_links SET fhir_patient_id = ?, linked_at = ?
+                   WHERE source_ae = ? AND dicom_patient_id = ? AND fhir_patient_id = ?""",
+                (new_patient_id, datetime.now(timezone.utc).isoformat(),
+                 source_ae, dicom_patient_id, old_patient_id),
+            )
+            if result.rowcount != 1:
+                raise ValueError("El vínculo DICOM cambió durante la corrección")
+
+    def remove_patient_crosswalks(self, patient_id):
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM study_links WHERE fhir_patient_id = ? LIMIT 1",
+                          (patient_id,)).fetchone():
+                raise ValueError("El paciente todavía tiene estudios DICOM vinculados")
+            db.execute("DELETE FROM dicom_patient_links WHERE fhir_patient_id = ?", (patient_id,))
+
     def reconciliation_error(self, study_uid):
         with self._connect() as db:
             row = db.execute(

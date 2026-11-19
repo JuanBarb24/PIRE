@@ -559,6 +559,8 @@ def borrar_paciente():
                 'DELETE_PATIENT', numero_documento, request.remote_addr,
                 registrar_auditoria=True)
             flash("Paciente borrado exitosamente", "success")
+        except ValueError as e:
+            flash(str(e), "warning")
         except Exception as e:
             AppLogger.log_error(e, 'borrar_paciente')
             flash("No se pudo eliminar el paciente. Intente de nuevo.", "error")
