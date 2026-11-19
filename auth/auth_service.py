@@ -20,7 +20,7 @@ ROLE_PERMISSIONS = {
         'observation': ['create', 'read', 'delete'],
         'user': ['create', 'read', 'delete'],
         'audit': ['read'],
-        'imaging': ['read', 'link', 'confirm']
+        'imaging': ['read', 'link', 'confirm', 'delete']
     },
     'medico': {
         'patient': ['create', 'read', 'update'],

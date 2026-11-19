@@ -20,9 +20,13 @@ class StudyLinks:
                     imagingstudy_id TEXT,
                     synced_fingerprint TEXT,
                     last_error TEXT,
-                    last_synced_at TEXT
+                    last_synced_at TEXT,
+                    deleting INTEGER NOT NULL DEFAULT 0
                 )
             """)
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(study_links)")}
+            if "deleting" not in columns:
+                db.execute("ALTER TABLE study_links ADD COLUMN deleting INTEGER NOT NULL DEFAULT 0")
             db.execute("CREATE INDEX IF NOT EXISTS idx_study_links_patient ON study_links(fhir_patient_id)")
 
     def _connect(self):
@@ -46,13 +50,15 @@ class StudyLinks:
 
     def pending(self):
         with self._connect() as db:
-            rows = db.execute("SELECT * FROM study_links ORDER BY linked_at DESC").fetchall()
+            rows = db.execute("SELECT * FROM study_links WHERE deleting = 0 ORDER BY linked_at DESC").fetchall()
         return [dict(row) for row in rows]
 
     def link(self, study_uid, patient_id, actor):
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            existing = db.execute("SELECT fhir_patient_id FROM study_links WHERE study_uid = ?", (study_uid,)).fetchone()
+            existing = db.execute("SELECT fhir_patient_id, deleting FROM study_links WHERE study_uid = ?", (study_uid,)).fetchone()
+            if existing and existing["deleting"]:
+                raise ValueError("El estudio está en proceso de eliminación")
             if existing and existing["fhir_patient_id"] != patient_id:
                 raise ValueError("El estudio ya está vinculado a otro paciente; requiere corrección administrativa")
             if not existing:
@@ -61,6 +67,22 @@ class StudyLinks:
                     (study_uid, patient_id, actor, datetime.now(timezone.utc).isoformat()),
                 )
         return self.get(study_uid)
+
+    def mark_deleting(self, study_uid):
+        with self._connect() as db:
+            result = db.execute(
+                "UPDATE study_links SET deleting = 1 WHERE study_uid = ? AND deleting = 0",
+                (study_uid,),
+            )
+            return result.rowcount == 1
+
+    def unmark_deleting(self, study_uid):
+        with self._connect() as db:
+            db.execute("UPDATE study_links SET deleting = 0 WHERE study_uid = ?", (study_uid,))
+
+    def remove(self, study_uid):
+        with self._connect() as db:
+            db.execute("DELETE FROM study_links WHERE study_uid = ?", (study_uid,))
 
     def synced(self, study_uid, resource_id, fingerprint):
         with self._connect() as db:

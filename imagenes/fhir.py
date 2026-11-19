@@ -49,6 +49,8 @@ def sync_study(study_uid, links=None, container=None, fhir_base_url=None, sessio
     link = links.get(study_uid)
     if not link:
         return "unlinked"
+    if link.get("deleting"):
+        return "deleting"
     status = container.queries.get_study_status(study_uid)
     if not status:
         links.failed(study_uid, "El estudio DICOM ya no existe")
@@ -74,6 +76,9 @@ def sync_study(study_uid, links=None, container=None, fhir_base_url=None, sessio
     if matches and matches[0]["id"] != resource_id:
         raise ValueError("El identificador DICOM ya pertenece a otro ImagingStudy")
     payload = build_imaging_study(study, link["fhir_patient_id"], resource_id, publication_status)
+    current_link = links.get(study_uid)
+    if not current_link or current_link.get("deleting"):
+        return "deleting"
     response = session.put(
         f"{fhir_base_url}/ImagingStudy/{resource_id}", json=payload,
         headers={"Content-Type": "application/fhir+json"}, timeout=20,

@@ -10,6 +10,9 @@
     <p><strong>Nombre:</strong> {{ study.patient_name_structured.display_name }}</p>
     <p><strong>Nacimiento:</strong> {{ study.patient_birth_date or 'No informado' }}</p>
     <p><strong>Estudio:</strong> <code>{{ study.study_instance_uid }}</code></p>
+    <p><strong>Accession Number:</strong> {{ study.accession_number or 'No informado' }}</p>
+    <p><strong>Descripción del estudio:</strong> {{ study.study_description or 'No informada' }}</p>
+    <p><strong>AE emisor:</strong> {{ study.source_ae or 'No informado' }}</p>
   </div></div></div>
   <div class="col-md-6"><div class="card h-100"><div class="card-body">
     <h2 class="h5">Paciente de PIRE (FHIR)</h2>

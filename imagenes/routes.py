@@ -1,11 +1,12 @@
 """Bandeja y visor DICOM dentro de la sesión de PIRE."""
 
-from flask import Blueprint, Response, abort, flash, jsonify, redirect, render_template, request, send_file, session, url_for
+from flask import Blueprint, Response, abort, current_app, flash, jsonify, redirect, render_template, request, send_file, session, url_for
 
 from auth.audit_manager import AuditManager
 from auth.auth_service import ROLE_PERMISSIONS
 from auth.decorators import login_required, require_permission
 from imagenes.dicom_backend.container import get_container
+from imagenes.deletion import delete_study
 from imagenes.fhir import sync_study
 from imagenes.links import StudyLinks
 from imagenes.viewer_html import _page, _study_body, _study_loading_body
@@ -56,7 +57,7 @@ def lista():
         link = links.get(item["study_instance_uid"])
         if link or _can("link"):
             rows.append({**item, "link": link})
-    return render_template("imagenes/lista.html", studies=rows, can_link=_can("link"), can_confirm=_can("confirm"))
+    return render_template("imagenes/lista.html", studies=rows, can_link=_can("link"), can_confirm=_can("confirm"), can_delete=_can("delete"))
 
 
 @imagenes_bp.get("/estado")
@@ -145,6 +146,24 @@ def confirmar(study_uid):
     _audit("CONFIRM_DICOM_DELIVERY", study_uid)
     _try_sync(study_uid)
     flash("Entrega DICOM confirmada.", "success")
+    return redirect(url_for("imagenes.lista"))
+
+
+@imagenes_bp.post("/estudios/<study_uid>/eliminar")
+@login_required
+@require_permission("imaging", "delete")
+def eliminar(study_uid):
+    if not get_container().queries.get_study_status(study_uid):
+        abort(404)
+    _audit("REQUEST_DELETE_DICOM_STUDY", study_uid)
+    try:
+        removed = delete_study(study_uid)
+    except Exception:
+        current_app.logger.exception("No se pudo eliminar el estudio DICOM %s", study_uid)
+        flash("No se pudo eliminar el estudio. Revise los registros y vuelva a intentar.", "danger")
+        return redirect(url_for("imagenes.lista"))
+    _audit("DELETE_DICOM_STUDY", study_uid, f"{removed} instancias")
+    flash(f"Estudio eliminado ({removed} instancias).", "success")
     return redirect(url_for("imagenes.lista"))
 
 

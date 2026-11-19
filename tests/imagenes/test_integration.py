@@ -12,6 +12,7 @@ from imagenes.dicom_backend.application.services import DicomIngestionService, I
 from imagenes.dicom_backend.core.config import Settings
 from imagenes.dicom_backend.infrastructure.renderer import DicomImageRenderer
 from imagenes.dicom_backend.infrastructure.sqlite_repository import SQLiteDicomRepository
+from imagenes.deletion import delete_study
 from imagenes.fhir import sync_study
 from imagenes.links import StudyLinks
 from imagenes.sample_sender import build_sample
@@ -40,6 +41,7 @@ class FHIR:
 class Response:
     def __init__(self, data):
         self.data = data
+        self.status_code = 200
 
     def json(self):
         return self.data
@@ -111,6 +113,67 @@ def test_rejects_unsafe_uid_before_constructing_file_path(tmp_path):
         DicomIngestionService(container.repository).ingest_dataset(sample, "LOCALTEST", "127.0.0.1")
 
 
+def test_delete_unlinked_study_removes_index_and_dicom_file(tmp_path):
+    container, links = setup(tmp_path)
+    instance = DicomIngestionService(container.repository).ingest_dataset(
+        shorten_uids(build_sample()), "LOCALTEST", "127.0.0.1",
+    )
+    path = container.repository.get_file_path(instance.sop_instance_uid)
+    assert delete_study(instance.study_instance_uid, links, container, "http://fhir.test", FHIR()) == 1
+    assert not path.exists()
+    assert container.queries.get_study_status(instance.study_instance_uid) is None
+
+
+def test_delete_linked_study_deletes_matching_fhir_resource(tmp_path):
+    container, links = setup(tmp_path)
+    instance = DicomIngestionService(container.repository).ingest_dataset(
+        shorten_uids(build_sample()), "LOCALTEST", "127.0.0.1",
+    )
+    links.link(instance.study_instance_uid, "patient-test", "operador")
+
+    class FhirWithStudy(FHIR):
+        def __init__(self):
+            super().__init__()
+            self.deleted = []
+
+        def get(self, *args, **kwargs):
+            return Response({"entry": [{"resource": {
+                "id": "imaging-test", "subject": {"reference": "Patient/patient-test"},
+                "identifier": [{"system": "urn:dicom:uid", "value": "urn:oid:" + instance.study_instance_uid}],
+            }}]})
+
+        def delete(self, url, **kwargs):
+            self.deleted.append(url)
+            return Response({})
+
+    fhir = FhirWithStudy()
+    assert delete_study(instance.study_instance_uid, links, container, "http://fhir.test", fhir) == 1
+    assert fhir.deleted == ["http://fhir.test/ImagingStudy/imaging-test"]
+    assert links.get(instance.study_instance_uid) is None
+    assert container.queries.get_study_status(instance.study_instance_uid) is None
+
+
+def test_delete_linked_study_keeps_dicom_when_fhir_patient_differs(tmp_path):
+    container, links = setup(tmp_path)
+    instance = DicomIngestionService(container.repository).ingest_dataset(
+        shorten_uids(build_sample()), "LOCALTEST", "127.0.0.1",
+    )
+    links.link(instance.study_instance_uid, "patient-test", "operador")
+
+    class FhirWithWrongPatient(FHIR):
+        def get(self, *args, **kwargs):
+            return Response({"entry": [{"resource": {
+                "id": "imaging-test", "subject": {"reference": "Patient/other"},
+                "identifier": [{"system": "urn:dicom:uid", "value": "urn:oid:" + instance.study_instance_uid}],
+            }}]})
+
+    with pytest.raises(ValueError, match="otro paciente"):
+        delete_study(instance.study_instance_uid, links, container, "http://fhir.test", FhirWithWrongPatient())
+    assert links.get(instance.study_instance_uid)["deleting"] == 0
+    assert container.queries.get_study_status(instance.study_instance_uid)
+    assert container.repository.get_file_path(instance.sop_instance_uid).is_file()
+
+
 def test_viewer_uses_pire_routes_without_api_key_prompt():
     html = _study_body("1.2.3")
     assert "/imagenes/instancias/" in html
@@ -148,6 +211,7 @@ def test_flask_viewer_requires_pire_session_and_image_permission(tmp_path, monke
     assert client.get(path).status_code == 403
     with client.session_transaction() as sess:
         sess.update(user_id="admin", username="admin", role="super_admin")
+    assert b"Eliminar" in client.get("/imagenes").data
     monkeypatch.setattr(routes.PatientService, "search_by_identifier", staticmethod(
         lambda document: {"id": "patient-test", "name": [{"given": ["Prueba"], "family": "Local"}],
                           "identifier": [{"value": document}]}))
@@ -163,3 +227,9 @@ def test_flask_viewer_requires_pire_session_and_image_permission(tmp_path, monke
         sess.update(user_id="auditor", username="auditor", role="auditor")
     assert client.get(path).status_code == 200
     assert client.get("/imagenes/estudios/" + instance.study_instance_uid).status_code == 200
+    delete_path = "/imagenes/estudios/" + instance.study_instance_uid + "/eliminar"
+    assert client.post(delete_path).status_code == 403
+    with client.session_transaction() as sess:
+        sess.update(user_id="admin", username="admin", role="super_admin")
+    monkeypatch.setattr(routes, "delete_study", lambda uid: 1)
+    assert client.post(delete_path).status_code == 302

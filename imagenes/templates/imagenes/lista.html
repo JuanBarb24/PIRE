@@ -16,7 +16,15 @@
     <td>{{ study.delivery_state }} ({{ study.instance_count }}{% if study.expected_instance_count %}/{{ study.expected_instance_count }}{% endif %})</td>
     <td>{% if study.link %}<a href="{{ url_for('imagenes.paciente', patient_id=study.link.fhir_patient_id) }}">Patient/{{ study.link.fhir_patient_id }}</a>{% else %}<span class="badge bg-warning text-dark">Sin vincular</span>{% endif %}</td>
     <td>{% if study.link %}{% if study.link.imagingstudy_id %}<span class="badge bg-success">ImagingStudy</span>{% elif study.link.last_error %}<span class="text-danger" title="{{ study.link.last_error }}">Error</span>{% else %}Pendiente{% endif %}{% else %}—{% endif %}</td>
-    <td><a class="btn btn-outline-primary btn-sm" href="{{ url_for('imagenes.ver_estudio', study_uid=study.study_instance_uid) }}">Visor</a></td>
+    <td>
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('imagenes.ver_estudio', study_uid=study.study_instance_uid) }}">Visor</a>
+      {% if can_delete %}
+      <form method="post" action="{{ url_for('imagenes.eliminar', study_uid=study.study_instance_uid) }}" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-danger btn-sm" type="submit" onclick="return confirm('¿Eliminar este estudio, todas sus imágenes DICOM y su ImagingStudy FHIR si existe? Esta acción no se puede deshacer.')">Eliminar</button>
+      </form>
+      {% endif %}
+    </td>
   </tr>
   <tr><td colspan="8" class="bg-light">
     <small class="text-muted me-3">StudyInstanceUID: <code>{{ study.study_instance_uid }}</code></small>

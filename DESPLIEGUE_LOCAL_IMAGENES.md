@@ -40,6 +40,15 @@ Para consultar la dirección del túnel mientras ngrok está activo:
 
 Una dirección aleatoria puede cambiar al reiniciar ngrok; en ese caso actualice de nuevo Host y Port en Butterfly. Las direcciones TCP fijas requieren reservar una dirección en ngrok. Esta configuración local debe usarse solo con estudios sintéticos de prueba.
 
+Si **Echo** queda cargando, compare el contador de conexiones de ngrok antes y después de pulsarlo:
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:4040/api/tunnels).tunnels | ForEach-Object { [pscustomobject]@{ PublicUrl=$_.public_url; Connections=$_.metrics.conns.count } }
+docker compose -f compose.local.yml logs --tail=80 dicom
+```
+
+Si el contador no aumenta, Butterfly aún no está abriendo una conexión hacia el túnel: confirme que Host y Port quedaron guardados en las dos pantallas, que la integración usa la conexión DICOM-TLS correcta y que la organización tiene habilitada esa ruta. Si aumenta pero no aparece `Received Echo Request`, revise el certificado TLS de la conexión. Si Echo funciona y no llegan imágenes, confirme que el estudio de la tablet está finalizado y que su archive tiene asignado este PACS.
+
 ## Crear usuario y paciente de prueba
 
 ```powershell
@@ -62,6 +71,8 @@ El comando ejecuta C-ECHO y C-STORE y muestra el SOP Instance UID. Luego:
 4. Tras comprobar que el emisor terminó, pulse **Confirmar entrega**. El estudio sintético no anuncia el total de instancias; esta confirmación habilita la publicación clínica.
 5. Actualice la lista: la columna FHIR debe indicar `ImagingStudy`. Verifique además en `http://127.0.0.1:8080/fhir/ImagingStudy?_count=10` que existe un recurso con `subject=Patient/<id>` y el `StudyInstanceUID` recibido.
 6. Abra la lista desde **Imágenes** en la ficha del paciente o en `/imagenes/pacientes/<id>`.
+
+El DICOM enviado desde Butterfly conserva su `StudyInstanceUID`: PIRE agrupa las instancias con ese UID en un solo estudio. En **Revisar paciente** se muestran `PatientID`, nacimiento, Accession Number, descripción y AE emisor para comparar con el estudio de la tablet antes de vincularlo al paciente FHIR. El perfil `super_admin` puede usar **Eliminar** en la bandeja para borrar un estudio de prueba; si ya se publicó en FHIR, PIRE elimina primero el `ImagingStudy` correspondiente y después los archivos DICOM.
 
 Si Blaze tarda o falla, el worker reintenta cada 15 segundos. Revise:
 
