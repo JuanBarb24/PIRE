@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Imágenes del paciente - PIRE{% endblock %}
+{% block content %}
+<h1>Imágenes del paciente</h1>
+<p>Recurso FHIR: <code>Patient/{{ patient_id }}</code></p>
+<a class="btn btn-outline-secondary mb-3" href="{{ url_for('imagenes.lista') }}">Ver todos los estudios</a>
+<div class="list-group">
+{% for study in studies %}
+  <a class="list-group-item list-group-item-action" href="{{ url_for('imagenes.ver_estudio', study_uid=study.link.study_uid) }}">
+    {{ study.status.study_date if study.status else 'Archivo no disponible' }} — {{ study.status.modality if study.status else '' }} — {{ study.link.study_uid }}
+    {% if study.status %}<span class="badge bg-secondary">{{ study.status.delivery_state }}</span>{% endif %}
+  </a>
+{% else %}<div class="list-group-item">No hay estudios vinculados a este paciente.</div>{% endfor %}
+</div>
+{% endblock %}

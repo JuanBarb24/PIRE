@@ -19,25 +19,29 @@ ROLE_PERMISSIONS = {
         'patient': ['create', 'read', 'update', 'delete'],
         'observation': ['create', 'read', 'delete'],
         'user': ['create', 'read', 'delete'],
-        'audit': ['read']
+        'audit': ['read'],
+        'imaging': ['read', 'link', 'confirm']
     },
     'medico': {
         'patient': ['create', 'read', 'update'],
         'observation': ['create', 'read', 'delete'],
         'user': [],
-        'audit': []
+        'audit': [],
+        'imaging': ['read', 'link', 'confirm']
     },
     'enfermero': {
         'patient': ['read'],
         'observation': ['create', 'read'],
         'user': [],
-        'audit': []
+        'audit': [],
+        'imaging': ['read']
     },
     'auditor': {
         'patient': ['read'],
         'observation': ['read'],
         'user': [],
-        'audit': ['read']
+        'audit': ['read'],
+        'imaging': ['read']
     },
     'docente_supervisor': {
         'patient': ['create', 'read', 'update'],

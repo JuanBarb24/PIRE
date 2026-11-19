@@ -227,6 +227,9 @@ class PatientService:
                 raise Exception("Patient not found")
 
             patient_id = patient['id']
+            from imagenes.links import StudyLinks
+            if StudyLinks().for_patient(patient_id):
+                raise ValueError('El paciente tiene estudios DICOM vinculados; revise su archivo antes de eliminarlo')
 
             # Borra primero todo lo que referencia al paciente, en
             # cualquier tipo de recurso que el sistema haya llegado a

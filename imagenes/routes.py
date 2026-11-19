@@ -1,0 +1,224 @@
+"""Bandeja y visor DICOM dentro de la sesión de PIRE."""
+
+from flask import Blueprint, Response, abort, flash, jsonify, redirect, render_template, request, send_file, session, url_for
+
+from auth.audit_manager import AuditManager
+from auth.auth_service import ROLE_PERMISSIONS
+from auth.decorators import login_required, require_permission
+from imagenes.dicom_backend.container import get_container
+from imagenes.fhir import sync_study
+from imagenes.links import StudyLinks
+from imagenes.viewer_html import _page, _study_body, _study_loading_body
+from services.patient_service import PatientService
+
+
+imagenes_bp = Blueprint("imagenes", __name__, url_prefix="/imagenes", template_folder="templates")
+
+
+def _can(action):
+    return action in ROLE_PERMISSIONS.get(session.get("role"), {}).get("imaging", [])
+
+
+def _access_study(study_uid):
+    link = StudyLinks().get(study_uid)
+    if not link and not _can("link"):
+        abort(403)
+    if link and not _can("read"):
+        abort(403)
+    return link
+
+
+def _audit(action, uid, details=""):
+    AuditManager().log_action(
+        user_id=session.get("user_id", ""), username=session.get("username", ""),
+        action=action, resource_type="ImagingStudy", resource_id=uid,
+        details=details, ip_address=request.remote_addr or "",
+    )
+
+
+def _try_sync(uid):
+    try:
+        return sync_study(uid)
+    except Exception as exc:
+        StudyLinks().failed(uid, exc)
+        return "error"
+
+
+@imagenes_bp.get("")
+@login_required
+@require_permission("imaging", "read")
+def lista():
+    container = get_container()
+    links = StudyLinks()
+    studies = container.queries.list_study_statuses(limit=100, offset=0)
+    rows = []
+    for item in studies:
+        link = links.get(item["study_instance_uid"])
+        if link or _can("link"):
+            rows.append({**item, "link": link})
+    return render_template("imagenes/lista.html", studies=rows, can_link=_can("link"), can_confirm=_can("confirm"))
+
+
+@imagenes_bp.get("/estado")
+@login_required
+@require_permission("imaging", "read")
+def estado():
+    links = StudyLinks()
+    studies = get_container().queries.list_study_statuses(limit=100, offset=0)
+    return jsonify({"items": [item for item in studies if links.get(item["study_instance_uid"]) or _can("link")]})
+
+
+@imagenes_bp.get("/pacientes/<patient_id>")
+@login_required
+@require_permission("imaging", "read")
+def paciente(patient_id):
+    links = StudyLinks().for_patient(patient_id)
+    studies = []
+    for link in links:
+        status = get_container().queries.get_study_status(link["study_uid"])
+        studies.append({"link": link, "status": status})
+    return render_template("imagenes/paciente.html", patient_id=patient_id, studies=studies)
+
+
+@imagenes_bp.post("/estudios/<study_uid>/vincular")
+@login_required
+@require_permission("imaging", "link")
+def vincular(study_uid):
+    if not get_container().queries.get_study_status(study_uid):
+        abort(404)
+    document = request.form.get("documento", "").strip()
+    if not document:
+        abort(400)
+    try:
+        patient = PatientService.search_by_identifier(document)
+    except Exception:
+        flash("No se pudo consultar el paciente FHIR.", "danger")
+        return redirect(url_for("imagenes.lista"))
+    if not patient:
+        flash("No se encontró un paciente con ese documento en FHIR.", "warning")
+        return redirect(url_for("imagenes.lista"))
+    if patient["id"] != request.form.get("patient_id"):
+        abort(400)
+    try:
+        StudyLinks().link(study_uid, patient["id"], session.get("username", "desconocido"))
+    except ValueError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("imagenes.lista"))
+    _audit("LINK_DICOM_STUDY", study_uid, "Patient/" + patient["id"])
+    result = _try_sync(study_uid)
+    flash("Estudio vinculado. Estado FHIR: " + result, "success" if result != "error" else "warning")
+    return redirect(url_for("imagenes.lista"))
+
+
+@imagenes_bp.get("/estudios/<study_uid>/candidato")
+@login_required
+@require_permission("imaging", "link")
+def candidato(study_uid):
+    study = get_container().queries.get_study(study_uid)
+    if not study:
+        abort(404)
+    document = request.args.get("documento", "").strip()
+    if not document:
+        abort(400)
+    try:
+        patient = PatientService.search_by_identifier(document)
+    except Exception:
+        flash("No se pudo consultar el paciente FHIR.", "danger")
+        return redirect(url_for("imagenes.lista"))
+    if not patient:
+        flash("No se encontró un paciente con ese documento en FHIR.", "warning")
+        return redirect(url_for("imagenes.lista"))
+    return render_template("imagenes/candidato.html", study=study, patient=patient, document=document)
+
+
+@imagenes_bp.post("/estudios/<study_uid>/confirmar")
+@login_required
+@require_permission("imaging", "confirm")
+def confirmar(study_uid):
+    if not get_container().queries.get_study_status(study_uid):
+        abort(404)
+    try:
+        get_container().queries.confirm_delivery(study_uid, session.get("username", "desconocido"))
+    except ValueError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("imagenes.lista"))
+    _audit("CONFIRM_DICOM_DELIVERY", study_uid)
+    _try_sync(study_uid)
+    flash("Entrega DICOM confirmada.", "success")
+    return redirect(url_for("imagenes.lista"))
+
+
+@imagenes_bp.get("/estudios/<study_uid>")
+@login_required
+def ver_estudio(study_uid):
+    _access_study(study_uid)
+    status = get_container().queries.get_study_status(study_uid)
+    if not status:
+        abort(404)
+    _audit("VIEW_DICOM_STUDY", study_uid)
+    if not status["is_ready"]:
+        return Response(_page(status["loading_status"], _study_loading_body(study_uid, status)), mimetype="text/html")
+    return Response(_page("Visor DICOM", _study_body(study_uid)), mimetype="text/html")
+
+
+@imagenes_bp.get("/estudios/<study_uid>/state")
+@login_required
+def detalle_estudio(study_uid):
+    _access_study(study_uid)
+    study = get_container().queries.get_study(study_uid, include_metadata=True)
+    if not study:
+        abort(404)
+    return jsonify(study)
+
+
+@imagenes_bp.get("/estudios/<study_uid>/delivery")
+@login_required
+def entrega_estudio(study_uid):
+    _access_study(study_uid)
+    status = get_container().queries.get_study_status(study_uid)
+    if not status:
+        abort(404)
+    return jsonify(status)
+
+
+def _instance(sop_uid):
+    instance = get_container().repository.get_instance(sop_uid)
+    if not instance:
+        abort(404)
+    _access_study(instance.study_instance_uid)
+    return instance
+
+
+@imagenes_bp.get("/instancias/<sop_uid>/render")
+@login_required
+def render(sop_uid):
+    _instance(sop_uid)
+    dataset = get_container().repository.get_dataset(sop_uid)
+    if dataset is None:
+        abort(404)
+    try:
+        content = get_container().renderer.render_png(
+            dataset, frame=request.args.get("frame", 0, type=int),
+            window_center=request.args.get("window_center", type=float),
+            window_width=request.args.get("window_width", type=float),
+            invert=request.args.get("invert", "false").lower() == "true",
+            rotation=request.args.get("rotation", 0, type=int),
+            flip_horizontal=request.args.get("flip_horizontal", "false").lower() == "true",
+            flip_vertical=request.args.get("flip_vertical", "false").lower() == "true",
+        )
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 422
+    return Response(content, mimetype="image/png", headers={"Cache-Control": "private, no-store"})
+
+
+@imagenes_bp.get("/instancias/<sop_uid>/file")
+@login_required
+def archivo(sop_uid):
+    instance = _instance(sop_uid)
+    path = get_container().repository.get_file_path(sop_uid)
+    if not path or not path.exists():
+        abort(404)
+    _audit("DOWNLOAD_DICOM", instance.study_instance_uid, sop_uid)
+    response = send_file(path, mimetype="application/dicom", as_attachment=True, download_name=sop_uid + ".dcm")
+    response.headers["Cache-Control"] = "private, no-store"
+    return response

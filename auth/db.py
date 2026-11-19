@@ -1,3 +1,4 @@
+import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from contextlib import contextmanager
@@ -13,7 +14,7 @@ def get_db_connection():
         user=DATABASE_CONFIG['user'],
         password=DATABASE_CONFIG['password'],
         cursor_factory=RealDictCursor,
-	sslmode='require'
+	sslmode=os.environ.get('DB_SSLMODE', 'require')
     )
     try:
         yield conn

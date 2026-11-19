@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Revisar vínculo DICOM - PIRE{% endblock %}
+{% block content %}
+<h1>Revisar vínculo del estudio</h1>
+<p class="text-muted">Compare las dos identidades antes de confirmar. El nombre por sí solo no identifica a un paciente.</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Datos recibidos en DICOM</h2>
+    <p><strong>PatientID:</strong> {{ study.patient_id or 'No informado' }}</p>
+    <p><strong>Nombre:</strong> {{ study.patient_name_structured.display_name }}</p>
+    <p><strong>Nacimiento:</strong> {{ study.patient_birth_date or 'No informado' }}</p>
+    <p><strong>Estudio:</strong> <code>{{ study.study_instance_uid }}</code></p>
+  </div></div></div>
+  <div class="col-md-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Paciente de PIRE (FHIR)</h2>
+    <p><strong>Documento buscado:</strong> {{ document }}</p>
+    <p><strong>Nombre:</strong> {% for name in patient.name or [] %}{{ name.text or ((name.given or []) | join(' ') ~ ' ' ~ (name.family or '')) }} {% endfor %}</p>
+    <p><strong>Nacimiento:</strong> {{ patient.birthDate or 'No informado' }}</p>
+    <p><strong>FHIR:</strong> <code>Patient/{{ patient.id }}</code></p>
+  </div></div></div>
+</div>
+<form method="post" action="{{ url_for('imagenes.vincular', study_uid=study.study_instance_uid) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="documento" value="{{ document }}">
+  <input type="hidden" name="patient_id" value="{{ patient.id }}">
+  <button class="btn btn-primary" type="submit">Confirmar vínculo con este paciente</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('imagenes.lista') }}">Cancelar</a>
+</form>
+{% endblock %}

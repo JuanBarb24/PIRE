@@ -20,6 +20,9 @@
         <i class="bi bi-shield-lock"></i> Autorizar edición de la historia clínica
     </a>
     {% endif %}
+    {% if session.get('role') == 'super_admin' %}
+    <a href="{{ url_for('imagenes.paciente', patient_id=patient.id) }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-images"></i> Imágenes DICOM</a>
+    {% endif %}
     {% if session.get('role') in ('super_admin', 'admin_psicologia', 'docente_supervisor') %}
     <a href="{{ url_for('psicologia.auditoria_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary btn-sm">
         <i class="bi bi-file-earmark-text"></i> Ver auditoría

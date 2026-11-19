@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Imágenes DICOM - PIRE{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div><h1>Imágenes DICOM</h1><p class="text-muted">Estudios recibidos por PIRE y su estado de integración FHIR.</p></div>
+</div>
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>Fecha</th><th>Paciente DICOM</th><th>PatientID</th><th>Modalidad</th><th>Entrega</th><th>Paciente PIRE</th><th>FHIR</th><th>Acciones</th></tr></thead>
+  <tbody>
+  {% for study in studies %}
+  <tr>
+    <td>{{ study.study_date or '—' }}</td>
+    <td>{{ study.patient_name }}</td>
+    <td><code>{{ study.patient_id or '—' }}</code></td>
+    <td>{{ study.modality }}</td>
+    <td>{{ study.delivery_state }} ({{ study.instance_count }}{% if study.expected_instance_count %}/{{ study.expected_instance_count }}{% endif %})</td>
+    <td>{% if study.link %}<a href="{{ url_for('imagenes.paciente', patient_id=study.link.fhir_patient_id) }}">Patient/{{ study.link.fhir_patient_id }}</a>{% else %}<span class="badge bg-warning text-dark">Sin vincular</span>{% endif %}</td>
+    <td>{% if study.link %}{% if study.link.imagingstudy_id %}<span class="badge bg-success">ImagingStudy</span>{% elif study.link.last_error %}<span class="text-danger" title="{{ study.link.last_error }}">Error</span>{% else %}Pendiente{% endif %}{% else %}—{% endif %}</td>
+    <td><a class="btn btn-outline-primary btn-sm" href="{{ url_for('imagenes.ver_estudio', study_uid=study.study_instance_uid) }}">Visor</a></td>
+  </tr>
+  <tr><td colspan="8" class="bg-light">
+    <small class="text-muted me-3">StudyInstanceUID: <code>{{ study.study_instance_uid }}</code></small>
+    {% if can_link and not study.link %}
+    <form method="get" action="{{ url_for('imagenes.candidato', study_uid=study.study_instance_uid) }}" class="d-inline-flex gap-2 align-items-center">
+      <label class="small">Documento de paciente en PIRE <input class="form-control form-control-sm" name="documento" required></label>
+      <button class="btn btn-sm btn-primary" type="submit">Revisar paciente</button>
+    </form>
+    {% endif %}
+    {% if can_confirm and study.expected_instance_count is none and not study.manual_confirmation %}
+    <form method="post" action="{{ url_for('imagenes.confirmar', study_uid=study.study_instance_uid) }}" class="d-inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-sm btn-outline-secondary" type="submit" onclick="return confirm('Confirme primero en el emisor que todas las instancias fueron entregadas. ¿Confirmar entrega?')">Confirmar entrega</button>
+    </form>
+    {% endif %}
+  </td></tr>
+  {% else %}
+  <tr><td colspan="8">Aún no hay estudios DICOM.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

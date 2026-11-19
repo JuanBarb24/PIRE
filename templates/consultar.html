@@ -49,6 +49,7 @@
             <i class="bi bi-pencil-square"></i> Editar
         </a>
         {% endif %}
+        <a href="{{ url_for('imagenes.paciente', patient_id=patient.id) }}" class="btn btn-light btn-sm"><i class="bi bi-images"></i> Imágenes DICOM</a>
     </div>
     <div class="card-body p-4">
         <div class="row g-4 mb-2">

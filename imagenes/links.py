@@ -1,0 +1,75 @@
+"""Vínculos auditables entre estudios DICOM y pacientes FHIR."""
+
+import sqlite3
+from datetime import datetime, timezone
+
+from imagenes.dicom_backend.core.config import get_settings
+
+
+class StudyLinks:
+    def __init__(self, database_path=None):
+        self.path = database_path or get_settings().database_path
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._connect() as db:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS study_links (
+                    study_uid TEXT PRIMARY KEY,
+                    fhir_patient_id TEXT NOT NULL,
+                    linked_by TEXT NOT NULL,
+                    linked_at TEXT NOT NULL,
+                    imagingstudy_id TEXT,
+                    synced_fingerprint TEXT,
+                    last_error TEXT,
+                    last_synced_at TEXT
+                )
+            """)
+            db.execute("CREATE INDEX IF NOT EXISTS idx_study_links_patient ON study_links(fhir_patient_id)")
+
+    def _connect(self):
+        db = sqlite3.connect(self.path, timeout=30)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA busy_timeout=30000")
+        return db
+
+    def get(self, study_uid):
+        with self._connect() as db:
+            row = db.execute("SELECT * FROM study_links WHERE study_uid = ?", (study_uid,)).fetchone()
+        return dict(row) if row else None
+
+    def for_patient(self, patient_id):
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT * FROM study_links WHERE fhir_patient_id = ? ORDER BY linked_at DESC",
+                (patient_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def pending(self):
+        with self._connect() as db:
+            rows = db.execute("SELECT * FROM study_links ORDER BY linked_at DESC").fetchall()
+        return [dict(row) for row in rows]
+
+    def link(self, study_uid, patient_id, actor):
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute("SELECT fhir_patient_id FROM study_links WHERE study_uid = ?", (study_uid,)).fetchone()
+            if existing and existing["fhir_patient_id"] != patient_id:
+                raise ValueError("El estudio ya está vinculado a otro paciente; requiere corrección administrativa")
+            if not existing:
+                db.execute(
+                    "INSERT INTO study_links(study_uid, fhir_patient_id, linked_by, linked_at) VALUES (?, ?, ?, ?)",
+                    (study_uid, patient_id, actor, datetime.now(timezone.utc).isoformat()),
+                )
+        return self.get(study_uid)
+
+    def synced(self, study_uid, resource_id, fingerprint):
+        with self._connect() as db:
+            db.execute(
+                """UPDATE study_links SET imagingstudy_id = ?, synced_fingerprint = ?,
+                   last_error = NULL, last_synced_at = ? WHERE study_uid = ?""",
+                (resource_id, fingerprint, datetime.now(timezone.utc).isoformat(), study_uid),
+            )
+
+    def failed(self, study_uid, error):
+        with self._connect() as db:
+            db.execute("UPDATE study_links SET last_error = ? WHERE study_uid = ?", (str(error)[:500], study_uid))

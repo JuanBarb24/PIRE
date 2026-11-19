@@ -41,6 +41,7 @@ from auth.audit_manager import AuditManager
 
 from psicologia import psicologia_bp
 from smart import smart_bp
+from imagenes.routes import imagenes_bp
 
 import os
 import shutil
@@ -102,6 +103,7 @@ Session(app)
 app.register_blueprint(psicologia_bp)
 
 app.register_blueprint(smart_bp)
+app.register_blueprint(imagenes_bp)
 # /oauth/token es un endpoint machine-to-machine (SMART Backend Services):
 # el cliente se autentica con un client_assertion JWT firmado, no con una
 # sesion de navegador, asi que el CSRF token de Flask-WTF (pensado para

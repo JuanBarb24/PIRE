@@ -107,6 +107,10 @@
                     </li>
                     {% endif %}
 
+                    {% if session.get('role') in ['super_admin', 'medico', 'enfermero', 'auditor', 'psicologo'] %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('imagenes.lista') }}"><i class="bi bi-images"></i> Imágenes</a></li>
+                    {% endif %}
+
                     {% if session.get('role') == 'super_admin' %}
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('psicologia.home') }}"><i class="bi bi-clipboard2-pulse"></i> Psicología</a>

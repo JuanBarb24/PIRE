@@ -1,5 +1,6 @@
 # Bytecode / caches
 __pycache__/
+.venv/
 *.pyc
 
 # Legacy manual-backup practice (replaced by git history)

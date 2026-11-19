@@ -1,0 +1,85 @@
+x-pire: &pire
+  build:
+    context: .
+    dockerfile: Dockerfile.local
+  image: pire-imagenes-local:dev
+  environment: &pire-env
+    SECRET_KEY: local-only-pire-imaging-session-key-change-for-shared-use
+    DB_HOST: postgres
+    DB_PORT: 5432
+    DB_NAME: pire_local
+    DB_USER: pire_local
+    DB_PASSWORD: pire_local_only
+    DB_SSLMODE: disable
+    FHIR_BASE_URL: http://blaze:8080/fhir
+    DATA_DIR: /app/data/dicom
+    DATABASE_PATH: /app/data/dicom/index.sqlite3
+    DICOM_LISTEN_HOST: 0.0.0.0
+    DICOM_LISTEN_PORT: 11112
+    DICOM_AE_TITLE: PIRE_DICOM
+    DICOM_ALLOWED_CALLING_AETS: LOCALTEST
+    STUDY_STABILITY_SECONDS: 5
+  volumes:
+    - dicom-data:/app/data/dicom
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: pire_local
+      POSTGRES_USER: pire_local
+      POSTGRES_PASSWORD: pire_local_only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pire_local -d pire_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  blaze:
+    image: samply/blaze:1.13.0
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx1g
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    volumes:
+      - blaze-data:/app/data
+
+  app:
+    <<: *pire
+    command: ["gunicorn", "--workers", "2", "--bind", "0.0.0.0:8000", "app:app"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      blaze:
+        condition: service_healthy
+
+  dicom:
+    <<: *pire
+    command: ["python", "-m", "imagenes.dicom_backend.dicom_server"]
+    ports:
+      - "127.0.0.1:11112:11112"
+    depends_on:
+      app:
+        condition: service_started
+
+  fhir-sync:
+    <<: *pire
+    command: ["python", "-m", "imagenes.sync"]
+    depends_on:
+      app:
+        condition: service_started
+
+volumes:
+  postgres-data:
+  blaze-data:
+  dicom-data:

@@ -65,7 +65,7 @@ def load_fhir_config():
         return "http://localhost:8080/fhir"  # Default fallback
 
 
-FHIR_BASE_URL = load_fhir_config()
+FHIR_BASE_URL = os.environ.get('FHIR_BASE_URL') or load_fhir_config()
 
 
 # -------------------------------------------------------------------------
