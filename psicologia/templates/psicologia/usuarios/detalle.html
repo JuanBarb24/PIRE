@@ -1,0 +1,128 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Detalle de usuario - Psicología{% endblock %}
+
+{# 'admin_psicologia' usa un color distinto de 'super_admin' a propósito —
+   son roles con alcance muy distinto (Psicología solamente vs. toda PIRE)
+   y no deben confundirse a simple vista en esta pantalla. #}
+{% set colores_rol = {
+    'super_admin': 'bg-danger',
+    'admin_psicologia': 'bg-warning text-dark',
+    'docente_supervisor': 'bg-primary',
+    'estudiante_pregrado': 'bg-success',
+    'estudiante_posgrado': 'bg-info',
+    'estudiante_sistemas': 'bg-dark',
+} %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-person-badge"></i> Detalle de usuario</h1>
+        <p class="psico-subtitle">{{ user.user_name }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="psico-card mb-4">
+            <h6 class="fw-bold text-muted text-uppercase small mb-3">Información de acceso</h6>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Usuario</span>
+                <strong>{{ user.user_name }}</strong>
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Contraseña</span>
+                <span class="text-muted">Se guarda como hash — no se puede consultar. Use "Resetear contraseña" desde la lista si hace falta una nueva.</span>
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Rol</span>
+                <span class="badge {{ colores_rol.get(user.rol, 'bg-secondary') }}">{{ roles.get(user.rol, user.rol) }}</span>
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Fecha de creación</span>
+                {{ user.create_datetime[:10] if user.create_datetime is string else user.create_datetime.strftime('%Y-%m-%d') }}
+            </div>
+        </div>
+
+        {% if es_estudiante %}
+        <div class="psico-card mb-4">
+            <h6 class="fw-bold text-muted text-uppercase small mb-3">Grupo / Docente supervisor</h6>
+            <p class="text-muted small">
+                El estudiante pertenece a un docente supervisor: solo ese supervisor ve y aprueba
+                lo que el estudiante diligencia. Se puede reasignar en cualquier momento.
+            </p>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Supervisor actual</span>
+                {% if supervisor_actual %}
+                <strong>{{ supervisor_actual.nombre }}</strong>
+                {% else %}
+                <span class="badge bg-warning text-dark">Sin asignar</span>
+                {% endif %}
+            </div>
+            {% if supervisores %}
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="supervisor_id" class="form-label small">Cambiar a</label>
+                <div class="input-group">
+                    <select class="form-select" id="supervisor_id" name="supervisor_id" required>
+                        <option value="">Seleccione...</option>
+                        {% for s in supervisores %}
+                        <option value="{{ s.id_user }}" {% if user.supervisor_id and s.id_user|string == user.supervisor_id|string %}selected{% endif %}>{{ s.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> Guardar</button>
+                </div>
+            </form>
+            {% else %}
+            <div class="alert alert-warning mb-0">
+                <i class="bi bi-exclamation-triangle"></i> No hay ningún Docente supervisor creado. Cree uno para poder asignarle este estudiante.
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-6">
+        <div class="psico-card mb-4">
+            {% if practitioner %}
+            <h6 class="fw-bold text-muted text-uppercase small mb-3">Información del Practitioner (FHIR)</h6>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Nombre completo</span>
+                {% if practitioner.name %}{{ practitioner.name[0].given|join(' ') }} {{ practitioner.name[0].family }}{% else %}—{% endif %}
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Documento</span>
+                {% if practitioner.identifier %}{{ practitioner.identifier[0].value }}{% else %}—{% endif %}
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Especialidad / Cargo</span>
+                {% if practitioner.qualification %}{{ practitioner.qualification[0].code.text }}{% else %}<span class="text-muted">No especificada</span>{% endif %}
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Teléfono</span>
+                {% set tel = practitioner.telecom | selectattr('system', 'equalto', 'phone') | map(attribute='value') | list %}
+                {{ tel[0] if tel else 'No especificado' }}
+            </div>
+            <div class="mb-3">
+                <span class="text-muted small d-block">Correo electrónico</span>
+                {% set mail = practitioner.telecom | selectattr('system', 'equalto', 'email') | map(attribute='value') | list %}
+                {{ mail[0] if mail else 'No especificado' }}
+            </div>
+            <div class="mb-0">
+                <span class="text-muted small d-block">ID de Practitioner (FHIR)</span>
+                <code>{{ practitioner.id }}</code>
+            </div>
+            {% else %}
+            <div class="alert alert-secondary mb-0">
+                <i class="bi bi-info-circle"></i> Este usuario no tiene un Practitioner asociado en FHIR.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('psicologia.listar_usuarios') }}" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Volver a Usuarios
+</a>
+{% endblock %}

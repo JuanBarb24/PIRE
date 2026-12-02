@@ -1,0 +1,112 @@
+{# Formulario del anexo Retiro voluntario del proceso terapéutico,
+   incluido desde consentimiento.html. Recibe el contexto que arma
+   psicologia.consentimiento_paciente en routes.py: paciente, patient_id,
+   retiro_voluntario, tipo_documento_desc, parrafos_cuerpo_retiro.
+
+   Mismo patrón que _anexo_consentimiento_informado.html (pantalla
+   independiente, firma UNA SOLA VEZ por paciente, firma del PACIENTE, no
+   del profesional) más un campo adicional: 'motivo', que diligencia el
+   profesional según lo que reporta el paciente — no se autocompleta.
+
+   consentimiento.html solo incluye este parcial cuando el paciente ya
+   tiene un Consentimiento informado firmado, o cuando este retiro ya
+   existe — no tiene sentido registrar un retiro antes de haber
+   consentido. Al guardarse, borra el Consentimiento informado del
+   paciente (ver services/retiro_voluntario_db.py y
+   routes.py:retiro_voluntario_guardar): son mutuamente excluyentes. #}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de expedición del documento</span><strong>{{ paciente.lugar_expedicion_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if retiro_voluntario %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Texto del retiro voluntario</h6>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>,
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número
+        <strong>{{ paciente.numero_documento or '' }}</strong> de
+        <strong>{{ paciente.lugar_expedicion_documento or '_______________' }}</strong> en mi calidad de paciente
+        decido abandonar voluntariamente el proceso terapéutico por motivos de
+        <strong>{{ retiro_voluntario.motivo }}</strong>.
+    </p>
+    {% for parrafo in parrafos_cuerpo_retiro %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<div class="alert alert-danger">
+    <i class="bi bi-lock-fill"></i> Este retiro voluntario ya fue firmado por el paciente y no se puede modificar.
+    El proceso terapéutico de este paciente quedó registrado como abandonado voluntariamente; su Consentimiento
+    informado anterior fue eliminado, porque ya no está vigente.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+    {% if retiro_voluntario.firma_imagen %}
+    <img src="{{ retiro_voluntario.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-danger"></i> Firmado por
+        <strong>{{ retiro_voluntario.firmado_por_nombre }}</strong> ({{ retiro_voluntario.firmado_por_documento }})
+        el {{ retiro_voluntario.firmado_en.strftime('%Y-%m-%d %H:%M') if retiro_voluntario.firmado_en is not string else retiro_voluntario.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    <a href="{{ url_for('psicologia.retiro_voluntario_pdf_descarga', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.retiro_voluntario_guardar', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Motivo del retiro</h6>
+        <label class="form-label fw-semibold" for="motivo">Motivo por el cual el paciente decide retirarse
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Diligéncielo usted, según lo que le reporte el paciente — no se autocompleta."></i>
+        </label>
+        <textarea class="form-control" id="motivo" name="motivo" rows="4" required></textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+        <p class="text-muted small">El nombre y el número de documento se toman automáticamente de la identificación
+            del paciente, y la fecha/hora se registran al guardar. Pida al paciente que lea el texto de retiro y,
+            si está de acuerdo, que dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <p class="text-muted small">
+            <i class="bi bi-exclamation-triangle text-danger"></i> Al guardar esta firma, el Consentimiento
+            informado que este paciente ya tenía firmado se eliminará — no se puede deshacer desde aquí.
+        </p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del paciente</span>
+            <canvas id="firma_canvas_retiro" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_retiro" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_retiro">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-danger btn-lg px-5">
+            <i class="bi bi-exclamation-triangle"></i> Guardar retiro voluntario firmado
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_retiro', 'firma_imagen_input_retiro', 'firma_limpiar_btn_retiro');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}

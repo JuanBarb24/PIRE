@@ -7,6 +7,14 @@
    existe, se muestra de solo lectura — ver nota en
    routes.py:reporte_sesion_guardar. #}
 {% import "psicologia/pacientes/_resumen_macros.html" as r %}
+{% set puede_revisar = puede_revisar_pendiente(revision_reporte_sesion) %}
+{% if revision_reporte_sesion and revision_reporte_sesion.estado == 'pendiente' %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <strong>Pendiente de revisión.</strong> Lo diligenció {{ revision_reporte_sesion.creado_por_nombre }} como estudiante en práctica formativa; no debe usarse hasta que un docente supervisor lo revise y firme.
+    {% if puede_revisar %} Corrija lo que haga falta abajo y guarde de nuevo para aprobarlo.{% endif %}
+</div>
+{% endif %}
 <div class="psico-card mb-4">
     <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
     <div class="row row-cols-1 row-cols-md-2 g-2">
@@ -25,7 +33,7 @@
     <p class="text-muted small mb-0 mt-2">El número de sesión coincide con el del Certificado de proceso terapéutico de esta misma consulta; la fecha y hora son las de la propia consulta.</p>
 </div>
 
-{% if reporte_sesion %}
+{% if reporte_sesion and not puede_revisar %}
 <div class="alert alert-secondary">
     <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
 </div>
@@ -98,10 +106,26 @@
         <label class="form-label fw-semibold" for="codigo_cups">Código CUPS
             <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
                data-bs-toggle="tooltip" data-bs-placement="right"
-               title="Código de la Clasificación Única de Procedimientos en Salud (CUPS) correspondiente al procedimiento realizado en esta sesión."></i>
+               title="Código de la Clasificación Única de Procedimientos en Salud (CUPS), tabla oficial del Ministerio de Salud. Busque por nombre del procedimiento o por número — al elegir una opción de la lista solo se guarda el código."></i>
         </label>
-        <input type="text" class="form-control" id="codigo_cups" name="codigo_cups"
+        <input type="text" class="form-control" list="lista_cups_psicologia" id="codigo_cups" name="codigo_cups"
+               placeholder="Escriba el nombre del procedimiento o el código..." autocomplete="off"
+               data-lista-priori="lista_cups_psicologia" data-lista-completa="lista_cups"
                value="{{ reporte_sesion.codigo_cups if reporte_sesion else '' }}">
+        <div class="form-check mt-1">
+            <input class="form-check-input toggle-lista-completa" type="checkbox" id="codigo_cups_ver_todo" data-target-input="codigo_cups">
+            <label class="form-check-label small text-muted" for="codigo_cups_ver_todo">Buscar en todos los códigos CUPS, no solo los de psicología</label>
+        </div>
+        <datalist id="lista_cups_psicologia">
+            {% for c in catalogo_cups_psicologia %}
+            <option value="{{ c.codigo }} - {{ c.nombre }}">
+            {% endfor %}
+        </datalist>
+        <datalist id="lista_cups">
+            {% for c in catalogo_cups %}
+            <option value="{{ c.codigo }} - {{ c.nombre }}">
+            {% endfor %}
+        </datalist>
     </div>
 
     <div class="psico-card mb-4">
@@ -184,9 +208,16 @@
         </div>
     </div>
 
+    {% if puede_revisar %}
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="comentario_supervisor_reporte">Comentario para el estudiante (opcional)</label>
+        <textarea class="form-control" id="comentario_supervisor_reporte" name="comentario_supervisor" rows="2" placeholder="Ej: corregí la fecha de inicio, quedó bien el resto."></textarea>
+    </div>
+    {% endif %}
+
     <div class="d-flex justify-content-end mb-3">
         <button type="submit" class="btn btn-primary btn-lg px-5">
-            <i class="bi bi-check-circle"></i> Guardar y firmar
+            {% if puede_revisar %}<i class="bi bi-check2-circle"></i> Corregir, aprobar y firmar{% else %}<i class="bi bi-check-circle"></i> Guardar y firmar{% endif %}
         </button>
     </div>
 </form>
@@ -197,6 +228,25 @@
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
             new bootstrap.Tooltip(el);
         });
+
+        // Buscador de Código CUPS: cuando lo que hay escrito coincide
+        // exactamente con una opción del datalist (el usuario la eligió, o
+        // la tipeó completa), se deja en el campo solo el código — no la
+        // descripción — porque codigo_cups es VARCHAR(50) en la base de
+        // datos y varios nombres de procedimiento CUPS superan ese largo.
+        // Si lo escrito no coincide con ninguna opción, se deja tal cual
+        // (texto libre, igual que antes de tener catálogo).
+        var inputCups = document.getElementById('codigo_cups');
+        if (inputCups) {
+            var normalizarCups = function () {
+                var resuelto = resolverDesdeDatalist(inputCups);
+                if (resuelto) {
+                    inputCups.value = resuelto.codigo;
+                }
+            };
+            inputCups.addEventListener('change', normalizarCups);
+            inputCups.addEventListener('blur', normalizarCups);
+        }
     });
 </script>
 {% endif %}

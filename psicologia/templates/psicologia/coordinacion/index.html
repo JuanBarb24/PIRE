@@ -1,0 +1,161 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Coordinación / Auditoría general - Psicología{% endblock %}
+
+{% macro fecha(v) -%}
+  {%- if v is string -%}{{ v[:16].replace('T', ' ') }}{%- elif v -%}{{ v.strftime('%Y-%m-%d %H:%M') }}{%- else -%}—{%- endif -%}
+{%- endmacro %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-clipboard-data"></i> Coordinación / Auditoría general</h1>
+        <p class="psico-subtitle">Todo lo que ocurre en el módulo, en un solo lugar y de solo lectura: creaciones y ediciones, ingresos y salidas de los usuarios, y las correcciones de los docentes supervisores.</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+<form method="get" class="psico-card mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label mb-1" for="doc">Documento del usuario</label>
+            <input type="text" class="form-control" id="doc" name="doc" value="{{ doc }}" inputmode="numeric" placeholder="Número de documento (o parte)">
+        </div>
+        <div class="col-md-5">
+            <label class="form-label mb-1" for="accion">Acción</label>
+            <select class="form-select" id="accion" name="accion">
+                <option value="">Todas las acciones (sin ruido)</option>
+                {% for codigo, etiqueta in acciones_filtro %}
+                <option value="{{ codigo }}" {{ 'selected' if codigo == accion_filtro }}>{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Filtrar</button>
+        </div>
+    </div>
+    {% if doc or accion_filtro %}
+    <div class="mt-2">
+        <a href="{{ url_for('psicologia.coordinacion') }}" class="small"><i class="bi bi-x-circle"></i> Quitar filtros</a>
+    </div>
+    {% endif %}
+    {% if doc_sin_coincidencias %}
+    <div class="alert alert-warning mt-2 mb-0 py-2 small">
+        <i class="bi bi-exclamation-triangle"></i> Ninguna cuenta tiene el documento «{{ doc }}». Se resuelve contra el documento del profesional vinculado a cada usuario.
+    </div>
+    {% endif %}
+</form>
+
+<h2 class="psico-section-title">Actividad reciente</h2>
+<div class="psico-card mb-4">
+    {% if actividad %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Cuándo</th>
+                    <th>Usuario</th>
+                    <th>Acción</th>
+                    <th>Detalle</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in actividad %}
+                <tr class="{{ '' if r.success else 'table-warning' }}">
+                    <td class="text-nowrap"><small>{{ fecha(r.timestamp) }}</small></td>
+                    <td>{{ r.username or r.user_id or '—' }}</td>
+                    <td>{{ acciones_labels.get(r.action, r.action) }}{% if not r.success %} <span class="badge bg-warning text-dark">falló</span>{% endif %}</td>
+                    <td><small class="text-muted">{{ r.details or '' }}</small></td>
+                    <td><small class="text-muted">{{ r.ip_address or '' }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0"><i class="bi bi-info-circle"></i> No hay actividad que coincida con el filtro.</p>
+    {% endif %}
+</div>
+
+<h2 class="psico-section-title">Ingresos y salidas de los usuarios</h2>
+<div class="psico-card mb-4">
+    {% if sesiones %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Usuario</th>
+                    <th>Ingreso</th>
+                    <th>Salida</th>
+                    <th>Duración</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sesiones %}
+                <tr>
+                    <td>{{ s.usuario }}</td>
+                    <td class="text-nowrap"><small>{{ fecha(s.ingreso) }}</small></td>
+                    <td class="text-nowrap">
+                        {% if s.salida %}<small>{{ fecha(s.salida) }}</small>
+                        {% else %}<span class="text-muted small">sin registro de salida</span>{% endif %}
+                    </td>
+                    <td>{% if s.duracion_min is not none %}<small>{{ s.duracion_min }} min</small>{% else %}<span class="text-muted">—</span>{% endif %}</td>
+                    <td><small class="text-muted">{{ s.ip or '' }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0"><i class="bi bi-info-circle"></i> No hay ingresos registrados que coincidan con el filtro.</p>
+    {% endif %}
+</div>
+
+<h2 class="psico-section-title">Revisiones y correcciones de los docentes supervisores</h2>
+<div class="psico-card">
+    {% if revisiones %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Revisado</th>
+                    <th>Docente supervisor</th>
+                    <th>Estudiante</th>
+                    <th>Paciente</th>
+                    <th>Sección / anexo</th>
+                    <th>Comentario</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in revisiones %}
+                <tr>
+                    <td class="text-nowrap"><small>{{ fecha(item.fila.revisado_en) }}</small></td>
+                    <td>{{ item.fila.revisado_por_nombre or '—' }}</td>
+                    <td>{{ item.fila.creado_por_nombre or '—' }}</td>
+                    <td>{{ item.nombre_paciente }}</td>
+                    <td>{{ item.tipo_label }}</td>
+                    <td><small class="text-muted">{{ item.fila.comentario_supervisor or '' }}</small></td>
+                    <td class="text-end">
+                        {% if item.url %}
+                        <a href="{{ item.url }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-box-arrow-up-right"></i> Ver</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0"><i class="bi bi-info-circle"></i> Todavía no hay revisiones aprobadas.</p>
+    {% endif %}
+</div>
+{% endblock %}

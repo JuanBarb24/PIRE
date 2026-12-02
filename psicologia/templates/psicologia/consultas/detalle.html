@@ -11,7 +11,15 @@
     </div>
 </div>
 
-<div class="d-flex justify-content-end mb-3">
+<div class="d-flex justify-content-end gap-2 mb-3">
+    {% if session.get('role') in ['super_admin', 'admin_psicologia'] %}
+    <a href="{{ url_for('psicologia.rda_consulta_documento', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-file-earmark-medical"></i> Documento RDA
+    </a>
+    <a href="{{ url_for('psicologia.rips_excel_generar', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-file-earmark-spreadsheet"></i> Excel RIPS
+    </a>
+    {% endif %}
     <a href="{{ url_for('psicologia.consultas_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
         <i class="bi bi-arrow-left"></i> Volver al historial de consultas
     </a>
@@ -77,15 +85,28 @@
             <a href="{{ url_for('psicologia.informe_psicologico_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
                 <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
             </a>
+            {% elif anexo.key == 'pagos_facturacion' and pagos_facturacion %}
+            {% if pagos_facturacion.factura_pdf %}
+            <a href="{{ url_for('psicologia.pagos_facturacion_factura_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Factura
+            </a>
+            {% endif %}
+            {% if pagos_facturacion.pago_pdf %}
+            <a href="{{ url_for('psicologia.pagos_facturacion_pago_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Comprobante de pago
+            </a>
+            {% endif %}
             {% endif %}
             {% if anexos_estado.get(anexo.key) == 'completado' %}
             <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" data-bs-target="#anexo-{{ anexo.key }}">
                 <i class="bi bi-eye"></i> Ver
             </button>
-            {% else %}
+            {% elif puede_diligenciar_anexo.get(anexo.key, True) %}
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#anexo-{{ anexo.key }}">
                 <i class="bi bi-pencil-square"></i> Diligenciar
             </button>
+            {% else %}
+            <span class="badge bg-secondary"><i class="bi bi-eye-slash"></i> Solo lectura — lo diligencia otro rol</span>
             {% endif %}
         </div>
     </div>
@@ -95,7 +116,7 @@
 </div>
 {% endmacro %}
 
-{% set anexos_sesion = anexos_disponibles | selectattr('grupo', 'ne', 'situacional') | list %}
+{% set anexos_sesion = anexos_disponibles | selectattr('grupo', 'equalto', 'sesion') | list %}
 {% set anexos_situacionales = anexos_disponibles | selectattr('grupo', 'equalto', 'situacional') | list %}
 
 {% if anexos_disponibles %}
@@ -122,12 +143,17 @@
 {% endif %}
 
 <script src="{{ url_for('psicologia.static', filename='js/firma_canvas.js') }}"></script>
-{% if abrir_anexo %}
+{# form_utils.js trae resolverDesdeDatalist() — usada por el buscador de
+   Código CUPS del Reporte de sesión (_anexo_reporte_sesion.html) para
+   quedarse solo con el código al elegir una opción del datalist. #}
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        inicializarTogglesListaCompletaGenerico();
+        {% if abrir_anexo %}
         const el = document.getElementById('anexo-{{ abrir_anexo }}');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        {% endif %}
     });
 </script>
-{% endif %}
 {% endblock %}

@@ -1,0 +1,190 @@
+{# Formulario del anexo Retiro voluntario MENORES DE EDAD, incluido desde
+   consentimiento.html. Recibe: paciente (el MENOR), patient_id,
+   retiro_voluntario_menor, tipo_documento_desc, tipo_documento_acompanante_desc_retiro,
+   parrafos_cuerpo_retiro_menor, catalogos, data_retiro_menor (prellenado
+   con el acompañante del Consentimiento informado del menor, si existe —
+   ver psicologia.consentimiento_paciente).
+
+   Mismo patrón que _anexo_consentimiento_informado_menor.html: quien
+   decide y firma no es el menor, sino el adulto que lo acompaña en
+   calidad de representante legal — sus datos se diligencian a mano (no
+   existen en ningún recurso FHIR), más el campo 'motivo', que diligencia
+   el profesional según lo que reporta el acompañante. Al guardarse, borra
+   cualquier Consentimiento informado (adultos o menores) del paciente —
+   ver services/retiro_voluntario_menor_db.py y routes.py:
+   retiro_voluntario_menor_guardar: son mutuamente excluyentes. #}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del menor <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if retiro_voluntario_menor %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Texto del retiro voluntario</h6>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ retiro_voluntario_menor.nombre_acompanante }}</strong>,
+        identificado con <strong>{{ tipo_documento_acompanante_desc_retiro }}</strong> número
+        <strong>{{ retiro_voluntario_menor.numero_documento_acompanante }}</strong>, de
+        <strong>{{ retiro_voluntario_menor.lugar_expedicion_acompanante }}</strong>, actuando en calidad de
+        representante legal del menor <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        decido retirar voluntariamente al menor del proceso terapéutico por motivos de
+        <strong>{{ retiro_voluntario_menor.motivo }}</strong>.
+    </p>
+    {% for parrafo in parrafos_cuerpo_retiro_menor %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<div class="alert alert-danger">
+    <i class="bi bi-lock-fill"></i> Este retiro voluntario ya fue firmado por el acompañante/representante legal y no se puede modificar.
+    El proceso terapéutico de este menor quedó registrado como abandonado voluntariamente; su Consentimiento
+    informado anterior fue eliminado, porque ya no está vigente.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del acompañante / representante legal</h6>
+    {% if retiro_voluntario_menor.firma_imagen %}
+    <img src="{{ retiro_voluntario_menor.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-danger"></i> Firmado por
+        <strong>{{ retiro_voluntario_menor.nombre_acompanante }}</strong> ({{ retiro_voluntario_menor.numero_documento_acompanante }})
+        el {{ retiro_voluntario_menor.firmado_en.strftime('%Y-%m-%d %H:%M') if retiro_voluntario_menor.firmado_en is not string else retiro_voluntario_menor.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    <a href="{{ url_for('psicologia.retiro_voluntario_menor_pdf_descarga', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Vista previa del texto del retiro voluntario</h6>
+    <p class="text-muted small">Al guardar, el documento dirá exactamente esto, con los datos que diligencie a continuación:</p>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong id="preview_nombre_acompanante_retiro">[nombre del acompañante]</strong>,
+        identificado con <strong id="preview_tipo_documento_acompanante_retiro">[tipo de documento]</strong> número
+        <strong id="preview_numero_documento_acompanante_retiro">[número de documento]</strong>, de
+        <strong id="preview_lugar_expedicion_acompanante_retiro">[lugar de expedición]</strong>, actuando en calidad de
+        representante legal del menor <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        decido retirar voluntariamente al menor del proceso terapéutico por motivos de
+        <strong id="preview_motivo_retiro">[motivo del retiro]</strong>.
+    </p>
+    {% for parrafo in parrafos_cuerpo_retiro_menor %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<form method="POST" action="{{ url_for('psicologia.retiro_voluntario_menor_guardar', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Motivo del retiro</h6>
+        <label class="form-label fw-semibold" for="motivo_retiro_menor">Motivo por el cual el acompañante decide retirar al menor
+            <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+               data-bs-toggle="tooltip" data-bs-placement="right"
+               title="Diligéncielo usted, según lo que le reporte el acompañante — no se autocompleta."></i>
+        </label>
+        <textarea class="form-control" id="motivo_retiro_menor" name="motivo" rows="4" required>{{ data_retiro_menor.get('motivo', '') if data_retiro_menor else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos del acompañante / representante legal</h6>
+        <p class="text-muted small">Diligéncielos con los datos de la persona adulta que acompaña al menor y firma en su representación — no se autocompletan.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="nombre_acompanante_retiro" class="form-label">Nombres y apellidos *</label>
+                <input type="text" class="form-control" id="nombre_acompanante_retiro" name="nombre_acompanante" value="{{ data_retiro_menor.get('nombre_acompanante', '') if data_retiro_menor else '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label for="tipo_documento_acompanante_retiro" class="form-label">Tipo de documento *</label>
+                <select class="form-select" id="tipo_documento_acompanante_retiro" name="tipo_documento_acompanante" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('CC','Cédula de ciudadanía (CC)'), ('CE','Cédula de extranjería (CE)'), ('PA','Pasaporte (PA)'), ('TI','Tarjeta de identidad (TI)'), ('PPT','Permiso de Protección Temporal (PPT)'), ('AS','Adulto sin identificación (AS)')] %}
+                    <option value="{{ cod }}" {% if data_retiro_menor and data_retiro_menor.get('tipo_documento_acompanante') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="numero_documento_acompanante_retiro" class="form-label">Número de documento *</label>
+                <input type="text" class="form-control" id="numero_documento_acompanante_retiro" name="numero_documento_acompanante" value="{{ data_retiro_menor.get('numero_documento_acompanante', '') if data_retiro_menor else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="lugar_expedicion_acompanante_retiro" class="form-label">Lugar de expedición del documento *</label>
+                <input class="form-control" list="lista_municipios_retiro_menor" id="lugar_expedicion_acompanante_retiro" name="lugar_expedicion_acompanante"
+                       value="{{ data_retiro_menor.get('lugar_expedicion_acompanante', '') if data_retiro_menor else '' }}" placeholder="Escriba para buscar..." autocomplete="off" required>
+                <datalist id="lista_municipios_retiro_menor">
+                    {% for m in catalogos.municipios %}
+                    <option value="{{ m.municipio }}, {{ m.departamento }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del acompañante / representante legal</h6>
+        <p class="text-muted small">La fecha/hora se registra al guardar. Pida al acompañante que lea el texto anterior y,
+            si está de acuerdo, que dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <p class="text-muted small">
+            <i class="bi bi-exclamation-triangle text-danger"></i> Al guardar esta firma, el Consentimiento
+            informado que este paciente ya tenía firmado se eliminará — no se puede deshacer desde aquí.
+        </p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del acompañante</span>
+            <canvas id="firma_canvas_retiro_menor" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_retiro_menor" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_retiro_menor">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-danger btn-lg px-5">
+            <i class="bi bi-exclamation-triangle"></i> Guardar retiro voluntario firmado
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_retiro_menor', 'firma_imagen_input_retiro_menor', 'firma_limpiar_btn_retiro_menor');
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+
+        var TIPOS_DOCUMENTO_DESC = {
+            'CC': 'cédula de ciudadanía', 'CE': 'cédula de extranjería', 'PA': 'pasaporte',
+            'TI': 'tarjeta de identidad', 'PPT': 'permiso de protección temporal', 'AS': 'documento de identificación',
+        };
+
+        function actualizarPreviewRetiro() {
+            var nombre = document.getElementById('nombre_acompanante_retiro').value.trim();
+            var tipo = document.getElementById('tipo_documento_acompanante_retiro').value;
+            var numero = document.getElementById('numero_documento_acompanante_retiro').value.trim();
+            var lugar = document.getElementById('lugar_expedicion_acompanante_retiro').value.trim();
+            var motivo = document.getElementById('motivo_retiro_menor').value.trim();
+
+            document.getElementById('preview_nombre_acompanante_retiro').textContent = nombre || '[nombre del acompañante]';
+            document.getElementById('preview_tipo_documento_acompanante_retiro').textContent = TIPOS_DOCUMENTO_DESC[tipo] || '[tipo de documento]';
+            document.getElementById('preview_numero_documento_acompanante_retiro').textContent = numero || '[número de documento]';
+            document.getElementById('preview_lugar_expedicion_acompanante_retiro').textContent = lugar || '[lugar de expedición]';
+            document.getElementById('preview_motivo_retiro').textContent = motivo || '[motivo del retiro]';
+        }
+
+        ['nombre_acompanante_retiro', 'tipo_documento_acompanante_retiro', 'numero_documento_acompanante_retiro', 'lugar_expedicion_acompanante_retiro', 'motivo_retiro_menor'].forEach(function (id) {
+            var campo = document.getElementById(id);
+            if (campo) {
+                campo.addEventListener('input', actualizarPreviewRetiro);
+                campo.addEventListener('change', actualizarPreviewRetiro);
+            }
+        });
+    });
+</script>
+{% endif %}

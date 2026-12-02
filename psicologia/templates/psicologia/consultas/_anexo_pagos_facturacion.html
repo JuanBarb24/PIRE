@@ -1,0 +1,70 @@
+{# Formulario del anexo Pagos y facturación, incluido desde detalle.html.
+   Recibe el contexto que arma psicologia.consulta_detalle en routes.py:
+   paciente, patient_id, consulta, pagos_facturacion (fila de
+   anexo_pagos_facturacion, o None si nada se ha subido todavía).
+
+   A diferencia de los demás anexos, este NO se firma ni se bloquea tras
+   guardarse: la factura y el comprobante de pago pueden llegar en
+   momentos distintos, así que cada uno se sube o se reemplaza por
+   separado, en cualquier momento — ver services/pagos_facturacion_db.py
+   y routes.py:pagos_facturacion_guardar. #}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Estado actual</h6>
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        <div class="col">
+            <span class="text-muted small d-block mb-1">Factura</span>
+            {% if pagos_facturacion and pagos_facturacion.factura_pdf %}
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+                <span>{{ pagos_facturacion.factura_nombre_archivo or 'factura.pdf' }}</span>
+                <a href="{{ url_for('psicologia.pagos_facturacion_factura_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download"></i> Descargar
+                </a>
+            </div>
+            <p class="text-muted small mb-0 mt-1">Subida el {{ pagos_facturacion.factura_subido_en.strftime('%Y-%m-%d %H:%M') if pagos_facturacion.factura_subido_en and pagos_facturacion.factura_subido_en is not string else (pagos_facturacion.factura_subido_en[:16].replace('T', ' ') if pagos_facturacion.factura_subido_en else '') }} por {{ pagos_facturacion.factura_subido_por }}.</p>
+            {% else %}
+            <p class="text-muted small mb-0"><i class="bi bi-dash-circle"></i> Aún no se ha subido la factura.</p>
+            {% endif %}
+        </div>
+        <div class="col">
+            <span class="text-muted small d-block mb-1">Comprobante de pago</span>
+            {% if pagos_facturacion and pagos_facturacion.pago_pdf %}
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+                <span>{{ pagos_facturacion.pago_nombre_archivo or 'pago.pdf' }}</span>
+                <a href="{{ url_for('psicologia.pagos_facturacion_pago_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download"></i> Descargar
+                </a>
+            </div>
+            <p class="text-muted small mb-0 mt-1">Subido el {{ pagos_facturacion.pago_subido_en.strftime('%Y-%m-%d %H:%M') if pagos_facturacion.pago_subido_en and pagos_facturacion.pago_subido_en is not string else (pagos_facturacion.pago_subido_en[:16].replace('T', ' ') if pagos_facturacion.pago_subido_en else '') }} por {{ pagos_facturacion.pago_subido_por }}.</p>
+            {% else %}
+            <p class="text-muted small mb-0"><i class="bi bi-dash-circle"></i> Aún no se ha subido el comprobante de pago.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<form method="POST" action="{{ url_for('psicologia.pagos_facturacion_guardar', patient_id=patient_id, consulta_id=consulta.id) }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Subir o reemplazar archivos</h6>
+        <p class="text-muted small">Puede subir uno solo o ambos a la vez — cada uno se guarda por separado, sin afectar al otro. Solo se aceptan archivos PDF (máximo 15&nbsp;MB cada uno). Subir un archivo nuevo reemplaza al anterior del mismo tipo.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="factura_pdf" class="form-label">Factura (PDF)</label>
+                <input type="file" class="form-control" id="factura_pdf" name="factura_pdf" accept="application/pdf">
+            </div>
+            <div class="col-md-6">
+                <label for="pago_pdf" class="form-label">Comprobante de pago (PDF)</label>
+                <input type="file" class="form-control" id="pago_pdf" name="pago_pdf" accept="application/pdf">
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-upload"></i> Guardar
+        </button>
+    </div>
+</form>

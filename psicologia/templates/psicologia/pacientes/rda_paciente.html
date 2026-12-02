@@ -1,0 +1,124 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Documento RDA - {{ paciente.nombres }} - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-file-earmark-medical"></i> Documento RDA — {{ paciente.nombres }} {{ paciente.apellido_paterno }}</h1>
+        <p class="psico-subtitle">Resumen Digital de Atención en Salud (RDA), documento "RDA Paciente" — perfil oficial de la Guía RDA de MinSalud</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver a la ficha
+    </a>
+</div>
+
+<div class="psico-card mb-4">
+    <p>
+        Este documento reúne, en el formato estándar que exige el Ministerio de Salud
+        (<a href="https://vulcano.ihcecol.gov.co/RDA-paciente" target="_blank" rel="noopener">perfil "RDA Paciente"</a>
+        de la Guía RDA, Resolución 1888 de 2025), todo lo que ya está guardado de
+        <strong>Antecedentes</strong> de este paciente: personales, familiares,
+        tratamientos farmacológicos y alergias/intolerancias.
+    </p>
+    {% if hay_antecedentes %}
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-file-earmark-arrow-down"></i> Generar y descargar el documento RDA
+        </button>
+    </form>
+    <p class="text-muted small mt-2 mb-0">
+        Al generarlo, se guarda como un documento real en el servidor FHIR (queda consultable, no es solo una vista de pantalla)
+        y se descarga como archivo <code>.json</code>. Puede generarlo de nuevo cuantas veces haga falta — cada
+        vez toma los antecedentes tal como estén guardados en ese momento.
+    </p>
+    {% else %}
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle"></i> Este paciente todavía no tiene ninguna sección de Antecedentes guardada.
+        Diligencie <a href="{{ url_for('psicologia.antecedentes_paciente', patient_id=patient_id) }}">Antecedentes</a>
+        primero para poder generar el documento.
+    </div>
+    {% endif %}
+</div>
+
+{% if vista_previa %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold mb-1"><i class="bi bi-eye"></i> Vista previa: así queda el documento</h6>
+    <p class="text-muted small mb-3">
+        Exactamente lo que se guardaría y descargaría si genera el documento ahora mismo — se arma
+        con los mismos datos guardados, solo que todavía sin guardar nada nuevo. Si algo no es lo
+        que espera, corríjalo en la sección correspondiente de la historia clínica y vuelva aquí.
+    </p>
+    <div class="d-flex flex-wrap column-gap-4 row-gap-1 mb-3 small text-muted">
+        <span><strong>Tipo de documento:</strong> {{ vista_previa.encabezado.loinc_display }} (<code>{{ vista_previa.encabezado.loinc_codigo }}</code>)</span>
+        <span><strong>Autor:</strong> {{ vista_previa.encabezado.autor }}</span>
+        <span><strong>Fecha:</strong> {{ vista_previa.encabezado.fecha }}</span>
+    </div>
+
+    {% if vista_previa.identificacion %}
+    <div class="border rounded p-3 mb-3">
+        <strong class="small d-block mb-2">Identificación del paciente (recurso Patient)</strong>
+        <div class="row row-cols-1 row-cols-md-2 g-2 small">
+            {% for campo in vista_previa.identificacion %}
+            <div class="col">
+                <span class="text-muted">{{ campo.label }}:</span> {{ campo.valor }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <strong class="small d-block mb-2">Secciones de antecedentes</strong>
+    <div class="row g-3">
+        {% for seccion in vista_previa.secciones %}
+        <div class="col-md-6">
+            <div class="border rounded p-3 h-100{{ ' bg-light' if not seccion.datos }}">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <strong class="small">{{ seccion.titulo }}</strong>
+                    {% if seccion.datos %}
+                    <span class="badge bg-success">{{ seccion.datos|length }} dato{{ 's' if seccion.datos|length != 1 }}</span>
+                    {% elif seccion.motivo and seccion.motivo.startswith('No aplica') %}
+                    <span class="badge bg-light text-muted border">No aplica</span>
+                    {% else %}
+                    <span class="badge bg-warning-subtle text-warning border">Vacía</span>
+                    {% endif %}
+                </div>
+                {% if seccion.datos %}
+                <ul class="list-unstyled small mb-0">
+                    {% for item in seccion.datos %}
+                    <li class="mb-1">
+                        <i class="bi bi-dot"></i>{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.titulo }}</a>{% else %}{{ item.titulo }}{% endif %}{% if item.detalle %} <span class="text-muted">— {{ item.detalle }}</span>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="small text-muted mb-0">{{ seccion.motivo }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="psico-card border-warning-subtle">
+    <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle text-warning"></i> Alcance de esta implementación</h6>
+    <p class="small text-muted mb-2">
+        El documento sigue la estructura, las secciones y los códigos LOINC que publica la guía técnica de MinSalud,
+        contrastados contra un ejemplo real aceptado por la plataforma de MinSalud, pero <strong>no se ha validado
+        contra el validador FHIR oficial</strong> de MinSalud/HL7 Colombia — no se tuvo acceso a esa herramienta en
+        esta implementación. Antes de usarlo en un trámite de conformidad o certificación real, debe correrse por
+        ese validador.
+    </p>
+    <p class="small text-muted mb-0">
+        Además, esto genera el documento desde la aplicación (a pedido, con este botón) — no es todavía la operación
+        FHIR nativa <code>$rda-paciente</code> registrada ante la plataforma de interoperabilidad, ni implica que
+        PIRE esté certificado como "operador tecnológico" ante MinSalud. Eso es un trámite aparte.
+    </p>
+</div>
+{% endblock %}

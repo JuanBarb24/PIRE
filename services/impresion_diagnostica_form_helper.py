@@ -3,17 +3,20 @@
 # -----------------------------------------------------------------------------
 # 3 partes: descriptiva CIE-11 (uno o varios códigos + texto libre de
 # respaldo), descriptiva DSM-V (texto libre) y estructural psicodinámica
-# OPD-2 (5 Ejes, uno cada uno).
+# OPD-2 — solo el Eje V (los Ejes I-IV se eliminaron a pedido de
+# Psicología), opcional, no obligatorio. El Eje V ya no admite texto
+# libre: se diligencia agregando uno o varios códigos de CIE-10 (solo
+# capítulo V, trastornos mentales, F00-F99), CIE-11 (solo capítulo 06,
+# 6A00-6E8Z) y/o DSM-V (catálogo completo, igual que en la Descriptiva) —
+# mismo mecanismo de chips que la Descriptiva, reutilizado tal cual.
 # =============================================================================
 
 import json
 
+OPD2_EJE5_CODIGO = 'opd2_eje5'
+OPD2_EJE5_DISPLAY = 'EJE V (Trastornos psíquicos y psicosomáticos)'
 OPD2_EJES = [
-    ('opd2_eje1', 'EJE I (Experiencia de enfermedad y prerrequisitos para el tratamiento)'),
-    ('opd2_eje2', 'EJE II (Eje relacional)'),
-    ('opd2_eje3', 'EJE III (Conflicto)'),
-    ('opd2_eje4', 'EJE IV (Estructura)'),
-    ('opd2_eje5', 'EJE V (Trastornos psíquicos y psicosomáticos)'),
+    (OPD2_EJE5_CODIGO, OPD2_EJE5_DISPLAY),
 ]
 
 
@@ -78,11 +81,18 @@ def _extraer_chips_dsm5(form, campo_json, catalogo_dsm5):
     return resultado
 
 
-def extraer_datos_impresion_diagnostica(form, catalogo_cie10, catalogo_cie11, catalogo_dsm5):
-    """Devuelve {'diagnosticos_cie10': [...], 'cie10_texto_libre': str|None,
-    'diagnosticos_cie11': [...], 'texto_libre': str|None,
-    'diagnosticos_dsm5': [...], 'dsm5_descriptiva': str|None,
-    'opd2': [{'codigo','display','texto'}...]}."""
+def extraer_datos_impresion_diagnostica(form, catalogo_cie10, catalogo_cie11, catalogo_dsm5,
+                                         catalogo_cie10_mental, catalogo_cie11_mental):
+    """Valida y extrae Impresión diagnóstica. Devuelve (data, errores) —
+    mismo contrato que extraer_datos_formulario(). Es obligatorio
+    seleccionar al menos un código CIE-10, uno CIE-11 y uno DSM-V (no
+    basta con el texto libre de respaldo) y diligenciar los 3 textos
+    libres. El Eje V de la Estructural psicodinámica (OPD-2) es opcional
+    — si no se agrega ningún código, simplemente se omite del resultado.
+    `catalogo_cie10_mental`/`catalogo_cie11_mental` son los subconjuntos
+    ya filtrados a trastornos mentales (mismos que usa Antecedentes vía
+    cargar_catalogos_clinicos) — el Eje V solo admite esos, no el
+    catálogo completo que sí puede usar la Descriptiva."""
     diagnosticos_cie10 = _extraer_chips_cie(form, 'diagnostico_cie10_json', catalogo_cie10)
     cie10_texto_libre = (form.get('diagnostico_cie10_texto_libre', '') or '').strip() or None
     diagnosticos_cie11 = _extraer_chips_cie(form, 'diagnostico_cie11_json', catalogo_cie11)
@@ -90,11 +100,32 @@ def extraer_datos_impresion_diagnostica(form, catalogo_cie10, catalogo_cie11, ca
     diagnosticos_dsm5 = _extraer_chips_dsm5(form, 'diagnostico_dsm5_json', catalogo_dsm5)
     dsm5_descriptiva = (form.get('dsm5_descriptiva', '') or '').strip() or None
 
+    errores = []
+    if not diagnosticos_cie10:
+        errores.append('Debe seleccionar al menos un código CIE-10.')
+    if not cie10_texto_libre:
+        errores.append('Debe diligenciar el texto libre de respaldo de CIE-10 (puede ser un solo carácter).')
+    if not diagnosticos_cie11:
+        errores.append('Debe seleccionar al menos un código CIE-11.')
+    if not texto_libre:
+        errores.append('Debe diligenciar el texto libre de respaldo de CIE-11 (puede ser un solo carácter).')
+    if not diagnosticos_dsm5:
+        errores.append('Debe seleccionar al menos un código DSM-V.')
+    if not dsm5_descriptiva:
+        errores.append('Debe diligenciar el texto libre de DSM-V (puede ser un solo carácter).')
+
+    eje5_cie10 = _extraer_chips_cie(form, 'opd2_eje5_cie10_json', catalogo_cie10_mental)
+    eje5_cie11 = _extraer_chips_cie(form, 'opd2_eje5_cie11_json', catalogo_cie11_mental)
+    eje5_dsm5 = _extraer_chips_dsm5(form, 'opd2_eje5_dsm5_json', catalogo_dsm5)
     opd2 = []
-    for codigo, display in OPD2_EJES:
-        texto = (form.get(codigo, '') or '').strip()
-        if texto:
-            opd2.append({'codigo': codigo, 'display': display, 'texto': texto})
+    if eje5_cie10 or eje5_cie11 or eje5_dsm5:
+        opd2.append({
+            'codigo': OPD2_EJE5_CODIGO, 'display': OPD2_EJE5_DISPLAY,
+            'diagnosticos_cie10': eje5_cie10, 'diagnosticos_cie11': eje5_cie11, 'diagnosticos_dsm5': eje5_dsm5,
+        })
+
+    if errores:
+        return None, errores
 
     return {
         'diagnosticos_cie10': diagnosticos_cie10,
@@ -104,4 +135,4 @@ def extraer_datos_impresion_diagnostica(form, catalogo_cie10, catalogo_cie11, ca
         'diagnosticos_dsm5': diagnosticos_dsm5,
         'dsm5_descriptiva': dsm5_descriptiva,
         'opd2': opd2,
-    }
+    }, []

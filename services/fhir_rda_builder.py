@@ -13,6 +13,52 @@
 # una por una, pero no se verificaron individualmente contra su
 # StructureDefinition — si en algún momento tienen acceso directo a la guía
 # completa, vale la pena confirmarlas.
+#
+# Repaso 2026-09-15 (primera pasada) contra la guía v1.0.1: se agregaron
+# address.city (1..1 en el perfil, faltaba) y se separó name.given en hasta
+# 2 entradas (1..2: "primer y segundo nombre").
+#
+# Repaso 2026-09-15 (segunda pasada, mismo día): se logró leer el JSON
+# crudo del StructureDefinition-PatientRDA (en vez de solo la página
+# renderizada) y se encontraron y corrigieron 2 problemas estructurales
+# reales que la primera pasada no pudo ver:
+#   - identifier.system faltaba (patrón fijo del NamingSystem RNEC) y
+#     identifier.type.coding solo traía el código colombiano — el perfil
+#     exige además la slice "InternationalCode" (HL7 v2-0203, código "PN")
+#     antes del código colombiano.
+#   - ExtensionBiologicalGender estaba mal ubicada: iba en Patient.extension
+#     (junto con nacionalidad/etnia/etc.) pero el path real del perfil es
+#     "Patient.gender.extension" — anidada dentro del elemento "gender"
+#     (representación FHIR JSON: el campo hermano "_gender"), no al nivel
+#     del recurso.
+# Repaso 2026-09-15 (tercera pasada): cruce contra la guía hermana "FHIR
+# Colombia Core" (co.fhir.guide/core) confirmó que el NamingSystem RNEC no
+# aplica a todos los tipos de documento (ver TIPOS_DOCUMENTO_RNEC e
+# IDENTIFIER_NAMING_SYSTEM más abajo).
+#
+# Repaso 2026-09-15 (cuarta pasada, el más confiable de todos): el usuario
+# consiguió un EJEMPLO REAL Y COMPLETO de un Patient RDA aceptado por la
+# plataforma de MinSalud — viene del Postman oficial de la API de
+# interoperabilidad ("InteropAPI Minsalud Sandbox - Prestadores"),
+# operación $enviar-rda-paciente. A diferencia de leer el
+# StructureDefinition (que dice qué es válido, no necesariamente cómo se
+# ve en la práctica), esto es un payload real que la plataforma procesa.
+# Confirmó exactamente lo ya corregido (identifier con 2 slices,
+# _gender anidado) y encontró 2 correcciones más:
+#   - ExtensionDivipolaMunicipality va anidada en "_city" (dentro de
+#     address.city), no en address.extension.
+#   - address.country también lleva su propia extensión anidada
+#     ("_country" con ExtensionCountryCode) — no se estaba usando.
+# Y confirmó que Composition.confidentiality="N" y
+# Composition.event.code (modalidad "01" + grupo "01") — que antes eran
+# la mejor suposición disponible — son exactamente los valores reales.
+#
+# Sigue sin resolver: el ejemplo real manda el NOMBRE del país en
+# address.country ("Colombia"), no el código ISO — aquí se sigue usando el
+# código ISO porque resolverlo al nombre en español requeriría tocar
+# patient_form_helper.py (compartido con el resto de PIRE, fuera del
+# alcance de este archivo) — no es un bloqueo, un código ISO es un valor
+# de texto libre válido para ese campo, solo no es idéntico al ejemplo.
 # =============================================================================
 
 import uuid
@@ -34,6 +80,33 @@ EXT = {
     'divipola_municipality': "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality",
     'country_code': "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode",
 }
+
+# NamingSystem (no es un CodeSystem, pero mismo namespace) — confirmado
+# 2026-09-15 leyendo directo el StructureDefinition-PatientRDA.json:
+# Patient.identifier:NationalPersonIdentifier exige este patrón en
+# identifier.system, y Patient.identifier.type.coding exige 2 slices (no
+# solo el código colombiano que ya se mandaba): el código internacional
+# HL7 fijo "PN" + el código colombiano (tipo de documento).
+# CONFIRMADO 2026-09-15 (tercera pasada, con el JSON completo de la guía
+# hermana CO Core — StructureDefinition-PatientCO.json, que comparte esta
+# misma librería de extensiones/identificadores con la Guía RDA): la duda
+# de la nota anterior era real. RNEC (Registraduría Nacional del Estado
+# Civil) SÍ es específico para el identificador de ciudadanos colombianos
+# (slice "NationalPersonIdentifier": CC/TI/RC) — para pasaporte hay un
+# NamingSystem totalmente distinto (Pasaportes), y para cédula de
+# extranjería (CE, la emite Migración Colombia, no la RNEC) tampoco
+# aplicaría RNEC. Esto es de la guía CO Core, no de la RDA misma (son
+# guías hermanas, no se confirmó 1 a 1 contra PatientRDA), así que en vez
+# de adivinar el NamingSystem exacto para CE/pasaporte, se omite
+# identifier.system para esos casos — más seguro que afirmar un valor que
+# no se pudo verificar.
+IDENTIFIER_NAMING_SYSTEM = "https://fhir.minsalud.gov.co/rda/NamingSystem/RNEC"
+# Tipos de documento de ciudadano/civil colombiano — a estos sí se les
+# aplica el NamingSystem RNEC. El resto (CE, PA, PPT — documentos que no
+# expide la RNEC) se deja sin identifier.system.
+TIPOS_DOCUMENTO_RNEC = {'CC', 'TI', 'RC', 'MS'}
+IDENTIFIER_TYPE_INTERNATIONAL_SYSTEM = "http://terminology.hl7.org/CodeSystem/v2-0203"
+IDENTIFIER_TYPE_INTERNATIONAL_CODE = "PN"
 
 CS = {
     'person_identifier': "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier",
@@ -72,10 +145,18 @@ def build_patient_resource(data):
     """
     patient_id = str(uuid.uuid4())
 
+    # name.given (1..2 en el perfil: "Primer y segundo nombre" como
+    # entradas separadas del arreglo). El formulario de Psicología solo
+    # tiene un campo "Nombres" de texto libre, así que se separa en la
+    # primera palabra ("primer nombre") y el resto ("segundo nombre" — si
+    # el paciente tiene más de dos nombres, quedan juntos ahí en vez de
+    # perderse) en lugar de mandar todo como una sola entrada.
+    nombres_partes = data['nombres'].strip().upper().split(maxsplit=1)
+
     nombre = {
         "use": "official",
         "family": data['apellido_paterno'].strip().upper(),
-        "given": [data['nombres'].strip().upper()],
+        "given": nombres_partes or [data['nombres'].strip().upper()],
         "_family": {
             "extension": [
                 {
@@ -90,10 +171,42 @@ def build_patient_resource(data):
         }
     }
 
+    # address:HomeAddress.city (1..1 en el perfil, "Municipio") — el campo
+    # base de texto es obligatorio; el formulario manda "Municipio,
+    # Departamento" (mismo texto usado para resolver el código DIVIPOLA en
+    # patient_form_helper.py), así que se toma solo la primera parte para
+    # el nombre del municipio.
+    #
+    # 2026-09-15 (cuarta pasada — ejemplo real oficial de MinSalud, del
+    # Postman de la API de interoperabilidad, operación
+    # $enviar-rda-paciente): se confirmó la estructura exacta contra un
+    # payload real aceptado por la plataforma, no solo contra la
+    # documentación del perfil. Dos correcciones que salieron de ahí:
+    #   - ExtensionDivipolaMunicipality va anidada DENTRO de "city" (el
+    #     campo hermano "_city"), no en address.extension como se tenía
+    #     antes — igual patrón que _family/_gender en otros lugares de
+    #     este mismo archivo.
+    #   - address.country también lleva su extensión anidada
+    #     ("_country" con ExtensionCountryCode) — se agrega ahora que se
+    #     confirmó que existe y se usa (antes estaba definida en EXT pero
+    #     sin usar). El ejemplo real manda el NOMBRE del país en
+    #     "country" (p.ej. "Colombia"), no el código ISO; aquí se sigue
+    #     mandando el código ISO en el campo base porque el formulario no
+    #     tiene a mano el nombre en español sin tocar patient_form_helper.py
+    #     (compartido con el resto de PIRE) — queda como mejora pendiente,
+    #     no bloquea nada porque el código ISO es un valor válido para un
+    #     campo de texto libre como address.country.
+    municipio_nombre = (data.get('municipio_residencia') or '').split(',')[0].strip()
     address = {
         "use": "home",
         "line": [data['direccion_residencia'].strip()],
         "country": data['nacionalidad'],
+        "_country": {
+            "extension": [{
+                "url": EXT['country_code'],
+                "valueCoding": {"system": CS['iso3166'], "code": data['nacionalidad']}
+            }]
+        },
         "extension": [
             {
                 "url": EXT['residence_zone'],
@@ -104,18 +217,22 @@ def build_patient_resource(data):
             }
         ]
     }
+    if municipio_nombre:
+        address["city"] = municipio_nombre
     # El municipio DIVIPOLA solo aplica a pacientes de nacionalidad
     # colombiana (el formulario lo deshabilita para cualquier otro país,
     # ver static/js/identificacion_paciente.js) — se omite la extensión
     # por completo en vez de mandar un code vacío/inválido.
     if data.get('municipio_codigo_divipola'):
-        address["extension"].append({
-            "url": EXT['divipola_municipality'],
-            "valueCoding": {
-                "system": CS['divipola'],
-                "code": data['municipio_codigo_divipola']
-            }
-        })
+        address["_city"] = {
+            "extension": [{
+                "url": EXT['divipola_municipality'],
+                "valueCoding": {
+                    "system": CS['divipola'],
+                    "code": data['municipio_codigo_divipola']
+                }
+            }]
+        }
 
     extensions = [
         {
@@ -137,11 +254,19 @@ def build_patient_resource(data):
                 "code": GENERO_IDENTIDAD_CODIGO.get(data['identidad_genero'], '04')
             }
         },
-        {
+    ]
+
+    # ExtensionBiologicalGender NO va en Patient.extension (top-level) —
+    # confirmado 2026-09-15 leyendo el StructureDefinition: el path exacto
+    # es "Patient.gender.extension", es decir, va anidada DENTRO del
+    # elemento primitivo "gender" (representación FHIR JSON con el
+    # elemento hermano "_gender"), no junto a nacionalidad/etnia/etc.
+    gender_extension = {
+        "extension": [{
             "url": EXT['biological_gender'],
             "valueCoding": {"system": CS['gender_group'], "code": data['sexo_biologico']}
-        },
-    ]
+        }]
+    }
 
     for codigo in data['discapacidad']:
         extensions.append({
@@ -149,24 +274,40 @@ def build_patient_resource(data):
             "valueCoding": {"system": CS['disability'], "code": codigo}
         })
 
+    identifier = {
+        "use": "official",
+        "type": {
+            "coding": [
+                {
+                    "system": IDENTIFIER_TYPE_INTERNATIONAL_SYSTEM,
+                    "code": IDENTIFIER_TYPE_INTERNATIONAL_CODE,
+                },
+                {
+                    "system": CS['person_identifier'],
+                    "code": data['tipo_documento']
+                },
+            ]
+        },
+        "value": data['numero_documento'].strip()
+    }
+    if data['tipo_documento'] in TIPOS_DOCUMENTO_RNEC:
+        identifier["system"] = IDENTIFIER_NAMING_SYSTEM
+
     return {
         "resourceType": "Patient",
         "id": patient_id,
         "meta": {"profile": [PATIENT_RDA_PROFILE]},
         "active": True,
-        "identifier": [{
-            "use": "official",
-            "type": {
-                "coding": [{
-                    "system": CS['person_identifier'],
-                    "code": data['tipo_documento']
-                }]
-            },
-            "value": data['numero_documento'].strip()
-        }],
+        "identifier": [identifier],
         "name": [nombre],
         "gender": SEXO_ADMINISTRATIVO_FHIR.get(data['sexo_biologico'], 'unknown'),
+        "_gender": gender_extension,
         "birthDate": data['fecha_nacimiento'],
+        # El ejemplo real de MinSalud manda deceasedBoolean explícito (no
+        # lo deja ausente) — se agrega en False porque en PIRE no hay
+        # ningún dato de fallecimiento capturado, así que siempre es este
+        # el caso al momento de identificar al paciente.
+        "deceasedBoolean": False,
         "address": [address],
         "extension": extensions,
     }

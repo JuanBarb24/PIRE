@@ -163,6 +163,63 @@ class PatientValidator:
         pattern = r'^[3][0-9]{9}$|^[6][0-9]{7}$'
         return bool(re.match(pattern, phone.replace(' ', '').replace('-', '')))
 
+    @staticmethod
+    def validate_phone_digits(phone, min_length=7, max_length=15):
+        """
+        Validate that a phone number contains only digits, within a
+        reasonable overall length (7 to 15 digits, the E.164 range).
+        Unlike validate_phone(), this does not enforce the specific
+        Colombian mobile/landline pattern — used for the patient's own
+        phone and their emergency contact's phone, which may belong to
+        another country (e.g. a patient holding a Cédula de extranjería
+        or a Pasaporte).
+
+        Args:
+            phone: Phone number, digits only, without the country prefix
+
+        Returns:
+            bool: True if valid
+        """
+        if not phone:
+            return False
+        return bool(re.fullmatch(r'[0-9]{%d,%d}' % (min_length, max_length), phone))
+
+    @staticmethod
+    def validate_phone_prefix(prefix):
+        """
+        Validate an international phone country code: an optional
+        leading '+' followed by 1 to 4 digits (e.g. +57, +1, +34).
+
+        Args:
+            prefix: Country calling code
+
+        Returns:
+            bool: True if valid
+        """
+        if not prefix:
+            return False
+        return bool(re.fullmatch(r'\+?[0-9]{1,4}', prefix))
+
+    @staticmethod
+    def validate_address(direccion):
+        """
+        Validate that a residential address has the shape of a real
+        address: it must contain at least one letter and one digit
+        (every formal Colombian address combines a way type in letters
+        — Calle, Carrera, Avenida, Vereda, Kilómetro — with at least one
+        number), and only uses the characters typical of an address.
+
+        Args:
+            direccion: Address text
+
+        Returns:
+            bool: True if valid
+        """
+        if not direccion:
+            return False
+        patron = r'^(?=.*[A-Za-zÁÉÍÓÚÑáéíóúñ])(?=.*[0-9])[A-Za-zÁÉÍÓÚÑáéíóúñ0-9°º#().,/\-\s]{5,200}$'
+        return bool(re.match(patron, direccion))
+
 
 class FormValidator:
     """Generic validators for form inputs."""

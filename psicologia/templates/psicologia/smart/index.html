@@ -1,0 +1,158 @@
+{# Panel de SMART on FHIR dentro de Psicología — misma funcionalidad y
+   misma tabla que /admin/oauth-clients y /admin/launch-clients del lado
+   genérico de PIRE (smart_bp), con la fachada del módulo para que un
+   super_admin que solo navega Psicología no necesite pasar por
+   "Volver a PIRE" para verla (ver psicologia.smart_index en routes.py).
+   Disponible también para 'admin_psicologia' (a diferencia del resto de
+   la administración de PIRE, que le queda vedada — ver Sección 39/40 del
+   manual técnico). #}
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}SMART on FHIR - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-plug"></i> SMART on FHIR</h1>
+        <p class="psico-subtitle">Integraciones externas — Backend Services y Standalone Launch</p>
+    </div>
+</div>
+
+<div class="alert alert-secondary">
+    <i class="bi bi-info-circle"></i>
+    Endpoint de descubrimiento: <code>{{ request.url_root }}.well-known/smart-configuration</code> —
+    endpoint de autorización: <code>{{ request.url_root }}oauth/authorize</code> —
+    endpoint de token: <code>{{ request.url_root }}oauth/token</code>
+</div>
+
+<div class="psico-card mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h2 class="psico-section-title" style="margin:0;">Clientes Backend Services</h2>
+            <p class="text-muted small mb-0">Sistemas que consultan datos FHIR de forma automatizada, sin usuario (llave pública RSA).</p>
+        </div>
+        <a href="{{ url_for('psicologia.smart_oauth_cliente_crear') }}" class="btn btn-primary btn-sm flex-shrink-0">
+            <i class="bi bi-plus-circle"></i> Registrar cliente
+        </a>
+    </div>
+
+    {% if oauth_clients %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Client ID</th>
+                    <th>Scopes autorizados</th>
+                    <th>Estado</th>
+                    <th>Creado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in oauth_clients %}
+                <tr>
+                    <td>{{ c.client_name }}</td>
+                    <td><code class="small">{{ c.client_id }}</code></td>
+                    <td>
+                        {% for s in c.allowed_scopes.split() %}
+                        <span class="psico-chip psico-chip-outline">{{ s }}</span>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% if c.active %}
+                        <span class="badge bg-success">Activo</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        {% if c.active %}
+                        <form method="POST" action="{{ url_for('psicologia.smart_oauth_cliente_desactivar', client_id=c.client_id) }}"
+                              onsubmit="return confirm('¿Desactivar este cliente? Dejará de poder pedir tokens.');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-slash-circle"></i> Desactivar
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">Ningún cliente registrado todavía.</p>
+    {% endif %}
+</div>
+
+<div class="psico-card">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h2 class="psico-section-title" style="margin:0;">Apps Standalone Launch</h2>
+            <p class="text-muted small mb-0">Apps de terceros que actúan en nombre de un usuario de PIRE ya autenticado.</p>
+        </div>
+        <a href="{{ url_for('psicologia.smart_launch_cliente_crear') }}" class="btn btn-primary btn-sm flex-shrink-0">
+            <i class="bi bi-plus-circle"></i> Registrar app
+        </a>
+    </div>
+
+    {% if launch_clients %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Client ID</th>
+                    <th>Redirect URI(s)</th>
+                    <th>Scopes autorizados</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in launch_clients %}
+                <tr>
+                    <td>{{ c.client_name }}</td>
+                    <td><code class="small">{{ c.client_id }}</code></td>
+                    <td>
+                        {% for u in c.redirect_uris.split() %}
+                        <div><code class="small">{{ u }}</code></div>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% for s in c.allowed_scopes.split() %}
+                        <span class="psico-chip psico-chip-outline">{{ s }}</span>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% if c.active %}
+                        <span class="badge bg-success">Activo</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if c.active %}
+                        <form method="POST" action="{{ url_for('psicologia.smart_launch_cliente_desactivar', client_id=c.client_id) }}"
+                              onsubmit="return confirm('¿Desactivar esta app? Dejará de poder pedir autorización.');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-slash-circle"></i> Desactivar
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">Ninguna app registrada todavía.</p>
+    {% endif %}
+</div>
+{% endblock %}

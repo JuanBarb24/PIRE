@@ -11,7 +11,7 @@
 
 SECCIONES = [
     {
-        'codigo': 'aspecto_fisico', 'titulo': '1. Aspecto físico', 'display': 'Aspecto físico',
+        'codigo': 'aspecto_fisico', 'titulo': '1. Porte', 'display': 'Porte',
         'opciones': [('adecuado', 'Adecuado'), ('no_adecuado', 'No adecuado')],
         'opciones_con_texto': [], 'texto_siempre': True,
     },
@@ -39,7 +39,10 @@ SECCIONES = [
     },
     {
         'codigo': 'orientacion', 'titulo': '5. Orientación', 'display': 'Orientación',
-        'opciones': [('orientado', 'Orientado en tiempo y espacio'), ('desorientado', 'Desorientado en tiempo y espacio')],
+        'opciones': [
+            ('orientado', 'Orientado en tiempo, espacio y persona'), ('desorientado_tiempo', 'Desorientado en tiempo'),
+            ('desorientado_espacio', 'Desorientado en espacio'), ('desorientado_persona', 'Desorientado en persona'),
+        ],
         'opciones_con_texto': [], 'texto_siempre': True,
     },
     {
@@ -61,7 +64,7 @@ SECCIONES = [
     {
         'codigo': 'sensopercepcion', 'titulo': '9. Sensopercepción', 'display': 'Sensopercepción',
         'opciones': [
-            ('sin_patologia', 'Sin limitación'), ('patologias_sensoriales', 'Limitaciones sensoriales'),
+            ('sin_patologia', 'Sin alteración'), ('patologias_sensoriales', 'Limitaciones sensoriales'),
             ('alucinaciones', 'Presenta alucinaciones'), ('otro', 'Otro'),
         ],
         'opciones_con_texto': ['patologias_sensoriales', 'alucinaciones', 'otro'],
@@ -113,6 +116,11 @@ SECCIONES_PENSAMIENTO = [CURSO_PENSAMIENTO, CONTENIDO_PENSAMIENTO]
 
 
 def _extraer_seccion(form, seccion):
+    """Devuelve (entrada, error). `entrada` es None si no se marcó
+    ninguna opción — la sección es obligatoria, así que ese caso siempre
+    trae un error. Las observaciones (texto de la opción, texto_siempre,
+    observaciones_extra) siguen siendo opcionales: no se exige nada ahí,
+    solo que se haya marcado una opción del checklist."""
     codigo = seccion['codigo']
     opciones_validas = {c for c, _ in seccion['opciones']}
     display_por_codigo = dict(seccion['opciones'])
@@ -121,8 +129,11 @@ def _extraer_seccion(form, seccion):
     if opcion_elegida not in opciones_validas:
         opcion_elegida = None
 
+    if not opcion_elegida:
+        return None, f'Debe seleccionar una opción en "{seccion["titulo"]}".'
+
     notas = []
-    if opcion_elegida and opcion_elegida in seccion.get('opciones_con_texto', []):
+    if opcion_elegida in seccion.get('opciones_con_texto', []):
         texto_opcion = (form.get(f'{codigo}_texto_{opcion_elegida}', '') or '').strip()
         if texto_opcion:
             notas.append(texto_opcion)
@@ -135,28 +146,37 @@ def _extraer_seccion(form, seccion):
         if obs:
             notas.append(obs)
 
-    if not opcion_elegida and not notas:
-        return None
-
     return {
         'seccion_codigo': codigo,
         'seccion_display': seccion['display'],
         'opcion_codigo': opcion_elegida,
         'opcion_display': display_por_codigo.get(opcion_elegida),
         'notas': notas,
-    }
+    }, None
 
 
 def extraer_datos_examen_mental(form):
+    """Valida y extrae las 13 subsecciones del Examen Mental. Devuelve
+    (resultado, errores) — mismo contrato que extraer_datos_formulario().
+    Las 13 subsecciones (11 de SECCIONES + curso y contenido de
+    pensamiento) exigen sí o sí una opción marcada; sus observaciones de
+    texto siguen siendo opcionales. El punto 13, Observación de
+    comportamiento, es el único campo de texto libre de esta sección y
+    también es obligatorio."""
     resultado = []
+    errores = []
     for seccion in SECCIONES + SECCIONES_PENSAMIENTO:
-        entrada = _extraer_seccion(form, seccion)
-        if entrada:
+        entrada, error = _extraer_seccion(form, seccion)
+        if error:
+            errores.append(error)
+        else:
             resultado.append(entrada)
 
-    # 13. Observación de comportamiento (verbal/no-verbal): solo texto libre
+    # 13. Observación de comportamiento (verbal/no-verbal): único texto libre
     texto_comportamiento = (form.get('observacion_comportamiento', '') or '').strip()
-    if texto_comportamiento:
+    if not texto_comportamiento:
+        errores.append('Debe diligenciar: "13. Observación de comportamiento (verbal/no-verbal)" (puede ser un solo carácter, ej. un punto, si no aplica).')
+    else:
         resultado.append({
             'seccion_codigo': 'observacion_comportamiento',
             'seccion_display': 'Observación de comportamiento (verbal/no-verbal)',
@@ -164,4 +184,6 @@ def extraer_datos_examen_mental(form):
             'notas': [texto_comportamiento],
         })
 
-    return resultado
+    if errores:
+        return None, errores
+    return resultado, []

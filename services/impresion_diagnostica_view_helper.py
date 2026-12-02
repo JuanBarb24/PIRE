@@ -26,6 +26,9 @@ def build_impresion_diagnostica_view(patient_id):
     diagnosticos_cie10 = []
     diagnosticos_cie11 = []
     diagnosticos_dsm5 = []
+    eje5_cie10 = []
+    eje5_cie11 = []
+    eje5_dsm5 = []
     for c in _buscar('Condition', 'subject', patient_id):
         es_diagnostico = any(
             coding.get('system') == builder.CONDITION_CATEGORY_SYSTEM and coding.get('code') == 'encounter-diagnosis'
@@ -42,16 +45,24 @@ def build_impresion_diagnostica_view(patient_id):
         # Los Condition guardados antes de que existieran CIE-10/DSM-5 aquí
         # no tienen esta extensión — se asumen 'cie11' (única lista que
         # existía en ese momento), para no perder de vista datos ya
-        # guardados de pacientes reales.
+        # guardados de pacientes reales. Los del Eje V de OPD-2 (agregado
+        # después) siempre la tienen, con el prefijo "opd2_eje5_".
         origen = ext.get(builder.ORIGEN_LISTA_SYSTEM, 'cie11')
 
         coding_por_origen = {'cie10': cie10_coding, 'cie11': cie11_coding, 'dsm5': dsm5_coding}
-        coding_activo = coding_por_origen.get(origen)
+        sufijo = origen.rsplit('_', 1)[-1] if origen.startswith('opd2_eje5_') else origen
+        coding_activo = coding_por_origen.get(sufijo)
         entrada = {
             'codigo': f"{coding_activo['code']} - {coding_activo.get('display', '')}" if coding_activo else None,
             'texto': code.get('text'),
         }
-        if origen == 'cie10':
+        if origen == 'opd2_eje5_cie10':
+            eje5_cie10.append(entrada)
+        elif origen == 'opd2_eje5_cie11':
+            eje5_cie11.append(entrada)
+        elif origen == 'opd2_eje5_dsm5':
+            eje5_dsm5.append(entrada)
+        elif origen == 'cie10':
             diagnosticos_cie10.append(entrada)
         elif origen == 'dsm5':
             diagnosticos_dsm5.append(entrada)
@@ -59,17 +70,19 @@ def build_impresion_diagnostica_view(patient_id):
             diagnosticos_cie11.append(entrada)
 
     dsm5_descriptiva = None
-    opd2 = []
     for o in _buscar('Observation', 'subject', patient_id):
         coding = (o.get('code', {}).get('coding') or [{}])[0]
         if coding.get('system') != builder.IMPRESION_DIAGNOSTICA_CAMPO_SYSTEM:
             continue
-        campo_codigo = coding.get('code')
-        texto = o.get('valueString')
-        if campo_codigo == 'dsm5_descriptiva':
-            dsm5_descriptiva = texto
-        else:
-            opd2.append({'display': o.get('code', {}).get('text') or coding.get('display'), 'texto': texto})
+        if coding.get('code') == 'dsm5_descriptiva':
+            dsm5_descriptiva = o.get('valueString')
+
+    opd2 = []
+    if eje5_cie10 or eje5_cie11 or eje5_dsm5:
+        opd2.append({
+            'display': 'EJE V (Trastornos psíquicos y psicosomáticos)',
+            'diagnosticos_cie10': eje5_cie10, 'diagnosticos_cie11': eje5_cie11, 'diagnosticos_dsm5': eje5_dsm5,
+        })
 
     tiene = bool(diagnosticos_cie10 or diagnosticos_cie11 or diagnosticos_dsm5 or dsm5_descriptiva or opd2)
     return {

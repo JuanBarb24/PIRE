@@ -130,6 +130,7 @@ def build_patient_view(patient, related_persons, datos_locales, catalogos):
         'id': patient.get('id'),
         'tipo_documento': ((((patient.get('identifier') or [{}])[0]).get('type') or {}).get('coding') or [{}])[0].get('code'),
         'numero_documento': (patient.get('identifier') or [{}])[0].get('value'),
+        'lugar_expedicion_documento': datos_locales.get('lugar_expedicion_documento') if datos_locales else None,
         'nombres': (c['name'].get('given') or [None])[0],
         'apellido_paterno': c['name'].get('family'),
         'apellido_materno': c['apellido_materno'],
@@ -164,6 +165,17 @@ def build_patient_view(patient, related_persons, datos_locales, catalogos):
             if datos_locales else None
         ),
         'regimen': REGIMEN_LABEL.get(datos_locales.get('regimen')) if datos_locales else None,
+        # -- propios del formato de Historia Clínica Niños (pacientes menores) --
+        'nombre_madre': datos_locales.get('nombre_madre') if datos_locales else None,
+        'apellidos_madre': datos_locales.get('apellidos_madre') if datos_locales else None,
+        'edad_madre': datos_locales.get('edad_madre') if datos_locales else None,
+        'ocupacion_madre': datos_locales.get('ocupacion_madre') if datos_locales else None,
+        'nombre_padre': datos_locales.get('nombre_padre') if datos_locales else None,
+        'apellidos_padre': datos_locales.get('apellidos_padre') if datos_locales else None,
+        'edad_padre': datos_locales.get('edad_padre') if datos_locales else None,
+        'ocupacion_padre': datos_locales.get('ocupacion_padre') if datos_locales else None,
+        'prepagada': bool(datos_locales.get('prepagada')) if datos_locales else False,
+        'prepagada_cual': datos_locales.get('prepagada_cual') if datos_locales else None,
     }
 
 
@@ -185,6 +197,7 @@ def build_patient_form_data(patient, related_persons, datos_locales, catalogos):
     return {
         'tipo_documento': ((((patient.get('identifier') or [{}])[0]).get('type') or {}).get('coding') or [{}])[0].get('code', ''),
         'numero_documento': (patient.get('identifier') or [{}])[0].get('value', ''),
+        'lugar_expedicion_documento': datos_locales.get('lugar_expedicion_documento', '') if datos_locales else '',
         'nombres': (c['name'].get('given') or [''])[0],
         'apellido_paterno': c['name'].get('family', ''),
         'apellido_materno': c['apellido_materno'] or '',
@@ -209,6 +222,15 @@ def build_patient_form_data(patient, related_persons, datos_locales, catalogos):
         'eps': datos_locales.get('eps', '') if datos_locales else '',
         'tipo_afiliado': datos_locales.get('tipo_afiliado', '') if datos_locales else '',
         'regimen': datos_locales.get('regimen', '') if datos_locales else '',
+        # -- propios del formato de Historia Clínica Niños (pacientes menores) --
+        'nombre_madre': datos_locales.get('nombre_madre', '') if datos_locales else '',
+        'apellidos_madre': datos_locales.get('apellidos_madre', '') if datos_locales else '',
+        'edad_madre': datos_locales.get('edad_madre', '') if datos_locales else '',
+        'ocupacion_madre': datos_locales.get('ocupacion_madre', '') if datos_locales else '',
+        'nombre_padre': datos_locales.get('nombre_padre', '') if datos_locales else '',
+        'apellidos_padre': datos_locales.get('apellidos_padre', '') if datos_locales else '',
+        'edad_padre': datos_locales.get('edad_padre', '') if datos_locales else '',
+        'ocupacion_padre': datos_locales.get('ocupacion_padre', '') if datos_locales else '',
         # -- contacto de emergencia: el telefono queda tal cual se guardo
         # (prefijo+numero concatenados sin separador, ver
         # build_related_person_resource) — no es perfectamente reversible

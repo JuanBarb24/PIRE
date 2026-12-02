@@ -5,6 +5,15 @@ from .user_manager import UserManager
 from .audit_manager import AuditManager
 
 
+# 'admin_psicologia' (Decanatura/Coordinador del Consultorio Psicológico,
+# creado desde la propia pantalla de usuarios de Psicología) NO tiene
+# entrada aquí a propósito: todas las rutas del resto de PIRE (app.py) usan
+# @require_permission contra este diccionario, y un rol ausente aquí
+# siempre resulta en acceso denegado (ver has_permission más abajo). Así
+# queda con acceso completo DENTRO de Psicología (por sus propios
+# @require_role, que sí lo incluyen junto a 'super_admin') pero sin ningún
+# acceso al resto de la plataforma — a diferencia de 'super_admin', que es
+# el único rol con acceso real a toda PIRE.
 ROLE_PERMISSIONS = {
     'super_admin': {
         'patient': ['create', 'read', 'update', 'delete'],
@@ -30,7 +39,19 @@ ROLE_PERMISSIONS = {
         'user': [],
         'audit': ['read']
     },
-    'psicologo': {
+    'docente_supervisor': {
+        'patient': ['create', 'read', 'update'],
+        'observation': [],
+        'user': [],
+        'audit': ['read']
+    },
+    'estudiante_pregrado': {
+        'patient': ['create', 'read'],
+        'observation': [],
+        'user': [],
+        'audit': []
+    },
+    'estudiante_posgrado': {
         'patient': ['create', 'read'],
         'observation': [],
         'user': [],
@@ -41,9 +62,17 @@ ROLE_PERMISSIONS = {
 
 # Mapea roles con módulo propio a su página de entrada tras el login.
 # Agregar un perfil nuevo con home propio es una línea aquí, no un cambio
-# en la lógica de login.
+# en la lógica de login. 'super_admin' no tiene entrada propia a
+# propósito: es un rol de toda la plataforma PIRE, no solo de Psicología
+# (ver Catalogo_Servicios_Roles_Psicologia_PIRE.xlsx — reemplaza al
+# antiguo rol 'psicologo', eliminado, que sí era exclusivo del módulo).
 ROLE_HOME = {
-    'psicologo': 'psicologia.home',
+    # admin_psicologia es un rol de coordinación / auditoría (solo lectura):
+    # entra directo a la pantalla de Coordinación, no al inicio operativo.
+    'admin_psicologia': 'psicologia.coordinacion',
+    'docente_supervisor': 'psicologia.home',
+    'estudiante_pregrado': 'psicologia.home',
+    'estudiante_posgrado': 'psicologia.home',
     'estudiante_sistemas': 'psicologia.estudiantes_listar_pacientes',
 }
 

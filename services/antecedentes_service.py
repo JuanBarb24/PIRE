@@ -41,6 +41,7 @@ class AntecedentesService:
         replace_helper.eliminar_condition_por_categoria(patient_id, builder.SUBSECCION_ANTECEDENTE_SYSTEM)
         replace_helper.eliminar_todos('FamilyMemberHistory', 'patient', patient_id)
         replace_helper.eliminar_todos('MedicationStatement', 'subject', patient_id)
+        replace_helper.eliminar_todos('AllergyIntolerance', 'patient', patient_id)
         replace_helper.eliminar_por_code_system(
             'Observation', 'subject', patient_id, {builder.HABITO_SYSTEM, builder.SPA_SUSTANCIA_SYSTEM}
         )
@@ -86,6 +87,15 @@ class AntecedentesService:
             except Exception as e:
                 advertencias.append(f"No se pudo guardar el tratamiento farmacológico ({principio['principio_activo']}): {e}")
 
+        for alergia in data.get('alergias', []):
+            resource = builder.build_allergy_intolerance_resource(
+                patient_id, alergia['tipo_codigo'], alergia['tipo_display'], alergia['nombre_alergeno'],
+            )
+            try:
+                AntecedentesService._post('AllergyIntolerance', resource)
+            except Exception as e:
+                advertencias.append(f"No se pudo guardar la alergia ({alergia['nombre_alergeno']}): {e}")
+
         for sustancia in data['spa']:
             resource = builder.build_spa_observation_resource(patient_id, **sustancia)
             try:
@@ -97,6 +107,8 @@ class AntecedentesService:
             resource = builder.build_riesgo_suicida_resource(
                 patient_id, tipos=data.get('riesgo_suicida_tipos'), texto_libre=data.get('riesgo_suicida_texto'),
                 duracion_tristeza=data.get('riesgo_suicida_tristeza_duracion'),
+                acciones_tomadas=data.get('riesgo_suicida_acciones_tomadas'),
+                ruta_activada=data.get('riesgo_suicida_ruta_activada'),
             )
             try:
                 AntecedentesService._post('RiskAssessment', resource)

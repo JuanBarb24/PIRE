@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Volviendo a la aplicacion{% endblock %}
+
+{% block content %}
+<meta http-equiv="refresh" content="0;url={{ target }}">
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header {{ 'bg-secondary' if denied else 'bg-success' }} text-white">
+                <h4 class="mb-0">
+                    {% if denied %}<i class="bi bi-x-circle"></i> Acceso denegado
+                    {% else %}<i class="bi bi-check-circle"></i> Acceso autorizado{% endif %}
+                </h4>
+            </div>
+            <div class="card-body">
+                <p>
+                    {% if denied %}No se le dio acceso a <strong>{{ client_name }}</strong>.
+                    {% else %}<strong>{{ client_name }}</strong> recibio el acceso que usted aprobo.{% endif %}
+                    Volviendo a la aplicacion...
+                </p>
+                <a href="{{ target }}" class="btn btn-primary">Continuar a la aplicacion</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

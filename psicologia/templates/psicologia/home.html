@@ -1,4 +1,4 @@
-{% extends "psicologia/base_psicologia.html" %}
+﻿{% extends "psicologia/base_psicologia.html" %}
 
 {% block title %}Psicología - PIRE{% endblock %}
 
@@ -6,17 +6,74 @@
 <div class="psico-hero">
     <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_blanco.png') }}" alt="Colegio de Psicología UNICOC" class="psico-hero-logo">
     <div>
-        <h1 class="psico-hero-title">Bienvenido/a, {{ session.get('username', 'Usuario') }}</h1>
+        <span class="psico-hero-fecha" id="psico-hero-fecha"></span>
+        <h1 class="psico-hero-title"><span id="psico-hero-saludo">Bienvenido/a</span>, {{ session.get('username', 'Usuario') }}</h1>
         <p class="psico-hero-subtitle">Historia clínica digital del Colegio de Psicología — gestione pacientes, consultas y anexos desde un solo lugar.</p>
     </div>
 </div>
 
+<script>
+    // Saludo y fecha calculados en el navegador de quien ve la pantalla
+    // (no en el servidor) para que reflejen su hora local real. Si algo
+    // falla o el navegador no soporta Intl con estas opciones, el saludo
+    // genérico "Bienvenido/a" y la ausencia de fecha (ya vacía por
+    // defecto) no rompen nada — es puramente decorativo.
+    document.addEventListener('DOMContentLoaded', function () {
+        try {
+            var hora = new Date().getHours();
+            var saludo = hora < 12 ? 'Buenos días' : (hora < 19 ? 'Buenas tardes' : 'Buenas noches');
+            document.getElementById('psico-hero-saludo').textContent = saludo;
+
+            var fecha = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('psico-hero-fecha').textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+        } catch (e) { /* se deja el saludo genérico */ }
+    });
+</script>
+
 <div class="psico-actions-grid">
-    <a href="{{ url_for('psicologia.crear_paciente') }}" class="psico-action-card">
-        <div class="psico-action-icon"><i class="bi bi-person-plus"></i></div>
-        <h3>Identificar nuevo paciente</h3>
-        <p>Registre los datos de identificación completos para iniciar la historia clínica de un paciente.</p>
+    {% if session.get('role') == 'admin_psicologia' %}
+    <a href="{{ url_for('psicologia.coordinacion') }}" class="psico-action-card">
+        <div class="psico-action-icon"><i class="bi bi-clipboard-data"></i></div>
+        <h3>Coordinación / Auditoría general</h3>
+        <p>Actividad de todos los usuarios, ingresos y salidas de la plataforma, y las correcciones de los docentes supervisores.</p>
     </a>
+    {% else %}
+    <div class="psico-action-card" id="psico-crear-paciente-card" style="cursor: pointer;" tabindex="0" role="button">
+        <div class="psico-action-icon"><i class="bi bi-person-plus"></i></div>
+        <h3>Crear nuevo paciente</h3>
+        <p id="psico-crear-paciente-texto">Registre los datos de identificación para iniciar la historia clínica de un paciente. Seleccione si es mayor o menor de edad.</p>
+        <div id="psico-crear-paciente-opciones" class="d-none mt-3 d-flex flex-column gap-2">
+            <a href="{{ url_for('psicologia.crear_paciente') }}" class="btn btn-outline-primary">
+                <i class="bi bi-person-plus"></i> Mayor de edad
+            </a>
+            <a href="{{ url_for('psicologia.crear_paciente_menor') }}" class="btn btn-outline-primary">
+                <i class="bi bi-person-plus-fill"></i> Menor de edad
+            </a>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var card = document.getElementById('psico-crear-paciente-card');
+            var opciones = document.getElementById('psico-crear-paciente-opciones');
+            var texto = document.getElementById('psico-crear-paciente-texto');
+            if (!card || !opciones) return;
+            function mostrarOpciones() {
+                opciones.classList.remove('d-none');
+                texto.classList.add('d-none');
+            }
+            card.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;
+                mostrarOpciones();
+            });
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    mostrarOpciones();
+                }
+            });
+        });
+    </script>
+    {% endif %}
     <a href="{{ url_for('psicologia.listar_pacientes') }}" class="psico-action-card">
         <div class="psico-action-icon"><i class="bi bi-people"></i></div>
         <h3>Ver pacientes</h3>
@@ -27,5 +84,12 @@
         <h3>Consulta</h3>
         <p>Busque un paciente para registrar o revisar sus consultas y los anexos de cada sesión.</p>
     </a>
+    {% if session.get('role') in ('super_admin', 'admin_psicologia') %}
+    <a href="{{ url_for('psicologia.listar_usuarios') }}" class="psico-action-card">
+        <div class="psico-action-icon"><i class="bi bi-person-badge"></i></div>
+        <h3>Manejo de Usuarios</h3>
+        <p>Cree cuentas de Admin Psicología, Docente supervisor, Estudiante en práctica (pregrado/posgrado) o Estudiante Sistemas.</p>
+    </a>
+    {% endif %}
 </div>
 {% endblock %}

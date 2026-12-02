@@ -109,6 +109,9 @@ app.register_blueprint(smart_bp)
 # (las rutas de administracion /admin/oauth-clients, que si son
 # formularios de navegador con sesion) mantiene la proteccion CSRF normal.
 csrf.exempt(app.view_functions['smart.token_endpoint'])
+# Write attempts on the read-only SMART FHIR proxy come from external servers, not
+# browser forms: they must reach the handler that refuses and audits them.
+csrf.exempt(app.view_functions['smart.fhir_proxy_write_denied'])
 
 CATALOGOS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogos')
 
@@ -205,6 +208,14 @@ def add_header(response):
 @login_required
 def index():
     """Renderiza la página principal de la aplicación."""
+    # 'admin_psicologia' (Decanatura/Coordinador del Consultorio Psicológico)
+    # es un rol exclusivo de ese módulo: aunque ROLE_HOME ya lo manda directo
+    # a psicologia.home tras el login, este chequeo evita que llegue aquí
+    # tecleando la URL a mano — la política es que nunca vea ni siquiera el
+    # panel principal del resto de PIRE, no solo que no pueda usarlo.
+    if session.get('role') == 'admin_psicologia':
+        return redirect(url_for('psicologia.home'))
+
     from config.settings import FHIR_BASE_URL
     import requests
 
@@ -1147,7 +1158,7 @@ def crear_usuario():
                 flash('Especialidad/Cargo es obligatorio', 'danger')
                 return render_template('usuarios/crear.html', tipos_documento=TIPOS_DOCUMENTO_VALIDOS, data=request.form)
 
-            if not rol or rol not in ['medico', 'enfermero', 'auditor', 'psicologo', 'estudiante_sistemas']:
+            if not rol or rol not in ['medico', 'enfermero', 'auditor', 'estudiante_sistemas']:
                 flash('Debe seleccionar un rol FHIR válido', 'danger')
                 return render_template('usuarios/crear.html', tipos_documento=TIPOS_DOCUMENTO_VALIDOS, data=request.form)
 

@@ -25,6 +25,10 @@
     </div>
 </div>
 
+{% include "psicologia/_banner_pendiente_revision.html" %}
+{% include "psicologia/_banner_firma_cierre_pendiente.html" %}
+{% include "psicologia/_banner_edicion_autorizada.html" %}
+
 {% if solo_lectura %}
 {% if vista.tiene_acude_servicio %}
 {% call r.resumen_contenedor(True, patient_id) %}
@@ -40,7 +44,7 @@
 {% endif %}
 {% else %}
 {% if vista.tiene_acude_servicio %}
-{% call r.resumen_contenedor(False, patient_id, form_id='formAcudeServicio') %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAcudeServicio', bloqueado=seccion_bloqueada) %}
 <div class="psico-dato-grid">
     {{ r.campo('Tipo de paciente', vista.tipo_paciente or 'No especificado') }}
     {{ r.campo('¿Quién remite?', vista.quien_remite) }}
@@ -77,13 +81,28 @@
     </div>
 
     <div class="d-flex justify-content-between mb-5">
-        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-check2"></i> Terminar después
-        </a>
+        <div class="d-flex gap-2">
+            {% if vista.tiene_acude_servicio %}
+            <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% else %}
+            <a href="{{ url_for('psicologia.antecedentes_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% endif %}
+            <button type="submit" form="formTerminarDespues" class="btn btn-outline-secondary">
+                <i class="bi bi-check2"></i> Terminar después
+            </button>
+        </div>
         <button type="submit" class="btn btn-primary btn-lg px-5">
             <i class="bi bi-check-circle"></i> Guardar
         </button>
     </div>
+</form>
+
+<form method="POST" id="formTerminarDespues" action="{{ url_for('psicologia.terminar_primer_recorrido', patient_id=patient_id) }}" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 {% endif %}
 

@@ -1,0 +1,131 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}{{ estudiante.nombre }} - Revisión de estudiantes{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-person-lines-fill"></i> {{ estudiante.nombre }}</h1>
+        <p class="psico-subtitle">
+            {{ estudiante.user_name }}
+            {% if estudiante.documento %} · Doc. {{ estudiante.documento }}{% endif %}
+            · {{ 'Estudiante posgrado' if estudiante.rol == 'estudiante_posgrado' else 'Estudiante pregrado' }}
+        </p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.supervision_pendientes') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver a Revisión de estudiantes
+    </a>
+</div>
+
+<h2 class="psico-section-title">Todo lo que ha diligenciado</h2>
+<div class="psico-card mb-4">
+    {% if actividad %}
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Cuándo lo hizo</th>
+                    <th>Qué diligenció</th>
+                    <th>Paciente</th>
+                    <th>Estado</th>
+                    <th>Comentario / revisión</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in actividad %}
+                <tr>
+                    <td class="text-nowrap">
+                        <small>{{ item.fila.creado_en.strftime('%Y-%m-%d %H:%M') if item.fila.creado_en is not string else item.fila.creado_en[:16].replace('T', ' ') }}</small>
+                    </td>
+                    <td>{{ item.tipo_label }}</td>
+                    <td>{{ item.nombre_paciente }}</td>
+                    <td class="text-nowrap">
+                        {% if item.fila.estado == 'aprobado' %}
+                        <span class="badge text-bg-success"><i class="bi bi-check2-circle"></i> Aprobado</span>
+                        {% else %}
+                        <span class="badge text-bg-warning"><i class="bi bi-hourglass-split"></i> Pendiente</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.fila.estado == 'aprobado' %}
+                        <small class="text-muted">
+                            {% if item.fila.revisado_por_nombre %}Revisó: {{ item.fila.revisado_por_nombre }}{% endif %}
+                            {% if item.fila.revisado_en %} · {{ item.fila.revisado_en.strftime('%Y-%m-%d %H:%M') if item.fila.revisado_en is not string else item.fila.revisado_en[:16].replace('T', ' ') }}{% endif %}
+                        </small><br>
+                        {% endif %}
+                        {{ item.fila.comentario_supervisor or '—' }}
+                    </td>
+                    <td class="text-end">
+                        {% if session.get('role') == 'admin_psicologia' %}
+                        <a href="{{ item.url }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-eye"></i> Ver
+                        </a>
+                        {% else %}
+                        <a href="{{ item.url }}" class="btn btn-sm {{ 'btn-warning' if item.fila.estado != 'aprobado' else 'btn-outline-secondary' }}">
+                            <i class="bi bi-box-arrow-up-right"></i> {{ 'Revisar' if item.fila.estado != 'aprobado' else 'Abrir' }}
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0"><i class="bi bi-info-circle"></i> Este estudiante todavía no ha diligenciado nada.</p>
+    {% endif %}
+</div>
+
+<h2 class="psico-section-title">Ingresos y salidas de la plataforma</h2>
+<div class="psico-card">
+    {% if sesiones %}
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ingreso</th>
+                    <th>Salida</th>
+                    <th>Duración</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sesiones %}
+                <tr>
+                    <td class="text-nowrap"><small>{{ s.ingreso.strftime('%Y-%m-%d %H:%M') if s.ingreso is not string else s.ingreso[:16].replace('T', ' ') }}</small></td>
+                    <td class="text-nowrap">
+                        {% if s.salida %}
+                        <small>{{ s.salida.strftime('%Y-%m-%d %H:%M') if s.salida is not string else s.salida[:16].replace('T', ' ') }}</small>
+                        {% else %}
+                        <span class="text-muted small">Sin registro de salida</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if s.duracion_min is not none %}
+                        {{ s.duracion_min }} min
+                        {% else %}
+                        <span class="text-muted small">—</span>
+                        {% endif %}
+                    </td>
+                    <td><small class="text-muted">{{ s.ip or '—' }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if intentos_fallidos %}
+    <p class="small text-muted mt-2 mb-0">
+        <i class="bi bi-exclamation-triangle"></i>
+        {{ intentos_fallidos }} intento{{ 's' if intentos_fallidos != 1 }} de inicio de sesión fallido{{ 's' if intentos_fallidos != 1 }} registrado{{ 's' if intentos_fallidos != 1 }}.
+    </p>
+    {% endif %}
+    {% else %}
+    <p class="text-muted mb-0"><i class="bi bi-info-circle"></i> No hay ingresos registrados para este estudiante todavía.</p>
+    {% endif %}
+</div>
+{% endblock %}

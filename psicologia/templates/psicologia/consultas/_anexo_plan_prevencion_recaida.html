@@ -1,0 +1,225 @@
+{# Formulario del anexo Formato plan de prevención de recaída (Anexo 18),
+   incluido desde detalle.html dentro de un <div class="collapse">. Recibe
+   el mismo contexto que arma consulta_detalle() en routes.py: paciente,
+   patient_id, consulta, plan_prevencion_recaida, edad_actual,
+   revision_plan_prevencion_recaida.
+
+   Mismo patrón que Plan de tratamiento: anexo situacional dentro de una
+   consulta, una sola firma auto-capturada, revisión del supervisor si lo
+   diligencia un estudiante. De la Red de apoyo (4 personas), solo la
+   primera es obligatoria. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+{% set puede_revisar = puede_revisar_pendiente(revision_plan_prevencion_recaida) %}
+{% if revision_plan_prevencion_recaida and revision_plan_prevencion_recaida.estado == 'pendiente' %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <strong>Pendiente de revisión.</strong> Lo diligenció {{ revision_plan_prevencion_recaida.creado_por_nombre }} como estudiante en práctica formativa; no debe usarse hasta que un docente supervisor lo revise y apruebe.
+    {% if puede_revisar %} Corrija lo que haga falta abajo y guarde de nuevo para aprobarlo.{% endif %}
+</div>
+{% endif %}
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if plan_prevencion_recaida and not puede_revisar %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos del servicio</h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Fecha de realización del plan</span><strong>{{ plan_prevencion_recaida.fecha_realizacion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de explicación del plan al paciente</span><strong>{{ plan_prevencion_recaida.fecha_explicacion or 'No disponible' }}</strong></div>
+    </div>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Estrategias de afrontamiento</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_prevencion_recaida.estrategias_afrontamiento }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Red de apoyo para la prevención de recaídas</h2>
+    <div class="psico-dato-grid">
+        {{ r.campo('Persona 1', plan_prevencion_recaida.persona1, ancho_completo=True) }}
+        {{ r.campo('Persona 2', plan_prevencion_recaida.persona2, ancho_completo=True) }}
+        {{ r.campo('Persona 3', plan_prevencion_recaida.persona3, ancho_completo=True) }}
+        {{ r.campo('Persona 4', plan_prevencion_recaida.persona4, ancho_completo=True) }}
+    </div>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Consecuencias de una recaída</h2>
+    <div class="psico-dato-grid">
+        {{ r.campo('Consecuencias de una recaída en tu vida', plan_prevencion_recaida.consecuencias_recaida_vida, ancho_completo=True) }}
+        {{ r.campo('Resultados de mantener el estado de equilibrio actual', plan_prevencion_recaida.resultados_mantener_equilibrio, ancho_completo=True) }}
+    </div>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Plan de acción inmediata</h2>
+    <div class="psico-dato-grid">
+        {{ r.campo('Situación de riesgo', plan_prevencion_recaida.plan1_situacion_riesgo, ancho_completo=True) }}
+        {{ r.campo('Plan inmediato', plan_prevencion_recaida.plan1_plan_inmediato, ancho_completo=True) }}
+        {{ r.campo('Plan radical (en caso de no funcionar el inmediato)', plan_prevencion_recaida.plan1_plan_radical, ancho_completo=True) }}
+    </div>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Segundo plan de acción inmediata</h2>
+    <div class="psico-dato-grid">
+        {{ r.campo('Situación de riesgo', plan_prevencion_recaida.plan2_situacion_riesgo, ancho_completo=True) }}
+        {{ r.campo('Plan inmediato', plan_prevencion_recaida.plan2_plan_inmediato, ancho_completo=True) }}
+        {{ r.campo('Plan radical (en caso de no funcionar el inmediato)', plan_prevencion_recaida.plan2_plan_radical, ancho_completo=True) }}
+    </div>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Recomendaciones para evitar la recaída</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_prevencion_recaida.recomendaciones_evitar_recaida }}</p>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+    {% if plan_prevencion_recaida.firma_imagen %}
+    <img src="{{ plan_prevencion_recaida.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ plan_prevencion_recaida.firmado_por_nombre }}</strong> ({{ plan_prevencion_recaida.firmado_por_documento }}) el {{ plan_prevencion_recaida.firmado_en.strftime('%Y-%m-%d %H:%M') if plan_prevencion_recaida.firmado_en and plan_prevencion_recaida.firmado_en is not string else (plan_prevencion_recaida.firmado_en[:16].replace('T', ' ') if plan_prevencion_recaida.firmado_en else 'fecha no disponible') }}.</p>
+    <a href="{{ url_for('psicologia.plan_prevencion_recaida_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.plan_prevencion_recaida_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos del servicio</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="fecha_realizacion_prevencion">Fecha de realización del plan *</label>
+                <input type="date" class="form-control" id="fecha_realizacion_prevencion" name="fecha_realizacion"
+                       value="{{ plan_prevencion_recaida.fecha_realizacion if plan_prevencion_recaida else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="fecha_explicacion_prevencion">Fecha de explicación del plan al paciente *</label>
+                <input type="date" class="form-control" id="fecha_explicacion_prevencion" name="fecha_explicacion"
+                       value="{{ plan_prevencion_recaida.fecha_explicacion if plan_prevencion_recaida else '' }}" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="estrategias_afrontamiento_prevencion">Estrategias de afrontamiento *</label>
+        <p class="text-muted small">Listado de actividades, estrategias, herramientas que se pueden utilizar.</p>
+        <textarea class="form-control" id="estrategias_afrontamiento_prevencion" name="estrategias_afrontamiento" rows="3" required>{{ plan_prevencion_recaida.estrategias_afrontamiento if plan_prevencion_recaida else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Red de apoyo para la prevención de recaídas</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label small" for="persona1_prevencion">Persona 1 *</label>
+                <input type="text" class="form-control" id="persona1_prevencion" name="persona1" value="{{ plan_prevencion_recaida.persona1 if plan_prevencion_recaida else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small" for="persona2_prevencion">Persona 2</label>
+                <input type="text" class="form-control" id="persona2_prevencion" name="persona2" value="{{ plan_prevencion_recaida.persona2 if plan_prevencion_recaida else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small" for="persona3_prevencion">Persona 3</label>
+                <input type="text" class="form-control" id="persona3_prevencion" name="persona3" value="{{ plan_prevencion_recaida.persona3 if plan_prevencion_recaida else '' }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small" for="persona4_prevencion">Persona 4</label>
+                <input type="text" class="form-control" id="persona4_prevencion" name="persona4" value="{{ plan_prevencion_recaida.persona4 if plan_prevencion_recaida else '' }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Consecuencias de una recaída</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="consecuencias_recaida_vida_prevencion">Consecuencias de una recaída en tu vida *</label>
+            <textarea class="form-control" id="consecuencias_recaida_vida_prevencion" name="consecuencias_recaida_vida" rows="2" required>{{ plan_prevencion_recaida.consecuencias_recaida_vida if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="resultados_mantener_equilibrio_prevencion">Resultados de mantener el estado de equilibrio actual *</label>
+            <textarea class="form-control" id="resultados_mantener_equilibrio_prevencion" name="resultados_mantener_equilibrio" rows="2" required>{{ plan_prevencion_recaida.resultados_mantener_equilibrio if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Plan de acción inmediata</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="plan1_situacion_riesgo_prevencion">Situación de riesgo *</label>
+            <textarea class="form-control" id="plan1_situacion_riesgo_prevencion" name="plan1_situacion_riesgo" rows="2" required>{{ plan_prevencion_recaida.plan1_situacion_riesgo if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="plan1_plan_inmediato_prevencion">Plan inmediato *</label>
+            <textarea class="form-control" id="plan1_plan_inmediato_prevencion" name="plan1_plan_inmediato" rows="2" required>{{ plan_prevencion_recaida.plan1_plan_inmediato if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="plan1_plan_radical_prevencion">Plan radical (en caso de no funcionar el inmediato) *</label>
+            <textarea class="form-control" id="plan1_plan_radical_prevencion" name="plan1_plan_radical" rows="2" required>{{ plan_prevencion_recaida.plan1_plan_radical if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Segundo plan de acción inmediata</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="plan2_situacion_riesgo_prevencion">Situación de riesgo *</label>
+            <textarea class="form-control" id="plan2_situacion_riesgo_prevencion" name="plan2_situacion_riesgo" rows="2" required>{{ plan_prevencion_recaida.plan2_situacion_riesgo if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="plan2_plan_inmediato_prevencion">Plan inmediato *</label>
+            <textarea class="form-control" id="plan2_plan_inmediato_prevencion" name="plan2_plan_inmediato" rows="2" required>{{ plan_prevencion_recaida.plan2_plan_inmediato if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="plan2_plan_radical_prevencion">Plan radical (en caso de no funcionar el inmediato) *</label>
+            <textarea class="form-control" id="plan2_plan_radical_prevencion" name="plan2_plan_radical" rows="2" required>{{ plan_prevencion_recaida.plan2_plan_radical if plan_prevencion_recaida else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="recomendaciones_evitar_recaida_prevencion">Recomendaciones para evitar la recaída *</label>
+        <textarea class="form-control" id="recomendaciones_evitar_recaida_prevencion" name="recomendaciones_evitar_recaida" rows="3" required>{{ plan_prevencion_recaida.recomendaciones_evitar_recaida if plan_prevencion_recaida else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_plan_prevencion_recaida" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_plan_prevencion_recaida" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_plan_prevencion_recaida">
+        </div>
+    </div>
+
+    {% if puede_revisar %}
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="comentario_supervisor_plan_prevencion_recaida">Comentario para el estudiante (opcional)</label>
+        <textarea class="form-control" id="comentario_supervisor_plan_prevencion_recaida" name="comentario_supervisor" rows="2" placeholder="Ej: amplié el plan radical, quedó bien el resto."></textarea>
+    </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            {% if puede_revisar %}<i class="bi bi-check2-circle"></i> Corregir, aprobar y firmar{% else %}<i class="bi bi-check-circle"></i> Guardar y firmar{% endif %}
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_plan_prevencion_recaida', 'firma_imagen_input_plan_prevencion_recaida', 'firma_limpiar_btn_plan_prevencion_recaida');
+    });
+</script>
+{% endif %}

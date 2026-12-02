@@ -80,7 +80,7 @@
 
 {% macro campo_habito(clave, etiqueta, data) %}
 <div class="col-md-6 mb-3">
-    <label class="form-label d-block">{{ etiqueta }}</label>
+    <label class="form-label d-block">{{ etiqueta }} *</label>
     <div class="form-check form-check-inline">
         <input class="form-check-input check-exclusivo" type="checkbox" name="habito_{{ clave }}_con" id="habito_{{ clave }}_con" data-grupo="habito_{{ clave }}" data-revela="true"
                {% if data.get('habito_' ~ clave ~ '_con') %}checked{% endif %}>
@@ -91,6 +91,7 @@
                {% if data.get('habito_' ~ clave ~ '_sin') %}checked{% endif %}>
         <label class="form-check-label" for="habito_{{ clave }}_sin">Sin dificultades</label>
     </div>
+    <div class="small text-muted">Debe marcar una opción.</div>
     <div class="mt-1" id="habito_{{ clave }}_detalle" style="display:none;">
         <textarea class="form-control" name="habito_{{ clave }}_texto" rows="2" placeholder="Escriba información adicional si es necesario...">{{ data.get('habito_' ~ clave ~ '_texto', '') }}</textarea>
     </div>
@@ -106,25 +107,11 @@
     </div>
 </div>
 
-{% macro resumen_antecedentes(vista) %}
-{% if vista.personales %}
-<div class="psico-resumen-grupo">
-    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-person"></i> Antecedentes personales</h6>
-    <div class="psico-dato-grid">
-        {% for p in vista.personales %}
-        <div class="psico-dato psico-dato-full">
-            <div class="psico-dato-etiqueta">{{ p.subseccion }} <span class="text-muted text-lowercase">({{ 'físico' if p.area == 'fisica' else 'mental' }})</span></div>
-            <div class="psico-dato-valor">
-                {% if p.cie10 %}{{ r.chip('CIE-10: ' ~ p.cie10) }}{% endif %}
-                {% if p.cie11 %}{{ r.chip('CIE-11: ' ~ p.cie11) }}{% endif %}
-                {% if p.texto %}<div class="mt-1">{{ p.texto }}</div>{% endif %}
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-</div>
-{% endif %}
+{% include "psicologia/_banner_pendiente_revision.html" %}
+{% include "psicologia/_banner_firma_cierre_pendiente.html" %}
+{% include "psicologia/_banner_edicion_autorizada.html" %}
 
+{% macro resumen_antecedentes(vista) %}
 {% if vista.familiares %}
 <div class="psico-resumen-grupo">
     <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-people"></i> Antecedentes familiares</h6>
@@ -145,6 +132,24 @@
 </div>
 {% endif %}
 
+{% if vista.personales %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-person"></i> Antecedentes personales</h6>
+    <div class="psico-dato-grid">
+        {% for p in vista.personales %}
+        <div class="psico-dato psico-dato-full">
+            <div class="psico-dato-etiqueta">{{ p.subseccion }} <span class="text-muted text-lowercase">({{ 'físico' if p.area == 'fisica' else 'mental' }})</span></div>
+            <div class="psico-dato-valor">
+                {% if p.cie10 %}{{ r.chip('CIE-10: ' ~ p.cie10) }}{% endif %}
+                {% if p.cie11 %}{{ r.chip('CIE-11: ' ~ p.cie11) }}{% endif %}
+                {% if p.texto %}<div class="mt-1">{{ p.texto }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
 {% if vista.habitos %}
 <div class="psico-resumen-grupo">
     <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-activity"></i> Hábitos</h6>
@@ -153,7 +158,7 @@
         <div class="psico-dato">
             <div class="psico-dato-etiqueta">{{ h.tipo }}</div>
             <div class="psico-dato-valor">
-                {{ r.chip(h.estado) }}
+                {% if h.estado %}{{ r.chip(h.estado) }}{% endif %}
                 {% if h.texto %}<div class="mt-1">{{ h.texto }}</div>{% endif %}
             </div>
         </div>
@@ -173,6 +178,20 @@
                 {{ r.chip(m.principio_activo) }}
                 {% if m.detalle %}<div class="mt-1">{{ m.detalle }}</div>{% endif %}
             </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if vista.alergias %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-exclamation-octagon"></i> Alergias, intolerancias o reacciones adversas</h6>
+    <div class="psico-dato-grid">
+        {% for a in vista.alergias %}
+        <div class="psico-dato">
+            <div class="psico-dato-etiqueta">{{ a.tipo }}</div>
+            <div class="psico-dato-valor">{{ a.nombre }}</div>
         </div>
         {% endfor %}
     </div>
@@ -204,7 +223,7 @@
             <div class="psico-dato-valor">
                 {% for t in vista.riesgo_suicida.tipos %}{{ r.chip(t) }}{% endfor %}
                 {% if vista.riesgo_suicida.duracion_tristeza %}{{ r.chip('Duración: ' ~ vista.riesgo_suicida.duracion_tristeza) }}{% endif %}
-                {% if vista.riesgo_suicida.texto %}<div class="mt-1">{{ vista.riesgo_suicida.texto }}</div>{% endif %}
+                {% for texto in vista.riesgo_suicida.textos %}<div class="mt-1">{{ texto }}</div>{% endfor %}
             </div>
         </div>
     </div>
@@ -224,7 +243,7 @@
 {% endif %}
 {% else %}
 {% if vista.tiene_antecedentes %}
-{% call r.resumen_contenedor(False, patient_id, form_id='formAntecedentes') %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAntecedentes', bloqueado=seccion_bloqueada) %}
 {{ resumen_antecedentes(vista) }}
 {% endcall %}
 {% else %}
@@ -234,11 +253,23 @@
 <form method="POST" id="formAntecedentes" novalidate class="collapse">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    <!-- 1. Antecedentes personales -->
-    <h2 class="psico-section-title">1. Antecedentes personales
+    <!-- 1. Antecedentes familiares -->
+    <h2 class="psico-section-title">1. Antecedentes familiares
         <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
            data-bs-toggle="tooltip" data-bs-placement="right"
-           title="Antecedentes de salud física y mental del propio paciente, con código CIE-10 y/o CIE-11, más hábitos de sueño/alimentación y tratamientos farmacológicos actuales."></i>
+           title="Antecedentes de salud física y mental en la familia del paciente. Por cada código CIE-10/CIE-11 agregado se marca qué familiar(es) lo padecen y, opcionalmente, si viene por línea materna o paterna."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <p class="text-muted small">Cada antecedente que agregue le pedirá marcar qué familiar(es) lo padecen.</p>
+        {{ bloque_area('familiares', 'fisica', subsecciones_fisica, data, catalogos_clinicos, con_parentesco=True) }}
+        {{ bloque_area('familiares', 'mental', subsecciones_mental, data, catalogos_clinicos, con_parentesco=True) }}
+    </div>
+
+    <!-- 2. Antecedentes personales -->
+    <h2 class="psico-section-title">2. Antecedentes personales
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Antecedentes de salud física y mental del propio paciente, con código CIE-10 y/o CIE-11, más hábitos de sueño/alimentación/actividad física y tratamientos farmacológicos actuales."></i>
     </h2>
     <div class="psico-card mb-4">
         <p class="text-muted small">Indique primero si tiene antecedentes físicos y/o mentales. Dentro de cada subsección puede agregar uno o varios antecedentes según CIE-10 y/o CIE-11, más una observación.</p>
@@ -250,6 +281,11 @@
         <div class="row g-3">
             {{ campo_habito('sueno', 'Hábitos de sueño', data) }}
             {{ campo_habito('alimentacion', 'Hábitos de alimentación', data) }}
+            <div class="col-md-6 mb-3">
+                <label class="form-label d-block" for="habito_actividad_fisica_frecuencia">Hábitos de actividad física <span class="text-muted">(opcional)</span></label>
+                <input type="text" class="form-control" id="habito_actividad_fisica_frecuencia" name="habito_actividad_fisica_frecuencia"
+                       placeholder="Frecuencia (ej. 3 veces por semana, ninguna, etc.)" value="{{ data.get('habito_actividad_fisica_frecuencia', '') }}">
+            </div>
         </div>
 
         <hr class="my-3">
@@ -286,18 +322,46 @@
                 <textarea class="form-control" id="farmacologicos_detalle_texto" name="farmacologicos_detalle" rows="2">{{ data.get('farmacologicos_detalle', '') }}</textarea>
             </div>
         </div>
-    </div>
 
-    <!-- 2. Antecedentes familiares -->
-    <h2 class="psico-section-title">2. Antecedentes familiares
-        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
-           data-bs-toggle="tooltip" data-bs-placement="right"
-           title="Antecedentes de salud física y mental en la familia del paciente. Por cada código CIE-10/CIE-11 agregado se marca qué familiar(es) lo padecen y, opcionalmente, si viene por línea materna o paterna."></i>
-    </h2>
-    <div class="psico-card mb-4">
-        <p class="text-muted small">Igual que en personales, pero cada antecedente que agregue le pedirá marcar qué familiar(es) lo padecen.</p>
-        {{ bloque_area('familiares', 'fisica', subsecciones_fisica, data, catalogos_clinicos, con_parentesco=True) }}
-        {{ bloque_area('familiares', 'mental', subsecciones_mental, data, catalogos_clinicos, con_parentesco=True) }}
+        <hr class="my-3">
+        <h6 class="fw-bold mb-2">Alergias, intolerancias o reacciones adversas</h6>
+        <div class="mb-2">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input check-exclusivo" type="checkbox" name="alergicos_si" id="alergicos_si" data-grupo="alergicos" data-revela="true"
+                       {% if data.get('alergicos_si') %}checked{% endif %}>
+                <label class="form-check-label" for="alergicos_si">Sí</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input check-exclusivo" type="checkbox" name="alergicos_no" id="alergicos_no" data-grupo="alergicos"
+                       {% if data.get('alergicos_no') %}checked{% endif %}>
+                <label class="form-check-label" for="alergicos_no">No</label>
+            </div>
+            <div class="small text-muted">Debe marcar una opción.</div>
+        </div>
+        <div class="row g-3" id="alergicos_detalle" style="display:none;">
+            <div class="col-md-4">
+                <label for="alergia_tipo_select" class="form-label small">Tipo</label>
+                <select class="form-select" id="alergia_tipo_select">
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in tipos_alergia %}
+                    <option value="{{ cod }}">{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label for="alergia_nombre_input" class="form-label small">¿A qué? <small class="text-muted">(nombre del alérgeno)</small></label>
+                <input type="text" class="form-control" id="alergia_nombre_input" placeholder="Ej: Penicilina, Maní, Polen...">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="button" id="btnAgregarAlergia" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-plus-circle"></i> Agregar
+                </button>
+            </div>
+            <div class="col-12">
+                <div id="chipsAlergias" class="d-flex flex-wrap gap-2 mt-1"></div>
+                <div id="alergiasHidden"></div>
+            </div>
+        </div>
     </div>
 
     <!-- 3. Consumo de sustancias psicoactivas (SPA) -->
@@ -396,6 +460,12 @@
             </div>
             <label class="form-label small">Descripción</label>
             <textarea class="form-control" name="riesgo_suicida_texto" rows="3">{{ data.get('riesgo_suicida_texto', '') }}</textarea>
+
+            <label class="form-label small mt-2" for="riesgo_suicida_acciones_tomadas">¿Cuáles son las acciones que se tomarán en el centro de atención psicológica? <span class="text-muted">(opcional)</span></label>
+            <textarea class="form-control" id="riesgo_suicida_acciones_tomadas" name="riesgo_suicida_acciones_tomadas" rows="2">{{ data.get('riesgo_suicida_acciones_tomadas', '') }}</textarea>
+
+            <label class="form-label small mt-2" for="riesgo_suicida_ruta_activada">¿Cuál es la ruta que se activó desde el centro de atención psicológica? <span class="text-muted">(opcional)</span></label>
+            <textarea class="form-control" id="riesgo_suicida_ruta_activada" name="riesgo_suicida_ruta_activada" rows="2">{{ data.get('riesgo_suicida_ruta_activada', '') }}</textarea>
         </div>
     </div>
 
@@ -405,7 +475,7 @@
         {% endfor %}
     </datalist>
     <datalist id="lista_cie10_mental">
-        {% for c in catalogos_clinicos.cie10_mental %}
+        {% for c in catalogos_clinicos.cie10_mental_ampliado %}
         <option value="{{ c.codigo }} - {{ c.descripcion }}">
         {% endfor %}
     </datalist>
@@ -415,7 +485,7 @@
         {% endfor %}
     </datalist>
     <datalist id="lista_cie11_mental">
-        {% for c in catalogos_clinicos.cie11_mental %}
+        {% for c in catalogos_clinicos.cie11_mental_ampliado %}
         <option value="{{ c.codigo }} - {{ c.descripcion }}">
         {% endfor %}
     </datalist>
@@ -440,18 +510,34 @@
     </datalist>
 
     <div class="d-flex justify-content-between mb-5">
-        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-check2"></i> Terminar después
-        </a>
+        <div class="d-flex gap-2">
+            {% if vista.tiene_antecedentes %}
+            <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% else %}
+            <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% endif %}
+            <button type="submit" form="formTerminarDespues" class="btn btn-outline-secondary">
+                <i class="bi bi-check2"></i> Terminar después
+            </button>
+        </div>
         <button type="submit" id="btnGuardarAntecedentes" class="btn btn-primary btn-lg px-5">
             <span id="btnGuardarAntecedentesTexto"><i class="bi bi-check-circle"></i> Guardar antecedentes</span>
         </button>
     </div>
 </form>
 
+<form method="POST" id="formTerminarDespues" action="{{ url_for('psicologia.terminar_primer_recorrido', patient_id=patient_id) }}" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
+
 <script>
     window.PARENTESCO_OPCIONES = {{ parentesco_opciones | tojson }};
     window.FARMACOLOGICOS_PRECARGADOS = {{ farmacologicos_precargados | tojson }};
+    window.ALERGIAS_PRECARGADAS = {{ alergias_precargadas | tojson }};
     window.CHIP_LIST_CONFIGS = [
         {% for seccion, con_parentesco in [('personales', False), ('familiares', True)] %}
         {% for area, subsecciones in [('fisica', subsecciones_fisica), ('mental', subsecciones_mental)] %}

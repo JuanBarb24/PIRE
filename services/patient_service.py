@@ -206,6 +206,21 @@ class PatientService:
             from services import desercion_terapia_db
             from services import ampliacion_psicodinamica_db
             from services import informe_psicologico_db
+            from services import consentimiento_informado_db
+            from services import consentimiento_informado_adolescente_db
+            from services import consentimiento_informado_parejas_db
+            from services import contrato_conductual_db
+            from services import informe_pruebas_psicologicas_db
+            from services import plan_tratamiento_db
+            from services import planeacion_sesion_db
+            from services import plan_prevencion_recaida_db
+            from services import autorizacion_edicion_db
+            from services import consentimiento_informado_menor_db
+            from services import firma_historia_clinica_db
+            from services import pagos_facturacion_db
+            from services import retiro_voluntario_db
+            from services import retiro_voluntario_menor_db
+            from services import revisiones_estudiante_db
 
             patient = PatientService.search_by_identifier(identifier)
             if not patient:
@@ -218,6 +233,7 @@ class PatientService:
             # crear para él.
             replace_helper.eliminar_todos('Observation', 'subject', patient_id)
             replace_helper.eliminar_todos('Condition', 'subject', patient_id)
+            replace_helper.eliminar_todos('AllergyIntolerance', 'patient', patient_id)
             replace_helper.eliminar_todos('FamilyMemberHistory', 'patient', patient_id)
             replace_helper.eliminar_todos('MedicationStatement', 'subject', patient_id)
             replace_helper.eliminar_todos('RiskAssessment', 'subject', patient_id)
@@ -235,6 +251,21 @@ class PatientService:
             desercion_terapia_db.eliminar_de_paciente(patient_id)
             ampliacion_psicodinamica_db.eliminar_de_paciente(patient_id)
             informe_psicologico_db.eliminar_de_paciente(patient_id)
+            consentimiento_informado_db.eliminar_de_paciente(patient_id)
+            consentimiento_informado_menor_db.eliminar_de_paciente(patient_id)
+            consentimiento_informado_adolescente_db.eliminar_de_paciente(patient_id)
+            consentimiento_informado_parejas_db.eliminar_de_paciente(patient_id)
+            retiro_voluntario_db.eliminar_de_paciente(patient_id)
+            retiro_voluntario_menor_db.eliminar_de_paciente(patient_id)
+            contrato_conductual_db.eliminar_de_paciente(patient_id)
+            informe_pruebas_psicologicas_db.eliminar_de_paciente(patient_id)
+            plan_tratamiento_db.eliminar_de_paciente(patient_id)
+            planeacion_sesion_db.eliminar_de_paciente(patient_id)
+            plan_prevencion_recaida_db.eliminar_de_paciente(patient_id)
+            pagos_facturacion_db.eliminar_de_paciente(patient_id)
+            firma_historia_clinica_db.eliminar_de_paciente(patient_id)
+            autorizacion_edicion_db.eliminar_de_paciente(patient_id)
+            revisiones_estudiante_db.eliminar_revisiones_de_paciente(patient_id)
             consultas_db.eliminar_consultas_de_paciente(patient_id)
 
             response = requests.delete(f"{FHIR_BASE_URL}/Patient/{patient_id}")

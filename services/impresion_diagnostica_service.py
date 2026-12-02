@@ -9,11 +9,15 @@ class ImpresionDiagnosticaService:
     """Orquesta la creación de los recursos de Impresión Diagnóstica:
     Condition (uno por código CIE-10, uno por código CIE-11, uno por
     código DSM-5 — listas independientes, no acopladas entre sí — o uno
-    con solo texto libre si no se agregó ningún código de CIE-10/CIE-11)
-    + Observation (descriptiva DSM-V en texto libre y cada Eje de OPD-2).
-    Cada guardado reemplaza los recursos existentes de esta sección del
-    paciente (ver services/fhir_replace_helper.py), así reenviar el
-    formulario no duplica los recursos."""
+    con solo texto libre si no se agregó ningún código de CIE-10/CIE-11,
+    para la Descriptiva; y uno por cada código CIE-10/CIE-11/DSM-5
+    agregado al Eje V de la Estructural psicodinámica OPD-2, reutilizando
+    el mismo build_impresion_diagnostica_condition con un `origen`
+    distinto para no mezclarse con los de la Descriptiva al leerlos de
+    vuelta) + Observation (solo para la descriptiva DSM-V en texto
+    libre). Cada guardado reemplaza los recursos existentes de esta
+    sección del paciente (ver services/fhir_replace_helper.py), así
+    reenviar el formulario no duplica los recursos."""
 
     HEADERS = {"Content-Type": "application/fhir+json"}
 
@@ -89,12 +93,32 @@ class ImpresionDiagnosticaService:
                 advertencias.append(f"No se pudo guardar la descriptiva DSM-V: {e}")
 
         for eje in data['opd2']:
-            resource = builder.build_impresion_diagnostica_observation(
-                patient_id, eje['codigo'], eje['display'], eje['texto']
-            )
-            try:
-                ImpresionDiagnosticaService._post('Observation', resource)
-            except Exception as e:
-                advertencias.append(f"No se pudo guardar '{eje['display']}': {e}")
+            for dx in eje['diagnosticos_cie10']:
+                resource = builder.build_impresion_diagnostica_condition(
+                    patient_id, origen=f"{eje['codigo']}_cie10",
+                    codigo_cie10=dx.get('codigo'), cie10_display=dx.get('display'),
+                )
+                try:
+                    ImpresionDiagnosticaService._post('Condition', resource)
+                except Exception as e:
+                    advertencias.append(f"No se pudo guardar '{eje['display']}' (CIE-10 {dx.get('display')}): {e}")
+            for dx in eje['diagnosticos_cie11']:
+                resource = builder.build_impresion_diagnostica_condition(
+                    patient_id, origen=f"{eje['codigo']}_cie11",
+                    codigo_cie11=dx.get('codigo'), cie11_display=dx.get('display'),
+                )
+                try:
+                    ImpresionDiagnosticaService._post('Condition', resource)
+                except Exception as e:
+                    advertencias.append(f"No se pudo guardar '{eje['display']}' (CIE-11 {dx.get('display')}): {e}")
+            for dx in eje['diagnosticos_dsm5']:
+                resource = builder.build_impresion_diagnostica_condition(
+                    patient_id, origen=f"{eje['codigo']}_dsm5",
+                    codigo_dsm5=dx.get('codigo'), dsm5_display=dx.get('display'),
+                )
+                try:
+                    ImpresionDiagnosticaService._post('Condition', resource)
+                except Exception as e:
+                    advertencias.append(f"No se pudo guardar '{eje['display']}' (DSM-V {dx.get('display')}): {e}")
 
         return advertencias

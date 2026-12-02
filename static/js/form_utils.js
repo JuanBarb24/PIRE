@@ -17,6 +17,25 @@ function inicializarToggles() {
     });
 }
 
+// Igual idea que inicializarTogglesListaCompleta() de
+// antecedentes_paciente.js, pero sin depender de la estructura del
+// contenedor (ahí el input se busca como vecino del checkbox dentro de
+// un ".mb-2"): aquí el checkbox señala directamente el id del input de
+// búsqueda con data-target-input, así que sirve para cualquier buscador
+// de códigos con una lista "prioritaria" (ej. psicología en CUPS, o
+// salud mental en los catálogos de Impresión Diagnóstica) y una
+// "completa" a la que se cambia marcando la casilla "ver todos".
+function inicializarTogglesListaCompletaGenerico() {
+    document.querySelectorAll('.toggle-lista-completa[data-target-input]').forEach(function (chk) {
+        const input = document.getElementById(chk.dataset.targetInput);
+        if (!input) return;
+        chk.addEventListener('change', function () {
+            input.value = '';
+            input.setAttribute('list', chk.checked ? input.dataset.listaCompleta : input.dataset.listaPriori);
+        });
+    });
+}
+
 // Grupos de checkboxes mutuamente excluyentes (ej. "Con dificultades" / "Sin
 // dificultades", "Sí" / "No", "Particular" / "Remisión" / "Convenio" /
 // "Otro"): marcar uno desmarca todos los demás del mismo data-grupo. Si
@@ -62,6 +81,84 @@ function inicializarChecksExclusivos() {
             });
         });
         actualizar();
+    });
+}
+
+// Exige que todos los campos de texto libre (textarea o input type=text)
+// que coincidan con `selector` dentro del formulario tengan contenido
+// antes de enviarlo — usado por las secciones donde CADA campo es
+// obligatorio, aunque sea con un solo carácter (Anamnesis, Indicadores
+// clínicos, Análisis y observaciones, y algunos campos puntuales de otras
+// secciones). Ignora campos ocultos (p. ej. el detalle de una opción de
+// checkbox que no está marcada) para no bloquear el envío por un campo
+// que ni siquiera se ve en pantalla.
+function inicializarValidacionCamposTextoObligatorios(formId, selector) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        const campos = form.querySelectorAll(selector || 'textarea, input[type="text"]');
+        for (const campo of campos) {
+            if (campo.offsetParent === null) continue;
+            if (!campo.value.trim()) {
+                e.preventDefault();
+                const label = campo.id ? form.querySelector('label[for="' + campo.id + '"]') : null;
+                const etiqueta = label ? label.textContent.trim() : (campo.name || 'un campo');
+                alert('Debe diligenciar: "' + etiqueta + '" (puede ser un solo carácter, ej. un punto, si no aplica).');
+                campo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                campo.focus();
+                return;
+            }
+        }
+    });
+}
+
+// Exige que, para cada grupo de checkboxes indicado (identificados por
+// data-grupo), haya al menos uno marcado antes de enviar el formulario —
+// sirve tanto para grupos mutuamente excluyentes (check-exclusivo, ej.
+// las 13 subsecciones del Examen Mental) como para checklists de
+// selección múltiple (ej. Tipo de tratamiento en Evaluación y plan): en
+// ambos casos "al menos uno marcado" es la misma condición.
+function inicializarValidacionGruposObligatorios(formId, grupos) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        for (const grupo of grupos) {
+            const marcado = form.querySelector('[data-grupo="' + grupo.nombre + '"]:checked');
+            if (!marcado) {
+                e.preventDefault();
+                alert('Debe seleccionar una opción en: "' + grupo.etiqueta + '".');
+                const primero = form.querySelector('[data-grupo="' + grupo.nombre + '"]');
+                if (primero) primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+        }
+    });
+}
+
+// Exige que cada campo oculto de una lista de chips (CIE-10, CIE-11,
+// DSM-5...) tenga al menos un elemento agregado antes de enviar el
+// formulario — el campo oculto guarda un array JSON (ver
+// inicializarListaChips), así que "vacío" es "[]", "", o JSON inválido.
+function inicializarValidacionChipsObligatorios(formId, campos) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        for (const campo of campos) {
+            const hidden = document.getElementById(campo.hiddenFieldId);
+            if (!hidden) continue;
+            let items = [];
+            try {
+                items = JSON.parse(hidden.value || '[]');
+            } catch (err) {
+                items = [];
+            }
+            if (!Array.isArray(items) || items.length === 0) {
+                e.preventDefault();
+                alert('Debe seleccionar al menos un código en: "' + campo.etiqueta + '".');
+                hidden.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+        }
     });
 }
 
@@ -212,22 +309,38 @@ function inicializarListaChips(config) {
         });
     }
 
-    btn.addEventListener('click', function () {
+    // Agrega el código resuelto del datalist como chip. `mostrarError`
+    // controla si un valor que todavía no coincide con el datalist se
+    // marca como inválido (sí al hacer click en "Agregar"; no mientras el
+    // usuario sigue escribiendo/seleccionando, para no mostrar errores de
+    // más en cada tecla).
+    function intentarAgregar(mostrarError) {
         const resuelto = resolverDesdeDatalist(input);
         if (!resuelto) {
-            input.classList.add('is-invalid');
-            setTimeout(() => input.classList.remove('is-invalid'), 1500);
-            return;
+            if (mostrarError) {
+                input.classList.add('is-invalid');
+                setTimeout(() => input.classList.remove('is-invalid'), 1500);
+            }
+            return false;
         }
         if (items.some((it) => it.codigo === resuelto.codigo)) {
             input.value = '';
-            return;
+            return true;
         }
         items.push({ codigo: resuelto.codigo, display: resuelto.display, parentesco: [], linea: null });
         serializar();
         render();
         input.value = '';
-    });
+        return true;
+    }
+
+    // Igual que seleccionar una opción del datalist: se agrega de una vez
+    // como chip, sin esperar a que se haga click en "Agregar" — ese botón
+    // queda disponible para cuando se quiera agregar un valor adicional
+    // (pedido explícito de Psicología: antes siempre había que hacer
+    // click, incluso para el primer código).
+    input.addEventListener('input', function () { intentarAgregar(false); });
+    btn.addEventListener('click', function () { intentarAgregar(true); });
 
     render();
 }

@@ -1,0 +1,30 @@
+{# Advertencia de "pendiente de revisión" para lo que diligenció un
+   estudiante en práctica formativa (estudiante_pregrado / estudiante_posgrado)
+   y todavía no aprueba un docente_supervisor. Se incluye en cada plantilla
+   de sección/anexo que recibe `revision` (ver services/revisiones_estudiante_db.py
+   y _marcar_pendiente_si_estudiante en psicologia/routes.py). #}
+{% if revision and revision.estado == 'pendiente' %}
+<div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+    <div class="flex-grow-1">
+        <div>
+            <strong>Pendiente de revisión.</strong> Esta información la diligenció
+            {{ revision.creado_por_nombre }} como estudiante en práctica formativa y
+            todavía no ha sido revisada ni aprobada por un docente supervisor.
+            No debe usarse para ningún fin hasta que quede aprobada.
+        </div>
+        {% if puede_revisar_pendiente(revision) %}
+        <form method="POST" action="{{ url_for('psicologia.aprobar_revision_seccion', patient_id=patient_id, tipo=revision.tipo) }}" class="mt-2">
+            <div class="mb-2">
+                <label class="form-label small mb-1" for="comentario_supervisor_{{ revision.id }}">Comentario para el estudiante (opcional)</label>
+                <textarea class="form-control form-control-sm" id="comentario_supervisor_{{ revision.id }}" name="comentario_supervisor" rows="2" placeholder="Ej: corregí la fecha de inicio, quedó bien el resto."></textarea>
+            </div>
+            <button type="submit" class="btn btn-sm btn-warning">
+                <i class="bi bi-check2-circle"></i> Marcar como revisado y aprobado
+            </button>
+            <span class="small text-muted ms-2">Si necesita corregir el contenido, hágalo arriba y guarde primero — luego apruebe aquí.</span>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endif %}

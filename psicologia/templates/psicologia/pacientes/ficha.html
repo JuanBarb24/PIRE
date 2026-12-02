@@ -12,9 +12,22 @@
 </div>
 
 <div class="d-flex justify-content-end gap-2 mb-3">
-    {% if session.get('role') == 'super_admin' %}
+    <a href="{{ url_for('psicologia.consultas_paciente', patient_id=patient.id) }}" class="btn btn-primary btn-sm">
+        <i class="bi bi-calendar2-heart"></i> Consultas
+    </a>
+    {% if session.get('role') != 'admin_psicologia' %}
+    <a href="{{ url_for('psicologia.autorizar_edicion_paciente', patient_id=patient.id, volver=request.path) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-shield-lock"></i> Autorizar edición de la historia clínica
+    </a>
+    {% endif %}
+    {% if session.get('role') in ('super_admin', 'admin_psicologia', 'docente_supervisor') %}
     <a href="{{ url_for('psicologia.auditoria_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary btn-sm">
         <i class="bi bi-file-earmark-text"></i> Ver auditoría
+    </a>
+    {% endif %}
+    {% if session.get('role') in ['super_admin', 'admin_psicologia'] %}
+    <a href="{{ url_for('psicologia.rda_paciente_documento', patient_id=patient.id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-file-earmark-medical"></i> Documento RDA
     </a>
     {% endif %}
     <a href="{{ url_for('psicologia.listar_pacientes') }}" class="btn btn-outline-secondary btn-sm">
@@ -48,6 +61,20 @@
         <div class="col"><span class="text-muted small d-block">Empresa/Institución</span><strong>{{ patient.empresa_institucion or 'No disponible' }}</strong></div>
     </div>
 
+    {% if patient.nombre_madre or patient.nombre_padre or patient.ocupacion_madre or patient.ocupacion_padre %}
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos de los padres o acudientes <span class="text-muted fw-normal text-lowercase">(Formato Niños)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        <div class="col"><span class="text-muted small d-block">Nombre de la madre</span><strong>{{ patient.nombre_madre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Apellidos de la madre</span><strong>{{ patient.apellidos_madre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad de la madre</span><strong>{{ patient.edad_madre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Ocupación de la madre</span><strong>{{ patient.ocupacion_madre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Nombre del padre</span><strong>{{ patient.nombre_padre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Apellidos del padre</span><strong>{{ patient.apellidos_padre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad del padre</span><strong>{{ patient.edad_padre or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Ocupación del padre</span><strong>{{ patient.ocupacion_padre or 'No disponible' }}</strong></div>
+    </div>
+    {% endif %}
+
     <h6 class="fw-bold text-muted text-uppercase small mb-2">Ubicación</h6>
     <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
         <div class="col"><span class="text-muted small d-block">Municipio de residencia</span><strong>{{ patient.municipio_residencia or 'No disponible' }}</strong></div>
@@ -73,6 +100,7 @@
         <div class="col"><span class="text-muted small d-block">EPS</span><strong>{{ patient.eps or 'No disponible' }}</strong></div>
         <div class="col"><span class="text-muted small d-block">Tipo de afiliado</span><strong>{{ patient.tipo_afiliado or 'No disponible' }}</strong></div>
         <div class="col"><span class="text-muted small d-block">Régimen</span><strong>{{ patient.regimen or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Medicina prepagada</span><strong>{{ patient.prepagada_cual if patient.prepagada and patient.prepagada_cual else ('Sí' if patient.prepagada else 'No') }}</strong></div>
     </div>
 
     {% if not patient.es_perfil_completo %}
@@ -80,49 +108,122 @@
     {% endif %}
 </div>
 
+{% if not consentimiento_informado_existe %}
+<div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    {# Firmar el consentimiento es exclusivo de super_admin/admin_psicologia/
+       docente_supervisor (a propósito — ver _redirigir_a_consentimiento_informado
+       en routes.py). Para esos roles, el botón lleva directo a firmarlo; para
+       estudiantes, se les explica que deben pedírselo a su supervisor en vez
+       de mostrarles un botón que los manda a una pantalla sin acceso. #}
+    {% if session.get('role') in ('super_admin', 'admin_psicologia', 'docente_supervisor') %}
+    <div><i class="bi bi-exclamation-triangle"></i> Este paciente todavía no tiene un Consentimiento informado firmado — es el primer paso obligatorio, antes de diligenciar cualquier sección de la historia clínica.</div>
+    <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient.id) }}" class="btn btn-warning btn-sm text-nowrap">
+        <i class="bi bi-pen"></i> Ir a firmar el Consentimiento informado
+    </a>
+    {% else %}
+    <div><i class="bi bi-exclamation-triangle"></i> Este paciente todavía no tiene un Consentimiento informado firmado. Antes de poder diligenciar cualquier sección de la historia clínica, pídale a su supervisor o a un administrador que lo firme desde esta misma ficha.</div>
+    {% endif %}
+</div>
+{% endif %}
+
 <h2 class="psico-section-title">Historia clínica</h2>
 <div class="psico-card">
     <div class="row row-cols-1 row-cols-md-2 g-3">
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.antecedentes_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-clock-history"></i> Antecedentes
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.antecedentes_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-clock-history"></i> Antecedentes
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.acude_servicio_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-door-open"></i> Acude a servicio
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.acude_servicio_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-door-open"></i> Acude a servicio
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.anamnesis_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-chat-left-text"></i> Anamnesis
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.anamnesis_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-chat-left-text"></i> Anamnesis
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.examen_mental_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-brain"></i> Examen mental
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.examen_mental_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-brain"></i> Examen mental
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.indicadores_clinicos_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-diagram-3"></i> Indicadores clínicos para formulación psicodinámica
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.indicadores_clinicos_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-diagram-3"></i> Indicadores clínicos para formulación psicodinámica
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.analisis_observaciones_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-journal-check"></i> Análisis y observaciones
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.analisis_observaciones_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-journal-check"></i> Análisis y observaciones
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.impresion_diagnostica_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-clipboard2-pulse"></i> Impresión diagnóstica
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.impresion_diagnostica_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-clipboard2-pulse"></i> Impresión diagnóstica
             </a>
+            {% endif %}
         </div>
         <div class="col">
+            {% if edad_actual is not none and edad_actual < 18 %}
+            <a href="{{ url_for('psicologia.evaluacion_plan_paciente_menor', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-clipboard2-check"></i> Evaluación y plan terapéutico
+            </a>
+            {% else %}
             <a href="{{ url_for('psicologia.evaluacion_plan_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
                 <i class="bi bi-clipboard2-check"></i> Evaluación y plan terapéutico
             </a>
+            {% endif %}
         </div>
+        {% if session.get('role') in ('super_admin', 'docente_supervisor', 'estudiante_pregrado', 'estudiante_posgrado') %}
+        <div class="col">
+            <a href="{{ url_for('psicologia.firma_historia_clinica_paciente', patient_id=patient.id) }}" class="btn btn-outline-primary w-100 text-start">
+                <i class="bi bi-pen"></i> Firma de cierre de la historia clínica
+            </a>
+        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

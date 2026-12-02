@@ -8,6 +8,14 @@
    existe, se muestra de solo lectura (sin formulario ni firma nueva) — ver
    nota en routes.py:certificado_proceso_guardar. #}
 {% import "psicologia/pacientes/_resumen_macros.html" as r %}
+{% set puede_revisar = puede_revisar_pendiente(revision_certificado) %}
+{% if revision_certificado and revision_certificado.estado == 'pendiente' %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <strong>Pendiente de revisión.</strong> Lo diligenció {{ revision_certificado.creado_por_nombre }} como estudiante en práctica formativa; no debe usarse hasta que un docente supervisor lo revise y firme.
+    {% if puede_revisar %} Corrija lo que haga falta abajo y guarde de nuevo para aprobarlo.{% endif %}
+</div>
+{% endif %}
 <div class="psico-card mb-4">
     <h6 class="fw-bold text-muted text-uppercase small mb-2">Descripción general <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
     <p class="mb-3">
@@ -31,7 +39,7 @@
     </div>
 </div>
 
-{% if certificado %}
+{% if certificado and not puede_revisar %}
 <div class="alert alert-secondary">
     <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
 </div>
@@ -148,9 +156,16 @@
         </div>
     </div>
 
+    {% if puede_revisar %}
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="comentario_supervisor_certificado">Comentario para el estudiante (opcional)</label>
+        <textarea class="form-control" id="comentario_supervisor_certificado" name="comentario_supervisor" rows="2" placeholder="Ej: corregí la fecha de inicio, quedó bien el resto."></textarea>
+    </div>
+    {% endif %}
+
     <div class="d-flex justify-content-end mb-3">
         <button type="submit" class="btn btn-primary btn-lg px-5">
-            <i class="bi bi-check-circle"></i> Guardar y firmar
+            {% if puede_revisar %}<i class="bi bi-check2-circle"></i> Corregir, aprobar y firmar{% else %}<i class="bi bi-check-circle"></i> Guardar y firmar{% endif %}
         </button>
     </div>
 </form>

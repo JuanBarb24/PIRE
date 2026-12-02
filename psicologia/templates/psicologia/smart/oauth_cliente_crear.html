@@ -1,0 +1,71 @@
+{# Registrar cliente Backend Services — misma validación que
+   smart.crear_oauth_client, con la fachada de Psicología. #}
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Registrar cliente SMART - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-plug"></i> Registrar cliente Backend Services</h1>
+        <p class="psico-subtitle">SMART on FHIR</p>
+    </div>
+</div>
+
+<div class="psico-card">
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i>
+        <strong>Backend Services:</strong> este flujo es para sistemas (otro hospital, un agregador de
+        historias clínicas) que necesitan consultar datos FHIR de PIRE de forma automatizada, sin que un
+        usuario inicie sesión. El sistema externo debe generar su propio par de llaves RSA (privada/pública)
+        y compartir aquí solo la <strong>llave pública</strong> — la privada nunca sale de su lado. PIRE la
+        usa para verificar que cada solicitud de token venga realmente de ese sistema.
+    </div>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+            <label for="client_name" class="form-label">Nombre del sistema/integrador *</label>
+            <input type="text" class="form-control" id="client_name" name="client_name"
+                   placeholder="Ej.: Hospital San Rafael - Integración RDA" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="public_key_pem" class="form-label">Llave pública RSA (formato PEM) *</label>
+            <textarea class="form-control" id="public_key_pem" name="public_key_pem" rows="8"
+                      style="font-family: monospace; font-size: 0.85rem;"
+                      placeholder="-----BEGIN PUBLIC KEY-----&#10;...&#10;-----END PUBLIC KEY-----" required></textarea>
+            <div class="form-text">
+                El sistema externo la genera con, por ejemplo: <code>openssl genrsa -out privada.pem 2048</code>
+                y <code>openssl rsa -in privada.pem -pubout -out publica.pem</code> — solo el contenido de
+                <code>publica.pem</code> se pega aquí.
+            </div>
+        </div>
+
+        <hr class="my-4">
+        <h5 class="mb-3">Scopes autorizados</h5>
+        <div class="form-text mb-2">
+            Solo lectura, por diseño: los clientes Backend Services de PIRE empiezan en modo consulta.
+        </div>
+        {% for scope in supported_scopes %}
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="scopes" value="{{ scope }}" id="scope_{{ loop.index }}">
+            <label class="form-check-label" for="scope_{{ loop.index }}">
+                <code>{{ scope }}</code>
+            </label>
+        </div>
+        {% endfor %}
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{{ url_for('psicologia.smart_index') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Registrar cliente
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

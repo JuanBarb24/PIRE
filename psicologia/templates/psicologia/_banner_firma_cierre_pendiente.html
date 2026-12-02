@@ -1,0 +1,26 @@
+{# Advertencia de que TODA la historia clínica del paciente sigue sin
+   verificación final: un estudiante en práctica formativa ya diligenció y
+   firmó la Firma de cierre (ver psicologia.firma_historia_clinica_paciente
+   y services/firma_historia_clinica_db.py), pero un docente supervisor
+   todavía no completó el bloque de "Profesional responsable" ni aprobó.
+   A diferencia de _banner_pendiente_revision.html (que avisa sobre ESTA
+   sección puntual), este banner se muestra en las 8 secciones de historia
+   clínica sin importar si cada una, individualmente, ya está aprobada —
+   porque es el cierre el que da por buena toda la información del
+   paciente en conjunto. Se incluye con `firma_cierre_pendiente` (ver cada
+   ruta de sección en psicologia/routes.py). #}
+{% if firma_cierre_pendiente %}
+<div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+    <div>
+        <strong>Historia clínica sin verificación final.</strong> La Firma de cierre
+        de este paciente la diligenció un estudiante en práctica formativa y todavía
+        no ha sido revisada ni aprobada por un docente supervisor. Mientras eso no
+        ocurra, toda la información registrada en las 8 secciones de la historia
+        clínica —incluida esta— permanece sin verificación final.
+        {% if puede_revisar_tipo(patient_id, 'firma_historia_clinica') %}
+        <a href="{{ url_for('psicologia.firma_historia_clinica_paciente', patient_id=patient_id) }}" class="alert-link">Revisar y aprobar la firma de cierre</a>.
+        {% endif %}
+    </div>
+</div>
+{% endif %}

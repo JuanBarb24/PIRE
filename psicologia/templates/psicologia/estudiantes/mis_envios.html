@@ -1,0 +1,50 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Mis envíos - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-send-check"></i> Mis envíos</h1>
+        <p class="psico-subtitle">Lo que ha diligenciado y su estado de revisión</p>
+    </div>
+</div>
+
+<div class="psico-card">
+    {% if envios %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Qué diligenció</th>
+                    <th>Cuándo</th>
+                    <th>Estado</th>
+                    <th>Comentario del supervisor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in envios %}
+                <tr>
+                    <td>{{ item.nombre_paciente }}</td>
+                    <td>{{ item.tipo_label }}</td>
+                    <td>{{ item.fila.creado_en.strftime('%Y-%m-%d %H:%M') if item.fila.creado_en is not string else item.fila.creado_en[:16].replace('T', ' ') }}</td>
+                    <td>
+                        {% if item.fila.estado == 'aprobado' %}
+                        <span class="badge text-bg-success"><i class="bi bi-check2-circle"></i> Aprobado</span>
+                        {% else %}
+                        <span class="badge text-bg-warning"><i class="bi bi-hourglass-split"></i> Pendiente</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.fila.comentario_supervisor or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">Todavía no ha enviado nada a revisión.</p>
+    {% endif %}
+</div>
+{% endblock %}

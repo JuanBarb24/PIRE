@@ -1,0 +1,192 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Firma de cierre - Historia clínica - Psicología{% endblock %}
+
+{% set ES_ESTUDIANTE = session.get('role') in ('estudiante_pregrado', 'estudiante_posgrado') %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-pen"></i> Firma de cierre de la historia clínica</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología</p>
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if revision and revision.estado == 'pendiente' %}
+<div class="alert alert-warning d-flex align-items-start gap-2 mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+    <div>
+        <strong>Pendiente de revisión.</strong> El bloque de estudiante lo firmó
+        {{ revision.creado_por_nombre }} como estudiante en práctica formativa. La
+        historia clínica de este paciente NO queda cerrada hasta que un docente
+        supervisor complete el bloque de "Profesional responsable de la atención"
+        con su propia firma y apruebe.
+        {% if puede_completar %} Complete ese bloque abajo y guarde para aprobar.{% endif %}
+    </div>
+</div>
+{% endif %}
+
+{% if firma and not puede_completar %}
+{% if revision and revision.estado == 'pendiente' %}
+<div class="alert alert-secondary">
+    <i class="bi bi-hourglass-split"></i> Su bloque ya quedó firmado. Falta que un docente supervisor complete el bloque de profesional responsable y apruebe — mientras tanto no se puede modificar.
+</div>
+{% else %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> La historia clínica de este paciente ya fue cerrada con firma y no se puede modificar.
+</div>
+{% endif %}
+
+{% if firma.nombre_estudiante or firma.firma_estudiante_imagen %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Estudiante en formación que realiza la atención</h6>
+    <p class="mb-2"><strong>{{ firma.nombre_estudiante or 'No registrado' }}</strong></p>
+    {% if firma.firma_estudiante_imagen %}
+    <img src="{{ firma.firma_estudiante_imagen }}" alt="Firma del estudiante" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+</div>
+{% endif %}
+
+{% if firma.nombre_profesional %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+    <p class="mb-1"><strong>{{ firma.nombre_profesional }}</strong></p>
+    {% if firma.tarjeta_profesional %}<p class="text-muted small mb-2">Tarjeta profesional: {{ firma.tarjeta_profesional }}</p>{% endif %}
+    <img src="{{ firma.firma_profesional_imagen }}" alt="Firma del profesional" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado el
+        {{ firma.firmado_en.strftime('%Y-%m-%d %H:%M') if firma.firmado_en is not string else firma.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    {% if revision and revision.estado == 'aprobado' %}
+    <p class="text-muted small mb-0 mt-2"><i class="bi bi-check2-circle"></i> Este cierre lo inició {{ revision.creado_por_nombre }} como estudiante en práctica formativa y fue revisado y aprobado por {{ revision.revisado_por_nombre }}.</p>
+    {% endif %}
+</div>
+{% else %}
+<div class="alert alert-light border">
+    <i class="bi bi-hourglass-split"></i> El bloque de "Profesional responsable de la atención" todavía no lo completa nadie — lo hará un docente supervisor al revisar y aprobar.
+</div>
+{% endif %}
+
+<div class="mb-5">
+    <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver a la ficha
+    </a>
+</div>
+
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> Este es el paso final de la historia clínica: registra quién la diligenció y quién la supervisa, con su firma.
+    {% if puede_completar %}
+    Complete el bloque de profesional responsable para aprobar y cerrar.
+    {% elif ES_ESTUDIANTE %}
+    Firme su bloque; la historia clínica queda pendiente de aprobación de un docente supervisor.
+    {% else %}
+    Después de guardar, la firma queda bloqueada y no se puede modificar.
+    {% endif %}
+</div>
+
+<form method="POST" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if puede_completar or ES_ESTUDIANTE %}
+    <h2 class="psico-section-title">Estudiante en formación que realiza la atención
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="{% if ES_ESTUDIANTE %}Su firma como estudiante en formación que realizó la atención.{% else %}Firma ya registrada por el estudiante en formación que realizó la atención.{% endif %}"></i>
+    </h2>
+    <div class="psico-card mb-4">
+        {% if puede_completar %}
+        <p class="mb-2"><strong>{{ firma.nombre_estudiante or 'No registrado' }}</strong></p>
+        {% if firma.firma_estudiante_imagen %}
+        <img src="{{ firma.firma_estudiante_imagen }}" alt="Firma del estudiante" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+        {% endif %}
+        {% else %}
+        <p class="text-muted small">Nombre y documento se toman automáticamente de su cuenta al guardar. Dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <span class="text-muted small d-block mb-1">Firma *</span>
+        <canvas id="firma_canvas_estudiante" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+        <div class="mt-2">
+            <button type="button" id="firma_limpiar_btn_estudiante" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-eraser"></i> Limpiar firma
+            </button>
+        </div>
+        <input type="hidden" name="firma_estudiante_imagen" id="firma_imagen_input_estudiante">
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if not ES_ESTUDIANTE or puede_completar %}
+    <h2 class="psico-section-title">Profesional responsable de la atención
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Obligatorio: nombre, tarjeta profesional y firma del profesional que respalda la atención."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <label class="form-label small" for="nombre_profesional">Nombre *</label>
+        <input type="text" class="form-control mb-3" id="nombre_profesional" name="nombre_profesional" required value="{{ data.get('nombre_profesional', '') if data else '' }}">
+
+        <label class="form-label small" for="tarjeta_profesional">Tarjeta profesional *</label>
+        <input type="text" class="form-control mb-3" id="tarjeta_profesional" name="tarjeta_profesional" required value="{{ data.get('tarjeta_profesional', '') if data else '' }}">
+
+        <span class="text-muted small d-block mb-1">Firma *</span>
+        <canvas id="firma_canvas_profesional" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+        <div class="mt-2">
+            <button type="button" id="firma_limpiar_btn_profesional" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-eraser"></i> Limpiar firma
+            </button>
+        </div>
+        <input type="hidden" name="firma_profesional_imagen" id="firma_imagen_input_profesional">
+    </div>
+    {% if puede_completar %}
+    <div class="psico-card mb-4">
+        <label class="form-label small fw-semibold" for="comentario_supervisor">Comentario para el estudiante (opcional)</label>
+        <textarea class="form-control" id="comentario_supervisor" name="comentario_supervisor" rows="2" placeholder="Ej: todo quedó correcto, aprobado."></textarea>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="alert alert-secondary">
+        <i class="bi bi-info-circle"></i> El bloque de "Profesional responsable de la atención" lo completa un docente supervisor al revisar y aprobar esta firma.
+    </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-between mb-5">
+        <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-check2"></i> Terminar después
+        </a>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            {% if puede_completar %}
+            <i class="bi bi-check2-circle"></i> Corregir, completar y aprobar
+            {% elif ES_ESTUDIANTE %}
+            <i class="bi bi-check-circle"></i> Firmar (queda pendiente de aprobación)
+            {% else %}
+            <i class="bi bi-check-circle"></i> Firmar y cerrar historia clínica
+            {% endif %}
+        </button>
+    </div>
+</form>
+
+<script src="{{ url_for('psicologia.static', filename='js/firma_canvas.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (document.getElementById('firma_canvas_estudiante')) {
+            // Solo existe cuando el propio estudiante está firmando su
+            // bloque (ver arriba) — nunca es opcional en ese caso.
+            inicializarFirmaCanvas('firma_canvas_estudiante', 'firma_imagen_input_estudiante', 'firma_limpiar_btn_estudiante', false);
+        }
+        if (document.getElementById('firma_canvas_profesional')) {
+            inicializarFirmaCanvas('firma_canvas_profesional', 'firma_imagen_input_profesional', 'firma_limpiar_btn_profesional', false);
+        }
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

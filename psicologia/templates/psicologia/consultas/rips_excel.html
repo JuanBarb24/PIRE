@@ -1,0 +1,78 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Excel RIPS - {{ paciente.nombres }} - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-file-earmark-spreadsheet"></i> Excel RIPS — {{ paciente.nombres }} {{ paciente.apellido_paterno }}</h1>
+        <p class="psico-subtitle">Registro Individual de Prestación de Servicios de Salud (RIPS), Resolución 948 de 2026, de esta consulta</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.consulta_detalle', patient_id=patient_id, consulta_id=consulta_id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver a la consulta
+    </a>
+</div>
+
+<div class="psico-card mb-4">
+    <p>
+        Genera un Excel con la estructura oficial del RIPS para esta consulta puntual, con los datos que ya
+        están en PIRE (paciente, profesional, CUPS, diagnóstico) diligenciados automáticamente. Se ofrecen
+        <strong>2 formatos</strong> — no se pudo confirmar con certeza cuál usa Psicología en la práctica,
+        así que se dejan los dos disponibles:
+    </p>
+    <ul class="small text-muted">
+        <li><strong>Consultas</strong> — la estructura que usa el propio ejemplo oficial del Ministerio para el mismo código CUPS de consulta de psicología.</li>
+        <li><strong>Procedimientos</strong> — la estructura de la plantilla que Psicología ya tenía.</li>
+    </ul>
+    {% if hay_cups %}
+    <div class="d-flex flex-wrap gap-2">
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="formato" value="consultas">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-file-earmark-arrow-down"></i> Descargar formato "consultas"
+            </button>
+        </form>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="formato" value="procedimientos">
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="bi bi-file-earmark-arrow-down"></i> Descargar formato "procedimientos"
+            </button>
+        </form>
+    </div>
+    <p class="text-muted small mt-2 mb-0">
+        No se guarda nada en el servidor — cada clic genera el archivo de nuevo, con los datos tal como estén
+        guardados en ese momento.
+    </p>
+    {% else %}
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle"></i> Esta consulta todavía no tiene el
+        <strong>Reporte de sesión</strong> (con su Código CUPS) diligenciado — es obligatorio para generar
+        el Excel RIPS. Diligéncielo desde
+        <a href="{{ url_for('psicologia.consulta_detalle', patient_id=patient_id, consulta_id=consulta_id) }}">esta misma consulta</a>
+        y vuelva aquí.
+    </div>
+    {% endif %}
+</div>
+
+<div class="psico-card border-warning-subtle">
+    <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle text-warning"></i> Alcance de esta implementación</h6>
+    <p class="small text-muted mb-2">
+        Varios campos quedan <strong>en blanco a propósito</strong>, para diligenciarlos a mano: los que
+        dependen de catálogos del portal SISPRO del Ministerio (grupo de servicios, finalidad, causa de la
+        atención, tipo de diagnóstico, sexo, tipo de usuario, zona territorial, incapacidad, país) — esas
+        tablas no están publicadas en ningún documento descargable, solo en un portal interactivo que no se
+        pudo consultar desde aquí — y los de facturación (valor del servicio, pago moderador, número de
+        factura), porque PIRE no tiene hoy un sistema de tarifas estructurado.
+    </p>
+    <p class="small text-muted mb-0">
+        El código de prestador y el código de servicio (ligados a la habilitación REPS de UNICOC como IPS)
+        también quedan en blanco — mismo motivo que en los documentos RDA.
+    </p>
+</div>
+{% endblock %}

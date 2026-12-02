@@ -1,0 +1,173 @@
+{# Formulario del anexo Informe de aplicación de pruebas psicológicas
+   (Anexo 15), incluido desde detalle.html dentro de un <div class="collapse">.
+   Recibe el mismo contexto que arma consulta_detalle() en routes.py:
+   paciente, patient_id, consulta, informe_pruebas, edad_actual,
+   revision_informe_pruebas.
+
+   Mismo patrón que Ampliación psicodinámica: una sola firma
+   auto-capturada de quien lo diligencia, con revisión del supervisor si
+   lo diligencia un estudiante. Solo se puede diligenciar una vez por
+   consulta — si 'informe_pruebas' ya existe, se muestra de solo lectura
+   (salvo que un supervisor esté corrigiendo uno pendiente). #}
+{% set puede_revisar = puede_revisar_pendiente(revision_informe_pruebas) %}
+{% if revision_informe_pruebas and revision_informe_pruebas.estado == 'pendiente' %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <strong>Pendiente de revisión.</strong> Lo diligenció {{ revision_informe_pruebas.creado_por_nombre }} como estudiante en práctica formativa; no debe usarse hasta que un docente supervisor lo revise y apruebe.
+    {% if puede_revisar %} Corrija lo que haga falta abajo y guarde de nuevo para aprobarlo.{% endif %}
+</div>
+{% endif %}
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if informe_pruebas and not puede_revisar %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos del servicio</h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Fecha de aplicación</span><strong>{{ informe_pruebas.fecha_aplicacion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Hora de sesión</span><strong>{{ informe_pruebas.hora_sesion or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Evaluador</span><strong>{{ informe_pruebas.evaluador or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Motivo de consulta</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ informe_pruebas.motivo_consulta }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Descripción de la prueba</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ informe_pruebas.descripcion_prueba }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Resultados</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ informe_pruebas.resultados }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Interpretación de resultados</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ informe_pruebas.interpretacion_resultados }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Conclusiones y recomendaciones</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ informe_pruebas.conclusiones_recomendaciones }}</p>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Prueba digitalizada/escaneada</h6>
+    {% if informe_pruebas.archivo_prueba %}
+    <a href="{{ url_for('psicologia.informe_pruebas_psicologicas_archivo_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-file-earmark-arrow-down"></i> Descargar {{ informe_pruebas.archivo_prueba_nombre or 'archivo adjunto' }}
+    </a>
+    {% else %}
+    <p class="text-muted small mb-0">No se adjuntó ningún archivo.</p>
+    {% endif %}
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+    {% if informe_pruebas.firma_imagen %}
+    <img src="{{ informe_pruebas.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ informe_pruebas.firmado_por_nombre }}</strong> ({{ informe_pruebas.firmado_por_documento }}) el {{ informe_pruebas.firmado_en.strftime('%Y-%m-%d %H:%M') if informe_pruebas.firmado_en and informe_pruebas.firmado_en is not string else (informe_pruebas.firmado_en[:16].replace('T', ' ') if informe_pruebas.firmado_en else 'fecha no disponible') }}.</p>
+    <a href="{{ url_for('psicologia.informe_pruebas_psicologicas_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.informe_pruebas_psicologicas_guardar', patient_id=patient_id, consulta_id=consulta.id) }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos del servicio</h6>
+        <p class="text-muted small">El evaluador se toma automáticamente de su cuenta al guardar.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="fecha_aplicacion_pruebas">Fecha de aplicación *</label>
+                <input type="date" class="form-control" id="fecha_aplicacion_pruebas" name="fecha_aplicacion"
+                       value="{{ informe_pruebas.fecha_aplicacion if informe_pruebas else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="hora_sesion_pruebas">Hora de sesión</label>
+                <input type="time" class="form-control" id="hora_sesion_pruebas" name="hora_sesion"
+                       value="{{ informe_pruebas.hora_sesion if informe_pruebas else '' }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="motivo_consulta_pruebas">Motivo de consulta *</label>
+        <textarea class="form-control" id="motivo_consulta_pruebas" name="motivo_consulta" rows="3" required>{{ informe_pruebas.motivo_consulta if informe_pruebas else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="descripcion_prueba_pruebas">Descripción de la prueba *</label>
+        <p class="text-muted small">Nombre del instrumento/prueba aplicado y en qué consiste.</p>
+        <textarea class="form-control" id="descripcion_prueba_pruebas" name="descripcion_prueba" rows="3" required>{{ informe_pruebas.descripcion_prueba if informe_pruebas else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="resultados_pruebas">Resultados *</label>
+        <textarea class="form-control" id="resultados_pruebas" name="resultados" rows="4" required>{{ informe_pruebas.resultados if informe_pruebas else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="interpretacion_resultados_pruebas">Interpretación de resultados *</label>
+        <textarea class="form-control" id="interpretacion_resultados_pruebas" name="interpretacion_resultados" rows="4" required>{{ informe_pruebas.interpretacion_resultados if informe_pruebas else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="conclusiones_recomendaciones_pruebas">Conclusiones y recomendaciones *</label>
+        <textarea class="form-control" id="conclusiones_recomendaciones_pruebas" name="conclusiones_recomendaciones" rows="4" required>{{ informe_pruebas.conclusiones_recomendaciones if informe_pruebas else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Prueba digitalizada/escaneada <span class="text-muted fw-normal text-lowercase">(opcional)</span></h6>
+        <p class="text-muted small">Cargue la prueba ya diligenciada y/o calificada, en PDF o como imagen (JPG/PNG) — hasta 15 MB.</p>
+        {% if informe_pruebas and informe_pruebas.archivo_prueba %}
+        <p class="small mb-2"><i class="bi bi-paperclip"></i> Ya hay un archivo adjunto ({{ informe_pruebas.archivo_prueba_nombre }}). Suba uno nuevo solo si quiere reemplazarlo.</p>
+        {% endif %}
+        <input type="file" class="form-control" name="archivo_prueba" accept=".pdf,.jpg,.jpeg,.png">
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_informe_pruebas" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_informe_pruebas" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_informe_pruebas">
+        </div>
+    </div>
+
+    {% if puede_revisar %}
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="comentario_supervisor_informe_pruebas">Comentario para el estudiante (opcional)</label>
+        <textarea class="form-control" id="comentario_supervisor_informe_pruebas" name="comentario_supervisor" rows="2" placeholder="Ej: corregí la interpretación, quedó bien el resto."></textarea>
+    </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            {% if puede_revisar %}<i class="bi bi-check2-circle"></i> Corregir, aprobar y firmar{% else %}<i class="bi bi-check-circle"></i> Guardar y firmar{% endif %}
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_informe_pruebas', 'firma_imagen_input_informe_pruebas', 'firma_limpiar_btn_informe_pruebas');
+    });
+</script>
+{% endif %}

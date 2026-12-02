@@ -1,0 +1,92 @@
+{# Formulario del anexo Consentimiento informado adultos, incluido desde
+   consentimiento.html. Recibe el contexto que arma
+   psicologia.consentimiento_paciente en routes.py: paciente, patient_id,
+   consentimiento_informado, tipo_documento_desc, parrafos_cuerpo.
+
+   A diferencia de los anexos de Consulta / Atención médica, este vive en
+   su propia pantalla independiente — no dentro de ninguna consulta — y
+   se firma UNA SOLA VEZ por paciente; la firma es la del PACIENTE, no la
+   del profesional — ver services/consentimiento_informado_db.py. Si
+   'consentimiento_informado' ya existe, se muestra de solo lectura. #}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de expedición del documento</span><strong>{{ paciente.lugar_expedicion_documento or 'No disponible' }}</strong></div>
+    </div>
+    {% if not paciente.lugar_expedicion_documento %}
+    <p class="text-muted small mb-0 mt-2"><i class="bi bi-exclamation-circle"></i> Este paciente no tiene registrado el lugar de expedición del documento — puede completarlo editando su identificación.</p>
+    {% endif %}
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Texto del consentimiento</h6>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>,
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número
+        <strong>{{ paciente.numero_documento or '' }}</strong>, de
+        <strong>{{ paciente.lugar_expedicion_documento or '_______________' }}</strong>, manifiesto que otorgo mi
+        consentimiento libre, previo e informado para participar de los servicios y procesos ofrecidos por el
+        Centro de Atención Psicológica de la Institución Universitaria Colegios de Colombia (Colegio de
+        Psicología), cuyas condiciones generales me han sido explicadas de manera clara y suficientes para ser
+        entendidas por mí, y de las cuales he recibido copia del presente consentimiento informado.
+    </p>
+    {% for parrafo in parrafos_cuerpo %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+{% if consentimiento_informado %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este consentimiento ya fue firmado por el paciente y no se puede modificar.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+    {% if consentimiento_informado.firma_imagen %}
+    <img src="{{ consentimiento_informado.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado por
+        <strong>{{ consentimiento_informado.firmado_por_nombre }}</strong> ({{ consentimiento_informado.firmado_por_documento }})
+        el {{ consentimiento_informado.firmado_en.strftime('%Y-%m-%d %H:%M') if consentimiento_informado.firmado_en is not string else consentimiento_informado.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    <a href="{{ url_for('psicologia.consentimiento_informado_pdf_descarga', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.consentimiento_informado_guardar', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+        <p class="text-muted small">El nombre y el número de documento se toman automáticamente de la identificación
+            del paciente, y la fecha/hora se registran al guardar. Pida al paciente que lea el texto anterior y,
+            si está de acuerdo, que dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del paciente</span>
+            <canvas id="firma_canvas_consentimiento" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_consentimiento" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_consentimiento">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar consentimiento firmado
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_consentimiento', 'firma_imagen_input_consentimiento', 'firma_limpiar_btn_consentimiento');
+    });
+</script>
+{% endif %}

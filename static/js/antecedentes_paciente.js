@@ -27,9 +27,26 @@ const GRUPOS_SI_NO_OBLIGATORIOS = [
     { si: 'personales_mental_gate_si', no: 'personales_mental_gate_no', etiqueta: '¿Tiene antecedentes mentales?' },
     { si: 'familiares_fisica_gate_si', no: 'familiares_fisica_gate_no', etiqueta: 'Antecedentes familiares — ¿Tiene antecedentes físicos?' },
     { si: 'familiares_mental_gate_si', no: 'familiares_mental_gate_no', etiqueta: 'Antecedentes familiares — ¿Tiene antecedentes mentales?' },
+    { si: 'habito_sueno_con', no: 'habito_sueno_sin', etiqueta: 'Hábitos de sueño' },
+    { si: 'habito_alimentacion_con', no: 'habito_alimentacion_sin', etiqueta: 'Hábitos de alimentación' },
     { si: 'spa_gate_si', no: 'spa_gate_no', etiqueta: '¿Ha consumido alguna sustancia psicoactiva?' },
     { si: 'riesgo_suicida_check', no: 'riesgo_suicida_no', etiqueta: '¿Presenta riesgo suicida?' },
     { si: 'farmacologicos_si', no: 'farmacologicos_no', etiqueta: 'Tratamientos farmacológicos' },
+    { si: 'alergicos_si', no: 'alergicos_no', etiqueta: 'Alergias, intolerancias o reacciones adversas' },
+];
+
+// Si se marca "Sí" en alguno de estos 4 gates (antecedentes físicos/
+// mentales, personales o familiares), no basta con el Sí: hay que decir
+// de qué tipo se trata marcando al menos una subsección (Neurológicos,
+// Cardiovasculares, Psicológicos, etc.). El prefijo identifica esas
+// subsecciones por id (p. ej. "personales_fisica_neurologicos_check",
+// "personales_fisica_cardiovasculares_check", ...) sin necesidad de
+// conocer aquí la lista completa de subsecciones.
+const GRUPOS_TIPO_OBLIGATORIO = [
+    { gateSi: 'personales_fisica_gate_si', prefijo: 'personales_fisica_', etiqueta: 'Antecedentes personales — antecedentes físicos' },
+    { gateSi: 'personales_mental_gate_si', prefijo: 'personales_mental_', etiqueta: 'Antecedentes personales — antecedentes mentales' },
+    { gateSi: 'familiares_fisica_gate_si', prefijo: 'familiares_fisica_', etiqueta: 'Antecedentes familiares — antecedentes físicos' },
+    { gateSi: 'familiares_mental_gate_si', prefijo: 'familiares_mental_', etiqueta: 'Antecedentes familiares — antecedentes mentales' },
 ];
 
 function inicializarValidacionEnvio() {
@@ -43,6 +60,50 @@ function inicializarValidacionEnvio() {
                 e.preventDefault();
                 alert('Debe marcar Sí o No en: "' + grupo.etiqueta + '".');
                 si.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+        }
+
+        // ¿Tiene antecedentes físicos/mentales? = Sí exige marcar al menos
+        // un tipo (subsección) concreto — antes se podía dejar en "Sí" sin
+        // ninguna subsección marcada.
+        for (const grupo of GRUPOS_TIPO_OBLIGATORIO) {
+            const gateSi = document.getElementById(grupo.gateSi);
+            if (!gateSi || !gateSi.checked) continue;
+            const marcados = form.querySelectorAll('input[type="checkbox"][id^="' + grupo.prefijo + '"][id$="_check"]:checked');
+            if (marcados.length === 0) {
+                e.preventDefault();
+                alert('En "' + grupo.etiqueta + '" marcó que sí tiene antecedentes: debe seleccionar al menos un tipo (o marque "No" si no aplica).');
+                gateSi.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+        }
+
+        // Tratamientos farmacológicos = Sí exige al menos un principio
+        // activo agregado — antes se podía marcar "Sí" sin agregar ninguno.
+        const farmacologicosSi = document.getElementById('farmacologicos_si');
+        if (farmacologicosSi && farmacologicosSi.checked) {
+            const hiddenContenedor = document.getElementById('farmacologicosHidden');
+            if (!hiddenContenedor || hiddenContenedor.children.length === 0) {
+                e.preventDefault();
+                alert('Marcó que sí tiene tratamiento farmacológico: debe agregar al menos un principio activo (o marque "No" si no aplica).');
+                const buscador = document.getElementById('buscador_farmacologico');
+                if (buscador) buscador.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+        }
+
+        // Cada sustancia psicoactiva marcada exige al menos una frecuencia
+        // — antes se podía marcar la sustancia y dejar la frecuencia vacía.
+        const sustanciasMarcadas = form.querySelectorAll('input[type="checkbox"][id^="spa_"][id$="_check"]:checked');
+        for (const sustancia of sustanciasMarcadas) {
+            const clave = sustancia.id.slice('spa_'.length, -'_check'.length);
+            const frecuencias = form.querySelectorAll('input[name="spa_' + clave + '_frecuencia"]:checked');
+            if (frecuencias.length === 0) {
+                e.preventDefault();
+                const etiqueta = sustancia.closest('.form-check').querySelector('label').textContent.trim();
+                alert('Marcó "' + etiqueta + '" en Consumo de sustancias psicoactivas: debe indicar al menos una frecuencia.');
+                sustancia.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
         }
@@ -87,19 +148,88 @@ function inicializarFarmacologicos() {
         hiddenContenedor.appendChild(hiddenInputDisplay);
     }
 
-    btnAgregar.addEventListener('click', function () {
+    // Igual que seleccionar una opción del datalist: se agrega de una vez,
+    // sin esperar a que se haga click en "Agregar" — ese botón queda
+    // disponible para cuando se quiera agregar un principio activo
+    // adicional (antes siempre había que hacer click, incluso para el
+    // primero).
+    function intentarAgregar(mostrarError) {
         const resuelto = resolverDesdeDatalist(buscador);
         if (!resuelto) {
-            buscador.classList.add('is-invalid');
-            setTimeout(() => buscador.classList.remove('is-invalid'), 1500);
+            if (mostrarError) {
+                buscador.classList.add('is-invalid');
+                setTimeout(() => buscador.classList.remove('is-invalid'), 1500);
+            }
             return;
         }
         agregarChip(resuelto.codigo, resuelto.display);
         buscador.value = '';
-    });
+    }
+    buscador.addEventListener('input', function () { intentarAgregar(false); });
+    btnAgregar.addEventListener('click', function () { intentarAgregar(true); });
 
     (window.FARMACOLOGICOS_PRECARGADOS || []).forEach(function (f) {
         agregarChip(f.codigo, f.principio_activo);
+    });
+}
+
+// Alergias, intolerancias o reacciones adversas: mismo patrón de
+// agregar/quitar "chips" que los tratamientos farmacológicos, pero el tipo
+// se elige de un desplegable fijo (catálogo oficial TipoAlergia de la guía
+// RDA, 6 categorías) en vez de buscarse en un datalist, y el nombre del
+// alérgeno es texto libre.
+function inicializarAlergias() {
+    const selectTipo = document.getElementById('alergia_tipo_select');
+    const inputNombre = document.getElementById('alergia_nombre_input');
+    const btnAgregar = document.getElementById('btnAgregarAlergia');
+    const chipsContenedor = document.getElementById('chipsAlergias');
+    const hiddenContenedor = document.getElementById('alergiasHidden');
+    if (!selectTipo || !inputNombre || !btnAgregar || !chipsContenedor || !hiddenContenedor) return;
+
+    function agregarChip(tipoCodigo, tipoTexto, nombre) {
+        const chip = document.createElement('span');
+        chip.className = 'badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-2 py-2 px-3';
+        chip.innerHTML = `${tipoTexto}: ${nombre} <button type="button" class="btn-close btn-close-sm" aria-label="Quitar"></button>`;
+        chip.querySelector('button').addEventListener('click', function () {
+            chip.remove();
+            hiddenTipo.remove();
+            hiddenNombre.remove();
+        });
+
+        const hiddenTipo = document.createElement('input');
+        hiddenTipo.type = 'hidden';
+        hiddenTipo.name = 'alergia_tipo[]';
+        hiddenTipo.value = tipoCodigo;
+
+        const hiddenNombre = document.createElement('input');
+        hiddenNombre.type = 'hidden';
+        hiddenNombre.name = 'alergia_nombre[]';
+        hiddenNombre.value = nombre;
+
+        chipsContenedor.appendChild(chip);
+        hiddenContenedor.appendChild(hiddenTipo);
+        hiddenContenedor.appendChild(hiddenNombre);
+    }
+
+    btnAgregar.addEventListener('click', function () {
+        const tipoCodigo = selectTipo.value;
+        const nombre = inputNombre.value.trim();
+        if (!tipoCodigo || !nombre) {
+            if (!tipoCodigo) selectTipo.classList.add('is-invalid');
+            if (!nombre) inputNombre.classList.add('is-invalid');
+            setTimeout(function () {
+                selectTipo.classList.remove('is-invalid');
+                inputNombre.classList.remove('is-invalid');
+            }, 1500);
+            return;
+        }
+        agregarChip(tipoCodigo, selectTipo.options[selectTipo.selectedIndex].text, nombre);
+        selectTipo.value = '';
+        inputNombre.value = '';
+    });
+
+    (window.ALERGIAS_PRECARGADAS || []).forEach(function (a) {
+        agregarChip(a.tipo_codigo, a.tipo_display, a.nombre_alergeno);
     });
 }
 
@@ -138,6 +268,7 @@ document.addEventListener('DOMContentLoaded', function () {
     inicializarTogglesListaCompleta();
     inicializarValidacionEnvio();
     inicializarFarmacologicos();
+    inicializarAlergias();
     inicializarAlertaRiesgoSuicidaBoton();
     (window.CHIP_LIST_CONFIGS || []).forEach(inicializarListaChips);
 });

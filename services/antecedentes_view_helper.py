@@ -2,8 +2,8 @@
 # LECTURA DE ANTECEDENTES PARA LA PANTALLA DE CONSULTA DE PACIENTE
 # -----------------------------------------------------------------------------
 # Recupera y da forma "de vistazo" a los recursos FHIR de Antecedentes
-# (Condition, FamilyMemberHistory, MedicationStatement, Observation,
-# RiskAssessment) creados por services/antecedentes_service.py. Espejo de
+# (Condition, FamilyMemberHistory, MedicationStatement, AllergyIntolerance,
+# Observation, RiskAssessment) creados por services/antecedentes_service.py. Espejo de
 # patient_view_helper.py pero para la sección de Antecedentes.
 # =============================================================================
 
@@ -82,6 +82,14 @@ def build_antecedentes_view(patient_id):
             'detalle': (m.get('dosage') or [{}])[0].get('text'),
         })
 
+    alergias = []
+    for a in _buscar('AllergyIntolerance', 'patient', patient_id):
+        coding = (a.get('code', {}).get('coding') or [{}])[0]
+        alergias.append({
+            'tipo': coding.get('display'),
+            'nombre': a.get('code', {}).get('text'),
+        })
+
     habitos = []
     spa = []
     for o in _buscar('Observation', 'subject', patient_id):
@@ -115,16 +123,17 @@ def build_antecedentes_view(patient_id):
                 duracion_tristeza = builder.DURACION_TRISTEZA_DISPLAY.get(ext[builder.DURACION_TRISTEZA_SYSTEM])
         riesgo_suicida = {
             'tipos': [t for t in tipos if t],
-            'texto': notas[0]['text'] if notas else None,
+            'textos': [n['text'] for n in notas if n.get('text')],
             'duracion_tristeza': duracion_tristeza,
         }
 
-    tiene_antecedentes = any([personales, familiares, farmacologicos, habitos, spa, riesgo_suicida])
+    tiene_antecedentes = any([personales, familiares, farmacologicos, alergias, habitos, spa, riesgo_suicida])
 
     return {
         'personales': personales,
         'familiares': familiares,
         'farmacologicos': farmacologicos,
+        'alergias': alergias,
         'habitos': habitos,
         'spa': spa,
         'riesgo_suicida': riesgo_suicida,

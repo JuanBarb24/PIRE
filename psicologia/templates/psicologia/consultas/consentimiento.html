@@ -1,0 +1,108 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Consentimiento informado - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-file-earmark-check"></i> Consentimiento informado</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+    <a href="{{ url_for('psicologia.consultas_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver al historial de consultas
+    </a>
+    {% if consentimiento_informado or consentimiento_informado_menor or consentimiento_informado_adolescente %}
+    {# El consentimiento individual ya está firmado: permite continuar directo
+       a Antecedentes — necesario sobre todo para cuando "Volver" desde
+       Antecedentes (primera vez, ver _resumen_macros.html/primer recorrido)
+       trae de regreso aquí y no debe dejar sin forma de seguir avanzando. #}
+    <a href="{{ url_for('psicologia.antecedentes_paciente_menor', patient_id=patient_id) if tipo_consentimiento_individual in ('menor', 'adolescente') else url_for('psicologia.antecedentes_paciente', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm">
+        Continuar a Antecedentes <i class="bi bi-arrow-right"></i>
+    </a>
+    {% endif %}
+</div>
+
+<p class="text-muted small mb-3">
+    Esta pantalla es independiente del historial de consultas: el Consentimiento informado y el Retiro
+    voluntario se firman una sola vez por paciente, no en cada sesión, así que no hace falta abrir ninguna
+    consulta para diligenciarlos.
+</p>
+
+{% if tipo_consentimiento_mostrar is none %}
+{# Nada firmado todavía para este paciente: primero hay que elegir qué tipo de
+   consentimiento se va a diligenciar — individual (se resuelve solo por edad) o
+   de parejas. Los botones solo navegan con ?tipo=... en la URL; la elección no
+   queda guardada hasta que se firme el formulario correspondiente, así que se
+   puede cambiar de opinión libremente mientras nada esté firmado. Si ya existe
+   un Retiro voluntario (sin ningún consentimiento — un caso excepcional, p. ej.
+   un paciente de antes de 2026-10-15 cuyo consentimiento sí se eliminó por un
+   bug ya corregido), se deja elegir igual: no hay nada que mostrar todavía. #}
+<div class="psico-card text-center py-4">
+    <h2 class="psico-section-title mb-2">¿Qué tipo de consentimiento informado va a firmar el paciente?</h2>
+    <p class="text-muted small mb-4">Elija una opción para continuar. Podrá volver a esta pantalla y cambiar de opción mientras no haya firmado ningún consentimiento.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id, tipo='individual') }}" class="btn btn-outline-primary">
+            <i class="bi bi-person"></i> Consentimiento individual
+            <div class="small text-muted mt-1">Según la edad del paciente (adulto, adolescente o menor de edad)</div>
+        </a>
+        <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id, tipo='pareja') }}" class="btn btn-outline-primary">
+            <i class="bi bi-people"></i> Consentimiento informado parejas
+            <div class="small text-muted mt-1">Cuando la atención sea de pareja: firma el titular y su pareja</div>
+        </a>
+    </div>
+</div>
+{% else %}
+{# IMPORTANTE: este bloque muestra el Consentimiento informado (firmado o por
+   firmar) sin importar si el paciente también tiene un Retiro voluntario
+   registrado — antes quedaba oculto por completo apenas existía un retiro
+   (bug corregido 2026-10-15: el consentimiento SÍ seguía guardado en la base
+   de datos, solo que esta plantilla nunca llegaba a mostrarlo). #}
+
+    {% if tipo_consentimiento_mostrar == 'pareja' %}
+    <h2 class="psico-section-title mt-4">Consentimiento informado parejas</h2>
+    <p class="text-muted small mb-3">
+        Sin importar la edad calculada del paciente: úsela cuando la atención sea de pareja y el
+        documento deba ir firmado tanto por el paciente titular como por su pareja.
+    </p>
+    {% if not consentimiento_informado_parejas %}
+    <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id) }}" class="btn btn-link btn-sm ps-0 mb-2">
+        <i class="bi bi-arrow-left"></i> Elegir otro tipo de consentimiento
+    </a>
+    {% endif %}
+    {% include "psicologia/consultas/_anexo_consentimiento_informado_parejas.html" %}
+
+    {% else %}
+    {% if not consentimiento_informado and not consentimiento_informado_menor and not consentimiento_informado_adolescente %}
+    <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id) }}" class="btn btn-link btn-sm ps-0 mb-2">
+        <i class="bi bi-arrow-left"></i> Elegir otro tipo de consentimiento
+    </a>
+    {% endif %}
+    {% if tipo_consentimiento_individual == 'menor' %}
+    {% include "psicologia/consultas/_anexo_consentimiento_informado_menor.html" %}
+    {% elif tipo_consentimiento_individual == 'adolescente' %}
+    {% include "psicologia/consultas/_anexo_consentimiento_informado_adolescente.html" %}
+    {% else %}
+    {% include "psicologia/consultas/_anexo_consentimiento_informado.html" %}
+    {% endif %}
+    {% endif %}
+
+{% endif %}
+
+{% if consentimiento_informado or consentimiento_informado_menor or consentimiento_informado_adolescente or retiro_voluntario or retiro_voluntario_menor %}
+<h2 class="psico-section-title mt-4">Retiro voluntario del proceso terapéutico</h2>
+{% if not retiro_voluntario and not retiro_voluntario_menor %}
+<p class="text-muted small mb-3">Regístrelo solo si el paciente decide abandonar voluntariamente el proceso terapéutico — el consentimiento informado de arriba se conserva, para mantener el seguimiento del caso.</p>
+{% endif %}
+{% if mostrar_retiro_menor %}
+{% include "psicologia/consultas/_anexo_retiro_voluntario_menor.html" %}
+{% else %}
+{% include "psicologia/consultas/_anexo_retiro_voluntario.html" %}
+{% endif %}
+{% endif %}
+
+<script src="{{ url_for('psicologia.static', filename='js/firma_canvas.js') }}"></script>
+{% endblock %}
