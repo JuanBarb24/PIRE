@@ -1,0 +1,199 @@
+{# Formulario del anexo Consentimiento informado ADOLESCENTES (Anexo 12),
+   incluido desde consentimiento.html. A diferencia de los otros dos
+   consentimientos (adultos y menores de edad), este NO se elige
+   automáticamente por la edad del paciente — es una tercera opción
+   aparte que el profesional diligencia manualmente cuando corresponda.
+
+   Recibe: paciente (el adolescente, vía build_patient_view), patient_id,
+   consentimiento_informado_adolescente, tipo_documento_desc, catalogos.
+
+   Lleva DOS firmas obligatorias: la del representante legal (sus datos
+   de identificación no existen en ningún recurso FHIR y se diligencian
+   a mano, igual que el acompañante del Anexo 11) y la del propio
+   adolescente (sus datos SÍ existen — es el propio Patient — y se leen
+   en vivo; solo su firma se diligencia aquí). Si
+   'consentimiento_informado_adolescente' ya existe, se muestra de solo
+   lectura (bloqueado, igual que los otros dos consentimientos). #}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del adolescente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if consentimiento_informado_adolescente %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Texto del consentimiento</h6>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ consentimiento_informado_adolescente.nombre_representante }}</strong>,
+        identificado con <strong>{{ tipo_documento_representante_desc }}</strong> número
+        <strong>{{ consentimiento_informado_adolescente.numero_documento_representante }}</strong>, de
+        <strong>{{ consentimiento_informado_adolescente.lugar_expedicion_representante }}</strong>, actuando en calidad de
+        representante legal del menor, y yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        manifestamos otorgar nuestra aceptación para la participación de los servicios y procesos ofrecidos por el
+        Centro de Atención Psicológica de la Institución Universitaria Colegios de Colombia (Colegio de
+        Psicología), cuyas condiciones generales nos han sido explicadas de manera clara y suficientes para ser
+        entendidas por nosotros, y de las cuales hemos recibido copia del presente consentimiento informado.
+    </p>
+    {% for parrafo in parrafos_cuerpo_adolescente %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este consentimiento ya fue firmado por el representante legal y por el adolescente, y no se puede modificar.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del representante legal</h6>
+    {% if consentimiento_informado_adolescente.firma_representante_imagen %}
+    <img src="{{ consentimiento_informado_adolescente.firma_representante_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado por
+        <strong>{{ consentimiento_informado_adolescente.nombre_representante }}</strong> ({{ consentimiento_informado_adolescente.numero_documento_representante }})
+        el {{ consentimiento_informado_adolescente.firmado_en.strftime('%Y-%m-%d %H:%M') if consentimiento_informado_adolescente.firmado_en is not string else consentimiento_informado_adolescente.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del adolescente</h6>
+    {% if consentimiento_informado_adolescente.firma_adolescente_imagen %}
+    <img src="{{ consentimiento_informado_adolescente.firma_adolescente_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado por
+        <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong> ({{ paciente.numero_documento or '' }})
+        el {{ consentimiento_informado_adolescente.firmado_en.strftime('%Y-%m-%d %H:%M') if consentimiento_informado_adolescente.firmado_en is not string else consentimiento_informado_adolescente.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    <a href="{{ url_for('psicologia.consentimiento_informado_adolescente_pdf_descarga', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Vista previa del texto del consentimiento</h6>
+    <p class="text-muted small">Al guardar, el documento dirá exactamente esto, con los datos que diligencie a continuación:</p>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong id="preview_nombre_representante_ado">[nombre del representante legal]</strong>,
+        identificado con <strong id="preview_tipo_documento_representante_ado">[tipo de documento]</strong> número
+        <strong id="preview_numero_documento_representante_ado">[número de documento]</strong>, de
+        <strong id="preview_lugar_expedicion_representante_ado">[lugar de expedición]</strong>, actuando en calidad de
+        representante legal del menor, y yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        manifestamos otorgar nuestra aceptación para la participación de los servicios y procesos ofrecidos por el
+        Centro de Atención Psicológica de la Institución Universitaria Colegios de Colombia (Colegio de
+        Psicología), cuyas condiciones generales nos han sido explicadas de manera clara y suficientes para ser
+        entendidas por nosotros, y de las cuales hemos recibido copia del presente consentimiento informado.
+    </p>
+    {% for parrafo in parrafos_cuerpo_adolescente %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<form method="POST" action="{{ url_for('psicologia.consentimiento_informado_adolescente_guardar', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos del representante legal</h6>
+        <p class="text-muted small">Diligéncielos con los datos del adulto que representa legalmente al adolescente y firma en su representación — no se autocompletan.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="nombre_representante_ado" class="form-label">Nombres y apellidos *</label>
+                <input type="text" class="form-control" id="nombre_representante_ado" name="nombre_representante" value="{{ data.get('nombre_representante', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label for="tipo_documento_representante_ado" class="form-label">Tipo de documento *</label>
+                <select class="form-select" id="tipo_documento_representante_ado" name="tipo_documento_representante" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('CC','Cédula de ciudadanía (CC)'), ('CE','Cédula de extranjería (CE)'), ('PA','Pasaporte (PA)'), ('TI','Tarjeta de identidad (TI)'), ('PPT','Permiso de Protección Temporal (PPT)'), ('AS','Adulto sin identificación (AS)')] %}
+                    <option value="{{ cod }}" {% if data and data.get('tipo_documento_representante') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="numero_documento_representante_ado" class="form-label">Número de documento *</label>
+                <input type="text" class="form-control" id="numero_documento_representante_ado" name="numero_documento_representante" value="{{ data.get('numero_documento_representante', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="lugar_expedicion_representante_ado" class="form-label">Lugar de expedición del documento *</label>
+                <input class="form-control" list="lista_municipios_consentimiento_adolescente" id="lugar_expedicion_representante_ado" name="lugar_expedicion_representante"
+                       value="{{ data.get('lugar_expedicion_representante', '') if data else '' }}" placeholder="Escriba para buscar..." autocomplete="off" required>
+                <datalist id="lista_municipios_consentimiento_adolescente">
+                    {% for m in catalogos.municipios %}
+                    <option value="{{ m.municipio }}, {{ m.departamento }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del representante legal</h6>
+        <p class="text-muted small">Pida al representante legal que lea el texto anterior y, si está de acuerdo, que dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del representante legal</span>
+            <canvas id="firma_canvas_consentimiento_ado_representante" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_consentimiento_ado_representante" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_representante_imagen" id="firma_imagen_input_consentimiento_ado_representante">
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del adolescente</h6>
+        <p class="text-muted small">La fecha/hora se registra al guardar, y es la misma para ambas firmas. Pida al adolescente que lea el texto anterior y, si está de acuerdo, que dibuje su propia firma en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del adolescente</span>
+            <canvas id="firma_canvas_consentimiento_ado_adolescente" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_consentimiento_ado_adolescente" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_adolescente_imagen" id="firma_imagen_input_consentimiento_ado_adolescente">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar consentimiento firmado
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_consentimiento_ado_representante', 'firma_imagen_input_consentimiento_ado_representante', 'firma_limpiar_btn_consentimiento_ado_representante');
+        inicializarFirmaCanvas('firma_canvas_consentimiento_ado_adolescente', 'firma_imagen_input_consentimiento_ado_adolescente', 'firma_limpiar_btn_consentimiento_ado_adolescente');
+
+        var TIPOS_DOCUMENTO_DESC = {
+            'CC': 'cédula de ciudadanía', 'CE': 'cédula de extranjería', 'PA': 'pasaporte',
+            'TI': 'tarjeta de identidad', 'PPT': 'permiso de protección temporal', 'AS': 'documento de identificación',
+        };
+
+        function actualizarPreview() {
+            var nombre = document.getElementById('nombre_representante_ado').value.trim();
+            var tipo = document.getElementById('tipo_documento_representante_ado').value;
+            var numero = document.getElementById('numero_documento_representante_ado').value.trim();
+            var lugar = document.getElementById('lugar_expedicion_representante_ado').value.trim();
+
+            document.getElementById('preview_nombre_representante_ado').textContent = nombre || '[nombre del representante legal]';
+            document.getElementById('preview_tipo_documento_representante_ado').textContent = TIPOS_DOCUMENTO_DESC[tipo] || '[tipo de documento]';
+            document.getElementById('preview_numero_documento_representante_ado').textContent = numero || '[número de documento]';
+            document.getElementById('preview_lugar_expedicion_representante_ado').textContent = lugar || '[lugar de expedición]';
+        }
+
+        ['nombre_representante_ado', 'tipo_documento_representante_ado', 'numero_documento_representante_ado', 'lugar_expedicion_representante_ado'].forEach(function (id) {
+            var campo = document.getElementById(id);
+            if (campo) {
+                campo.addEventListener('input', actualizarPreview);
+                campo.addEventListener('change', actualizarPreview);
+            }
+        });
+    });
+</script>
+{% endif %}

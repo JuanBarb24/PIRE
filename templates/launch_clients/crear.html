@@ -52,6 +52,19 @@
             </div>
             {% endfor %}
 
+            <hr class="my-4">
+            <h5 class="mb-3">Roles que pueden autorizar esta app *</h5>
+            <div class="form-text mb-2">
+                Solo los usuarios con estos roles podran aprobarla. Ademas, cada usuario necesita el permiso
+                "Puede autorizar apps externas" en su perfil (el rol Solo apps externas ya lo trae).
+            </div>
+            {% for value, label in launch_roles %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles" value="{{ value }}" id="lrole_{{ loop.index }}">
+                <label class="form-check-label" for="lrole_{{ loop.index }}">{{ label }} <code class="small">{{ value }}</code></label>
+            </div>
+            {% endfor %}
+
             <div class="d-flex justify-content-between mt-4">
                 <a href="{{ url_for('smart.listar_launch_clients') }}" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Cancelar

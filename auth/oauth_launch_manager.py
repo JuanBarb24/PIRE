@@ -73,6 +73,11 @@ class OAuthLaunchManager:
                         created_by VARCHAR(150)
                     )
                 """)
+                # Roles que pueden autorizar esta app (separados por espacio).
+                # NULL = cualquier rol habilitado (apps registradas antes).
+                cur.execute("""
+                    ALTER TABLE oauth_launch_clients ADD COLUMN IF NOT EXISTS allowed_roles TEXT
+                """)
                 cur.execute("""
                     CREATE TABLE IF NOT EXISTS oauth_auth_codes (
                         code VARCHAR(128) PRIMARY KEY,
@@ -91,7 +96,8 @@ class OAuthLaunchManager:
 
     # ---- clients ----
     def register_client(self, client_name: str, redirect_uris: List[str],
-                         allowed_scopes: List[str], created_by: str) -> str:
+                         allowed_scopes: List[str], created_by: str,
+                         allowed_roles: List[str] = None) -> str:
         invalid = set(allowed_scopes) - set(SUPPORTED_LAUNCH_SCOPES)
         if invalid:
             raise ValueError(f"Scopes no soportados: {', '.join(sorted(invalid))}")
@@ -111,11 +117,12 @@ class OAuthLaunchManager:
                 cur.execute("""
                     INSERT INTO oauth_launch_clients (
                         client_id, client_name, redirect_uris, allowed_scopes,
-                        active, created_at, created_by
-                    ) VALUES (%s, %s, %s, %s, TRUE, NOW(), %s)
+                        active, created_at, created_by, allowed_roles
+                    ) VALUES (%s, %s, %s, %s, TRUE, NOW(), %s, %s)
                 """, (
                     client_id, client_name.strip(), ' '.join(cleaned_uris),
-                    ' '.join(allowed_scopes), created_by
+                    ' '.join(allowed_scopes), created_by,
+                    ' '.join(allowed_roles) if allowed_roles else None
                 ))
                 conn.commit()
         return client_id
@@ -125,7 +132,7 @@ class OAuthLaunchManager:
             with conn.cursor() as cur:
                 cur.execute("""
                     SELECT client_id, client_name, redirect_uris, allowed_scopes,
-                           active, created_at, created_by
+                           active, created_at, created_by, allowed_roles
                     FROM oauth_launch_clients WHERE client_id = %s
                 """, (client_id,))
                 return cur.fetchone()
@@ -135,7 +142,7 @@ class OAuthLaunchManager:
             with conn.cursor() as cur:
                 cur.execute("""
                     SELECT client_id, client_name, redirect_uris, allowed_scopes,
-                           active, created_at, created_by
+                           active, created_at, created_by, allowed_roles
                     FROM oauth_launch_clients ORDER BY created_at DESC
                 """)
                 return cur.fetchall()

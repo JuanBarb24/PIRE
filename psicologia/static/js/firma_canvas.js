@@ -2,8 +2,12 @@
 // para anexos que firma directamente el profesional autenticado (no pasa
 // por el flujo de OTP por correo que usa el paciente). Antes de enviar el
 // formulario, exige que se haya dibujado algo y vuelca el canvas a un
-// input oculto como PNG en base64 (data URL).
-function inicializarFirmaCanvas(canvasId, hiddenInputId, limpiarBtnId) {
+// input oculto como PNG en base64 (data URL) — salvo que se pase
+// opcional=true (p.ej. la firma del estudiante en formación en el cierre
+// de la historia clínica, que puede quedar en blanco), en cuyo caso un
+// canvas vacío simplemente se guarda como cadena vacía, sin bloquear el
+// envío del formulario.
+function inicializarFirmaCanvas(canvasId, hiddenInputId, limpiarBtnId, opcional) {
     const canvas = document.getElementById(canvasId);
     const hiddenInput = document.getElementById(hiddenInputId);
     if (!canvas || !hiddenInput) return;
@@ -66,6 +70,10 @@ function inicializarFirmaCanvas(canvasId, hiddenInputId, limpiarBtnId) {
     if (form) {
         form.addEventListener('submit', function (evento) {
             if (!firmaDibujada) {
+                if (opcional) {
+                    hiddenInput.value = '';
+                    return;
+                }
                 evento.preventDefault();
                 alert('Por favor dibuje su firma en el recuadro antes de guardar.');
                 return false;

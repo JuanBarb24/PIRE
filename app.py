@@ -109,6 +109,9 @@ app.register_blueprint(smart_bp)
 # (las rutas de administracion /admin/oauth-clients, que si son
 # formularios de navegador con sesion) mantiene la proteccion CSRF normal.
 csrf.exempt(app.view_functions['smart.token_endpoint'])
+# Write attempts on the read-only SMART FHIR proxy come from external servers, not
+# browser forms: they must reach the handler that refuses and audits them.
+csrf.exempt(app.view_functions['smart.fhir_proxy_write_denied'])
 
 CATALOGOS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'catalogos')
 
@@ -141,6 +144,63 @@ def ratelimit_handler(e):
     )
     flash('Demasiados intentos fallidos. Intente de nuevo en unos minutos.', 'danger')
     return render_template('login.html'), 429
+
+
+# Rol 'apps_externas': solo puede iniciar sesion para autorizar apps SMART
+# (Standalone Launch). Cualquier otra pagina de PIRE lo devuelve a su
+# pantalla informativa y queda auditado: si alguien usa esas credenciales
+# para intentar entrar a la plataforma, el intento se ve en la auditoria.
+APPS_ONLY_ALLOWED_ENDPOINTS = {
+    'login', 'logout', 'static', 'solo_apps_inicio',
+    'smart.authorize', 'smart.authorize_consent', 'smart.token_endpoint',
+    'smart.smart_configuration', 'smart.jwks',
+    'smart.fhir_proxy_search', 'smart.fhir_proxy_read', 'smart.fhir_proxy_write_denied',
+}
+
+
+@app.before_request
+def _restringir_rol_solo_apps():
+    if session.get('role') != 'apps_externas':
+        return None
+    if (request.endpoint or '') in APPS_ONLY_ALLOWED_ENDPOINTS:
+        return None
+    auth_service.log_action(
+        user_id=session.get('user_id', ''), username=session.get('username', ''),
+        action='ACCESO_PLATAFORMA_DENEGADO_SOLO_APPS', resource_type='Page',
+        resource_id=(request.endpoint or request.path)[:100],
+        details=f"{request.method} {request.path}"[:250], ip_address=request.remote_addr,
+        success=False,
+    )
+    return redirect(url_for('solo_apps_inicio'))
+
+
+@app.route('/apps-externas')
+@login_required
+def solo_apps_inicio():
+    """Unica pagina de PIRE que ve el rol 'apps_externas'."""
+    return render_template('solo_apps_inicio.html')
+
+
+@app.route('/usuarios/<user_id>/apps-externas', methods=['POST'])
+@login_required
+@require_role('super_admin')
+def cambiar_permiso_apps_externas(user_id):
+    """Habilita o retira el permiso de un usuario para autorizar apps SMART."""
+    user = user_manager.get_user_by_id(user_id)
+    if not user:
+        flash('Usuario no encontrado', 'danger')
+        return redirect(url_for('listar_usuarios'))
+    valor = request.form.get('valor') == '1'
+    user_manager.set_puede_autorizar_apps(user_id, valor)
+    auth_service.log_action(
+        user_id=session['user_id'], username=session['username'],
+        action='PERMISO_APPS_EXTERNAS_' + ('OTORGADO' if valor else 'RETIRADO'),
+        resource_type='User', resource_id=user_id,
+        details=f"usuario={user['user_name']}", ip_address=request.remote_addr,
+    )
+    flash(('Permiso otorgado: ' if valor else 'Permiso retirado: ') + user['user_name'] +
+          (' ya puede' if valor else ' ya no puede') + ' autorizar apps externas.', 'success')
+    return redirect(url_for('detalle_usuario', user_id=user_id))
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -205,6 +265,14 @@ def add_header(response):
 @login_required
 def index():
     """Renderiza la página principal de la aplicación."""
+    # 'admin_psicologia' (Decanatura/Coordinador del Consultorio Psicológico)
+    # es un rol exclusivo de ese módulo: aunque ROLE_HOME ya lo manda directo
+    # a psicologia.home tras el login, este chequeo evita que llegue aquí
+    # tecleando la URL a mano — la política es que nunca vea ni siquiera el
+    # panel principal del resto de PIRE, no solo que no pueda usarlo.
+    if session.get('role') == 'admin_psicologia':
+        return redirect(url_for('psicologia.home'))
+
     from config.settings import FHIR_BASE_URL
     import requests
 
@@ -1147,7 +1215,7 @@ def crear_usuario():
                 flash('Especialidad/Cargo es obligatorio', 'danger')
                 return render_template('usuarios/crear.html', tipos_documento=TIPOS_DOCUMENTO_VALIDOS, data=request.form)
 
-            if not rol or rol not in ['medico', 'enfermero', 'auditor', 'psicologo', 'estudiante_sistemas']:
+            if not rol or rol not in ['medico', 'enfermero', 'auditor', 'estudiante_sistemas', 'apps_externas']:
                 flash('Debe seleccionar un rol FHIR válido', 'danger')
                 return render_template('usuarios/crear.html', tipos_documento=TIPOS_DOCUMENTO_VALIDOS, data=request.form)
 

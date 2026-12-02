@@ -17,27 +17,33 @@
 <span class="psico-chip">{{ texto }}</span>
 {% endmacro %}
 
-{% macro resumen_contenedor(solo_lectura, patient_id, form_id=none) %}
+{% macro resumen_contenedor(solo_lectura, patient_id, form_id=none, bloqueado=False) %}
 <div class="psico-card mb-4">
     <h2 class="psico-section-title" style="margin-top:0;">Datos actuales</h2>
     {{ caller() }}
     <div class="psico-resumen-footer text-muted small d-flex justify-content-between align-items-center flex-wrap gap-2">
+        {% if bloqueado %}
+        <span><i class="bi bi-lock-fill"></i> Esta sección ya tiene datos guardados y está protegida contra
+            modificaciones. Para corregirla, el paciente debe
+            <a href="{{ url_for('psicologia.autorizar_edicion_paciente', patient_id=patient_id, volver=request.path) }}">autorizar la edición con su firma</a>.</span>
+        {% else %}
         <span><i class="bi bi-info-circle"></i> Esta sección ya tiene datos guardados. Al editar y guardar, esto reemplaza los datos actuales.</span>
         {% if form_id %}
         <button type="button" class="btn btn-outline-primary btn-sm flex-shrink-0" data-bs-toggle="collapse" data-bs-target="#{{ form_id }}">
             <i class="bi bi-pencil-square"></i> Editar
         </button>
         {% endif %}
+        {% endif %}
     </div>
 </div>
 {% endmacro %}
 
 {% macro seccion_no_diligenciada(form_id) %}
-<div class="psico-card mb-4">
+<div class="psico-card psico-empty-state mb-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <span class="text-muted"><i class="bi bi-info-circle"></i> Esta sección no ha sido diligenciada.</span>
+        <span class="text-muted"><i class="bi bi-journal-plus"></i> Esta sección no ha sido diligenciada todavía.</span>
         <button type="button" class="btn btn-outline-primary btn-sm flex-shrink-0" data-bs-toggle="collapse" data-bs-target="#{{ form_id }}">
-            <i class="bi bi-pencil-square"></i> Editar
+            <i class="bi bi-pencil-square"></i> Diligenciar
         </button>
     </div>
 </div>

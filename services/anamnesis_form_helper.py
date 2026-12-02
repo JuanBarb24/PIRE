@@ -1,8 +1,10 @@
 # =============================================================================
 # EXTRACCIÓN DEL FORMULARIO DE ANAMNESIS (Psicología)
 # -----------------------------------------------------------------------------
-# 4 subsecciones, cada campo es un cuadro de texto libre y opcional (si
-# queda vacío, simplemente no se guarda nada para ese campo).
+# 4 subsecciones. Todos los campos son obligatorios (puede ser con un solo
+# carácter, p. ej. un punto, si el profesional considera que no hay nada
+# más que agregar o que el paciente decidió no responder), excepto las
+# preguntas complementarias, que son opcionales.
 # =============================================================================
 
 ANAMNESIS_PSICOLOGICA_CAMPO = ('anamnesis_psicologica', 'Anamnesis psicológica')
@@ -35,11 +37,24 @@ TODOS_LOS_CAMPOS = [ANAMNESIS_PSICOLOGICA_CAMPO, MOTIVO_CONSULTA_CAMPO] + AREA_A
 
 
 def extraer_datos_anamnesis(form):
-    """Devuelve la lista de campos con texto no vacío: [{codigo, display,
-    texto}, ...]. Todos los campos son opcionales."""
+    """Valida y extrae los campos de Anamnesis. Devuelve (resultado,
+    errores) — mismo contrato que extraer_datos_formulario() en
+    patient_form_helper.py: si `errores` no está vacío, `resultado` es
+    None y el formulario debe volver a mostrarse con esos mensajes. Todos
+    los campos son obligatorios (puede ser con un solo carácter), excepto
+    las preguntas complementarias, que son opcionales y se omiten del
+    resultado si quedan en blanco."""
+    campos_opcionales = {codigo for codigo, _ in PREGUNTAS_COMPLEMENTARIAS_CAMPOS}
     resultado = []
+    errores = []
     for codigo, display in TODOS_LOS_CAMPOS:
         texto = (form.get(codigo, '') or '').strip()
-        if texto:
-            resultado.append({'codigo': codigo, 'display': display, 'texto': texto})
-    return resultado
+        if not texto:
+            if codigo not in campos_opcionales:
+                errores.append(f'Debe diligenciar: "{display}" (puede ser un solo carácter, ej. un punto, si no aplica).')
+            continue
+        resultado.append({'codigo': codigo, 'display': display, 'texto': texto})
+
+    if errores:
+        return None, errores
+    return resultado, []

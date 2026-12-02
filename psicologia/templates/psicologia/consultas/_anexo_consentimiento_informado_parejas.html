@@ -1,0 +1,202 @@
+{# Formulario del anexo Consentimiento informado PAREJAS (Anexo 13),
+   incluido desde consentimiento.html. Igual que Adolescentes (Anexo 12),
+   NO se elige automáticamente por la edad del paciente — es una cuarta
+   opción aparte que el profesional diligencia manualmente cuando la
+   atención es de pareja.
+
+   Recibe: paciente (el titular, vía build_patient_view), patient_id,
+   consentimiento_informado_parejas, tipo_documento_desc, catalogos.
+
+   Lleva DOS firmas obligatorias, ambas en pie de igualdad — a diferencia
+   de menores/adolescentes, aquí nadie actúa como representante de nadie:
+   la del paciente titular (sus datos SÍ existen — es el propio Patient —
+   y se leen en vivo, igual que el consentimiento de adultos) y la de su
+   pareja (sus datos de identificación no existen en ningún recurso FHIR
+   y se diligencian a mano, igual que el acompañante del Anexo 11). Si
+   'consentimiento_informado_parejas' ya existe, se muestra de solo
+   lectura (bloqueado, igual que los demás consentimientos). #}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente titular <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de expedición del documento</span><strong>{{ paciente.lugar_expedicion_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if consentimiento_informado_parejas %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Texto del consentimiento</h6>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>,
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        de <strong>{{ paciente.lugar_expedicion_documento or '' }}</strong>, y yo
+        <strong>{{ consentimiento_informado_parejas.nombre_pareja }}</strong> identificado con
+        <strong>{{ tipo_documento_pareja_desc }}</strong> número <strong>{{ consentimiento_informado_parejas.numero_documento_pareja }}</strong>,
+        de <strong>{{ consentimiento_informado_parejas.lugar_expedicion_pareja }}</strong>, manifestamos otorgar nuestra
+        aceptación para la participación de los servicios y procesos ofrecidos por el Centro de Atención Psicológica
+        de la Institución Universitaria Colegios de Colombia (Colegio de Psicología), cuyas condiciones generales nos
+        han sido explicadas de manera clara y suficientes para ser entendidas por nosotros, y de las cuales hemos
+        recibido copia del presente consentimiento informado.
+    </p>
+    {% for parrafo in parrafos_cuerpo_parejas %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este consentimiento ya fue firmado por el paciente titular y por su pareja, y no se puede modificar.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente titular</h6>
+    {% if consentimiento_informado_parejas.firma_titular_imagen %}
+    <img src="{{ consentimiento_informado_parejas.firma_titular_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado por
+        <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong> ({{ paciente.numero_documento or '' }})
+        el {{ consentimiento_informado_parejas.firmado_en.strftime('%Y-%m-%d %H:%M') if consentimiento_informado_parejas.firmado_en is not string else consentimiento_informado_parejas.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma de la pareja</h6>
+    {% if consentimiento_informado_parejas.firma_pareja_imagen %}
+    <img src="{{ consentimiento_informado_parejas.firma_pareja_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado por
+        <strong>{{ consentimiento_informado_parejas.nombre_pareja }}</strong> ({{ consentimiento_informado_parejas.numero_documento_pareja }})
+        el {{ consentimiento_informado_parejas.firmado_en.strftime('%Y-%m-%d %H:%M') if consentimiento_informado_parejas.firmado_en is not string else consentimiento_informado_parejas.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    <a href="{{ url_for('psicologia.consentimiento_informado_parejas_pdf_descarga', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Vista previa del texto del consentimiento</h6>
+    <p class="text-muted small">Al guardar, el documento dirá exactamente esto, con los datos que diligencie a continuación:</p>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>,
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        de <strong>{{ paciente.lugar_expedicion_documento or '' }}</strong>, y yo
+        <strong id="preview_nombre_pareja">[nombre de la pareja]</strong> identificado con
+        <strong id="preview_tipo_documento_pareja">[tipo de documento]</strong> número
+        <strong id="preview_numero_documento_pareja">[número de documento]</strong>, de
+        <strong id="preview_lugar_expedicion_pareja">[lugar de expedición]</strong>, manifestamos otorgar nuestra
+        aceptación para la participación de los servicios y procesos ofrecidos por el Centro de Atención Psicológica
+        de la Institución Universitaria Colegios de Colombia (Colegio de Psicología), cuyas condiciones generales nos
+        han sido explicadas de manera clara y suficientes para ser entendidas por nosotros, y de las cuales hemos
+        recibido copia del presente consentimiento informado.
+    </p>
+    {% for parrafo in parrafos_cuerpo_parejas %}
+    <p class="mb-3 text-muted" style="text-align: justify;">{{ parrafo }}</p>
+    {% endfor %}
+</div>
+
+<form method="POST" action="{{ url_for('psicologia.consentimiento_informado_parejas_guardar', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Datos de la pareja</h6>
+        <p class="text-muted small">Diligéncielos con los datos de la pareja del paciente titular — no se autocompletan, sea o no también paciente de PIRE.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="nombre_pareja" class="form-label">Nombres y apellidos *</label>
+                <input type="text" class="form-control" id="nombre_pareja" name="nombre_pareja" value="{{ data.get('nombre_pareja', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label for="tipo_documento_pareja" class="form-label">Tipo de documento *</label>
+                <select class="form-select" id="tipo_documento_pareja" name="tipo_documento_pareja" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('CC','Cédula de ciudadanía (CC)'), ('CE','Cédula de extranjería (CE)'), ('PA','Pasaporte (PA)'), ('TI','Tarjeta de identidad (TI)'), ('PPT','Permiso de Protección Temporal (PPT)'), ('AS','Adulto sin identificación (AS)')] %}
+                    <option value="{{ cod }}" {% if data and data.get('tipo_documento_pareja') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="numero_documento_pareja" class="form-label">Número de documento *</label>
+                <input type="text" class="form-control" id="numero_documento_pareja" name="numero_documento_pareja" value="{{ data.get('numero_documento_pareja', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="lugar_expedicion_pareja" class="form-label">Lugar de expedición del documento *</label>
+                <input class="form-control" list="lista_municipios_consentimiento_parejas" id="lugar_expedicion_pareja" name="lugar_expedicion_pareja"
+                       value="{{ data.get('lugar_expedicion_pareja', '') if data else '' }}" placeholder="Escriba para buscar..." autocomplete="off" required>
+                <datalist id="lista_municipios_consentimiento_parejas">
+                    {% for m in catalogos.municipios %}
+                    <option value="{{ m.municipio }}, {{ m.departamento }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente titular</h6>
+        <p class="text-muted small">El nombre y el número de documento se toman automáticamente de la identificación del paciente. Pídale que lea el texto anterior y, si está de acuerdo, que dibuje su firma en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del paciente titular</span>
+            <canvas id="firma_canvas_consentimiento_pareja_titular" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_consentimiento_pareja_titular" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_titular_imagen" id="firma_imagen_input_consentimiento_pareja_titular">
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma de la pareja</h6>
+        <p class="text-muted small">La fecha/hora se registra al guardar, y es la misma para ambas firmas. Pida a la pareja que lea el texto anterior y, si está de acuerdo, que dibuje su propia firma en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma de la pareja</span>
+            <canvas id="firma_canvas_consentimiento_pareja_pareja" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_consentimiento_pareja_pareja" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_pareja_imagen" id="firma_imagen_input_consentimiento_pareja_pareja">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar consentimiento firmado
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_consentimiento_pareja_titular', 'firma_imagen_input_consentimiento_pareja_titular', 'firma_limpiar_btn_consentimiento_pareja_titular');
+        inicializarFirmaCanvas('firma_canvas_consentimiento_pareja_pareja', 'firma_imagen_input_consentimiento_pareja_pareja', 'firma_limpiar_btn_consentimiento_pareja_pareja');
+
+        var TIPOS_DOCUMENTO_DESC = {
+            'CC': 'cédula de ciudadanía', 'CE': 'cédula de extranjería', 'PA': 'pasaporte',
+            'TI': 'tarjeta de identidad', 'PPT': 'permiso de protección temporal', 'AS': 'documento de identificación',
+        };
+
+        function actualizarPreview() {
+            var nombre = document.getElementById('nombre_pareja').value.trim();
+            var tipo = document.getElementById('tipo_documento_pareja').value;
+            var numero = document.getElementById('numero_documento_pareja').value.trim();
+            var lugar = document.getElementById('lugar_expedicion_pareja').value.trim();
+
+            document.getElementById('preview_nombre_pareja').textContent = nombre || '[nombre de la pareja]';
+            document.getElementById('preview_tipo_documento_pareja').textContent = TIPOS_DOCUMENTO_DESC[tipo] || '[tipo de documento]';
+            document.getElementById('preview_numero_documento_pareja').textContent = numero || '[número de documento]';
+            document.getElementById('preview_lugar_expedicion_pareja').textContent = lugar || '[lugar de expedición]';
+        }
+
+        ['nombre_pareja', 'tipo_documento_pareja', 'numero_documento_pareja', 'lugar_expedicion_pareja'].forEach(function (id) {
+            var campo = document.getElementById(id);
+            if (campo) {
+                campo.addEventListener('input', actualizarPreview);
+                campo.addEventListener('change', actualizarPreview);
+            }
+        });
+    });
+</script>
+{% endif %}

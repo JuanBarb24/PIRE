@@ -50,6 +50,10 @@
     </div>
 </div>
 
+{% include "psicologia/_banner_pendiente_revision.html" %}
+{% include "psicologia/_banner_firma_cierre_pendiente.html" %}
+{% include "psicologia/_banner_edicion_autorizada.html" %}
+
 {% if solo_lectura %}
 {% if vista.tiene_examen_mental %}
 {% call r.resumen_contenedor(True, patient_id) %}
@@ -72,7 +76,7 @@
 {% endif %}
 {% else %}
 {% if vista.tiene_examen_mental %}
-{% call r.resumen_contenedor(False, patient_id, form_id='formExamenMental') %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formExamenMental', bloqueado=seccion_bloqueada) %}
 <div class="psico-dato-grid">
     {% for s in vista.secciones %}
     <div class="psico-dato">
@@ -97,7 +101,7 @@
         'actitud_consultante': 'Cómo se muestra el paciente frente al evaluador durante la entrevista: colaborador, evasivo, hostil, indiferente, etc.',
         'estado_consciencia': 'Nivel de alerta y respuesta del paciente frente al entorno durante la evaluación.',
         'lenguaje_habla': 'Características del habla del paciente: ritmo, fluidez, coherencia y organización del discurso.',
-        'orientacion': 'Si el paciente reconoce correctamente el tiempo y el espacio en que se encuentra.',
+        'orientacion': 'Si el paciente reconoce correctamente el tiempo, el espacio y las personas que lo rodean.',
         'memoria': 'Capacidad del paciente para registrar, retener y evocar información.',
         'atencion': 'Capacidad del paciente para concentrarse y sostener el foco durante la entrevista.',
         'sensopercepcion': 'Si el paciente presenta alteraciones en la percepción sensorial, como alucinaciones o limitaciones sensoriales.',
@@ -140,17 +144,33 @@
            title="Descripción de cómo se comportó el paciente durante la sesión, tanto en el lenguaje verbal como en el no verbal (gestos, posturas, contacto visual, tono de voz, etc.)."></i>
     </h2>
     <div class="psico-card mb-5">
-        <textarea class="form-control" name="observacion_comportamiento" rows="4">{{ data.get('observacion_comportamiento', '') }}</textarea>
+        <p class="text-muted small">Único campo de texto libre de esta sección — es obligatorio, así sea con un solo carácter.</p>
+        <textarea class="form-control" name="observacion_comportamiento" rows="4" required>{{ data.get('observacion_comportamiento', '') }}</textarea>
     </div>
 
     <div class="d-flex justify-content-between mb-5">
-        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-check2"></i> Terminar después
-        </a>
+        <div class="d-flex gap-2">
+            {% if vista.tiene_examen_mental %}
+            <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% else %}
+            <a href="{{ url_for('psicologia.anamnesis_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% endif %}
+            <button type="submit" form="formTerminarDespues" class="btn btn-outline-secondary">
+                <i class="bi bi-check2"></i> Terminar después
+            </button>
+        </div>
         <button type="submit" class="btn btn-primary btn-lg px-5">
             <i class="bi bi-check-circle"></i> Guardar examen mental
         </button>
     </div>
+</form>
+
+<form method="POST" id="formTerminarDespues" action="{{ url_for('psicologia.terminar_primer_recorrido', patient_id=patient_id) }}" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 {% endif %}
 
@@ -159,6 +179,22 @@
     document.addEventListener('DOMContentLoaded', function () {
         inicializarToggles();
         inicializarChecksExclusivos();
+        inicializarValidacionGruposObligatorios('formExamenMental', [
+            { nombre: 'aspecto_fisico', etiqueta: '1. Porte' },
+            { nombre: 'actitud_consultante', etiqueta: '2. Actitud del consultante' },
+            { nombre: 'estado_consciencia', etiqueta: '3. Estado de consciencia' },
+            { nombre: 'lenguaje_habla', etiqueta: '4. Lenguaje y habla' },
+            { nombre: 'orientacion', etiqueta: '5. Orientación' },
+            { nombre: 'memoria', etiqueta: '6. Memoria' },
+            { nombre: 'atencion', etiqueta: '7. Atención' },
+            { nombre: 'curso_pensamiento', etiqueta: '8. Curso y contenido del pensamiento — Tipo de curso' },
+            { nombre: 'contenido_pensamiento', etiqueta: '8. Curso y contenido del pensamiento — Tipo de contenido' },
+            { nombre: 'sensopercepcion', etiqueta: '9. Sensopercepción' },
+            { nombre: 'afectividad', etiqueta: '10. Afectividad' },
+            { nombre: 'psicomotricidad', etiqueta: '11. Psicomotricidad' },
+            { nombre: 'introspeccion', etiqueta: '12. Introspección' },
+        ]);
+        inicializarValidacionCamposTextoObligatorios('formExamenMental', 'textarea[name="observacion_comportamiento"]');
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
             new bootstrap.Tooltip(el);
         });

@@ -2,8 +2,8 @@
 # EXTRACCIÓN DEL FORMULARIO "ANÁLISIS Y OBSERVACIONES DEL PROFESIONAL QUE
 # INTERVIENE" (Psicología)
 # -----------------------------------------------------------------------------
-# 7 campos de texto libre y opcionales, cada uno independiente (mismo patrón
-# que Anamnesis e Indicadores Clínicos).
+# 7 campos de texto libre, cada uno independiente. Todos son obligatorios
+# (puede ser con un solo carácter).
 # =============================================================================
 
 CAMPOS = [
@@ -18,11 +18,18 @@ CAMPOS = [
 
 
 def extraer_datos_analisis_observaciones(form):
-    """Devuelve la lista de campos con texto no vacío: [{codigo, display,
-    texto}, ...]. Todos los campos son opcionales."""
+    """Valida y extrae los 7 campos. Devuelve (resultado, errores) —
+    mismo contrato que extraer_datos_formulario(). Todos los campos son
+    obligatorios (puede ser con un solo carácter)."""
     resultado = []
+    errores = []
     for codigo, display in CAMPOS:
         texto = (form.get(codigo, '') or '').strip()
-        if texto:
-            resultado.append({'codigo': codigo, 'display': display, 'texto': texto})
-    return resultado
+        if not texto:
+            errores.append(f'Debe diligenciar: "{display}" (puede ser un solo carácter, ej. un punto, si no aplica).')
+            continue
+        resultado.append({'codigo': codigo, 'display': display, 'texto': texto})
+
+    if errores:
+        return None, errores
+    return resultado, []

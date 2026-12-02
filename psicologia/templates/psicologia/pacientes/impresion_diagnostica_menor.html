@@ -1,0 +1,291 @@
+{% extends "psicologia/base_psicologia.html" %}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+
+{% block title %}Impresión Diagnóstica - Psicología (Formato Niños){% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-clipboard2-pulse"></i> Impresión diagnóstica</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} — Historia clínica de Psicología, paciente menor de edad</p>
+    </div>
+</div>
+
+{% include "psicologia/_banner_pendiente_revision.html" %}
+{% include "psicologia/_banner_firma_cierre_pendiente.html" %}
+{% include "psicologia/_banner_edicion_autorizada.html" %}
+
+{% macro resumen_impresion(vista) %}
+{% if vista.diagnosticos_cie10 %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-clipboard2-pulse"></i> Descriptiva (CIE-10)</h6>
+    <div class="psico-dato-valor">
+        {% for dx in vista.diagnosticos_cie10 %}{{ r.chip(dx.codigo or dx.texto) }}{% endfor %}
+    </div>
+</div>
+{% endif %}
+{% if vista.diagnosticos_cie11 %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-clipboard2-pulse"></i> Descriptiva (CIE-11)</h6>
+    <div class="psico-dato-valor">
+        {% for dx in vista.diagnosticos_cie11 %}{{ r.chip(dx.codigo or dx.texto) }}{% endfor %}
+    </div>
+</div>
+{% endif %}
+{% if vista.diagnosticos_dsm5 or vista.dsm5_descriptiva %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-clipboard2-pulse"></i> Descriptiva (DSM-V)</h6>
+    {% if vista.diagnosticos_dsm5 %}
+    <div class="psico-dato-valor mb-2">
+        {% for dx in vista.diagnosticos_dsm5 %}{{ r.chip(dx.codigo) }}{% endfor %}
+    </div>
+    {% endif %}
+    {% if vista.dsm5_descriptiva %}
+    <div class="psico-dato-grid">
+        {{ r.campo('Texto libre', vista.dsm5_descriptiva, ancho_completo=True) }}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% if vista.opd2 %}
+<div class="psico-resumen-grupo">
+    <h6 class="psico-resumen-grupo-titulo"><i class="bi bi-diagram-3"></i> Estructural psicodinámica (OPD-2)</h6>
+    {% for eje in vista.opd2 %}
+    <div class="psico-dato-etiqueta mb-1">{{ eje.display }}</div>
+    <div class="psico-dato-valor mb-2">
+        {% for dx in eje.diagnosticos_cie10 %}{{ r.chip('CIE-10: ' ~ (dx.codigo or dx.texto)) }}{% endfor %}
+        {% for dx in eje.diagnosticos_cie11 %}{{ r.chip('CIE-11: ' ~ (dx.codigo or dx.texto)) }}{% endfor %}
+        {% for dx in eje.diagnosticos_dsm5 %}{{ r.chip('DSM-V: ' ~ (dx.codigo or dx.texto)) }}{% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% if solo_lectura %}
+{% if vista.tiene_impresion_diagnostica %}
+{% call r.resumen_contenedor(True, patient_id) %}
+{{ resumen_impresion(vista) }}
+{% endcall %}
+{% else %}
+<div class="psico-card mb-4">
+    <p class="mb-0"><i class="bi bi-info-circle"></i> No se han registrado datos en esta sección. Para agregarlos, <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}">solicite autorización del paciente desde su ficha</a>.</p>
+</div>
+{% endif %}
+{% else %}
+{% if vista.tiene_impresion_diagnostica %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formImpresionDiagnostica', bloqueado=seccion_bloqueada) %}
+{{ resumen_impresion(vista) }}
+{% endcall %}
+{% else %}
+{{ r.seccion_no_diligenciada('formImpresionDiagnostica') }}
+{% endif %}
+
+<form method="POST" id="formImpresionDiagnostica" novalidate class="collapse">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <!-- Descriptiva CIE-10 -->
+    <h2 class="psico-section-title">Descriptiva (CIE-10)
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Diagnóstico según la Clasificación Internacional de Enfermedades, 10ª edición (CIE-10). Busque y agregue uno o varios códigos; si no encuentra un código exacto, use el texto libre de respaldo."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <label class="form-label small mb-1">Diagnóstico(s) según CIE-10 * <small class="text-muted">(puede agregar varios; prioriza salud mental y factores que influyen en el estado de salud — F00-F99, Z00-Z99)</small></label>
+        <div class="input-group input-group-sm">
+            <input type="text" class="form-control" list="lista_cie10_priori" id="diagnostico_cie10_input" placeholder="Escriba para buscar..." autocomplete="off"
+                   data-lista-priori="lista_cie10_priori" data-lista-completa="lista_cie10_completa">
+            <button type="button" class="btn btn-outline-primary" id="diagnostico_cie10_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+        </div>
+        <div class="form-check mt-1">
+            <input class="form-check-input toggle-lista-completa" type="checkbox" id="diagnostico_cie10_ver_todo" data-target-input="diagnostico_cie10_input">
+            <label class="form-check-label small text-muted" for="diagnostico_cie10_ver_todo">Buscar en todos los códigos, no solo en los de salud mental</label>
+        </div>
+        <div id="diagnostico_cie10_chips" class="mt-1"></div>
+        <input type="hidden" name="diagnostico_cie10_json" id="diagnostico_cie10_json" value='{{ data.get("diagnostico_cie10_json", "[]") }}'>
+
+        <div class="mt-3">
+            <label class="form-label small" for="diagnostico_cie10_texto_libre">Texto libre de respaldo * <small class="text-muted">(si no hay un código exacto)</small></label>
+            <textarea class="form-control" id="diagnostico_cie10_texto_libre" name="diagnostico_cie10_texto_libre" rows="2" required>{{ data.get('diagnostico_cie10_texto_libre', '') }}</textarea>
+        </div>
+
+        <datalist id="lista_cie10_priori">
+            {% for c in catalogo_cie10_descriptiva_priori %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+        <datalist id="lista_cie10_completa">
+            {% for c in catalogo_cie10 %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+    </div>
+
+    <!-- Descriptiva CIE-11 -->
+    <h2 class="psico-section-title">Descriptiva (CIE-11)
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Diagnóstico según la Clasificación Internacional de Enfermedades, 11ª edición (CIE-11). Busque y agregue uno o varios códigos; si no encuentra un código exacto, use el texto libre de respaldo."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <label class="form-label small mb-1">Diagnóstico(s) según CIE-11 * <small class="text-muted">(puede agregar varios; prioriza salud mental y factores que influyen en el estado de salud — 6A00-6E8Z, QA00-QF4Z)</small></label>
+        <div class="input-group input-group-sm">
+            <input type="text" class="form-control" list="lista_cie11_priori" id="diagnostico_cie11_input" placeholder="Escriba para buscar..." autocomplete="off"
+                   data-lista-priori="lista_cie11_priori" data-lista-completa="lista_cie11_completa">
+            <button type="button" class="btn btn-outline-primary" id="diagnostico_cie11_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+        </div>
+        <div class="form-check mt-1">
+            <input class="form-check-input toggle-lista-completa" type="checkbox" id="diagnostico_cie11_ver_todo" data-target-input="diagnostico_cie11_input">
+            <label class="form-check-label small text-muted" for="diagnostico_cie11_ver_todo">Buscar en todos los códigos, no solo en los de salud mental</label>
+        </div>
+        <div id="diagnostico_cie11_chips" class="mt-1"></div>
+        <input type="hidden" name="diagnostico_cie11_json" id="diagnostico_cie11_json" value='{{ data.get("diagnostico_cie11_json", "[]") }}'>
+
+        <div class="mt-3">
+            <label class="form-label small" for="diagnostico_texto_libre">Texto libre de respaldo * <small class="text-muted">(si no hay un código exacto)</small></label>
+            <textarea class="form-control" id="diagnostico_texto_libre" name="diagnostico_texto_libre" rows="2" required>{{ data.get('diagnostico_texto_libre', '') }}</textarea>
+        </div>
+
+        <datalist id="lista_cie11_priori">
+            {% for c in catalogo_cie11_descriptiva_priori %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+        <datalist id="lista_cie11_completa">
+            {% for c in catalogo_cie11 %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+    </div>
+
+    <!-- Descriptiva DSM-V -->
+    <h2 class="psico-section-title">Descriptiva (DSM-V)
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Diagnóstico según el Manual Diagnóstico y Estadístico de los Trastornos Mentales, 5ª edición (DSM-5). Busque y agregue uno o varios códigos, y complemente con texto libre si lo requiere."></i>
+    </h2>
+    <div class="psico-card mb-4">
+        <label class="form-label small mb-1">Diagnóstico(s) según DSM-5 * <small class="text-muted">(puede agregar varios)</small></label>
+        <div class="input-group input-group-sm">
+            <input type="text" class="form-control" list="lista_dsm5" id="diagnostico_dsm5_input" placeholder="Escriba para buscar..." autocomplete="off">
+            <button type="button" class="btn btn-outline-primary" id="diagnostico_dsm5_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+        </div>
+        <div id="diagnostico_dsm5_chips" class="mt-1"></div>
+        <input type="hidden" name="diagnostico_dsm5_json" id="diagnostico_dsm5_json" value='{{ data.get("diagnostico_dsm5_json", "[]") }}'>
+
+        <datalist id="lista_dsm5">
+            {% for c in catalogo_dsm5 %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+
+        <div class="mt-3">
+            <label class="form-label small" for="dsm5_descriptiva">Texto libre * <small class="text-muted">(si no hay un código exacto, o para ampliar los diagnósticos seleccionados)</small></label>
+            <textarea class="form-control" id="dsm5_descriptiva" name="dsm5_descriptiva" rows="3" required>{{ data.get('dsm5_descriptiva', '') }}</textarea>
+        </div>
+    </div>
+
+    <!-- Estructural psicodinámica OPD-2 -->
+    <h2 class="psico-section-title">Estructural psicodinámica (OPD-2) <span class="text-muted fw-normal fs-6 text-lowercase">(opcional)</span>
+        <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+           data-bs-toggle="tooltip" data-bs-placement="right"
+           title="Formulación estructural psicodinámica según el modelo OPD-2, Eje V: trastornos psíquicos y psicosomáticos observados en el paciente. Se diligencia agregando uno o varios diagnósticos de CIE-10, CIE-11 y/o DSM-V (solo categorías de salud mental)."></i>
+    </h2>
+    <div class="psico-card mb-5">
+        <h6 class="fw-semibold">{{ opd2_ejes[0][1] }}</h6>
+
+        <label class="form-label small mb-1 mt-2">Según CIE-10 <small class="text-muted">(cap. V — trastornos mentales, F00-F99; puede agregar varios)</small></label>
+        <div class="input-group input-group-sm">
+            <input type="text" class="form-control" list="lista_cie10_mental_eje5" id="opd2_eje5_cie10_input" placeholder="Escriba para buscar..." autocomplete="off">
+            <button type="button" class="btn btn-outline-primary" id="opd2_eje5_cie10_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+        </div>
+        <div id="opd2_eje5_cie10_chips" class="mt-1"></div>
+        <input type="hidden" name="opd2_eje5_cie10_json" id="opd2_eje5_cie10_json" value='{{ data.get("opd2_eje5_cie10_json", "[]") }}'>
+        <datalist id="lista_cie10_mental_eje5">
+            {% for c in catalogo_cie10_mental %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+
+        <label class="form-label small mb-1 mt-3">Según CIE-11 <small class="text-muted">(cap. 06 — trastornos mentales, 6A00-6E8Z; puede agregar varios)</small></label>
+        <div class="input-group input-group-sm">
+            <input type="text" class="form-control" list="lista_cie11_mental_eje5" id="opd2_eje5_cie11_input" placeholder="Escriba para buscar..." autocomplete="off">
+            <button type="button" class="btn btn-outline-primary" id="opd2_eje5_cie11_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+        </div>
+        <div id="opd2_eje5_cie11_chips" class="mt-1"></div>
+        <input type="hidden" name="opd2_eje5_cie11_json" id="opd2_eje5_cie11_json" value='{{ data.get("opd2_eje5_cie11_json", "[]") }}'>
+        <datalist id="lista_cie11_mental_eje5">
+            {% for c in catalogo_cie11_mental %}
+            <option value="{{ c.codigo }} - {{ c.descripcion }}">
+            {% endfor %}
+        </datalist>
+
+        <label class="form-label small mb-1 mt-3">Según DSM-V <small class="text-muted">(puede agregar varios)</small></label>
+        <div class="input-group input-group-sm">
+            <input type="text" class="form-control" list="lista_dsm5" id="opd2_eje5_dsm5_input" placeholder="Escriba para buscar..." autocomplete="off">
+            <button type="button" class="btn btn-outline-primary" id="opd2_eje5_dsm5_btn"><i class="bi bi-plus-lg"></i> Agregar</button>
+        </div>
+        <div id="opd2_eje5_dsm5_chips" class="mt-1"></div>
+        <input type="hidden" name="opd2_eje5_dsm5_json" id="opd2_eje5_dsm5_json" value='{{ data.get("opd2_eje5_dsm5_json", "[]") }}'>
+    </div>
+
+    <div class="d-flex justify-content-between mb-5">
+        <div class="d-flex gap-2">
+            {% if vista.tiene_impresion_diagnostica %}
+            <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% else %}
+            <a href="{{ url_for('psicologia.analisis_observaciones_paciente_menor', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% endif %}
+            <button type="submit" form="formTerminarDespues" class="btn btn-outline-secondary">
+                <i class="bi bi-check2"></i> Terminar después
+            </button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar
+        </button>
+    </div>
+</form>
+
+<form method="POST" id="formTerminarDespues" action="{{ url_for('psicologia.terminar_primer_recorrido', patient_id=patient_id) }}" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
+{% endif %}
+
+<script>
+    window.CHIP_LIST_CONFIGS = [
+        { inputId: "diagnostico_cie10_input", btnId: "diagnostico_cie10_btn", chipsContainerId: "diagnostico_cie10_chips", hiddenFieldId: "diagnostico_cie10_json", conParentesco: false },
+        { inputId: "diagnostico_cie11_input", btnId: "diagnostico_cie11_btn", chipsContainerId: "diagnostico_cie11_chips", hiddenFieldId: "diagnostico_cie11_json", conParentesco: false },
+        { inputId: "diagnostico_dsm5_input", btnId: "diagnostico_dsm5_btn", chipsContainerId: "diagnostico_dsm5_chips", hiddenFieldId: "diagnostico_dsm5_json", conParentesco: false },
+        { inputId: "opd2_eje5_cie10_input", btnId: "opd2_eje5_cie10_btn", chipsContainerId: "opd2_eje5_cie10_chips", hiddenFieldId: "opd2_eje5_cie10_json", conParentesco: false },
+        { inputId: "opd2_eje5_cie11_input", btnId: "opd2_eje5_cie11_btn", chipsContainerId: "opd2_eje5_cie11_chips", hiddenFieldId: "opd2_eje5_cie11_json", conParentesco: false },
+        { inputId: "opd2_eje5_dsm5_input", btnId: "opd2_eje5_dsm5_btn", chipsContainerId: "opd2_eje5_dsm5_chips", hiddenFieldId: "opd2_eje5_dsm5_json", conParentesco: false },
+    ];
+</script>
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarTogglesListaCompletaGenerico();
+        (window.CHIP_LIST_CONFIGS || []).forEach(inicializarListaChips);
+        inicializarValidacionChipsObligatorios('formImpresionDiagnostica', [
+            { hiddenFieldId: 'diagnostico_cie10_json', etiqueta: 'Diagnóstico(s) según CIE-10' },
+            { hiddenFieldId: 'diagnostico_cie11_json', etiqueta: 'Diagnóstico(s) según CIE-11' },
+            { hiddenFieldId: 'diagnostico_dsm5_json', etiqueta: 'Diagnóstico(s) según DSM-5' },
+        ]);
+        // Excluye los 3 buscadores de código (se vacían a propósito tras
+        // cada "Agregar" — lo obligatorio ahí es el chip, ya validado
+        // arriba, no que el buscador quede con texto).
+        inicializarValidacionCamposTextoObligatorios(
+            'formImpresionDiagnostica',
+            'textarea[required], input[type="text"][required]:not(#diagnostico_cie10_input):not(#diagnostico_cie11_input):not(#diagnostico_dsm5_input):not(#opd2_eje5_cie10_input):not(#opd2_eje5_cie11_input):not(#opd2_eje5_dsm5_input)'
+        );
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    });
+</script>
+{% endblock %}

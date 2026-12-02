@@ -15,16 +15,52 @@
     <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
         <i class="bi bi-arrow-left"></i> Volver a la ficha
     </a>
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2 flex-wrap">
+        {# Botón independiente hacia Consentimiento informado / Retiro voluntario — son por
+           paciente, no por consulta (ver services/consentimiento_informado_db.py y
+           retiro_voluntario_db.py), y no dependen de que exista ninguna consulta. Mutuamente
+           excluyentes: como máximo uno de los dos existe, así que el botón refleja siempre
+           uno solo de los tres estados posibles (pendiente / consentimiento firmado / retiro
+           firmado) con su color y su texto. #}
+        {% if retiro_voluntario or retiro_voluntario_menor %}
+        <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id) }}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right"></i> Retiro voluntario firmado
+        </a>
+        {% elif consentimiento_informado or consentimiento_informado_menor or consentimiento_informado_adolescente or consentimiento_informado_parejas %}
+        <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id) }}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-check"></i> Consentimiento informado firmado
+        </a>
+        {% else %}
+        <a href="{{ url_for('psicologia.consentimiento_paciente', patient_id=patient_id) }}" class="btn btn-outline-warning btn-sm">
+            <i class="bi bi-file-earmark-check"></i> Consentimiento informado (pendiente)
+        </a>
+        {% endif %}
+        {# Botón independiente hacia Contrato conductual (Anexo 14) — igual que el de
+           Consentimiento informado, por paciente y no por consulta, pero completamente
+           independiente de él: un paciente puede tener uno, el otro, los dos o ninguno,
+           no son mutuamente excluyentes (ver services/contrato_conductual_db.py). Solo
+           se muestra si el paciente tiene riesgo suicida marcado en Antecedentes, o ya
+           tiene un contrato firmado de antes (registro histórico). #}
+        {% if contrato_conductual %}
+        <a href="{{ url_for('psicologia.contrato_conductual_paciente', patient_id=patient_id) }}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-shield-exclamation"></i> Contrato conductual firmado
+        </a>
+        {% elif tiene_riesgo_suicida %}
+        <a href="{{ url_for('psicologia.contrato_conductual_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-shield-exclamation"></i> Contrato conductual (riesgo suicida)
+        </a>
+        {% endif %}
         <a href="{{ url_for('psicologia.asistencia_paciente', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm">
             <i class="bi bi-calendar2-check"></i> Ver asistencia
         </a>
+        {% if session.get('role') != 'admin_psicologia' %}
         <form method="POST" action="{{ url_for('psicologia.crear_consulta', patient_id=patient_id) }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-primary btn-sm">
                 <i class="bi bi-plus-lg"></i> Nueva consulta
             </button>
         </form>
+        {% endif %}
     </div>
 </div>
 
@@ -46,15 +82,26 @@
                     <td><small>{{ consulta.fecha_consulta.strftime('%Y-%m-%d %H:%M') if consulta.fecha_consulta is not string else consulta.fecha_consulta[:16].replace('T', ' ') }}</small></td>
                     <td><strong>{{ consulta.creado_por or 'Desconocido' }}</strong></td>
                     <td>
-                        {% if consulta.total_anexos %}
-                        <span class="badge bg-secondary">{{ consulta.anexos_completados }}/{{ consulta.total_anexos }} completados</span>
+                        {% if consulta.total_obligatorios or consulta.total_opcionales %}
+                        <div class="d-flex flex-column gap-1">
+                            {% if consulta.total_obligatorios %}
+                            <span class="badge {{ 'bg-success' if consulta.obligatorios_completados == consulta.total_obligatorios else 'bg-danger' }}">
+                                {{ consulta.obligatorios_completados }}/{{ consulta.total_obligatorios }} obligatorios
+                            </span>
+                            {% endif %}
+                            {% if consulta.total_opcionales %}
+                            <span class="badge bg-secondary">
+                                {{ consulta.opcionales_completados }}/{{ consulta.total_opcionales }} opcionales
+                            </span>
+                            {% endif %}
+                        </div>
                         {% else %}
                         <span class="text-muted small">Aún no hay anexos disponibles</span>
                         {% endif %}
                     </td>
                     <td class="text-end">
                         <a href="{{ url_for('psicologia.consulta_detalle', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-pencil-square"></i> Diligenciar
+                            {% if session.get('role') == 'admin_psicologia' %}<i class="bi bi-eye"></i> Ver{% else %}<i class="bi bi-pencil-square"></i> Diligenciar{% endif %}
                         </a>
                     </td>
                 </tr>
@@ -64,7 +111,7 @@
     </div>
     {% else %}
     <div class="alert alert-info mb-0">
-        <i class="bi bi-info-circle"></i> Este paciente todavía no tiene consultas registradas. Use "Nueva consulta" para empezar una.
+        <i class="bi bi-info-circle"></i> Este paciente todavía no tiene consultas registradas.{% if session.get('role') != 'admin_psicologia' %} Use "Nueva consulta" para empezar una.{% endif %}
     </div>
     {% endif %}
 </div>

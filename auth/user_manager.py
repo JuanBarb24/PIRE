@@ -26,9 +26,29 @@ class UserManager:
                         is_active BOOLEAN NOT NULL DEFAULT TRUE
                     )
                 """)
+                # supervisor_id: para los estudiantes en práctica formativa
+                # de Psicología (estudiante_pregrado / estudiante_posgrado),
+                # el id_user del docente_supervisor al que pertenece el
+                # estudiante (su grupo/clase). NULL para todos los demás
+                # roles y para estudiantes todavía sin asignar. Sin FK
+                # formal, igual que el resto de estas tablas.
+                cur.execute("""
+                    ALTER TABLE users ADD COLUMN IF NOT EXISTS supervisor_id UUID
+                """)
+                # Permiso explicito para autorizar apps SMART (Standalone
+                # Launch). Apagado por defecto: el super admin lo habilita
+                # usuario por usuario. El rol 'apps_externas' no lo necesita.
+                cur.execute("""
+                    ALTER TABLE users ADD COLUMN IF NOT EXISTS
+                    puede_autorizar_apps BOOLEAN NOT NULL DEFAULT FALSE
+                """)
                 cur.execute("""
                     CREATE INDEX IF NOT EXISTS idx_users_username
                     ON users(user_name)
+                """)
+                cur.execute("""
+                    CREATE INDEX IF NOT EXISTS idx_users_supervisor
+                    ON users(supervisor_id)
                 """)
                 conn.commit()
 
@@ -61,23 +81,55 @@ class UserManager:
             with conn.cursor() as cur:
                 cur.execute("""
                     SELECT id_user, user_name, rol, create_datetime,
-                           tipo_asignacion, practitioner_id, is_active
+                           tipo_asignacion, practitioner_id, is_active, supervisor_id,
+                           puede_autorizar_apps
                     FROM users
                     WHERE id_user = %s AND is_active = TRUE
                     LIMIT 1
                 """, (user_id,))
                 return cur.fetchone()
 
+    def puede_autorizar_apps(self, user_id: str) -> bool:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT puede_autorizar_apps FROM users WHERE id_user = %s AND is_active = TRUE",
+                    (user_id,))
+                row = cur.fetchone()
+                return bool(row and row['puede_autorizar_apps'])
+
+    def set_puede_autorizar_apps(self, user_id: str, valor: bool):
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("UPDATE users SET puede_autorizar_apps = %s WHERE id_user = %s",
+                            (bool(valor), user_id))
+                conn.commit()
+
     def get_all_users(self) -> List[Dict]:
         with get_db_connection() as conn:
             with conn.cursor() as cur:
                 cur.execute("""
                     SELECT id_user, user_name, rol, create_datetime,
-                           tipo_asignacion, practitioner_id, is_active
+                           tipo_asignacion, practitioner_id, is_active, supervisor_id
                     FROM users
                     WHERE is_active = TRUE
                     ORDER BY create_datetime DESC
                 """)
+                return cur.fetchall()
+
+    def listar_por_supervisor(self, supervisor_id: str) -> List[Dict]:
+        """Usuarios activos que tienen a `supervisor_id` como su docente
+        supervisor asignado (users.supervisor_id) — los estudiantes del
+        grupo de ese docente."""
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT id_user, user_name, rol, create_datetime,
+                           tipo_asignacion, practitioner_id, is_active, supervisor_id
+                    FROM users
+                    WHERE supervisor_id = %s AND is_active = TRUE
+                    ORDER BY create_datetime DESC
+                """, (supervisor_id,))
                 return cur.fetchall()
 
     def create_user(
@@ -86,7 +138,8 @@ class UserManager:
         password: str,
         rol: str,
         tipo_asignacion: str,
-        practitioner_id: str = ''
+        practitioner_id: str = '',
+        supervisor_id: str = None
     ) -> Dict:
         if self.get_user_by_username(username):
             raise ValueError(f"El usuario '{username}' ya existe")
@@ -98,6 +151,7 @@ class UserManager:
             'create_datetime': datetime.now(),
             'tipo_asignacion': tipo_asignacion,
             'practitioner_id': practitioner_id or None,
+            'supervisor_id': supervisor_id or None,
             'password_hash': generate_password_hash(password),
             'is_active': True
         }
@@ -107,9 +161,10 @@ class UserManager:
                 cur.execute("""
                     INSERT INTO users (
                         id_user, user_name, password_hash, rol,
-                        create_datetime, tipo_asignacion, practitioner_id, is_active
+                        create_datetime, tipo_asignacion, practitioner_id, is_active,
+                        supervisor_id
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """, (
                     user['id_user'],
                     user['user_name'],
@@ -118,7 +173,8 @@ class UserManager:
                     user['create_datetime'],
                     user['tipo_asignacion'],
                     user['practitioner_id'],
-                    user['is_active']
+                    user['is_active'],
+                    user['supervisor_id']
                 ))
                 conn.commit()
 
@@ -129,8 +185,25 @@ class UserManager:
             'create_datetime': user['create_datetime'].isoformat(),
             'tipo_asignacion': user['tipo_asignacion'],
             'practitioner_id': user['practitioner_id'],
+            'supervisor_id': user['supervisor_id'],
             'is_active': user['is_active']
         }
+
+    def set_supervisor(self, user_id: str, supervisor_id: Optional[str]) -> bool:
+        """Asigna (o reasigna, o des-asigna con supervisor_id=None) el
+        docente_supervisor al que pertenece un estudiante. No valida el rol
+        del supervisor — eso lo hace la capa de Psicología antes de llamar
+        aquí (ver crear_usuario / detalle_usuario)."""
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    UPDATE users
+                    SET supervisor_id = %s
+                    WHERE id_user = %s AND is_active = TRUE
+                """, (supervisor_id or None, user_id))
+                updated = cur.rowcount > 0
+                conn.commit()
+                return updated
 
     def delete_user(self, user_id: str) -> bool:
         with get_db_connection() as conn:

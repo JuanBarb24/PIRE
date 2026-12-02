@@ -12,6 +12,10 @@
     </div>
 </div>
 
+{% include "psicologia/_banner_pendiente_revision.html" %}
+{% include "psicologia/_banner_firma_cierre_pendiente.html" %}
+{% include "psicologia/_banner_edicion_autorizada.html" %}
+
 <p class="text-muted small">Observaciones generales de lo expuesto por el paciente y lo observado por el profesional para realizar hipótesis diagnóstica, análisis de factores predisponentes, precipitantes, perpetuantes, protectores y de riesgo.</p>
 
 {% if solo_lectura %}
@@ -30,7 +34,7 @@
 {% endif %}
 {% else %}
 {% if vista.tiene_analisis_observaciones %}
-{% call r.resumen_contenedor(False, patient_id, form_id='formAnalisisObservaciones') %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formAnalisisObservaciones', bloqueado=seccion_bloqueada) %}
 <div class="psico-dato-grid">
     {% for campo in vista.campos %}
     {{ r.campo(campo.display, campo.texto, ancho_completo=True) }}
@@ -56,31 +60,48 @@
     <div class="psico-card mb-5">
         {% for codigo, etiqueta in campos %}
         <div class="mb-3">
-            <label class="form-label small fw-semibold" for="{{ codigo }}">{{ etiqueta }}
+            <label class="form-label small fw-semibold" for="{{ codigo }}">{{ etiqueta }} *
                 {% if tooltips_analisis.get(codigo) %}
                 <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
                    data-bs-toggle="tooltip" data-bs-placement="right"
                    title="{{ tooltips_analisis.get(codigo) }}"></i>
                 {% endif %}
             </label>
-            <textarea class="form-control" id="{{ codigo }}" name="{{ codigo }}" rows="3">{{ data.get(codigo, '') }}</textarea>
+            <textarea class="form-control" id="{{ codigo }}" name="{{ codigo }}" rows="3" required>{{ data.get(codigo, '') }}</textarea>
         </div>
         {% endfor %}
     </div>
 
     <div class="d-flex justify-content-between mb-5">
-        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-check2"></i> Terminar después
-        </a>
+        <div class="d-flex gap-2">
+            {% if vista.tiene_analisis_observaciones %}
+            <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% else %}
+            <a href="{{ url_for('psicologia.indicadores_clinicos_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% endif %}
+            <button type="submit" form="formTerminarDespues" class="btn btn-outline-secondary">
+                <i class="bi bi-check2"></i> Terminar después
+            </button>
+        </div>
         <button type="submit" class="btn btn-primary btn-lg px-5">
             <i class="bi bi-check-circle"></i> Guardar
         </button>
     </div>
 </form>
+
+<form method="POST" id="formTerminarDespues" action="{{ url_for('psicologia.terminar_primer_recorrido', patient_id=patient_id) }}" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
 {% endif %}
 
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        inicializarValidacionCamposTextoObligatorios('formAnalisisObservaciones');
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
             new bootstrap.Tooltip(el);
         });

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso solo para apps externas{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0"><i class="bi bi-app"></i> Su cuenta es solo para aplicaciones externas</h4>
+            </div>
+            <div class="card-body">
+                <p>Hola <strong>{{ session.get('username') }}</strong>. Su usuario de PIRE no tiene acceso a la
+                plataforma: solo sirve para <strong>autorizar aplicaciones externas aprobadas</strong> por el
+                administrador (SMART on FHIR).</p>
+                <p>Para usarlo, abra la aplicacion externa y pulse su boton de conexion con PIRE. PIRE le pedira
+                iniciar sesion y confirmar el acceso.</p>
+                <p class="text-muted small">Los intentos de abrir otras paginas de PIRE con esta cuenta quedan
+                registrados en la auditoria.</p>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Cerrar sesion</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

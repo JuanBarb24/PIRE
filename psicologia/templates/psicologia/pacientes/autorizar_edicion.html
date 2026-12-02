@@ -1,0 +1,93 @@
+{# Pantalla para que el PACIENTE autorice, con su propia firma, la edición
+   de cualquiera de las 8 secciones de su historia clínica ya diligenciadas
+   (ver services/autorizacion_edicion_db.py y
+   psicologia.autorizar_edicion_paciente en routes.py). Se llega aquí desde
+   el aviso de "sección bloqueada" que muestran las 8 secciones cuando ya
+   tienen datos guardados (ver _resumen_macros.html). #}
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Autorizar edición de la historia clínica - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-shield-lock"></i> Autorizar edición de la historia clínica</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ volver }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver sin autorizar
+    </a>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">¿Por qué se pide esto?</h6>
+    <p class="mb-0" style="text-align: justify;">
+        Las 8 secciones de la historia clínica (Antecedentes, Acude al servicio, Anamnesis, Examen mental,
+        Indicadores clínicos, Análisis y observaciones, Impresión diagnóstica, Evaluación y plan) quedan
+        protegidas contra modificaciones una vez que ya tienen información guardada. Para corregir cualquiera
+        de ellas, el <strong>paciente</strong> debe autorizarlo aquí dibujando su firma — la misma autorización
+        desbloquea las 8 secciones juntas, pero solo alcanza para <strong>un guardado</strong>: apenas se
+        corrija la sección que hacía falta, las 8 vuelven a quedar bloqueadas de inmediato. Si nadie la usa,
+        también deja de servir por sí sola a los <strong>{{ minutos_vigencia }} minutos</strong> de haberse
+        firmado — lo que ocurra primero.
+    </p>
+</div>
+
+{% if autorizacion_activa %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> Ya hay una autorización vigente de este paciente, sin usar todavía.
+    Puede usarla directamente en la sección que necesite corregir, o firmar una nueva a continuación (la más
+    reciente es la que queda vigente).
+</div>
+{% endif %}
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de expedición del documento</span><strong>{{ paciente.lugar_expedicion_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+<form method="POST" action="{{ url_for('psicologia.autorizar_edicion_paciente', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="volver" value="{{ volver }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+        <p class="text-muted small">
+            Explique al paciente que va a autorizar una corrección puntual a su historia clínica y, si está
+            de acuerdo, pídale que dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.
+        </p>
+
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del paciente</span>
+            <canvas id="firma_canvas_autorizacion" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_autorizacion" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_autorizacion">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-unlock"></i> Autorizar edición
+        </button>
+    </div>
+</form>
+
+<script src="{{ url_for('psicologia.static', filename='js/firma_canvas.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_autorizacion', 'firma_imagen_input_autorizacion', 'firma_limpiar_btn_autorizacion');
+    });
+</script>
+{% endblock %}

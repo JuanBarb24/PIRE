@@ -5,6 +5,7 @@
 #   - Condition            (perfil ConditionStatementRDA) -> antecedentes personales
 #   - FamilyMemberHistory  (perfil FamilyMemberHistoryRDA) -> antecedentes familiares
 #   - MedicationStatement  (perfil MedicationStatementRDA) -> farmacológicos
+#   - AllergyIntolerance   (perfil AllergyIntoleranceStatementRDA) -> alergias
 #   - Observation           (FHIR R4 base, sin perfil CO)   -> consumo de SPA
 #   - RiskAssessment         (FHIR R4 base, sin perfil CO)   -> riesgo suicida
 #
@@ -203,6 +204,49 @@ def build_medication_statement_resource(patient_id, codigo_mipresinn, principio_
     return resource
 
 
+ALERGIA_TIPO_SYSTEM = "https://fhir.minsalud.gov.co/rda/CodeSystem/TipoAlergia"
+ALLERGY_RDA_PROFILE = "https://fhir.minsalud.gov.co/rda/StructureDefinition/AllergyIntoleranceStatementRDA"
+
+
+def build_allergy_intolerance_resource(patient_id, tipo_codigo, tipo_display, nombre_alergeno):
+    """Antecedente alérgico o de intolerancia (perfil
+    AllergyIntoleranceStatementRDA), un recurso por alérgeno agregado.
+
+    El perfil exige code.coding con el catálogo oficial TipoAlergia
+    (categoría del alérgeno) + code.text con el nombre concreto referido por
+    el paciente, y fija verificationStatus en "unconfirmed" — es lo que el
+    paciente refiere, igual que el resto de antecedentes de esta sección, no
+    algo verificado clínicamente. clinicalStatus se deja en "active" (se
+    asume vigente salvo que se indique lo contrario). El perfil PROHÍBE
+    explícitamente (cardinalidad 0..0) category, criticality, encounter,
+    recordedDate, recorder, asserter, lastOccurrence, note y reaction — por
+    eso este recurso es deliberadamente mínimo, a diferencia del resto de la
+    guía FHIR base donde esos campos sí se usarían."""
+    return {
+        "resourceType": "AllergyIntolerance",
+        "id": str(uuid.uuid4()),
+        "meta": {"profile": [ALLERGY_RDA_PROFILE]},
+        "clinicalStatus": {
+            "coding": [{
+                "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                "code": "active",
+            }]
+        },
+        "verificationStatus": {
+            "coding": [{
+                "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                "code": "unconfirmed",
+                "display": "Unconfirmed",
+            }]
+        },
+        "code": {
+            "coding": [{"system": ALERGIA_TIPO_SYSTEM, "code": tipo_codigo, "display": tipo_display}],
+            "text": nombre_alergeno,
+        },
+        "patient": {"reference": f"Patient/{patient_id}"},
+    }
+
+
 SPA_FRECUENCIA_SYSTEM = "https://pire.local/fhir/CodeSystem/SPAFrecuencia"
 SPA_FRECUENCIA_DISPLAY = {
     'diario': 'Diario',
@@ -252,6 +296,7 @@ def build_spa_observation_resource(patient_id, sustancia_codigo, sustancia_displ
 HABITO_DISPLAY = {
     'sueno': 'Hábitos de sueño',
     'alimentacion': 'Hábitos de alimentación',
+    'actividad_fisica': 'Hábitos de actividad física',
 }
 HABITO_SYSTEM = "https://pire.local/fhir/CodeSystem/HabitoPersonal"
 HABITO_ESTADO_SYSTEM = "https://pire.local/fhir/CodeSystem/HabitoEstado"
@@ -262,11 +307,14 @@ HABITO_ESTADO_DISPLAY = {
 
 
 def build_habito_observation_resource(patient_id, tipo, estado, texto_libre=None):
-    """Hábitos de sueño/alimentación (antecedentes personales). Igual que
-    SPA: Observation base de FHIR R4, sin perfil colombiano equivalente.
-    `estado` ('con_dificultades' | 'sin_dificultades') va en
-    Observation.interpretation, pensado justo para este tipo de bandera
-    cualitativa; el texto libre queda en valueString cuando lo hay."""
+    """Hábitos de sueño/alimentación/actividad física (antecedentes
+    personales). Igual que SPA: Observation base de FHIR R4, sin perfil
+    colombiano equivalente. `estado` ('con_dificultades' |
+    'sin_dificultades') va en Observation.interpretation, pensado justo
+    para este tipo de bandera cualitativa; el texto libre queda en
+    valueString cuando lo hay. Hábitos de actividad física no tiene esa
+    bandera (solo frecuencia en texto libre), así que `estado` llega en
+    None y se omite interpretation."""
     resource = {
         "resourceType": "Observation",
         "id": str(uuid.uuid4()),
@@ -282,11 +330,12 @@ def build_habito_observation_resource(patient_id, tipo, estado, texto_libre=None
             "coding": [{"system": HABITO_SYSTEM, "code": tipo, "display": HABITO_DISPLAY.get(tipo)}],
             "text": HABITO_DISPLAY.get(tipo),
         },
-        "interpretation": [{
-            "coding": [{"system": HABITO_ESTADO_SYSTEM, "code": estado, "display": HABITO_ESTADO_DISPLAY.get(estado)}]
-        }],
         "subject": {"reference": f"Patient/{patient_id}"},
     }
+    if estado:
+        resource["interpretation"] = [{
+            "coding": [{"system": HABITO_ESTADO_SYSTEM, "code": estado, "display": HABITO_ESTADO_DISPLAY.get(estado)}]
+        }]
     if texto_libre:
         resource["valueString"] = texto_libre
     return resource
@@ -313,7 +362,10 @@ DURACION_TRISTEZA_DISPLAY = {
 }
 
 
-def build_riesgo_suicida_resource(patient_id, tipos=None, texto_libre=None, duracion_tristeza=None):
+def build_riesgo_suicida_resource(
+    patient_id, tipos=None, texto_libre=None, duracion_tristeza=None,
+    acciones_tomadas=None, ruta_activada=None,
+):
     """Riesgo suicida. Sin perfil colombiano equivalente (investigado:
     RiskFactorRDA no aplica, solo cubre riesgo ocupacional y prohíbe texto
     libre); se usa RiskAssessment base de FHIR R4. Cada indicador marcado en
@@ -322,7 +374,10 @@ def build_riesgo_suicida_resource(patient_id, tipos=None, texto_libre=None, dura
     enumerar los posibles resultados/hallazgos de una evaluación de riesgo;
     el texto libre queda en note. Si se marcó 'tristeza_profunda' y se
     indicó una duración, esa entrada de prediction lleva además su propia
-    extensión con la duración."""
+    extensión con la duración. `acciones_tomadas` (acciones que se tomaron
+    en el centro de atención psicológica) y `ruta_activada` (ruta de
+    atención que se activó) son texto libre opcional, cada uno como su
+    propia entrada de note para no mezclarlos con la descripción general."""
     resource = {
         "resourceType": "RiskAssessment",
         "id": str(uuid.uuid4()),
@@ -346,6 +401,13 @@ def build_riesgo_suicida_resource(patient_id, tipos=None, texto_libre=None, dura
                 }]
             predicciones.append(prediccion)
         resource["prediction"] = predicciones
+    notas = []
     if texto_libre:
-        resource["note"] = [{"text": texto_libre}]
+        notas.append({"text": texto_libre})
+    if acciones_tomadas:
+        notas.append({"text": f"Acciones tomadas en el centro de atención psicológica: {acciones_tomadas}"})
+    if ruta_activada:
+        notas.append({"text": f"Ruta activada desde el centro de atención psicológica: {ruta_activada}"})
+    if notas:
+        resource["note"] = notas
     return resource

@@ -54,11 +54,32 @@
             </div>
             <div class="col-md-3">
                 <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento *</label>
-                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" value="{{ data.get('fecha_nacimiento', '') }}" required>
+                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" value="{{ data.get('fecha_nacimiento', '') }}"
+                       max="{{ fecha_nacimiento_max }}" required>
+                <div class="form-text">Debe corresponder a un paciente de 18 años en adelante.</div>
             </div>
             <div class="col-md-3">
                 <label class="form-label">Edad</label>
                 <input type="text" class="form-control" id="edad_calculada" disabled placeholder="Se calcula sola">
+            </div>
+
+            <div class="col-md-6">
+                <label for="lugar_expedicion_documento" class="form-label">Lugar de expedición del documento
+                    <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
+                       data-bs-toggle="tooltip" data-bs-placement="right"
+                       title="Ciudad donde se expidió el documento de identidad (aparece impresa en el documento). Se usa, por ejemplo, para completar el Consentimiento informado."></i>
+                </label>
+                <input class="form-control" list="lista_expedicion_documento" id="lugar_expedicion_documento" name="lugar_expedicion_documento"
+                       value="{{ data.get('lugar_expedicion_documento', '') }}" maxlength="150" placeholder="Escriba para buscar..." autocomplete="off">
+                <datalist id="lista_expedicion_documento">
+                    {% for m in catalogos.municipios %}
+                    <option value="{{ m.municipio }}, {{ m.departamento }}">
+                    {% endfor %}
+                </datalist>
+                <div class="form-text" id="lugar_expedicion_documento_ayuda"></div>
+                {# Lista de países para Cédula de extranjería, Pasaporte y PPT — ver
+                   actualizarLugarExpedicion() en identificacion_paciente.js. #}
+                <script type="application/json" id="datos-paises-expedicion">{{ catalogos.paises | map(attribute='pais') | list | tojson }}</script>
             </div>
 
             <div class="col-md-6">
@@ -210,7 +231,10 @@
             </div>
             <div class="col-md-12">
                 <label for="direccion_residencia" class="form-label">Dirección de residencia *</label>
-                <input type="text" class="form-control" id="direccion_residencia" name="direccion_residencia" value="{{ data.get('direccion_residencia', '') }}" required>
+                <input type="text" class="form-control" id="direccion_residencia" name="direccion_residencia" value="{{ data.get('direccion_residencia', '') }}"
+                       pattern="(?=.*[A-Za-zÁÉÍÓÚÑáéíóúñ])(?=.*[0-9])[A-Za-zÁÉÍÓÚÑáéíóúñ0-9°º#().,/\-\s]{5,200}"
+                       placeholder="Ej. Calle 10 # 5-33, Apto 201" maxlength="200" required>
+                <div class="form-text">Debe incluir letras y números, como en una dirección real (Calle, Carrera, Avenida...).</div>
             </div>
         </div>
     </div>
@@ -225,15 +249,19 @@
         <div class="row g-3">
             <div class="col-md-2">
                 <label for="telefono_prefijo" class="form-label">Prefijo *</label>
-                <input type="text" class="form-control" id="telefono_prefijo" name="telefono_prefijo" value="{{ data.get('telefono_prefijo', '+57') }}" required>
+                <input type="text" class="form-control" id="telefono_prefijo" name="telefono_prefijo" value="{{ data.get('telefono_prefijo', '+57') }}"
+                       inputmode="tel" pattern="\+?[0-9]{1,4}" maxlength="5" required>
             </div>
             <div class="col-md-4">
                 <label for="telefono_numero" class="form-label">Teléfono *</label>
-                <input type="tel" class="form-control" id="telefono_numero" name="telefono_numero" value="{{ data.get('telefono_numero', '') }}" required>
+                <input type="tel" class="form-control" id="telefono_numero" name="telefono_numero" value="{{ data.get('telefono_numero', '') }}"
+                       inputmode="numeric" pattern="[0-9]{7,15}" maxlength="15" required>
+                <div class="form-text">Solo números, entre 7 y 15 dígitos.</div>
             </div>
             <div class="col-md-6">
                 <label for="correo_electronico" class="form-label">Correo electrónico *</label>
                 <input type="email" class="form-control" id="correo_electronico" name="correo_electronico" value="{{ data.get('correo_electronico', '') }}" required>
+                <div class="form-text" id="correo_electronico_ayuda"></div>
             </div>
         </div>
     </div>
@@ -248,15 +276,18 @@
         <div class="row g-3">
             <div class="col-md-4">
                 <label for="contacto_emergencia_nombre" class="form-label">Nombre completo</label>
-                <input type="text" class="form-control" id="contacto_emergencia_nombre" name="contacto_emergencia_nombre" value="{{ data.get('contacto_emergencia_nombre', '') }}">
+                <input type="text" class="form-control" id="contacto_emergencia_nombre" name="contacto_emergencia_nombre" value="{{ data.get('contacto_emergencia_nombre', '') }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+">
             </div>
             <div class="col-md-2">
                 <label for="contacto_emergencia_prefijo" class="form-label">Prefijo</label>
-                <input type="text" class="form-control" id="contacto_emergencia_prefijo" name="contacto_emergencia_prefijo" value="{{ data.get('contacto_emergencia_prefijo', '+57') }}">
+                <input type="text" class="form-control" id="contacto_emergencia_prefijo" name="contacto_emergencia_prefijo" value="{{ data.get('contacto_emergencia_prefijo', '+57') }}"
+                       inputmode="tel" pattern="\+?[0-9]{1,4}" maxlength="5">
             </div>
             <div class="col-md-3">
                 <label for="contacto_emergencia_telefono" class="form-label">Teléfono</label>
-                <input type="tel" class="form-control" id="contacto_emergencia_telefono" name="contacto_emergencia_telefono" value="{{ data.get('contacto_emergencia_telefono', '') }}">
+                <input type="tel" class="form-control" id="contacto_emergencia_telefono" name="contacto_emergencia_telefono" value="{{ data.get('contacto_emergencia_telefono', '') }}"
+                       inputmode="numeric" pattern="[0-9]{7,15}" maxlength="15">
             </div>
             <div class="col-md-3">
                 <label for="contacto_emergencia_relacion" class="form-label">Relación con el paciente</label>
@@ -274,10 +305,19 @@
     <h2 class="psico-section-title">7. Afiliación en salud
         <i class="bi bi-question-circle text-muted" style="font-size:0.85rem; cursor:help;"
            data-bs-toggle="tooltip" data-bs-placement="right"
-           title="EPS a la que está afiliado el paciente, tipo de afiliado y régimen (contributivo, subsidiado, especial o exceptuado)."></i>
+           title="Régimen (contributivo, subsidiado, especial o exceptuado), EPS a la que está afiliado el paciente, tipo de afiliado, y si además cuenta con medicina prepagada."></i>
     </h2>
     <div class="psico-card mb-4">
         <div class="row g-3">
+            <div class="col-md-3">
+                <label for="regimen" class="form-label">Régimen *</label>
+                <select class="form-select" id="regimen" name="regimen" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('contributivo','Contributivo'), ('subsidiado','Subsidiado'), ('especial','Especial'), ('exceptuado','Exceptuado')] %}
+                    <option value="{{ cod }}" {% if data.get('regimen') == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
             <div class="col-md-6">
                 <label for="eps" class="form-label">EPS *</label>
                 <select class="form-select" id="eps" name="eps" required>
@@ -296,14 +336,16 @@
                     {% endfor %}
                 </select>
             </div>
-            <div class="col-md-3">
-                <label for="regimen" class="form-label">Régimen *</label>
-                <select class="form-select" id="regimen" name="regimen" required>
-                    <option value="">Seleccione...</option>
-                    {% for cod, etiqueta in [('contributivo','Contributivo'), ('subsidiado','Subsidiado'), ('especial','Especial'), ('exceptuado','Exceptuado')] %}
-                    <option value="{{ cod }}" {% if data.get('regimen') == cod %}selected{% endif %}>{{ etiqueta }}</option>
-                    {% endfor %}
-                </select>
+            <div class="col-12">
+                <div class="form-check">
+                    <input class="form-check-input toggle-check" type="checkbox" name="prepagada" id="prepagada" data-target="prepagada_detalle"
+                           {% if data.get('prepagada') %}checked{% endif %}>
+                    <label class="form-check-label" for="prepagada">Cuenta además con medicina prepagada</label>
+                </div>
+                <div class="mt-2" id="prepagada_detalle" style="display:none;">
+                    <label for="prepagada_cual" class="form-label small">¿Cuál?</label>
+                    <input type="text" class="form-control" id="prepagada_cual" name="prepagada_cual" value="{{ data.get('prepagada_cual', '') }}" maxlength="200">
+                </div>
             </div>
         </div>
     </div>
@@ -320,18 +362,25 @@
     </div>
 
     <div class="d-flex justify-content-between mb-5">
-        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-x-circle"></i> Cancelar
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
         <button type="submit" class="btn btn-primary btn-lg px-5">
             <i class="bi bi-check-circle"></i> Guardar identificación
         </button>
     </div>
 </form>
 
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
 <script src="{{ url_for('static', filename='js/identificacion_paciente.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        inicializarToggles();
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
             new bootstrap.Tooltip(el);
         });

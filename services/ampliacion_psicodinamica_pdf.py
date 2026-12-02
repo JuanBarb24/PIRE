@@ -2,9 +2,9 @@
 # PDF DE LA AMPLIACIÓN DESDE LA TEORÍA PSICODINÁMICA (Anexo 9)
 # -----------------------------------------------------------------------------
 # Reproduce la estructura de la plantilla institucional (Anexo 9 - Historia
-# Clínica - Colegio de Psicología - Ampliación teoría psicodinámica.docx).
-# A diferencia de los demás anexos, este documento no lleva bloque de firma
-# (no pertenece al formato oficial ni requiere firma del profesional — ver
+# Clínica - Colegio de Psicología - Ampliación teoría psicodinámica.docx),
+# más el bloque de firma del profesional responsable al final (agregado
+# después: al principio este anexo no pedía firma — ver
 # ampliacion_psicodinamica_db.py). Piezas comunes con otros anexos en
 # pdf_anexos_utils.py.
 # =============================================================================
@@ -15,7 +15,10 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import cm
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
-from services.pdf_anexos_utils import TIPO_DOCUMENTO_DESCRIPTIVO, estilos_base, imagen_logo, tabla_etiqueta_valor
+from services.pdf_anexos_utils import (
+    TIPO_DOCUMENTO_DESCRIPTIVO, bloque_identificacion_paciente, estilos_base, imagen_logo,
+    tabla_firma_profesional,
+)
 
 TIPO_APEGO_LABEL = {
     'seguro': 'Seguro', 'ansioso_ambivalente': 'Ansioso-ambivalente',
@@ -89,8 +92,7 @@ def generar_pdf(ampliacion, paciente):
     story.append(Spacer(1, 12))
 
     story.append(Paragraph('Información general', styles['Subtitulo']))
-    story.append(tabla_etiqueta_valor([
-        ('Nombres y Apellidos:', nombre_completo),
+    story.append(bloque_identificacion_paciente(nombre_completo, [
         ('Tipo de Documento de Identidad:', tipo_doc_desc.title()),
         ('Número de Documento de Identidad:', paciente.get('numero_documento')),
         ('Fecha de nacimiento:', paciente.get('fecha_nacimiento')),
@@ -151,6 +153,9 @@ def generar_pdf(ampliacion, paciente):
     story.append(Paragraph(f"Encuadre propuesto: {encuadre_txt}", styles['Cuerpo']))
     story.append(Paragraph(f"Frecuencia propuesta: {ampliacion.get('frecuencia_propuesta') or '—'}", styles['Cuerpo']))
     story.append(Paragraph(f"Duración estimada del proceso: {ampliacion.get('duracion_estimada') or '—'}", styles['Cuerpo']))
+
+    story.append(Spacer(1, 14))
+    story.append(tabla_firma_profesional(ampliacion, styles))
 
     doc.build(story)
     buffer.seek(0)

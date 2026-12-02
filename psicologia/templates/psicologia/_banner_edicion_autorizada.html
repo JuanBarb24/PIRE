@@ -1,0 +1,18 @@
+{# Aviso de que el paciente ya autorizó la edición de las 8 secciones de
+   historia clínica (ver services/autorizacion_edicion_db.py y
+   psicologia.autorizar_edicion_paciente en routes.py) y esa autorización
+   sigue vigente: alcanza para UN solo guardado en cualquiera de las 8, y
+   se consume apenas se use — o expira sola a los minutos indicados. Se
+   incluye con `autorizacion_edicion_activa` y `minutos_restantes_autorizacion`
+   (ver cada ruta de sección en psicologia/routes.py). #}
+{% if autorizacion_edicion_activa %}
+<div class="alert alert-success d-flex align-items-start gap-2 mb-4" role="alert">
+    <i class="bi bi-unlock-fill fs-5"></i>
+    <div>
+        <strong>Edición autorizada por el paciente.</strong> Puede corregir esta sección (o cualquiera de las
+        otras 7) una sola vez. Quedan aproximadamente <strong>{{ minutos_restantes_autorizacion }} minuto{{ 's' if minutos_restantes_autorizacion != 1 else '' }}</strong>
+        antes de que la autorización expire por sí sola; en cuanto se guarde un cambio, las 8 secciones
+        vuelven a quedar bloqueadas de inmediato.
+    </div>
+</div>
+{% endif %}

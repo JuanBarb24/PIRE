@@ -16,15 +16,21 @@
     </div>
 </div>
 
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
 <div class="psico-card mb-4">
     <form method="POST">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="modo" value="{{ modo }}">
         <div class="row g-3 align-items-end">
             <div class="col-md-8">
-                <label for="busqueda" class="form-label fw-bold">Buscar por número de documento</label>
+                <label for="busqueda" class="form-label fw-bold">Buscar por número de documento, nombre o apellido</label>
                 <input type="text" class="form-control form-control-lg" id="busqueda" name="busqueda"
-                       value="{{ busqueda }}" placeholder="Escriba el número de documento...">
+                       value="{{ busqueda }}" placeholder="Escriba el documento, nombre o apellido...">
             </div>
             <div class="col-md-4">
                 <div class="d-grid gap-2">
@@ -78,14 +84,14 @@
     </h4>
     <p class="text-muted">
         {% if busqueda %}
-            No se encontraron pacientes con el documento "<strong>{{ busqueda }}</strong>"
+            No se encontraron pacientes que coincidan con "<strong>{{ busqueda }}</strong>"
         {% else %}
-            Aún no hay pacientes registrados en Psicología. Empiece por identificar uno nuevo.
+            Aún no hay pacientes registrados en Psicología. Empiece por crear uno nuevo.
         {% endif %}
     </p>
     {% if not busqueda %}
     <a href="{{ url_for('psicologia.crear_paciente') }}" class="btn btn-primary btn-lg mt-2">
-        <i class="bi bi-person-plus"></i> Identificar nuevo paciente
+        <i class="bi bi-person-plus"></i> Crear nuevo paciente
     </a>
     {% endif %}
 </div>

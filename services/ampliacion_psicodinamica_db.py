@@ -4,12 +4,13 @@
 # Sexto anexo de Consulta / Atención médica. Mismo patrón de reemplazo por
 # consulta que el resto (ver cierre_caso_db.py, desercion_terapia_db.py).
 #
-# A diferencia de todos los demás anexos, este NO pertenece al formato
-# oficial de la historia clínica ni requiere firma del profesional — es un
-# cuerpo adicional opcional, a criterio del profesional supervisor, para
-# profundizar la lectura psicodinámica contemporánea del caso (ver
+# Es un cuerpo adicional opcional, a criterio del profesional supervisor,
+# para profundizar la lectura psicodinámica contemporánea del caso (ver
 # ANEXOS_DISPONIBLES en services/anexos_registro.py, entrada con
-# 'opcional': True).
+# 'opcional': True) — pero, igual que el resto de los anexos, sí lleva
+# firma de quien lo diligencia (firmado_por_nombre/documento/firma_imagen,
+# agregados después: al principio este anexo no la pedía, y quedaba como
+# el único sin ninguna firma ni de estudiante ni de supervisor).
 # =============================================================================
 
 import uuid
@@ -66,6 +67,14 @@ def ensure_table_exists():
                 CREATE INDEX IF NOT EXISTS idx_{TABLE_NAME}_fhir_id
                 ON {TABLE_NAME}(fhir_patient_id)
             """)
+            # Firma de quien diligencia el anexo — no existía en la versión
+            # original de esta tabla (ver comentario arriba); se agrega con
+            # ADD COLUMN IF NOT EXISTS para no perder los registros que ya
+            # existan sin firma.
+            cur.execute(f"ALTER TABLE {TABLE_NAME} ADD COLUMN IF NOT EXISTS firmado_por_nombre VARCHAR(200)")
+            cur.execute(f"ALTER TABLE {TABLE_NAME} ADD COLUMN IF NOT EXISTS firmado_por_documento VARCHAR(20)")
+            cur.execute(f"ALTER TABLE {TABLE_NAME} ADD COLUMN IF NOT EXISTS firma_imagen TEXT")
+            cur.execute(f"ALTER TABLE {TABLE_NAME} ADD COLUMN IF NOT EXISTS firmado_en TIMESTAMP")
             conn.commit()
 
 
@@ -83,11 +92,15 @@ def obtener_por_id(registro_id):
             return cur.fetchone()
 
 
-def guardar(consulta_id, fhir_patient_id, numero_documento, datos, actualizado_por):
+def guardar(consulta_id, fhir_patient_id, numero_documento, datos, firmado_por_nombre,
+            firmado_por_documento, firma_imagen, actualizado_por):
     """Crea o reemplaza (por consulta_id) la ampliación psicodinámica.
     `datos` trae las claves de todos los campos declarados en la tabla,
     salvo id/consulta_id/fhir_patient_id/numero_documento/creado_por/
-    created_at/actualizado_en, que maneja esta función."""
+    created_at/actualizado_en/las 4 columnas de firma, que maneja esta
+    función. `firma_imagen` es el trazo dibujado con el mouse (data URL
+    PNG en base64) de quien diligencia el anexo — mismo patrón que
+    remision_db.guardar()."""
     ahora = datetime.now()
     existente = obtener_por_consulta(consulta_id)
 
@@ -127,9 +140,10 @@ def guardar(consulta_id, fhir_patient_id, numero_documento, datos, actualizado_p
                         resistencia_ello_satisfaccion = %s, resistencia_yo_ganancias = %s,
                         resistencia_ello_autocastigo = %s, encuadre_propuesto = %s,
                         frecuencia_propuesta = %s, duracion_estimada = %s,
-                        actualizado_en = %s
+                        firmado_por_nombre = %s, firmado_por_documento = %s,
+                        firma_imagen = %s, firmado_en = %s, actualizado_en = %s
                     WHERE consulta_id = %s
-                """, campos + (ahora, consulta_id))
+                """, campos + (firmado_por_nombre, firmado_por_documento, firma_imagen, ahora, ahora, consulta_id))
                 registro_id = existente['id']
             else:
                 registro_id = str(uuid.uuid4())
@@ -150,10 +164,11 @@ def guardar(consulta_id, fhir_patient_id, numero_documento, datos, actualizado_p
                         resistencia_ello_satisfaccion, resistencia_yo_ganancias,
                         resistencia_ello_autocastigo, encuadre_propuesto,
                         frecuencia_propuesta, duracion_estimada,
+                        firmado_por_nombre, firmado_por_documento, firma_imagen, firmado_en,
                         creado_por, created_at
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """, (registro_id, consulta_id, fhir_patient_id, numero_documento) + campos +
-                     (actualizado_por, ahora))
+                     (firmado_por_nombre, firmado_por_documento, firma_imagen, ahora, actualizado_por, ahora))
             conn.commit()
 
     return obtener_por_id(registro_id)

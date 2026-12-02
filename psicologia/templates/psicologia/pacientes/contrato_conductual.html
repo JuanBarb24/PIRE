@@ -1,0 +1,191 @@
+{# Contrato conductual — pacientes con riesgo suicida (Anexo 14). Pantalla
+   independiente del paciente, igual que Consentimiento informado: no
+   depende de ninguna consulta. Se firma UNA SOLA VEZ (fhir_patient_id
+   UNIQUE en anexo_contrato_conductual) — si 'contrato_conductual' ya
+   existe, se muestra de solo lectura. La firma es la del PACIENTE (datos
+   leídos en vivo de su Patient); el "terapeuta a cargo" se toma
+   automáticamente de la sesión iniciada (_datos_firma_profesional() en
+   routes.py), no se escribe a mano. #}
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Contrato conductual - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-shield-exclamation"></i> Contrato conductual</h1>
+        <p class="psico-subtitle">{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }} — Pacientes con riesgo suicida</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url_for('psicologia.consultas_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Volver al historial de consultas
+    </a>
+</div>
+
+<p class="text-muted small mb-3">
+    Plan de seguridad que el paciente firma junto con su terapeuta a cargo, con acciones concretas si llega a
+    tener deseos de autolesionarse. Es independiente del historial de consultas y se firma una sola vez.
+</p>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del paciente <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Lugar de expedición del documento</span><strong>{{ paciente.lugar_expedicion_documento or 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+{% if contrato_conductual %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Texto del contrato</h6>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>,
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        de <strong>{{ paciente.lugar_expedicion_documento or '' }}</strong>, manifiesto por medio de este documento acordar
+        con mi terapeuta a cargo <strong>{{ contrato_conductual.terapeuta_a_cargo }}</strong>, que implementaré las
+        siguientes acciones durante mi participación en los servicios y procesos ofrecidos por el Centro de Atención
+        Psicológica de la Institución Universitaria Colegios de Colombia (Colegio de Psicología):
+    </p>
+    <p class="mb-2" style="text-align: justify;">1. No realizaré conductas que pongan en riesgo mi vida, ni me autolesionaré.</p>
+    <p class="mb-2" style="text-align: justify;">2. Respecto al punto anterior, si tengo deseos de realizarlo, le avisaré a: <strong>{{ contrato_conductual.persona_aviso }}</strong>.</p>
+    <p class="mb-2" style="text-align: justify;">3. En caso de que no logre contactar a esa persona, tendré estas diferentes opciones para comunicar mi deseo:
+        <strong>{{ contrato_conductual.contacto1_nombre }}</strong>, teléfono <strong>{{ contrato_conductual.contacto1_telefono }}</strong>;
+        <strong>{{ contrato_conductual.contacto2_nombre }}</strong>, teléfono <strong>{{ contrato_conductual.contacto2_telefono }}</strong>.</p>
+    <p class="mb-2" style="text-align: justify;">4. Si no logro comunicarme con las personas cercanas a mí, acudiré a la línea de emergencia 123 y comentaré la situación por la cual estoy atravesando.</p>
+    <p class="mb-3" style="text-align: justify;">5. En caso de no recibir la ayuda pertinente, me comunicaré con <strong>{{ contrato_conductual.recurso_adicional }}</strong>, con el fin de expresar la situación en la cual me encuentro.</p>
+    <p class="mb-0 text-muted" style="text-align: justify;">De forma expresa manifiesto a ustedes haber comprendido íntegramente este documento y en consecuencia aceptar su contenido.</p>
+</div>
+
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este contrato ya fue firmado por el paciente y no se puede modificar.
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+    {% if contrato_conductual.firma_imagen %}
+    <img src="{{ contrato_conductual.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado por
+        <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong> ({{ paciente.numero_documento or '' }})
+        el {{ contrato_conductual.firmado_en.strftime('%Y-%m-%d %H:%M') if contrato_conductual.firmado_en is not string else contrato_conductual.firmado_en[:16].replace('T', ' ') }}.
+    </p>
+    <a href="{{ url_for('psicologia.contrato_conductual_pdf_descarga', patient_id=patient_id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-3">Vista previa del texto del contrato</h6>
+    <p class="text-muted small">Al guardar, el documento dirá exactamente esto, con los datos que diligencie a continuación:</p>
+    <p class="mb-3" style="text-align: justify;">
+        Yo <strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong>,
+        identificado con <strong>{{ tipo_documento_desc }}</strong> número <strong>{{ paciente.numero_documento or '' }}</strong>,
+        de <strong>{{ paciente.lugar_expedicion_documento or '' }}</strong>, manifiesto por medio de este documento acordar
+        con mi terapeuta a cargo <strong>{{ terapeuta_a_cargo }}</strong>, que implementaré las siguientes acciones
+        durante mi participación en los servicios y procesos ofrecidos por el Centro de Atención Psicológica de la
+        Institución Universitaria Colegios de Colombia (Colegio de Psicología):
+    </p>
+    <p class="mb-2" style="text-align: justify;">1. No realizaré conductas que pongan en riesgo mi vida, ni me autolesionaré.</p>
+    <p class="mb-2" style="text-align: justify;">2. Respecto al punto anterior, si tengo deseos de realizarlo, le avisaré a: <strong id="preview_persona_aviso">[persona a avisar]</strong>.</p>
+    <p class="mb-2" style="text-align: justify;">3. En caso de que no logre contactar a esa persona, tendré estas diferentes opciones para comunicar mi deseo:
+        <strong id="preview_contacto1_nombre">[nombre]</strong>, teléfono <strong id="preview_contacto1_telefono">[teléfono]</strong>;
+        <strong id="preview_contacto2_nombre">[nombre]</strong>, teléfono <strong id="preview_contacto2_telefono">[teléfono]</strong>.</p>
+    <p class="mb-2" style="text-align: justify;">4. Si no logro comunicarme con las personas cercanas a mí, acudiré a la línea de emergencia 123 y comentaré la situación por la cual estoy atravesando.</p>
+    <p class="mb-3" style="text-align: justify;">5. En caso de no recibir la ayuda pertinente, me comunicaré con <strong id="preview_recurso_adicional">[recurso adicional]</strong>, con el fin de expresar la situación en la cual me encuentro.</p>
+    <p class="mb-0 text-muted" style="text-align: justify;">De forma expresa manifiesto a ustedes haber comprendido íntegramente este documento y en consecuencia aceptar su contenido.</p>
+</div>
+
+<form method="POST" action="{{ url_for('psicologia.contrato_conductual_guardar', patient_id=patient_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Plan de seguridad</h6>
+        <p class="text-muted small">El terapeuta a cargo (<strong>{{ terapeuta_a_cargo }}</strong>) se toma automáticamente de su sesión — no se escribe a mano.</p>
+        <div class="row g-3">
+            <div class="col-md-12">
+                <label for="persona_aviso" class="form-label">Si tiene deseos de autolesionarse, ¿a quién le avisará primero? *</label>
+                <input type="text" class="form-control" id="persona_aviso" name="persona_aviso" value="{{ data.get('persona_aviso', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="contacto1_nombre" class="form-label">Contacto de respaldo 1 — Nombre *</label>
+                <input type="text" class="form-control" id="contacto1_nombre" name="contacto1_nombre" value="{{ data.get('contacto1_nombre', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="contacto1_telefono" class="form-label">Contacto de respaldo 1 — Teléfono *</label>
+                <input type="text" class="form-control" id="contacto1_telefono" name="contacto1_telefono" inputmode="numeric" value="{{ data.get('contacto1_telefono', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="contacto2_nombre" class="form-label">Contacto de respaldo 2 — Nombre *</label>
+                <input type="text" class="form-control" id="contacto2_nombre" name="contacto2_nombre" value="{{ data.get('contacto2_nombre', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-6">
+                <label for="contacto2_telefono" class="form-label">Contacto de respaldo 2 — Teléfono *</label>
+                <input type="text" class="form-control" id="contacto2_telefono" name="contacto2_telefono" inputmode="numeric" value="{{ data.get('contacto2_telefono', '') if data else '' }}" required>
+            </div>
+            <div class="col-md-12">
+                <label for="recurso_adicional" class="form-label">Si no logra comunicarse con nadie de lo anterior ni recibe ayuda por la línea 123, ¿con quién más se comunicará? *</label>
+                <input type="text" class="form-control" id="recurso_adicional" name="recurso_adicional" value="{{ data.get('recurso_adicional', '') if data else '' }}" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Firma del paciente</h6>
+        <p class="text-muted small">El nombre y el número de documento se toman automáticamente de la identificación
+            del paciente, y la fecha/hora se registran al guardar. Pida al paciente que lea el texto anterior y,
+            si está de acuerdo, que dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje aquí la firma del paciente</span>
+            <canvas id="firma_canvas_contrato_conductual" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_contrato_conductual" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_contrato_conductual">
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="bi bi-check-circle"></i> Guardar contrato firmado
+        </button>
+    </div>
+</form>
+
+<script src="{{ url_for('psicologia.static', filename='js/firma_canvas.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_contrato_conductual', 'firma_imagen_input_contrato_conductual', 'firma_limpiar_btn_contrato_conductual');
+
+        var PLACEHOLDERS = {
+            persona_aviso: '[persona a avisar]',
+            contacto1_nombre: '[nombre]', contacto1_telefono: '[teléfono]',
+            contacto2_nombre: '[nombre]', contacto2_telefono: '[teléfono]',
+            recurso_adicional: '[recurso adicional]',
+        };
+
+        function actualizarPreview() {
+            Object.keys(PLACEHOLDERS).forEach(function (id) {
+                var campo = document.getElementById(id);
+                var preview = document.getElementById('preview_' + id);
+                if (campo && preview) {
+                    preview.textContent = campo.value.trim() || PLACEHOLDERS[id];
+                }
+            });
+        }
+
+        Object.keys(PLACEHOLDERS).forEach(function (id) {
+            var campo = document.getElementById(id);
+            if (campo) {
+                campo.addEventListener('input', actualizarPreview);
+            }
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

@@ -15,8 +15,8 @@ from reportlab.lib.units import cm
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
 from services.pdf_anexos_utils import (
-    TIPO_DOCUMENTO_DESCRIPTIVO, estilos_base, imagen_logo,
-    tabla_etiqueta_valor, tabla_firma_profesional,
+    TIPO_DOCUMENTO_DESCRIPTIVO, bloque_identificacion_paciente, estilos_base, imagen_logo,
+    tabla_firma_profesional,
 )
 
 
@@ -45,8 +45,7 @@ def generar_pdf(remision, paciente):
 
     story.append(Paragraph('Identificación del paciente', styles['Subtitulo']))
     contacto = paciente.get('contacto_emergencia') or {}
-    story.append(tabla_etiqueta_valor([
-        ('Nombres y Apellidos:', nombre_completo),
+    story.append(bloque_identificacion_paciente(nombre_completo, [
         ('Tipo de Documento de Identidad:', tipo_doc_desc.title()),
         ('Número de Documento de Identidad:', paciente.get('numero_documento')),
         ('Nivel de escolaridad:', paciente.get('escolaridad')),

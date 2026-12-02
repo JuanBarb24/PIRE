@@ -126,15 +126,15 @@
                     <option value="medico" {% if data and data.rol == 'medico' %}selected{% endif %}>Doctor</option>
                     <option value="enfermero" {% if data and data.rol == 'enfermero' %}selected{% endif %}>Nurse</option>
                     <option value="auditor" {% if data and data.rol == 'auditor' %}selected{% endif %}>Auditor</option>
-                    <option value="psicologo" {% if data and data.rol == 'psicologo' %}selected{% endif %}>Psychologist</option>
                     <option value="estudiante_sistemas" {% if data and data.rol == 'estudiante_sistemas' %}selected{% endif %}>Estudiante Sistemas (solo lectura de Antecedentes, sin identificación)</option>
+                    <option value="apps_externas" {% if data and data.rol == 'apps_externas' %}selected{% endif %}>Solo apps externas (sin acceso a la plataforma; solo autoriza apps SMART)</option>
                 </select>
                 <div class="form-text">
                     <strong>FHIR Role</strong> defines system permissions:<br>
                     <strong>Doctor:</strong> CRUD observations, READ/UPDATE patients<br>
                     <strong>Nurse:</strong> CREATE observations, READ patients<br>
                     <strong>Auditor:</strong> Read-only (patients and observations)<br>
-                    <strong>Psychologist:</strong> CREATE/READ patients, own Psicología module
+                    Roles for the Psicología module (Super Admin, Docente supervisor, Estudiantes en práctica, Estudiante Sistemas) are created from the Psicología module's own "Crear usuario" screen.
                 </div>
             </div>
 

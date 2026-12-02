@@ -1,0 +1,185 @@
+{% extends "psicologia/base_psicologia.html" %}
+
+{% block title %}Crear usuario - Psicología{% endblock %}
+
+{% block psico_content %}
+<div class="psico-header">
+    <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_morado.png') }}" alt="Colegio de Psicología UNICOC" class="psico-header-logo">
+    <div>
+        <h1><i class="bi bi-person-plus"></i> Crear usuario de Psicología</h1>
+        <p class="psico-subtitle">Super Admin, Docente supervisor, Estudiantes en práctica formativa y Estudiante Sistemas</p>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i>
+    El sistema genera automáticamente el usuario y una contraseña segura. Después de crear el usuario,
+    las credenciales se muestran una sola vez — anótelas antes de salir de esta pantalla.
+</div>
+
+<div class="psico-card">
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h6 class="fw-bold text-muted text-uppercase small mb-3">Datos de la persona</h6>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="nombre" class="form-label">Primer nombre *</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" value="{{ data.nombre if data else '' }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="segundo_nombre" class="form-label">Segundo nombre</label>
+                <input type="text" class="form-control" id="segundo_nombre" name="segundo_nombre" value="{{ data.segundo_nombre if data else '' }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="apellido" class="form-label">Primer apellido *</label>
+                <input type="text" class="form-control" id="apellido" name="apellido" value="{{ data.apellido if data else '' }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="segundo_apellido" class="form-label">Segundo apellido</label>
+                <input type="text" class="form-control" id="segundo_apellido" name="segundo_apellido" value="{{ data.segundo_apellido if data else '' }}"
+                       pattern="[A-Za-zÁÉÍÓÚÑáéíóúñ\s]+">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="tipo_documento" class="form-label">Tipo de documento *</label>
+                <select class="form-select" id="tipo_documento" name="tipo_documento" required>
+                    <option value="">Seleccione...</option>
+                    {% for cod, etiqueta in [('CC','Cédula de ciudadanía (CC)'), ('TI','Tarjeta de identidad (TI)'), ('CE','Cédula de extranjería (CE)'), ('PA','Pasaporte (PA)'), ('RC','Registro civil (RC)'), ('MS','Menor sin identificación (MS)'), ('AS','Adulto sin identificación (AS)'), ('PPT','Permiso de Protección Temporal (PPT)')] %}
+                    <option value="{{ cod }}" {% if data and data.tipo_documento == cod %}selected{% endif %}>{{ etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="documento" class="form-label">Número de documento *</label>
+                <input type="text" class="form-control" id="documento" name="documento" value="{{ data.documento if data else '' }}" required>
+                <div class="form-text" id="documento_ayuda"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="genero" class="form-label">Género</label>
+                <select class="form-select" id="genero" name="genero">
+                    <option value="">Seleccione...</option>
+                    <option value="male" {% if data and data.genero == 'male' %}selected{% endif %}>Masculino</option>
+                    <option value="female" {% if data and data.genero == 'female' %}selected{% endif %}>Femenino</option>
+                    <option value="other" {% if data and data.genero == 'other' %}selected{% endif %}>Otro</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
+                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" value="{{ data.fecha_nacimiento if data else '' }}">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" id="telefono" name="telefono" value="{{ data.telefono if data else '' }}"
+                       inputmode="numeric" pattern="[0-9]{7,15}" maxlength="15">
+                <div class="form-text">Solo números, entre 7 y 15 dígitos.</div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{ data.email if data else '' }}">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="direccion" class="form-label">Dirección</label>
+                <input type="text" class="form-control" id="direccion" name="direccion" value="{{ data.direccion if data else '' }}">
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="ciudad" class="form-label">Ciudad</label>
+                <input type="text" class="form-control" id="ciudad" name="ciudad" value="{{ data.ciudad if data else '' }}">
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="departamento" class="form-label">Departamento</label>
+                <input type="text" class="form-control" id="departamento" name="departamento" value="{{ data.departamento if data else '' }}">
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="especialidad" class="form-label">Especialidad / Cargo *</label>
+            <input type="text" class="form-control" id="especialidad" name="especialidad" value="{{ data.especialidad if data else '' }}"
+                   placeholder="Ej.: Coordinador Consultorio Psicológico, Docente de Prácticas, Estudiante de X semestre" required>
+        </div>
+
+        <hr class="my-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-3">Acceso</h6>
+
+        <div class="mb-3">
+            <label for="rol" class="form-label">Rol *</label>
+            <select class="form-select" id="rol" name="rol" required>
+                <option value="">Seleccione un rol...</option>
+                {% for codigo, etiqueta in roles.items() %}
+                <option value="{{ codigo }}" {% if data and data.rol == codigo %}selected{% endif %}>{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+            <div class="form-text">
+                <strong>Admin Psicología:</strong> acceso completo dentro de Psicología (no al resto de PIRE); no revisa el trabajo de los estudiantes.<br>
+                <strong>Docente supervisor:</strong> acceso completo salvo eliminar pacientes; revisa y aprueba el trabajo de <em>los estudiantes de su grupo</em>.<br>
+                <strong>Estudiante (pregrado/posgrado):</strong> puede diligenciar historia clínica y anexos, pero queda pendiente de aprobación del supervisor de su grupo.<br>
+                <strong>Estudiante Sistemas:</strong> acceso académico de solo lectura, sin identificación de pacientes — no participa en la atención clínica.
+            </div>
+        </div>
+
+        {# Grupo del estudiante: solo aplica (y es obligatorio) para
+           estudiante_pregrado / estudiante_posgrado. El JS de abajo lo
+           muestra/oculta y activa/desactiva 'required' según el rol. #}
+        <div class="mb-3" id="bloque_supervisor" hidden>
+            <label for="supervisor_id" class="form-label">Docente supervisor (grupo / clase) *</label>
+            {% if supervisores %}
+            <select class="form-select" id="supervisor_id" name="supervisor_id">
+                <option value="">Seleccione el supervisor...</option>
+                {% for s in supervisores %}
+                <option value="{{ s.id_user }}" {% if data and data.supervisor_id == s.id_user|string %}selected{% endif %}>{{ s.nombre }}</option>
+                {% endfor %}
+            </select>
+            <div class="form-text">El supervisor elegido será el único que verá y aprobará lo que este estudiante diligencie. Se puede cambiar después desde el detalle del usuario.</div>
+            {% else %}
+            <div class="alert alert-warning mb-0">
+                <i class="bi bi-exclamation-triangle"></i> No hay ningún <strong>Docente supervisor</strong> creado todavía.
+                Cree primero un docente supervisor: un estudiante en práctica formativa tiene que pertenecer a uno.
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{{ url_for('psicologia.listar_usuarios') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary btn-lg px-5">
+                <i class="bi bi-save"></i> Crear usuario
+            </button>
+        </div>
+    </form>
+</div>
+
+<script src="{{ url_for('psicologia.static', filename='js/usuario_documento_psicologia.js') }}"></script>
+<script>
+    (function () {
+        var rol = document.getElementById('rol');
+        var bloque = document.getElementById('bloque_supervisor');
+        var select = document.getElementById('supervisor_id');
+        var ROLES_ESTUDIANTE = ['estudiante_pregrado', 'estudiante_posgrado'];
+        function actualizar() {
+            var esEstudiante = ROLES_ESTUDIANTE.indexOf(rol.value) !== -1;
+            bloque.hidden = !esEstudiante;
+            if (select) {
+                select.required = esEstudiante;
+                if (!esEstudiante) { select.value = ''; }
+            }
+        }
+        rol.addEventListener('change', actualizar);
+        actualizar();
+    })();
+</script>
+{% endblock %}

@@ -12,6 +12,10 @@
     </div>
 </div>
 
+{% include "psicologia/_banner_pendiente_revision.html" %}
+{% include "psicologia/_banner_firma_cierre_pendiente.html" %}
+{% include "psicologia/_banner_edicion_autorizada.html" %}
+
 {% macro resumen_evaluacion_plan(vista) %}
 <div class="psico-dato-grid">
     {{ r.campo('Evaluación psicológica', vista.evaluacion_psicologica, ancho_completo=True) }}
@@ -37,7 +41,7 @@
 {% endif %}
 {% else %}
 {% if vista.tiene_evaluacion_plan %}
-{% call r.resumen_contenedor(False, patient_id, form_id='formEvaluacionPlan') %}
+{% call r.resumen_contenedor(False, patient_id, form_id='formEvaluacionPlan', bloqueado=seccion_bloqueada) %}
 {{ resumen_evaluacion_plan(vista) }}
 {% endcall %}
 {% else %}
@@ -55,7 +59,7 @@
     </h2>
     <div class="psico-card mb-4">
         <p class="text-muted small">Se propone la evaluación psicológica, acorde a la impresión diagnóstica y el enfoque psicológico utilizado, describiendo de manera general las pruebas o instrumentos a aplicar para apoyar el diagnóstico y tratamiento del consultante. (Ej. Uso de ejes del manual OPD-2).</p>
-        <textarea class="form-control" name="evaluacion_psicologica" rows="3">{{ data.get('evaluacion_psicologica', '') }}</textarea>
+        <textarea class="form-control" name="evaluacion_psicologica" rows="3" required>{{ data.get('evaluacion_psicologica', '') }}</textarea>
     </div>
 
     <!-- 10.2 Tipo de tratamiento -->
@@ -65,12 +69,12 @@
            title="Marque todas las modalidades de tratamiento que se consideren pertinentes para el paciente (terapia individual, de pareja, familiar, grupal, orientación vocacional, etc.). Puede seleccionar más de una."></i>
     </h2>
     <div class="psico-card mb-4">
-        <p class="text-muted small mb-2">Seleccione todas las opciones que apliquen.</p>
+        <p class="text-muted small mb-2">Seleccione todas las opciones que apliquen. Debe marcar al menos una.</p>
         <div class="row">
             {% for codigo, etiqueta in tipos_tratamiento %}
             <div class="col-md-6 mb-2">
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="{{ codigo }}" name="{{ codigo }}" {% if data.get(codigo) %}checked{% endif %}>
+                    <input class="form-check-input" type="checkbox" id="{{ codigo }}" name="{{ codigo }}" data-grupo="tipos_tratamiento" {% if data.get(codigo) %}checked{% endif %}>
                     <label class="form-check-label" for="{{ codigo }}">{{ etiqueta }}</label>
                 </div>
             </div>
@@ -86,22 +90,42 @@
     </h2>
     <div class="psico-card mb-5">
         <p class="text-muted small">Se plantea un plan de intervención acorde al enfoque psicológico utilizado teniendo en cuenta la impresión diagnóstica. Se describe de manera general los objetivos y técnicas del tratamiento a seguir. Además, se puede diligenciar varias opciones de remisión a especialista y/o remisión a centro asistencial.</p>
-        <textarea class="form-control" name="plan_intervencion" rows="4">{{ data.get('plan_intervencion', '') }}</textarea>
+        <textarea class="form-control" name="plan_intervencion" rows="4" required>{{ data.get('plan_intervencion', '') }}</textarea>
     </div>
 
     <div class="d-flex justify-content-between mb-5">
-        <a href="{{ url_for('psicologia.home') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-check2"></i> Terminar después
-        </a>
+        <div class="d-flex gap-2">
+            {% if vista.tiene_evaluacion_plan %}
+            <a href="{{ url_for('psicologia.ficha_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% else %}
+            <a href="{{ url_for('psicologia.impresion_diagnostica_paciente', patient_id=patient_id) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+            {% endif %}
+            <button type="submit" form="formTerminarDespues" class="btn btn-outline-secondary">
+                <i class="bi bi-check2"></i> Terminar después
+            </button>
+        </div>
         <button type="submit" class="btn btn-primary btn-lg px-5">
             <i class="bi bi-check-circle"></i> Guardar
         </button>
     </div>
 </form>
+
+<form method="POST" id="formTerminarDespues" action="{{ url_for('psicologia.terminar_primer_recorrido', patient_id=patient_id) }}" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
 {% endif %}
 
+<script src="{{ url_for('static', filename='js/form_utils.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        inicializarValidacionGruposObligatorios('formEvaluacionPlan', [
+            { nombre: 'tipos_tratamiento', etiqueta: 'Tipo de tratamiento' },
+        ]);
+        inicializarValidacionCamposTextoObligatorios('formEvaluacionPlan');
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
             new bootstrap.Tooltip(el);
         });

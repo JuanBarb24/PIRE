@@ -20,8 +20,11 @@ TIPOS_TRATAMIENTO = [
 
 
 def extraer_datos_evaluacion_plan(form):
-    """Devuelve {'evaluacion_psicologica': str|None, 'tipos_tratamiento':
-    [{codigo, display}, ...], 'plan_intervencion': str|None}."""
+    """Valida y extrae Evaluación y plan terapéutico. Devuelve (data,
+    errores) — mismo contrato que extraer_datos_formulario(). Evaluación
+    psicológica y Plan de intervención son obligatorios (puede ser con un
+    solo carácter); Tipo de tratamiento exige al menos una opción
+    marcada."""
     evaluacion_psicologica = (form.get('evaluacion_psicologica', '') or '').strip() or None
     plan_intervencion = (form.get('plan_intervencion', '') or '').strip() or None
 
@@ -30,8 +33,19 @@ def extraer_datos_evaluacion_plan(form):
         if form.get(codigo):
             tipos_tratamiento.append({'codigo': codigo, 'display': display})
 
+    errores = []
+    if not evaluacion_psicologica:
+        errores.append('Debe diligenciar: "Evaluación psicológica" (puede ser un solo carácter, ej. un punto, si no aplica).')
+    if not tipos_tratamiento:
+        errores.append('Debe seleccionar al menos una opción en "Tipo de tratamiento".')
+    if not plan_intervencion:
+        errores.append('Debe diligenciar: "Plan de intervención propuesto" (puede ser un solo carácter, ej. un punto, si no aplica).')
+
+    if errores:
+        return None, errores
+
     return {
         'evaluacion_psicologica': evaluacion_psicologica,
         'tipos_tratamiento': tipos_tratamiento,
         'plan_intervencion': plan_intervencion,
-    }
+    }, []

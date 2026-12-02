@@ -19,7 +19,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark psico-navbar mb-4">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('psicologia.estudiantes_listar_pacientes') if session.get('role') == 'estudiante_sistemas' else url_for('psicologia.home') }}">
-                <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_blanco.png') }}" alt="" height="32">
+                <img src="{{ url_for('psicologia.static', filename='img/logo_psicologia_blanco.png') }}" alt="" height="38">
                 Psicología
             </a>
 
@@ -38,22 +38,61 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('psicologia.home') }}"><i class="bi bi-house"></i> Inicio</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('psicologia.listar_pacientes') }}"><i class="bi bi-people"></i> Ver pacientes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('psicologia.crear_paciente') }}"><i class="bi bi-person-plus"></i> Identificar paciente</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('psicologia.borrar_paciente_psicologia') }}"><i class="bi bi-trash"></i> Eliminar paciente</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-people"></i> Pacientes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('psicologia.listar_pacientes') }}"><i class="bi bi-list-ul"></i> Ver pacientes</a></li>
+                            {# admin_psicologia es solo lectura: no identifica ni elimina pacientes. #}
+                            {% if session.get('role') != 'admin_psicologia' %}
+                            <li><a class="dropdown-item" href="{{ url_for('psicologia.crear_paciente') }}"><i class="bi bi-person-plus"></i> Crear paciente</a></li>
+                            {% endif %}
+                            {% if session.get('role') == 'super_admin' %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{{ url_for('psicologia.borrar_paciente_psicologia') }}"><i class="bi bi-trash"></i> Eliminar paciente</a></li>
+                            {% endif %}
+                        </ul>
                     </li>
                     {% endif %}
-                    {% if session.get('role') == 'super_admin' %}
+                    {% if session.get('role') in ('super_admin', 'admin_psicologia') %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('psicologia.auditoria_buscar') }}"><i class="bi bi-file-earmark-text"></i> Auditoría</a>
+                        <a class="nav-link" href="{{ url_for('psicologia.coordinacion') }}"><i class="bi bi-clipboard-data"></i> Coordinación</a>
                     </li>
+                    {% endif %}
+                    {# El docente_supervisor revisa y aprueba lo de SU grupo; admin_psicologia
+                       ve la misma bandeja de forma global y de solo lectura (no aprueba ni
+                       corrige). super_admin no entra aquí, a pedido de UNICOC. #}
+                    {% if session.get('role') in ('docente_supervisor', 'admin_psicologia') %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('index') }}"><i class="bi bi-box-arrow-in-left"></i> Volver a PIRE</a>
+                        <a class="nav-link" href="{{ url_for('psicologia.supervision_pendientes') }}"><i class="bi bi-clipboard2-check"></i> Revisión de estudiantes</a>
+                    </li>
+                    {% endif %}
+                    {% if session.get('role') in ('estudiante_pregrado', 'estudiante_posgrado') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('psicologia.mis_envios') }}"><i class="bi bi-send-check"></i> Mis envíos</a>
+                    </li>
+                    {% endif %}
+                    {% if session.get('role') in ('super_admin', 'admin_psicologia') %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-gear"></i> Administración
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ url_for('psicologia.auditoria_buscar') }}"><i class="bi bi-file-earmark-text"></i> Auditoría</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('psicologia.listar_usuarios') }}"><i class="bi bi-person-badge"></i> Usuarios</a></li>
+                            {# SMART on FHIR (Standalone Launch y Backend Services) sí se habilita
+                               para 'admin_psicologia' — a pedido explícito, para que el
+                               coordinador de Psicología pueda administrar sus propios clientes sin
+                               depender del super_admin real de la plataforma. #}
+                            <li><a class="dropdown-item" href="{{ url_for('psicologia.smart_index') }}"><i class="bi bi-plug"></i> SMART on FHIR</a></li>
+                            {% if session.get('role') == 'super_admin' %}
+                            {# "Volver a PIRE" sigue exclusivo del super_admin real: 'admin_psicologia'
+                               nunca tiene acceso al resto de la plataforma (ver Sección 39). #}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('index') }}"><i class="bi bi-box-arrow-in-left"></i> Volver a PIRE</a></li>
+                            {% endif %}
+                        </ul>
                     </li>
                     {% endif %}
                     <li class="nav-item dropdown">
@@ -78,11 +117,13 @@
     <div class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
+                {% set iconos_flash = {'success': 'bi-check-circle-fill', 'danger': 'bi-exclamation-octagon-fill', 'warning': 'bi-exclamation-triangle-fill', 'info': 'bi-info-circle-fill', 'secondary': 'bi-info-circle-fill'} %}
                 {% for category, message in messages %}
                     {% set bs_category = 'danger' if category == 'error' else category %}
-                    <div class="alert alert-{{ bs_category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <div class="alert alert-{{ bs_category }} alert-dismissible fade show d-flex align-items-start gap-2{{ ' psico-alert-auto' if bs_category == 'success' else '' }}" role="alert">
+                        <i class="bi {{ iconos_flash.get(bs_category, 'bi-info-circle-fill') }} fs-5 flex-shrink-0"></i>
+                        <span>{{ message }}</span>
+                        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 {% endfor %}
             {% endif %}
@@ -94,6 +135,19 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Los avisos de éxito ("Guardado exitosamente", etc.) se cierran
+        // solos a los pocos segundos para no quedar estorbando la
+        // pantalla — los de advertencia/error se dejan como están, hasta
+        // que el usuario los cierre, porque sí requieren su atención.
+        document.querySelectorAll('.psico-alert-auto').forEach(function (alerta) {
+            setTimeout(function () {
+                if (window.bootstrap && bootstrap.Alert) {
+                    bootstrap.Alert.getOrCreateInstance(alerta).close();
+                }
+            }, 4500);
+        });
+    </script>
     <script>
         window.addEventListener('pageshow', function(event) {
             const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation');

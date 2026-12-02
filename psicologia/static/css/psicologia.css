@@ -13,6 +13,16 @@
     --psico-surface: #FFFFFF;
     --psico-border: #E2DCE8;
 
+    /* Tokens compartidos de forma/movimiento — usados por botones,
+       campos de formulario, tarjetas y alertas para que todo el módulo
+       comparta el mismo radio de esquina y la misma velocidad de
+       transición, en vez de que cada componente traiga la suya. */
+    --psico-radius-sm: 8px;
+    --psico-radius: 10px;
+    --psico-radius-lg: 14px;
+    --psico-transition: 0.16s ease;
+    --psico-focus-ring: 0 0 0 0.2rem rgba(73, 37, 100, 0.22);
+
     font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: var(--psico-bg);
     color: var(--psico-ink);
@@ -21,30 +31,60 @@
     border-radius: 16px 16px 0 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .psico-shell, .psico-shell *, .psico-navbar, .psico-navbar * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.psico-shell a:focus-visible,
+.psico-navbar a:focus-visible,
+.psico-shell button:focus-visible {
+    outline: 2px solid var(--psico-purple);
+    outline-offset: 2px;
+}
+
 .psico-header {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    border-bottom: 3px solid var(--psico-purple);
-    padding-bottom: 1rem;
-    margin-bottom: 1.5rem;
+    gap: 1.25rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--psico-purple);
+    border-radius: 0;
+    padding: 0.25rem 0 1.5rem;
+    margin-bottom: 2.25rem;
+    box-shadow: none;
 }
 
 .psico-header-logo {
-    height: 84px;
+    height: 46px;
     width: auto;
     flex-shrink: 0;
+    filter: none;
 }
 
 .psico-header h1 {
+    color: var(--psico-purple-deep);
+    font-weight: 600;
+    font-size: 1.7rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+}
+
+.psico-header h1 i {
     color: var(--psico-purple);
-    font-weight: 700;
-    margin-bottom: 0.25rem;
+    font-weight: 400;
 }
 
 .psico-subtitle {
     color: var(--psico-ink-muted);
     margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .psico-card {
@@ -55,14 +95,51 @@
     box-shadow: 0 2px 8px rgba(73, 37, 100, 0.08);
 }
 
+/* Botones — mismo radio/velocidad en todo el módulo, con un pequeño
+   "levantamiento" al pasar el mouse (igual que .psico-action-card) para
+   que se sientan interactivos, y un anillo de foco visible por
+   accesibilidad y teclado. */
+.psico-shell .btn {
+    border-radius: var(--psico-radius-sm);
+    font-weight: 600;
+    padding: 0.5rem 1.15rem;
+    transition: transform var(--psico-transition), box-shadow var(--psico-transition),
+        background-color var(--psico-transition), border-color var(--psico-transition), opacity var(--psico-transition);
+}
+
+.psico-shell .btn:hover:not(:disabled):not(.disabled) {
+    transform: translateY(-1px);
+}
+
+.psico-shell .btn:active:not(:disabled):not(.disabled) {
+    transform: translateY(0);
+}
+
+.psico-shell .btn:focus-visible {
+    outline: none;
+    box-shadow: var(--psico-focus-ring);
+}
+
+.psico-shell .btn:disabled,
+.psico-shell .btn.disabled {
+    opacity: 0.6;
+    transform: none;
+}
+
+.psico-shell .btn-sm {
+    border-radius: 7px;
+}
+
 .psico-shell .btn-primary {
     background-color: var(--psico-purple);
     border-color: var(--psico-purple);
+    box-shadow: 0 2px 8px rgba(73, 37, 100, 0.22);
 }
 
 .psico-shell .btn-primary:hover {
     background-color: var(--psico-purple-deep);
     border-color: var(--psico-purple-deep);
+    box-shadow: 0 4px 14px rgba(73, 37, 100, 0.3);
 }
 
 .psico-shell .btn-outline-primary {
@@ -70,20 +147,162 @@
     border-color: var(--psico-purple);
 }
 
-.psico-shell .btn-outline-primary:hover {
+/* Ojo: color se repite explícito aquí (blanco) aunque Bootstrap ya lo
+   hace por su cuenta en .btn-outline-primary:hover — la regla de arriba
+   (.psico-shell .btn-outline-primary, sin :hover) tiene la MISMA
+   especificidad que la de Bootstrap y, al cargarse psicologia.css
+   después de bootstrap.min.css, terminaba ganando incluso durante el
+   hover — dejaba el texto morado sobre fondo morado, invisible. Fijar
+   el color acá le sube la especificidad a esta regla y soluciona el
+   problema de raíz. */
+.psico-shell .btn-outline-primary:hover,
+.psico-shell .btn-outline-primary:active,
+.psico-shell .btn-outline-primary.active {
     background-color: var(--psico-purple);
     border-color: var(--psico-purple);
+    color: #ffffff;
+}
+
+.psico-shell .btn-outline-danger:hover,
+.psico-shell .btn-danger {
+    box-shadow: 0 2px 8px rgba(192, 57, 43, 0.18);
+}
+
+/* Campos de formulario — mismo radio que los botones/tarjetas, borde y
+   sombra de foco más suaves, y una etiqueta con un poco más de peso
+   para que se lea claramente qué pide cada campo. */
+.psico-shell .form-control,
+.psico-shell .form-select {
+    border-radius: var(--psico-radius-sm);
+    border-color: var(--psico-border);
+    padding: 0.55rem 0.85rem;
+    transition: border-color var(--psico-transition), box-shadow var(--psico-transition);
 }
 
 .psico-shell .form-control:focus,
 .psico-shell .form-select:focus {
     border-color: var(--psico-purple);
-    box-shadow: 0 0 0 0.25rem rgba(73, 37, 100, 0.2);
+    box-shadow: var(--psico-focus-ring);
+}
+
+.psico-shell .form-control.is-invalid,
+.psico-shell .form-select.is-invalid {
+    border-color: #c0392b;
+}
+
+.psico-shell .form-control::placeholder {
+    color: #A8A0AE;
+}
+
+.psico-shell .form-label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+}
+
+.psico-shell .form-text {
+    color: var(--psico-ink-muted);
+    font-size: 0.82rem;
+}
+
+.psico-shell .form-check-input {
+    width: 1.15em;
+    height: 1.15em;
+    margin-top: 0.15em;
+    border-color: #C7BFCE;
+    cursor: pointer;
+    transition: background-color var(--psico-transition), border-color var(--psico-transition), box-shadow var(--psico-transition);
 }
 
 .psico-shell .form-check-input:checked {
     background-color: var(--psico-purple);
     border-color: var(--psico-purple);
+}
+
+.psico-shell .form-check-input:focus {
+    border-color: var(--psico-purple);
+    box-shadow: var(--psico-focus-ring);
+}
+
+.psico-shell .form-check-label {
+    cursor: pointer;
+}
+
+/* Parejas Sí/No, Con/Sin dificultades, y grupos de opciones en radio
+   (Antecedentes, Deserción de terapia, Reporte de sesión...) — en vez de
+   una "píldora" con fondo suave (se veía más a un chip informal que a un
+   control de formulario serio), cada opción es un botón rectangular de
+   verdad: el cuadrito de verificación nativo queda oculto (sigue ahí
+   para el mouse/teclado/lector de pantalla) y toda la etiqueta se
+   convierte en la superficie del botón, que se rellena de morado sólido
+   con texto blanco cuando esa es la opción marcada — el mismo lenguaje
+   visual que ya usan los botones del módulo (mismo radio de esquina),
+   en vez de un elemento aparte. Solo CSS: reutiliza las clases
+   .form-check.form-check-inline que ya trae cada plantilla, sin tocar
+   ningún HTML. */
+.psico-shell .form-check-inline {
+    display: inline-flex;
+    margin-right: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.psico-shell .form-check-inline .form-check-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.psico-shell .form-check-inline .form-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--psico-ink-muted);
+    background: var(--psico-surface);
+    border: 1.5px solid var(--psico-border);
+    border-radius: var(--psico-radius-sm);
+    transition: background-color var(--psico-transition), border-color var(--psico-transition),
+        color var(--psico-transition), box-shadow var(--psico-transition);
+}
+
+.psico-shell .form-check-inline .form-check-label::before {
+    content: '';
+    width: 0.8em;
+    height: 0.8em;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid #C7BFCE;
+    transition: background-color var(--psico-transition), border-color var(--psico-transition);
+}
+
+.psico-shell .form-check-inline .form-check-label:hover {
+    border-color: var(--psico-purple);
+    color: var(--psico-purple-deep);
+}
+
+.psico-shell .form-check-inline:has(.form-check-input:checked) .form-check-label {
+    background: var(--psico-purple);
+    border-color: var(--psico-purple);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(73, 37, 100, 0.22);
+}
+
+.psico-shell .form-check-inline:has(.form-check-input:checked) .form-check-label::before {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.psico-shell .form-check-inline .form-check-input:focus-visible + .form-check-label {
+    box-shadow: var(--psico-focus-ring);
 }
 
 .psico-section-title {
@@ -116,21 +335,68 @@
 /* Header propio del módulo de Psicología (independiente del navbar
    genérico de PIRE) — mismo morado institucional que .psico-shell. */
 .psico-navbar {
-    background: linear-gradient(135deg, #492564 0%, #331A46 100%);
+    background: linear-gradient(120deg, #4E2A6B 0%, #492564 45%, #2C1740 100%);
     font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    box-shadow: 0 4px 18px rgba(26, 13, 36, 0.28);
+    position: relative;
+    z-index: 10;
+}
+
+.psico-navbar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
 }
 
 .psico-navbar .navbar-brand {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.psico-navbar .navbar-brand img {
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+    transition: transform 0.15s ease;
+}
+
+.psico-navbar .navbar-brand:hover img {
+    transform: scale(1.05);
 }
 
 .psico-navbar .nav-link {
     font-weight: 500;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .psico-navbar .nav-link:hover,
 .psico-navbar .nav-link:focus {
     color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.13);
+}
+
+.psico-navbar .nav-item.dropdown {
+    margin-left: 0.25rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.psico-navbar .dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(26, 13, 36, 0.22);
+    margin-top: 0.5rem;
+}
+
+.psico-navbar .dropdown-item:active {
+    background-color: var(--psico-purple);
 }
 
 /* Resumen de datos ya guardados en las 8 secciones de historia clínica —
@@ -219,10 +485,15 @@
    párrafo (que se veía como una pantalla de pruebas, no como la portada
    de un módulo terminado). */
 .psico-hero {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    background: linear-gradient(135deg, var(--psico-purple) 0%, var(--psico-purple-deep) 100%);
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, var(--psico-purple) 0%, var(--psico-purple-deep) 100%);
+    background-size: 20px 20px, 100% 100%;
     color: #ffffff;
     border-radius: 16px;
     padding: 2rem 2.25rem;
@@ -230,15 +501,43 @@
     box-shadow: 0 8px 24px rgba(73, 37, 100, 0.25);
 }
 
+/* Resplandor suave en la esquina — sin depender de ninguna imagen. */
+.psico-hero::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -10%;
+    width: 60%;
+    padding-bottom: 60%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.psico-hero > * {
+    position: relative;
+}
+
 .psico-hero-logo {
     height: 72px;
     width: auto;
     flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+.psico-hero-fecha {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
 }
 
 .psico-hero-title {
     color: #ffffff;
     font-weight: 700;
+    font-size: 1.85rem;
     margin-bottom: 0.35rem;
 }
 
@@ -255,6 +554,7 @@
 }
 
 .psico-action-card {
+    position: relative;
     display: block;
     background: var(--psico-surface);
     border: 1px solid var(--psico-border);
@@ -263,7 +563,7 @@
     text-decoration: none;
     color: var(--psico-ink);
     box-shadow: 0 2px 8px rgba(73, 37, 100, 0.08);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .psico-action-card:hover,
@@ -275,17 +575,43 @@
     text-decoration: none;
 }
 
+.psico-action-card::after {
+    content: '\2192';
+    position: absolute;
+    top: 1.75rem;
+    right: 1.5rem;
+    color: var(--psico-purple);
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.psico-action-card:hover::after,
+.psico-action-card:focus::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 .psico-action-icon {
     width: 56px;
     height: 56px;
     border-radius: 12px;
-    background: var(--psico-purple-soft);
+    background: linear-gradient(135deg, var(--psico-purple-soft) 0%, #ffffff 100%);
     color: var(--psico-purple);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.6rem;
     margin-bottom: 1rem;
+    transition: background-color var(--psico-transition), color var(--psico-transition), transform var(--psico-transition);
+}
+
+.psico-action-card:hover .psico-action-icon,
+.psico-action-card:focus .psico-action-icon {
+    background: var(--psico-purple);
+    color: #ffffff;
+    transform: scale(1.06);
 }
 
 .psico-action-card h3 {
@@ -293,6 +619,7 @@
     font-weight: 700;
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
+    padding-right: 1.5rem;
 }
 
 .psico-action-card p {
@@ -307,4 +634,137 @@
         text-align: center;
         padding: 1.75rem 1.5rem;
     }
+}
+
+/* =============================================================================
+   Mensajes de aviso (flash), tablas, insignias y estados vacíos — pulido
+   general de "amigabilidad": mensajes con acento de color y su propio
+   ícono en vez de una barra plana, tablas con encabezado resaltado y
+   fila activa al pasar el mouse, y una tarjeta de "todavía no hay nada
+   aquí" más suave que un simple texto gris.
+   ============================================================================= */
+.psico-shell .alert {
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: var(--psico-radius);
+    box-shadow: 0 2px 10px rgba(51, 26, 70, 0.06);
+}
+
+.psico-shell .alert-success {
+    border-left-color: #2E7D32;
+    background-color: #EAF6EA;
+    color: #204F23;
+}
+
+.psico-shell .alert-danger {
+    border-left-color: #C0392B;
+    background-color: #FBEAE8;
+    color: #7C271D;
+}
+
+.psico-shell .alert-warning {
+    border-left-color: #B8860B;
+    background-color: #FFF6E1;
+    color: #6B5300;
+}
+
+.psico-shell .alert-info,
+.psico-shell .alert-secondary {
+    border-left-color: var(--psico-purple);
+    background-color: var(--psico-purple-soft);
+    color: var(--psico-purple-deep);
+}
+
+.psico-shell .alert .btn-close {
+    transition: opacity var(--psico-transition);
+}
+
+/* Tablas — encabezado con tinte institucional y fila resaltada al pasar
+   el mouse, en vez del gris plano por defecto de Bootstrap. */
+.psico-shell .table > thead {
+    background-color: var(--psico-purple-soft);
+}
+
+.psico-shell .table > thead th {
+    color: var(--psico-purple-deep);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    border-bottom: 2px solid var(--psico-border);
+    white-space: nowrap;
+}
+
+.psico-shell .table > tbody tr {
+    transition: background-color var(--psico-transition);
+}
+
+.psico-shell .table-hover > tbody > tr:hover > * {
+    background-color: rgba(73, 37, 100, 0.05);
+}
+
+.psico-shell .badge {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 0.4em 0.7em;
+    letter-spacing: 0.01em;
+}
+
+/* Estado "todavía no hay nada aquí" — borde punteado en vez de sólido
+   para diferenciarlo a simple vista de una tarjeta con datos reales, con
+   el ícono un poco más grande y un tono más suave. */
+.psico-empty-state {
+    background: var(--psico-bg);
+    border: 1.5px dashed var(--psico-border);
+    border-radius: var(--psico-radius);
+}
+
+.psico-empty-state i {
+    font-size: 1.3rem;
+    color: var(--psico-purple);
+}
+
+/* =============================================================================
+   Detalles finales: enlaces de texto con el morado institucional (en vez
+   del azul por defecto del navegador, que desentonaba con el resto),
+   texto con un poco más de aire entre líneas para que se lea más cómodo
+   en formularios largos, y una barra de scroll discreta acorde al resto
+   del módulo (solo navegadores basados en Chromium/WebKit — en el resto
+   el navegador usa la suya, sin que nada se rompa).
+   ============================================================================= */
+.psico-shell a:not(.btn):not(.nav-link):not(.dropdown-item):not(.psico-action-card):not(.psico-chip):not(.alert-link) {
+    color: var(--psico-purple);
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: color var(--psico-transition), text-decoration-color var(--psico-transition);
+}
+
+.psico-shell a:not(.btn):not(.nav-link):not(.dropdown-item):not(.psico-action-card):not(.psico-chip):not(.alert-link):hover {
+    color: var(--psico-purple-deep);
+    text-decoration-color: currentColor;
+}
+
+.psico-shell p,
+.psico-shell li,
+.psico-card p {
+    line-height: 1.6;
+}
+
+.psico-shell ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.psico-shell ::-webkit-scrollbar-track {
+    background: var(--psico-bg);
+}
+
+.psico-shell ::-webkit-scrollbar-thumb {
+    background: var(--psico-purple-soft);
+    border-radius: 999px;
+    border: 2px solid var(--psico-bg);
+}
+
+.psico-shell ::-webkit-scrollbar-thumb:hover {
+    background: var(--psico-border);
 }

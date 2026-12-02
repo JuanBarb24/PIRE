@@ -11,6 +11,13 @@
 # anexo, incluido desde 'template_parcial'. Guardar ese formulario POSTea
 # al 'endpoint_guardar' correspondiente y vuelve a la misma pantalla.
 #
+# Consentimiento informado y Retiro voluntario (Anexos 1 y 2) NO están en
+# esta lista: aunque también son anexos institucionales, no se diligencian
+# dentro de una consulta — viven en su propia pantalla independiente, con
+# su propio botón desde el historial de consultas (ver
+# psicologia/routes.py: consentimiento_paciente, y
+# services/consentimiento_informado_db.py / retiro_voluntario_db.py).
+#
 # Estructura de cada entrada:
 #   'key':              identificador estable, se guarda en
 #                        psicologia_consulta_anexos (no cambiar una vez
@@ -73,11 +80,56 @@ ANEXOS_DISPONIBLES = [
         'grupo': 'sesion',
     },
     {
+        'key': 'planeacion_sesion',
+        'nombre': 'Planeación de sesión',
+        'icono': 'bi-list-check',
+        'endpoint_guardar': 'psicologia.planeacion_sesion_guardar',
+        'template_parcial': 'psicologia/consultas/_anexo_planeacion_sesion.html',
+        'opcional': True,
+        'grupo': 'sesion',
+    },
+    {
+        'key': 'pagos_facturacion',
+        'nombre': 'Pagos y facturación',
+        'icono': 'bi-receipt',
+        'endpoint_guardar': 'psicologia.pagos_facturacion_guardar',
+        'template_parcial': 'psicologia/consultas/_anexo_pagos_facturacion.html',
+        'opcional': True,
+        'grupo': 'sesion',
+    },
+    {
+        'key': 'informe_pruebas_psicologicas',
+        'nombre': 'Informe de aplicación de pruebas psicológicas',
+        'icono': 'bi-clipboard2-data',
+        'endpoint_guardar': 'psicologia.informe_pruebas_psicologicas_guardar',
+        'template_parcial': 'psicologia/consultas/_anexo_informe_pruebas_psicologicas.html',
+        'opcional': True,
+        'grupo': 'situacional',
+    },
+    {
+        'key': 'plan_tratamiento',
+        'nombre': 'Plan de tratamiento',
+        'icono': 'bi-clipboard2-heart',
+        'endpoint_guardar': 'psicologia.plan_tratamiento_guardar',
+        'template_parcial': 'psicologia/consultas/_anexo_plan_tratamiento.html',
+        'opcional': True,
+        'grupo': 'situacional',
+    },
+    {
         'key': 'formato_remision',
         'nombre': 'Formato de remisión',
         'icono': 'bi-send-check',
         'endpoint_guardar': 'psicologia.remision_guardar',
         'template_parcial': 'psicologia/consultas/_anexo_remision.html',
+        'grupo': 'situacional',
+    },
+    {
+        'key': 'plan_prevencion_recaida',
+        'nombre': 'Formato plan de prevención de recaída',
+        'icono': 'bi-shield-check',
+        'endpoint_guardar': 'psicologia.plan_prevencion_recaida_guardar',
+        'template_parcial': 'psicologia/consultas/_anexo_plan_prevencion_recaida.html',
+        'opcional': True,
         'grupo': 'situacional',
     },
     {

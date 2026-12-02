@@ -26,6 +26,7 @@
                         <th>Client ID</th>
                         <th>Redirect URI(s)</th>
                         <th>Scopes autorizados</th>
+                        <th>Roles que pueden autorizarla</th>
                         <th>Estado</th>
                         <th></th>
                     </tr>
@@ -44,6 +45,15 @@
                             {% for s in c.allowed_scopes.split() %}
                             <span class="badge bg-light text-dark border">{{ s }}</span>
                             {% endfor %}
+                        </td>
+                        <td>
+                            {% if c.allowed_roles %}
+                                {% for r in c.allowed_roles.split() %}
+                                <span class="badge bg-light text-dark border">{{ r }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="text-muted small">Cualquier rol habilitado</span>
+                            {% endif %}
                         </td>
                         <td>
                             {% if c.active %}

@@ -1,0 +1,179 @@
+{# Formulario del anexo Plan de tratamiento (Anexo 16), incluido desde
+   detalle.html dentro de un <div class="collapse">. Recibe el mismo
+   contexto que arma consulta_detalle() en routes.py: paciente, patient_id,
+   consulta, plan_tratamiento, vista_impresion_diagnostica,
+   revision_plan_tratamiento.
+
+   Mismo patrón que Informe de aplicación de pruebas psicológicas: una
+   sola firma auto-capturada, con revisión del supervisor si lo
+   diligencia un estudiante. La Impresión diagnóstica (DSM-V, CIE-11,
+   OPD-2) se muestra de solo lectura, leída en vivo de la Impresión
+   diagnóstica oficial del paciente — no se vuelve a diligenciar aquí. #}
+{% import "psicologia/pacientes/_resumen_macros.html" as r %}
+{% set puede_revisar = puede_revisar_pendiente(revision_plan_tratamiento) %}
+{% if revision_plan_tratamiento and revision_plan_tratamiento.estado == 'pendiente' %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <strong>Pendiente de revisión.</strong> Lo diligenció {{ revision_plan_tratamiento.creado_por_nombre }} como estudiante en práctica formativa; no debe usarse hasta que un docente supervisor lo revise y apruebe.
+    {% if puede_revisar %} Corrija lo que haga falta abajo y guarde de nuevo para aprobarlo.{% endif %}
+</div>
+{% endif %}
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Identificación del usuario <span class="text-muted fw-normal text-lowercase">(se genera automáticamente)</span></h6>
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><span class="text-muted small d-block">Nombres y apellidos</span><strong>{{ paciente.nombres }} {{ paciente.apellido_paterno }} {{ paciente.apellido_materno or '' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Tipo / Número de documento</span><strong>{{ paciente.tipo_documento or '' }} {{ paciente.numero_documento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Fecha de nacimiento</span><strong>{{ paciente.fecha_nacimiento or 'No disponible' }}</strong></div>
+        <div class="col"><span class="text-muted small d-block">Edad actual</span><strong>{{ edad_actual if edad_actual is not none else 'No disponible' }}</strong></div>
+    </div>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Impresión diagnóstica <span class="text-muted fw-normal text-lowercase">(se trae de la historia clínica del paciente, de solo lectura)</span></h6>
+    {% if vista_impresion_diagnostica.tiene_impresion_diagnostica %}
+    <div class="psico-dato-grid">
+        {% if vista_impresion_diagnostica.diagnosticos_dsm5 %}
+        {{ r.campo('Código DSM-V', vista_impresion_diagnostica.diagnosticos_dsm5 | map(attribute='codigo') | select | join(', '), ancho_completo=True) }}
+        {% endif %}
+        {% if vista_impresion_diagnostica.dsm5_descriptiva %}
+        {{ r.campo('DSM-V — texto libre', vista_impresion_diagnostica.dsm5_descriptiva, ancho_completo=True) }}
+        {% endif %}
+        {% if vista_impresion_diagnostica.diagnosticos_cie11 %}
+        {{ r.campo('Código CIE-11', vista_impresion_diagnostica.diagnosticos_cie11 | map(attribute='codigo') | select | join(', '), ancho_completo=True) }}
+        {% endif %}
+        {% for eje in vista_impresion_diagnostica.opd2 %}
+        {{ r.campo('OPD-2 — ' ~ eje.display, eje.texto, ancho_completo=True) }}
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted small mb-0"><i class="bi bi-info-circle"></i> Este paciente aún no tiene una Impresión diagnóstica registrada en su historia clínica.</p>
+    {% endif %}
+</div>
+
+{% if plan_tratamiento and not puede_revisar %}
+<div class="alert alert-secondary">
+    <i class="bi bi-lock-fill"></i> Este anexo ya fue diligenciado en esta consulta y no se puede modificar. Si necesita registrarlo de nuevo, abra una nueva consulta desde el historial de consultas del paciente.
+</div>
+
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Motivo de consulta</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_tratamiento.motivo_consulta }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Descriptores del problema</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_tratamiento.descriptores_problema }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Hipótesis de adquisición</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_tratamiento.hipotesis_adquisicion }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Hipótesis de mantenimiento</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_tratamiento.hipotesis_mantenimiento }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Objetivos del proceso terapéutico</h2>
+    <div class="psico-dato-grid">
+        {{ r.campo('Objetivo general', plan_tratamiento.objetivo_general, ancho_completo=True) }}
+        {{ r.campo('Objetivos específicos', plan_tratamiento.objetivos_especificos, ancho_completo=True) }}
+    </div>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Intervenciones basadas en evidencia a aplicar</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_tratamiento.intervenciones_evidencia }}</p>
+</div>
+<div class="psico-card mb-4">
+    <h2 class="psico-section-title" style="margin-top:0;">Indicadores de progreso</h2>
+    <p class="mb-0" style="white-space: pre-line;">{{ plan_tratamiento.indicadores_progreso }}</p>
+</div>
+
+<div class="psico-card mb-4">
+    <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+    {% if plan_tratamiento.firma_imagen %}
+    <img src="{{ plan_tratamiento.firma_imagen }}" alt="Firma guardada" style="max-width:100%; height:80px; border:1px solid #dee2e6; border-radius:4px; background:#fff;">
+    {% endif %}
+    <p class="text-muted small mb-0 mt-3"><i class="bi bi-patch-check-fill text-success"></i> Firmado electrónicamente por <strong>{{ plan_tratamiento.firmado_por_nombre }}</strong> ({{ plan_tratamiento.firmado_por_documento }}) el {{ plan_tratamiento.firmado_en.strftime('%Y-%m-%d %H:%M') if plan_tratamiento.firmado_en and plan_tratamiento.firmado_en is not string else (plan_tratamiento.firmado_en[:16].replace('T', ' ') if plan_tratamiento.firmado_en else 'fecha no disponible') }}.</p>
+    <a href="{{ url_for('psicologia.plan_tratamiento_pdf_descarga', patient_id=patient_id, consulta_id=consulta.id) }}" class="btn btn-outline-primary btn-sm mt-2">
+        <i class="bi bi-file-earmark-pdf"></i> Descargar PDF
+    </a>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('psicologia.plan_tratamiento_guardar', patient_id=patient_id, consulta_id=consulta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="motivo_consulta_plan">Motivo de consulta *</label>
+        <textarea class="form-control" id="motivo_consulta_plan" name="motivo_consulta" rows="3" required>{{ plan_tratamiento.motivo_consulta if plan_tratamiento else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="descriptores_problema_plan">Descriptores del problema *</label>
+        <p class="text-muted small">Ej. Respuestas fisiológicas, cognitivas, motoras.</p>
+        <textarea class="form-control" id="descriptores_problema_plan" name="descriptores_problema" rows="3" required>{{ plan_tratamiento.descriptores_problema if plan_tratamiento else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="hipotesis_adquisicion_plan">Hipótesis de adquisición *</label>
+        <p class="text-muted small">Ej. Factores precipitantes, vulnerabilidades, factores protectores, descripción de la hipótesis de adquisición.</p>
+        <textarea class="form-control" id="hipotesis_adquisicion_plan" name="hipotesis_adquisicion" rows="3" required>{{ plan_tratamiento.hipotesis_adquisicion if plan_tratamiento else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="hipotesis_mantenimiento_plan">Hipótesis de mantenimiento *</label>
+        <p class="text-muted small">Ej. Factores contextuales, mantenedores, descripción de la hipótesis de mantenimiento.</p>
+        <textarea class="form-control" id="hipotesis_mantenimiento_plan" name="hipotesis_mantenimiento" rows="3" required>{{ plan_tratamiento.hipotesis_mantenimiento if plan_tratamiento else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Objetivos del proceso terapéutico</h6>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold" for="objetivo_general_plan">Objetivo general *</label>
+            <textarea class="form-control" id="objetivo_general_plan" name="objetivo_general" rows="2" required>{{ plan_tratamiento.objetivo_general if plan_tratamiento else '' }}</textarea>
+        </div>
+        <div class="mb-0">
+            <label class="form-label small fw-semibold" for="objetivos_especificos_plan">Objetivos específicos *</label>
+            <textarea class="form-control" id="objetivos_especificos_plan" name="objetivos_especificos" rows="3" required>{{ plan_tratamiento.objetivos_especificos if plan_tratamiento else '' }}</textarea>
+        </div>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="intervenciones_evidencia_plan">Intervenciones basadas en evidencia a aplicar *</label>
+        <p class="text-muted small">Ej. Listado y descripción del tipo de terapia, enfoque psicológico y técnicas de intervención para el caso.</p>
+        <textarea class="form-control" id="intervenciones_evidencia_plan" name="intervenciones_evidencia" rows="3" required>{{ plan_tratamiento.intervenciones_evidencia if plan_tratamiento else '' }}</textarea>
+    </div>
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="indicadores_progreso_plan">Indicadores de progreso *</label>
+        <textarea class="form-control" id="indicadores_progreso_plan" name="indicadores_progreso" rows="3" required>{{ plan_tratamiento.indicadores_progreso if plan_tratamiento else '' }}</textarea>
+    </div>
+
+    <div class="psico-card mb-4">
+        <h6 class="fw-bold text-muted text-uppercase small mb-2">Profesional responsable de la atención</h6>
+        <p class="text-muted small">Nombre, documento y fecha/hora se toman automáticamente de su cuenta al guardar. Además, dibuje su firma con el mouse (o el dedo, en pantalla táctil) en el recuadro.</p>
+        <div>
+            <span class="text-muted small d-block mb-1">Dibuje su firma aquí</span>
+            <canvas id="firma_canvas_plan_tratamiento" width="600" height="150" style="width:100%; max-width:600px; height:150px; border:1px solid #adb5bd; border-radius:4px; background:#fff; touch-action:none; cursor:crosshair;"></canvas>
+            <div class="mt-2">
+                <button type="button" id="firma_limpiar_btn_plan_tratamiento" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eraser"></i> Limpiar firma
+                </button>
+            </div>
+            <input type="hidden" name="firma_imagen" id="firma_imagen_input_plan_tratamiento">
+        </div>
+    </div>
+
+    {% if puede_revisar %}
+    <div class="psico-card mb-4">
+        <label class="form-label fw-semibold" for="comentario_supervisor_plan_tratamiento">Comentario para el estudiante (opcional)</label>
+        <textarea class="form-control" id="comentario_supervisor_plan_tratamiento" name="comentario_supervisor" rows="2" placeholder="Ej: corregí los objetivos específicos, quedó bien el resto."></textarea>
+    </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            {% if puede_revisar %}<i class="bi bi-check2-circle"></i> Corregir, aprobar y firmar{% else %}<i class="bi bi-check-circle"></i> Guardar y firmar{% endif %}
+        </button>
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        inicializarFirmaCanvas('firma_canvas_plan_tratamiento', 'firma_imagen_input_plan_tratamiento', 'firma_limpiar_btn_plan_tratamiento');
+    });
+</script>
+{% endif %}
