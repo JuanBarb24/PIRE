@@ -215,12 +215,15 @@ def test_flask_viewer_requires_pire_session_and_image_permission(tmp_path, monke
     app.jinja_loader = ChoiceLoader([DictLoader({"base.html": "{% block content %}{% endblock %}"}), app.jinja_loader])
     app.register_blueprint(routes.imagenes_bp)
     app.add_url_rule("/login", "login", lambda: "login")
+    app.add_url_rule("/", "index", lambda: "index")
     client = app.test_client()
     path = "/imagenes/instancias/" + instance.sop_instance_uid + "/render"
     assert client.get(path).status_code == 302
     with client.session_transaction() as sess:
         sess.update(user_id="auditor", username="auditor", role="auditor")
-    assert client.get(path).status_code == 403
+    # En PIRE, require_permission redirige (302) con un flash en vez de
+    # abortar con 403; los abort(403) propios de imagenes/ siguen igual.
+    assert client.get(path).status_code in (302, 403)
     with client.session_transaction() as sess:
         sess.update(user_id="admin", username="admin", role="super_admin")
     assert b"Eliminar" in client.get("/imagenes").data
@@ -247,7 +250,8 @@ def test_flask_viewer_requires_pire_session_and_image_permission(tmp_path, monke
     assert client.get(path).status_code == 200
     assert client.get("/imagenes/estudios/" + instance.study_instance_uid).status_code == 200
     delete_path = "/imagenes/estudios/" + instance.study_instance_uid + "/eliminar"
-    assert client.post(delete_path).status_code == 403
+    assert client.post(delete_path).status_code in (302, 403)
+    assert container.queries.get_study_status(instance.study_instance_uid)  # el auditor no pudo borrarlo
     with client.session_transaction() as sess:
         sess.update(user_id="admin", username="admin", role="super_admin")
     monkeypatch.setattr(routes, "delete_study", lambda uid: 1)

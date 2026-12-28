@@ -15,5 +15,5 @@ Authlib>=1.7.0,<2.0
 openpyxl>=3.1.0
 pydicom>=3.0,<4.0
 pynetdicom>=3.0,<4.0
-Pillow>=10.4,<12.0
+Pillow>=10.4
 pydantic-settings>=2.6,<3.0
